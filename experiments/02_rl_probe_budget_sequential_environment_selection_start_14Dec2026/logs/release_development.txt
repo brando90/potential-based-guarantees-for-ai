@@ -1,0 +1,248 @@
+source 67e10457d40edca9efaaf5673f31fb3a83523ce0 phase development base seed 20261214 Python 3.11.6 NumPy 2.2.6 Darwin arm64 CPU only
+SHA256 verified 94 release files
+Local measured input inventory only. Upstream bootstrap seeds 2609041501 2609041502
+python -B data_local/anarres/experiments/mathematics/environment-utility/scripts/evaluate_v4_stage_d_gate.py --scored-root data_local/gate_inputs --manifest data_local/gate_inputs/measured_file_hashes.json --output data_local/1p7b_4b_gate.json
+{
+  "output": "data_local/1p7b_4b_gate.json",
+  "sha256": "10c6aca2e5c254a604ef642682f3b64e06b7513c583e396a2a05cbf95ce75844",
+  "status": "REJECT"
+}
+evaluate_v4_stage_d_gate.py exit 20
+{
+  "manifest": {
+    "path": "data_local/gate_inputs/measured_file_hashes.json",
+    "sha256": "bfb81b8a3c8d589a5c692de0c3b80cb779ddc2afd09475be869cc504e5a90028"
+  },
+  "rl_launch_permitted": false,
+  "rule": {
+    "binary_success_smd_max": 0.1,
+    "bootstrap_resamples": 100000,
+    "bootstrap_seed": 2609041501,
+    "inconclusive": "otherwise",
+    "minimum_useful_admissibility_effect": 0.15,
+    "mixed_main_effect_min": 0.3,
+    "one_sided_level": 0.9,
+    "promote": "lower_bound > 0.15",
+    "reject": "upper_bound < 0.15",
+    "success_spread_max": 0.03
+  },
+  "scales": {
+    "1p7": {
+      "admissibility_main_effect": 0.2958984375,
+      "admissibility_one_sided_90_bounds": [
+        0.275390625,
+        0.316162109375
+      ],
+      "balance_pass": false,
+      "cells": [
+        {
+          "admissibility": 0.56787109375,
+          "cell": "high_mixed_high_adm",
+          "integrity_pass": true,
+          "mean_tokens": 7252.31689453125,
+          "q_mixed": 0.703125,
+          "success": 0.1923828125,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.2724609375,
+          "cell": "high_mixed_low_adm",
+          "integrity_pass": true,
+          "mean_tokens": 10183.826171875,
+          "q_mixed": 0.67578125,
+          "success": 0.15673828125,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.544921875,
+          "cell": "low_mixed_high_adm",
+          "integrity_pass": true,
+          "mean_tokens": 7175.49072265625,
+          "q_mixed": 0.2421875,
+          "success": 0.181640625,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.24853515625,
+          "cell": "low_mixed_low_adm",
+          "integrity_pass": true,
+          "mean_tokens": 9975.44677734375,
+          "q_mixed": 0.16796875,
+          "success": 0.17041015625,
+          "verifier_infrastructure_errors": 0
+        }
+      ],
+      "decision": "reject",
+      "integrity_pass": true,
+      "max_binary_success_smd": 0.09400619224664561,
+      "max_success_spread": 0.03564453125,
+      "mixed_main_effect": 0.484375,
+      "sources": [
+        {
+          "path": "data_local/gate_inputs/1p7/high_mixed_high_adm.json",
+          "sha256": "aa6863d23166cc41e61dda24174ac4004e0f147a6f2dc824b4c5cd6ea1b5a1ee"
+        },
+        {
+          "path": "data_local/gate_inputs/1p7/high_mixed_low_adm.json",
+          "sha256": "d07f9f03e8bd4dadc5838b73fbd3eae53ef7f94ff8fadac175aad70dddaa56fc"
+        },
+        {
+          "path": "data_local/gate_inputs/1p7/low_mixed_high_adm.json",
+          "sha256": "57d7b96bb44a34bc2a2f8fe47c4d7a9f8d5ad2ee41a45294e681f2b0a8d5b96b"
+        },
+        {
+          "path": "data_local/gate_inputs/1p7/low_mixed_low_adm.json",
+          "sha256": "f97bbb43f2c573dd3e4e66dd824d009c734b2faec7779b0ecaa92fa0b54bc562"
+        }
+      ]
+    },
+    "4b": {
+      "admissibility_main_effect": 0.260986328125,
+      "admissibility_one_sided_90_bounds": [
+        0.236328125,
+        0.285888671875
+      ],
+      "balance_pass": true,
+      "cells": [
+        {
+          "admissibility": 0.60986328125,
+          "cell": "high_mixed_high_adm",
+          "integrity_pass": true,
+          "mean_tokens": 7653.34326171875,
+          "q_mixed": 0.85546875,
+          "success": 0.31005859375,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.36572265625,
+          "cell": "high_mixed_low_adm",
+          "integrity_pass": true,
+          "mean_tokens": 9907.86865234375,
+          "q_mixed": 0.8359375,
+          "success": 0.28369140625,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.6181640625,
+          "cell": "low_mixed_high_adm",
+          "integrity_pass": true,
+          "mean_tokens": 6827.01513671875,
+          "q_mixed": 0.14453125,
+          "success": 0.30712890625,
+          "verifier_infrastructure_errors": 0
+        },
+        {
+          "admissibility": 0.34033203125,
+          "cell": "low_mixed_low_adm",
+          "integrity_pass": true,
+          "mean_tokens": 8993.84619140625,
+          "q_mixed": 0.12109375,
+          "success": 0.30078125,
+          "verifier_infrastructure_errors": 0
+        }
+      ],
+      "decision": "promote",
+      "integrity_pass": true,
+      "max_binary_success_smd": 0.05773532391213341,
+      "max_success_spread": 0.0263671875,
+      "mixed_main_effect": 0.712890625,
+      "sources": [
+        {
+          "path": "data_local/gate_inputs/4b/high_mixed_high_adm.json",
+          "sha256": "be2e91e5470b71e298feff7f089536bc73fc269fbe937f61043196d2d6936ed7"
+        },
+        {
+          "path": "data_local/gate_inputs/4b/high_mixed_low_adm.json",
+          "sha256": "2f337107fc103c0695234591b5a068dd4db8b0df1508b3a68ecf1f84d70a60c3"
+        },
+        {
+          "path": "data_local/gate_inputs/4b/low_mixed_high_adm.json",
+          "sha256": "9af339c23b07440c6c61489e9edd6d238b36524abf91ad7c260bb072a7b100b4"
+        },
+        {
+          "path": "data_local/gate_inputs/4b/low_mixed_low_adm.json",
+          "sha256": "f160ef8ed3183b95ebcf611ada3bda0298d2e99f8e904fd8fe376297d3c2c10f"
+        }
+      ]
+    }
+  },
+  "schema": "paper1-v4-stage-d-decision-v1",
+  "status": "REJECT"
+}
+Upstream bootstrap seed 2609061501
+python -B data_local/anarres/experiments/mathematics/environment-utility/scripts/evaluate_8b_stage_d.py --scored-root data_local/anarres/experiments/mathematics/environment-utility/data/prerl_measurements/8b --manifest data_local/anarres/experiments/mathematics/environment-utility/results/prospective/8b_stage_d_manifest.json --output data_local/8b_gate.json
+{
+  "schema": "paper1-v4-8b-stage-d-decision-v1",
+  "status": "PROMOTE",
+  "rl_launch_permitted": true,
+  "integrity_pass": true,
+  "balance_pass": true,
+  "mixed_main_effect": 0.697265625,
+  "admissibility_main_effect": 0.22607421875,
+  "admissibility_one_sided_90_bounds": [
+    0.199951171875,
+    0.252197265625
+  ],
+  "max_success_spread": 0.009765625,
+  "max_binary_success_smd": 0.0207528737586077,
+  "cells": [
+    {
+      "cell": "high_mixed_high_adm",
+      "success": 0.3359375,
+      "q_mixed": 0.890625,
+      "admissibility": 0.5751953125,
+      "mean_tokens": 8107.80810546875,
+      "integrity_pass": true,
+      "verifier_infrastructure_errors": 0,
+      "source": {
+        "path": "data_local/anarres/experiments/mathematics/environment-utility/data/prerl_measurements/8b/high_mixed_high_adm.json",
+        "sha256": "96958d5036c076da439d3d58ea6b44b625b16832565eda9fc53e349e81d563b0"
+      }
+    },
+    {
+      "cell": "high_mixed_low_adm",
+      "success": 0.33056640625,
+      "q_mixed": 0.84375,
+      "admissibility": 0.36572265625,
+      "mean_tokens": 9907.265625,
+      "integrity_pass": true,
+      "verifier_infrastructure_errors": 0,
+      "source": {
+        "path": "data_local/anarres/experiments/mathematics/environment-utility/data/prerl_measurements/8b/high_mixed_low_adm.json",
+        "sha256": "652a17f38134805edbaaa07f66a2af7db0272d18d8e6a4d856559a8bb6cd99f3"
+      }
+    },
+    {
+      "cell": "low_mixed_high_adm",
+      "success": 0.33251953125,
+      "q_mixed": 0.2109375,
+      "admissibility": 0.595703125,
+      "mean_tokens": 7016.78564453125,
+      "integrity_pass": true,
+      "verifier_infrastructure_errors": 0,
+      "source": {
+        "path": "data_local/anarres/experiments/mathematics/environment-utility/data/prerl_measurements/8b/low_mixed_high_adm.json",
+        "sha256": "a8cc7f3401d696283264255403c43f0ec27e08f3b5de3f08de5101943f10f5eb"
+      }
+    },
+    {
+      "cell": "low_mixed_low_adm",
+      "success": 0.326171875,
+      "q_mixed": 0.12890625,
+      "admissibility": 0.35302734375,
+      "mean_tokens": 8867.03955078125,
+      "integrity_pass": true,
+      "verifier_infrastructure_errors": 0,
+      "source": {
+        "path": "data_local/anarres/experiments/mathematics/environment-utility/data/prerl_measurements/8b/low_mixed_low_adm.json",
+        "sha256": "dfcb5422d86e238520200b1a8c2bab9d4aa2a9952a88b35b5c436f018a15aac3"
+      }
+    }
+  ],
+  "manifest": {
+    "path": "data_local/anarres/experiments/mathematics/environment-utility/results/prospective/8b_stage_d_manifest.json",
+    "sha256": "8c960b562c5e271b21711244a1cd5d86e07acede57cb7a1bc53cd6a6f774d52a"
+  }
+}
+evaluate_8b_stage_d.py exit 0
+8b gate equals released decision and numerical checks

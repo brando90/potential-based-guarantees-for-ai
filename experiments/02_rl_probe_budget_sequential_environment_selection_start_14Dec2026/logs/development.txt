@@ -1,0 +1,54 @@
+source 67e10457d40edca9efaaf5673f31fb3a83523ce0 phase development base seed 20261214 Python 3.11.6 NumPy 2.2.6 Darwin arm64 CPU only
+c++ -std=c++17 -O3 -shared -fPIC -ffp-contract=off scripts/bets.cpp -o data_local/bets.so
+1p7 verified grouped responses against training cells, held-out overlap 0, both normalizations and published probe cost {'responses_and_verifier_calls': 8192, 'generated_tokens': 70834341.0}
+1p7 common support through 19686634 tokens
+1p7 budgets [8000000, 16000000] observed mean utility pp in arm order [[0.6009688641529097, 1.021553339482965], [-0.8553479433071852, 0.36820005884587326], [-0.5602078674180857, -2.057599136934216], [-1.442033422023957, -0.670807261095363]]
+1p7 seed 20261214 draws 10000 delta 0.05 looks [13, 26, 64, 96, 128, 160, 192, 224, 240, 248, 252, 256]
+1p7 full HL observed ['HH', 'HH'] actual lead pp [1.73559493 2.55671142]
+1p7 U5 agree=0.78750000 best=0.04440000 regret=1.15082569 fraction=0.05079548
+1p7 U10 agree=0.87560000 best=0.00910000 regret=1.14011866 fraction=0.10154350
+1p7 U25 agree=0.98370000 best=0.00020000 regret=1.06771090 fraction=0.25001428
+1p7 U50 agree=0.99990000 best=0.00000000 regret=1.05491633 fraction=0.50004306
+1p7 U100 agree=1.00000000 best=0.00000000 regret=1.05483504 fraction=1.00000000
+1p7 betting agree=1.00000000 best=0.00000000 regret=1.05483504 fraction=0.99973147
+1p7 halving agree=0.99990000 best=0.00000000 regret=1.05491633 fraction=0.48229410
+1p7 fixed_HH agree=0.00000000 best=1.00000000 regret=0.00000000 fraction=0.00000000
+1p7 fixed_HL agree=1.00000000 best=0.00000000 regret=1.05483504 fraction=0.00000000
+1p7 fixed_LH agree=0.00000000 best=0.00000000 regret=2.12016460 fraction=0.00000000
+1p7 fixed_LL agree=0.00000000 best=0.00000000 regret=1.86768144 fraction=0.00000000
+1p7 betting diagnostics {"early": {"count": 169, "denominator": 10000, "rate": 0.0169, "wilson95": [0.014552860307057098, 0.019618158918690624]}, "miss": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "conditional_miss": {"count": 0, "denominator": 169, "rate": 0.0, "wilson95": [0.0, 0.022225332087015413]}, "any_exclusion": {"count": 50, "denominator": 10000, "rate": 0.005, "wilson95": [0.003794901070838226, 0.006585257316131603]}, "any_empty": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "stop_counts": {"13": 0, "26": 0, "64": 0, "96": 0, "128": 0, "160": 0, "192": 0, "224": 0, "240": 0, "248": 0, "252": 169, "256": 9831}} gates {"betting": {"agreement": true, "tokens": false, "fixed": true, "crossover": null, "status": "NOT_SUPPORTED"}, "halving": {"agreement": true, "tokens": true, "fixed": false, "crossover": null, "status": "NOT_SUPPORTED"}}
+4b verified grouped responses against training cells, held-out overlap 0, both normalizations and published probe cost {'responses_and_verifier_calls': 8192, 'generated_tokens': 68366486.0}
+4b common support through 27936089 tokens
+4b budgets [8000000, 16000000, 24000000] observed mean utility pp in arm order [[-1.6596811538039948, -0.7858509088033636, 1.7853643139952198], [1.0244535320647206, 5.23083632973835, 3.4835616089852772], [0.15039148726101517, -3.0575988764230755, -5.597110179812696], [1.5255176509524404, 3.481017754046145, 3.335578448707395]]
+4b seed 20261215 draws 10000 delta 0.05 looks [13, 26, 64, 96, 128, 160, 192, 224, 240, 248, 252, 256]
+4b full HL observed ['LL', 'HL', 'HL'] actual lead pp [1.2075126  1.77879135 2.11182951]
+4b U5 agree=0.75540000 best=0.56453333 regret=0.50792304 fraction=0.05078374
+4b U10 agree=0.74320000 best=0.56886667 regret=0.47092937 fraction=0.10156739
+4b U25 agree=0.90220000 best=0.63356667 regret=0.22071676 fraction=0.25008203
+4b U50 agree=0.98820000 best=0.66273333 regret=0.17251521 fraction=0.50007433
+4b U100 agree=1.00000000 best=0.66666667 regret=0.16702137 fraction=1.00000000
+4b betting agree=1.00000000 best=0.66666667 regret=0.16702137 fraction=1.00000000
+4b halving agree=0.99820000 best=0.66606667 regret=0.16785942 fraction=0.48229889
+4b fixed_HH agree=0.00000000 best=0.00000000 regret=3.63336111 fraction=0.00000000
+4b fixed_HL agree=1.00000000 best=0.66666667 regret=0.16702137 fraction=0.00000000
+4b fixed_LH agree=0.00000000 best=0.00000000 regret=6.24807772 fraction=0.00000000
+4b fixed_LL agree=0.00000000 best=0.33333333 regret=0.63260058 fraction=0.00000000
+4b betting diagnostics {"early": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "miss": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "conditional_miss": {"count": 0, "denominator": 0, "rate": null, "wilson95": null}, "any_exclusion": {"count": 67, "denominator": 10000, "rate": 0.0067, "wilson95": [0.00527963331754198, 0.008499219474967548]}, "any_empty": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "stop_counts": {"13": 0, "26": 0, "64": 0, "96": 0, "128": 0, "160": 0, "192": 0, "224": 0, "240": 0, "248": 0, "252": 0, "256": 10000}} gates {"betting": {"agreement": true, "tokens": false, "fixed": true, "crossover": null, "status": "NOT_SUPPORTED"}, "halving": {"agreement": true, "tokens": true, "fixed": false, "crossover": null, "status": "NOT_SUPPORTED"}}
+8b verified grouped responses against training cells, held-out overlap 0, both normalizations and published probe cost {'responses_and_verifier_calls': 8192, 'generated_tokens': 69424945.0}
+8b budgets [8000000, 16000000, 24000000] observed mean utility pp in arm order [[-1.8095204837638466, 1.5011972759412855, 0.6280004711190534], [-0.45178494634111793, 1.034773920614935, -0.06728795027934852], [-2.5975288909088317, -2.3808101597927225, -3.963735419108631], [0.28302865295868745, -1.0927244181855325, 0.18395743946043058]]
+8b original forecast max absolute error pp 6.661338147750939e-16 against freeze, verified original regret pp 0.6321751253415193
+8b seed 20261216 draws 10000 delta 0.05 looks [13, 26, 64, 96, 128, 160, 192, 224, 240, 248, 252, 256]
+8b full HL observed ['LL', 'HH', 'HH'] actual lead pp [1.36313177 2.00803453 2.38399325]
+8b U5 agree=0.77900000 best=0.09853333 regret=0.71928714 fraction=0.05076130
+8b U10 agree=0.81050000 best=0.07013333 regret=0.71341428 fraction=0.10156226
+8b U25 agree=0.95640000 best=0.01463333 regret=0.64891520 fraction=0.25001565
+8b U50 agree=0.99850000 best=0.00050000 regret=0.63274585 fraction=0.50006333
+8b U100 agree=1.00000000 best=0.00000000 regret=0.63217513 fraction=1.00000000
+8b betting agree=1.00000000 best=0.00000000 regret=0.63217513 fraction=1.00000000
+8b halving agree=0.99980000 best=0.00013333 regret=0.63218819 fraction=0.48208419
+8b fixed_HH agree=0.00000000 best=0.66666667 regret=0.69751638 fraction=0.00000000
+8b fixed_HL agree=1.00000000 best=0.00000000 regret=0.63217513 fraction=0.00000000
+8b fixed_LH agree=0.00000000 best=0.00000000 regret=3.78476696 fraction=0.00000000
+8b fixed_LL agree=0.00000000 best=0.33333333 regret=1.01265491 fraction=0.00000000
+8b original agree=1.00000000 best=0.00000000 regret=0.63217513 fraction=1.00000000
+8b betting diagnostics {"early": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "miss": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "conditional_miss": {"count": 0, "denominator": 0, "rate": null, "wilson95": null}, "any_exclusion": {"count": 67, "denominator": 10000, "rate": 0.0067, "wilson95": [0.00527963331754198, 0.008499219474967548]}, "any_empty": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "stop_counts": {"13": 0, "26": 0, "64": 0, "96": 0, "128": 0, "160": 0, "192": 0, "224": 0, "240": 0, "248": 0, "252": 0, "256": 10000}} gates {"betting": {"agreement": true, "tokens": false, "fixed": true, "crossover": null, "status": "NOT_SUPPORTED"}, "halving": {"agreement": true, "tokens": true, "fixed": false, "crossover": null, "status": "NOT_SUPPORTED"}}
