@@ -1,0 +1,18 @@
+{
+  "benchmarks_sec": {
+    "w32_cpu_t1_sec": 3.756,
+    "w32_cpu_t2_sec": 3.339,
+    "w32_mps_sec": 39.653,
+    "w128_cpu_t1_sec": 3.934,
+    "w128_cpu_t2_sec": 6.518,
+    "w128_mps_sec": 37.61,
+    "w384_cpu_t1_sec": 8.053,
+    "w384_cpu_t2_sec": 13.005,
+    "w384_mps_sec": 45.515
+  },
+  "extrapolated_5widths_200traj_8workers_cpu_sec": 127.9,
+  "extrapolated_5widths_200traj_8workers_cpu_min": 2.13,
+  "extrapolated_3widths_120traj_8workers_cpu_sec": 57.7,
+  "extrapolated_3widths_120traj_8workers_cpu_min": 0.96,
+  "extrapolated_200traj_1core_w32_sec": 751.2
+}

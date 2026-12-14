@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 7 items
+
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_exact_hypergeom_formula_matches_scipy PASSED [ 14%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_cover_potential_lipschitz_and_admissible PASSED [ 28%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_cover_exact_telescoping_identity_all_sequences PASSED [ 42%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_cover_dp_matches_brute_force_playouts PASSED [ 57%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_empirical_cint10_loader_exact_values PASSED [ 71%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_seed_reproducibility PASSED [ 85%]
+experiments/13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026/tests/test_exp13.py::test_saved_summary_integrity PASSED [100%]
+
+============================== 7 passed in 1.77s ===============================

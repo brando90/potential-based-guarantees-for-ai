@@ -1,0 +1,23 @@
+dataset,model_label,shuffle_type,n_shuffles,observed_delta,shuffle_delta_mean,shuffle_delta_std,shuffle_ci95_lo,shuffle_ci95_hi,ci95_contains_zero
+phase2_baseline,Qwen/Qwen3-1.7B,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,Qwen/Qwen3-1.7B,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,Qwen/Qwen3-1.7B-Base,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,Qwen/Qwen3-1.7B-Base,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,Qwen/Qwen3-4B,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,Qwen/Qwen3-4B,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-base,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-base,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-instruct,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-instruct,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-rl,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,deepseek-ai/deepseek-math-7b-rl,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,google/gemma-2b,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,google/gemma-2b,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,google/gemma-2b-it,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,google/gemma-2b-it,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,meta-llama/Meta-Llama-3.1-8B,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,meta-llama/Meta-Llama-3.1-8B,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,mistralai/Mistral-7B-v0.3,cross_problem_pair_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase2_baseline,mistralai/Mistral-7B-v0.3,within_pair_role_shuffle,1000,0.0,0.0,0.0,0.0,0.0,True
+phase3_sft_stress_test,google/gemma-2b-it (ep=10),cross_problem_pair_shuffle,1000,0.08999999999999997,0.10993999999999997,0.0008928590018570673,0.10999999999999999,0.10999999999999999,False
+phase3_sft_stress_test,google/gemma-2b-it (ep=10),within_pair_role_shuffle,1000,0.08999999999999997,-0.019990000000000015,0.0003162277660168381,-0.020000000000000018,-0.020000000000000018,False

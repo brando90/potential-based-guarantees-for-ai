@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/experiments/PLAN_start_14Dec2026.md>
 
-**TLDR:** Ten pre-scoped, mostly CPU-only experiments (folders 01 to 10), RL-environment experiments first because they tie to the open Research program of the Anarres project (anarres-organization/anarres, README section Research program). Each folder has a README (hypothesis, success criterion, cost, assigned account, status) and a paste-ready prompt.md for a coding agent. Nothing here was run when this plan was written; statuses are in each folder's README and in experiments/README.md. Accounts are chosen at launch by the round-robin picker, never by this plan.
+**TLDR:** Ten pre-scoped, mostly CPU-only experiments (folders 01 to 10), RL-environment experiments first because they tie to the open Research program of the Anarres project (anarres-organization/anarres, README section Research program). As of `12-14-2026 10:48 PST`, all ten planned studies (`01`–`10`) plus Wave-2 studies (`11`–`14`) are completed on `main` at `$0.00` billed API spend; see [`README.md`](README.md) and [`../paper_latex_and_notes/RESULTS_COMPANION_12-14-2026.md`](../paper_latex_and_notes/RESULTS_COMPANION_12-14-2026.md).
 
 ## Ordering principle
 

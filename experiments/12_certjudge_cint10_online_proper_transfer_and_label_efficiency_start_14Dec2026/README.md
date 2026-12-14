@@ -1,6 +1,6 @@
 # Experiment 12: Online Proper-Score Judge Transfer and Label-Efficient Selection vs. Correlation on CertJudge and CINT10
 
-**Status: RUNNING since 12-14-2026 10:19 PST** on personal-google-agy (Antigravity).
+**Status: COMPLETED on 12-14-2026 10:45 PST** on personal-google-agy (Antigravity) — **H1: SUPPORTED**; **H2: SUPPORTED (held-out proper scores) / NOT_ESTABLISHED (downstream CINT10_2x75 Lean violations under uniform queries)**; `pytest` `8/8` passed; `0` regret-bound violations. See [results.md](results.md).
 
 **Project:** Mixture of Judges / CertJudge / Correlation Is Not Trust.
 

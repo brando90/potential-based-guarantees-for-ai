@@ -1,0 +1,107 @@
+{
+  "experiment": "10_dc_rise_and_fall_finer_grid_start_14Dec2026",
+  "host": "DNa81a129.SUNet",
+  "device": "cpu",
+  "workers": 8,
+  "threads_per_worker": 1,
+  "python": "3.11.6",
+  "torch": "2.7.0",
+  "numpy": "2.2.6",
+  "started_utc": "2026-12-14T18:37:31Z",
+  "finished_utc": "2026-12-14T18:42:47Z",
+  "total_wall_sec": 315.32,
+  "config": {
+    "digits": 3,
+    "split_seed": 20261026,
+    "seeds": [
+      10101,
+      10202,
+      10303,
+      10404,
+      10505,
+      10606,
+      10707,
+      10808
+    ],
+    "widths": [
+      32,
+      64,
+      128,
+      256,
+      384
+    ],
+    "mixtures": [
+      0.1,
+      0.2,
+      0.5,
+      0.8,
+      0.9
+    ],
+    "minimum_pairs_per_answer_cell": 28,
+    "train_per_answer": 40,
+    "test_per_answer_cell": 4,
+    "calibration_per_answer_cell": 2,
+    "probe_per_answer_cell": 2,
+    "warmup_steps": 500,
+    "max_steps": 6000,
+    "eval_every": 100,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261214
+  },
+  "checks": {
+    "eligible_answers": 180,
+    "train_size": 7200,
+    "test_size": 2880,
+    "calibration_size": 1440,
+    "probe_size": 1440,
+    "split_overlap": 0,
+    "exact_answer_matching": true,
+    "ones_carry_rate": 0.5,
+    "tens_carry_rate": 0.5,
+    "hundreds_carry_rate": 0.0
+  },
+  "expected_trajectories": 200,
+  "completed_trajectories": 200,
+  "cell_rows": 48800,
+  "stratum_rows": 24400,
+  "per_width_timing": {
+    "32": {
+      "n_trajectories": 40,
+      "mean_traj_sec": 5.38,
+      "max_traj_sec": 7.643
+    },
+    "64": {
+      "n_trajectories": 40,
+      "mean_traj_sec": 6.396,
+      "max_traj_sec": 7.652
+    },
+    "128": {
+      "n_trajectories": 40,
+      "mean_traj_sec": 9.124,
+      "max_traj_sec": 12.549
+    },
+    "256": {
+      "n_trajectories": 40,
+      "mean_traj_sec": 16.398,
+      "max_traj_sec": 18.452
+    },
+    "384": {
+      "n_trajectories": 40,
+      "mean_traj_sec": 22.065,
+      "max_traj_sec": 25.601
+    }
+  },
+  "per_seed_wall_sec": {
+    "10101": 291.915,
+    "10202": 311.511,
+    "10303": 295.42,
+    "10404": 298.156,
+    "10505": 302.685,
+    "10606": 301.055,
+    "10707": 309.473,
+    "10808": 311.823
+  }
+}

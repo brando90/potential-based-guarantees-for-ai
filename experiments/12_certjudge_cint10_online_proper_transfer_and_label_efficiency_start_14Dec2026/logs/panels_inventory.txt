@@ -1,0 +1,8 @@
+# Experiment 12 Panel Inventory (Read-Only In-Place)
+
+- CJ84_llm_46x100: N=46, T=100, K=6, tasks=25, target=human_ratings, diagnostic_only=False, missing_req_judges=32/46
+- CJ86_frontier_6x100: N=6, T=100, K=6, tasks=25, target=human_ratings, diagnostic_only=False, missing_req_judges=5/6
+- TTJ28_new_7x100: N=7, T=100, K=6, tasks=25, target=human_ratings, diagnostic_only=False, missing_req_judges=3/7
+- CJ96_openweight_72x249: N=72, T=249, K=6, tasks=25, target=frontier_panel_F, diagnostic_only=False, missing_req_judges=24/72
+- TTJ28_Rv1_to_fresh_7x175: N=7, T=175, K=6, tasks=50, target=human_ratings, diagnostic_only=False, missing_req_judges=3/7
+- CINT10_2x75: N=2, T=75, K=6, tasks=25, target=human_ratings, diagnostic_only=True, missing_req_judges=0/2

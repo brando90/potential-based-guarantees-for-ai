@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/10_dc_rise_and_fall_finer_grid_start_14Dec2026
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 6 items
+
+tests/test_exp10.py::test_fresh_seeds_disjoint_from_exp06 PASSED         [ 16%]
+tests/test_exp10.py::test_splits_and_carry_marginal_invariance PASSED    [ 33%]
+tests/test_exp10.py::test_column_addition_and_carry_cells_oracle PASSED  [ 50%]
+tests/test_exp10.py::test_interpolate_qstar_exact_and_batch PASSED       [ 66%]
+tests/test_exp10.py::test_deterministic_short_training_step PASSED       [ 83%]
+tests/test_exp10.py::test_outputs_complete_and_no_weight_checkpoints PASSED [100%]
+
+============================== 6 passed in 2.99s ===============================

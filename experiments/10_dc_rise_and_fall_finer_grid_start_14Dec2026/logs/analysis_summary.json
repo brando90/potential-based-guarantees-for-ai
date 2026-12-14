@@ -1,0 +1,1783 @@
+{
+  "experiment": "10_dc_rise_and_fall_finer_grid_start_14Dec2026",
+  "bootstrap_seed": 20261214,
+  "bootstrap_draws": 20000,
+  "n_seeds": 8,
+  "seeds": [
+    10101,
+    10202,
+    10303,
+    10404,
+    10505,
+    10606,
+    10707,
+    10808
+  ],
+  "widths": [
+    32,
+    64,
+    128,
+    256,
+    384
+  ],
+  "mixtures": [
+    0.1,
+    0.2,
+    0.5,
+    0.8,
+    0.9
+  ],
+  "n_checkpoints": 61,
+  "test_items_total": 2880,
+  "test_items_cell3": 720,
+  "test_items_stratum1": 1440,
+  "test_items_stratum2": 1440,
+  "primary_pure_compositional": {
+    "contrast": "pure_compositional",
+    "verdict": "NOT_SUPPORTED",
+    "gates": {
+      "gate_a": {
+        "pass": true,
+        "criterion": "A_acc(t) has interior peak (0 < t* < 6000) and 95% CI late drop > 0 for all widths >= 64",
+        "details": {
+          "64": {
+            "tstar_acc": 1600.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 47.1614585,
+              "lo": 43.671875125,
+              "hi": 50.42534731250001,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "128": {
+            "tstar_acc": 600.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 43.719618125,
+              "lo": 40.2690973125,
+              "hi": 48.229166875,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "256": {
+            "tstar_acc": 200.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 36.7491321875,
+              "lo": 31.280382250000002,
+              "hi": 41.7925348125,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "384": {
+            "tstar_acc": 100.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 18.4157986875,
+              "lo": 16.141493121875005,
+              "hi": 20.525173689062505,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          }
+        }
+      },
+      "gate_b": {
+        "pass": true,
+        "criterion": "Peak time t*_acc(w) decreases with width (Spearman rho < 0, 95% CI hi < 0)",
+        "spearman_acc": {
+          "estimate": -0.9999999999999999,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n_valid_draws": 20000,
+          "p_value": 1.4042654220543672e-24
+        },
+        "spearman_bits": {
+          "estimate": -0.9999999999999999,
+          "lo": -1.0,
+          "hi": -0.9746794344808964,
+          "n_valid_draws": 20000,
+          "p_value": 1.4042654220543672e-24
+        },
+        "tstar_acc_by_width": {
+          "32": 3200,
+          "64": 1600,
+          "128": 600,
+          "256": 200,
+          "384": 100
+        },
+        "tstar_bits_by_width": {
+          "32": 2600,
+          "64": 900,
+          "128": 800,
+          "256": 300,
+          "384": 200
+        }
+      },
+      "gate_c": {
+        "pass": false,
+        "criterion": "A_bits(t) stays > 0 (all widths), has interior peak (widths >= 64), and peaks earlier than A_acc(t) (widths >= 64)",
+        "details": {
+          "32": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": true,
+            "peaks_earlier_ci_lo_gt_0": true,
+            "tstar_bits": 2600.0,
+            "tstar_acc": 3200.0,
+            "tstar_diff": {
+              "estimate": 600.0,
+              "lo": 100.0,
+              "hi": 1500.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "64": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": true,
+            "peaks_earlier_ci_lo_gt_0": true,
+            "tstar_bits": 900.0,
+            "tstar_acc": 1600.0,
+            "tstar_diff": {
+              "estimate": 700.0,
+              "lo": 500.0,
+              "hi": 800.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "128": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 800.0,
+            "tstar_acc": 600.0,
+            "tstar_diff": {
+              "estimate": -200.0,
+              "lo": -200.0,
+              "hi": 100.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "256": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 300.0,
+            "tstar_acc": 200.0,
+            "tstar_diff": {
+              "estimate": -100.0,
+              "lo": -200.0,
+              "hi": -100.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "384": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 200.0,
+            "tstar_acc": 100.0,
+            "tstar_diff": {
+              "estimate": -100.0,
+              "lo": -100.0,
+              "hi": 0.0,
+              "n_valid_draws": 20000
+            }
+          }
+        }
+      },
+      "gate_d": {
+        "pass": false,
+        "criterion": "q*(t*) within +-0.05 of 0.5 at peak for all widths AND q*(384, 6000) > 0.5 (point and 95% CI lo > 0.5)",
+        "all_widths_peak_in_band": false,
+        "widths_ge64_peak_in_band": false,
+        "peak_checks": {
+          "32": {
+            "qstar_at_peak": {
+              "estimate": 0.5345635437620069,
+              "lo": 0.49240924085220406,
+              "hi": 0.5826261806191976,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "64": {
+            "qstar_at_peak": {
+              "estimate": 0.5436643817461062,
+              "lo": 0.5199825444909589,
+              "hi": 0.5677100461834338,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "128": {
+            "qstar_at_peak": {
+              "estimate": 0.5690469872876022,
+              "lo": 0.5548790222169637,
+              "hi": 0.5832675373303926,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": false
+          },
+          "256": {
+            "qstar_at_peak": {
+              "estimate": 0.5552580034184528,
+              "lo": 0.5397020932448058,
+              "hi": 0.5735870579591235,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": false
+          },
+          "384": {
+            "qstar_at_peak": {
+              "estimate": 0.5989979937539207,
+              "lo": 0.5709634537571993,
+              "hi": 0.6223796028447384,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": false
+          }
+        },
+        "largest_width": 384,
+        "largest_width_late_6000": {
+          "estimate": 0.6733945390455255,
+          "lo": 0.6487604099501374,
+          "hi": 0.7120703286891836,
+          "n_valid_draws": 20000
+        },
+        "largest_width_late_3000": {
+          "estimate": 0.6658537376323862,
+          "lo": 0.6386555113000731,
+          "hi": 0.6992188335840016,
+          "n_valid_draws": 20000
+        },
+        "late_gt_0.5_point": true,
+        "late_gt_0.5_ci_lo": true
+      }
+    },
+    "per_width": {
+      "32": {
+        "tstar_acc": {
+          "estimate": 3200.0,
+          "lo": 2600.0,
+          "hi": 3400.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          2200,
+          2800,
+          3700,
+          2600,
+          3400,
+          3000,
+          3200,
+          3200
+        ],
+        "A_acc_peak": {
+          "estimate": 51.11545131250001,
+          "lo": 45.9505205,
+          "hi": 57.8560111953125,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 50.47309037499999,
+          "lo": 44.266493249999996,
+          "hi": 56.8185765,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 23.702256999999996,
+          "lo": 18.428819562499996,
+          "hi": 29.843750125,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 27.41319431250001,
+          "lo": 20.629339749999993,
+          "hi": 33.87152775,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 2600.0,
+          "lo": 1700.0,
+          "hi": 2600.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          1300,
+          2100,
+          2200,
+          1100,
+          3200,
+          2100,
+          2600,
+          2100
+        ],
+        "A_bits_peak": {
+          "estimate": 2.7949693125,
+          "lo": 2.4653582265624996,
+          "hi": 3.245039625,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 2.6512545625,
+          "lo": 2.241198625,
+          "hi": 3.07943225,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 1.1619939375000001,
+          "lo": 1.0548730171875,
+          "hi": 1.2555573125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 1.632975375,
+          "lo": 1.2820142500000005,
+          "hi": 2.108191875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.43013737499999993,
+          "step": 100
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": 600.0,
+          "lo": 100.0,
+          "hi": 1500.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5345635437620069,
+          "lo": 0.49240924085220406,
+          "hi": 0.5826261806191976,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5345635437620069,
+          "lo": 0.49347973235763354,
+          "hi": 0.5830361199992373,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.5428169880965247,
+          "lo": 0.5092074193307622,
+          "hi": 0.5857400167363362,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6152847831563977,
+          "lo": 0.5732326253295534,
+          "hi": 0.6711631048568665,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.6296223761694835,
+          "lo": 0.5789779681085906,
+          "hi": 0.6773779436431338,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.7227938214819025,
+          "lo": 0.6517311181914434,
+          "hi": 0.8007146884435623,
+          "n_valid_draws": 20000
+        }
+      },
+      "64": {
+        "tstar_acc": {
+          "estimate": 1600.0,
+          "lo": 1400.0,
+          "hi": 1600.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          1500,
+          1500,
+          1400,
+          1900,
+          1300,
+          1800,
+          1200,
+          1600
+        ],
+        "A_acc_peak": {
+          "estimate": 54.2144098125,
+          "lo": 49.991319562499996,
+          "hi": 58.36382387968749,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 25.876736062499997,
+          "lo": 20.533853937499998,
+          "hi": 31.579860876562503,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 7.052951312499999,
+          "lo": 5.316840062499997,
+          "hi": 8.953993125000004,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 47.1614585,
+          "lo": 43.671875125,
+          "hi": 50.42534731250001,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 900.0,
+          "lo": 800.0,
+          "hi": 1100.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          800,
+          900,
+          1800,
+          1100,
+          400,
+          1100,
+          700,
+          900
+        ],
+        "A_bits_peak": {
+          "estimate": 2.4606526875,
+          "lo": 2.0955405000000003,
+          "hi": 2.8771411109374982,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 1.056697875,
+          "lo": 0.8949499125,
+          "hi": 1.223885728125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.4296005625,
+          "lo": 0.33356368750000004,
+          "hi": 0.5392632593749994,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 2.031052125,
+          "lo": 1.6939485171875,
+          "hi": 2.43440175,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.4296005625,
+          "step": 6000
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": 700.0,
+          "lo": 500.0,
+          "hi": 800.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5436643817461062,
+          "lo": 0.5199825444909589,
+          "hi": 0.5677100461834338,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5436643817461062,
+          "lo": 0.5210683285901511,
+          "hi": 0.5630813109543171,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.5638728275786027,
+          "lo": 0.5398532927507605,
+          "hi": 0.5875868779761134,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6680000221183988,
+          "lo": 0.5801725194173413,
+          "hi": 0.7647106303447009,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.5290775104640639,
+          "lo": 0.5051163495536718,
+          "hi": 0.5571398047690067,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6910365461218668,
+          "lo": 0.6079944916127258,
+          "hi": 0.7842325478142839,
+          "n_valid_draws": 20000
+        }
+      },
+      "128": {
+        "tstar_acc": {
+          "estimate": 600.0,
+          "lo": 500.0,
+          "hi": 700.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          800,
+          500,
+          600,
+          400,
+          800,
+          600,
+          400,
+          700
+        ],
+        "A_acc_peak": {
+          "estimate": 48.1119793125,
+          "lo": 44.70909275937499,
+          "hi": 52.67795112499999,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 7.230902812499997,
+          "lo": 6.050347249999996,
+          "hi": 8.389865690624985,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.392361187499998,
+          "lo": 3.637152937499999,
+          "hi": 5.117187562499999,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 43.719618125,
+          "lo": 40.2690973125,
+          "hi": 48.229166875,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 800.0,
+          "lo": 500.0,
+          "hi": 800.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          800,
+          700,
+          800,
+          500,
+          800,
+          300,
+          500,
+          800
+        ],
+        "A_bits_peak": {
+          "estimate": 1.3261460625000003,
+          "lo": 1.1887679390625001,
+          "hi": 1.4973096249999998,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.39627825,
+          "lo": 0.333966271875,
+          "hi": 0.45139543750000005,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.3243568125,
+          "lo": 0.2611340890625,
+          "hi": 0.3834305625,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 1.0017892500000003,
+          "lo": 0.8580498750000001,
+          "hi": 1.1709370671874997,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.32354112499999993,
+          "step": 5600
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -200.0,
+          "lo": -200.0,
+          "hi": 100.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5690469872876022,
+          "lo": 0.5548790222169637,
+          "hi": 0.5832675373303926,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5690469872876022,
+          "lo": 0.554125113284679,
+          "hi": 0.5835887440885322,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.6356163812047237,
+          "lo": 0.582165567940272,
+          "hi": 0.6861445383364827,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6839622149376932,
+          "lo": 0.615596310640518,
+          "hi": 0.7586206023305484,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.6008653848612955,
+          "lo": 0.5803083256768581,
+          "hi": 0.6245422705402475,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6752262858154191,
+          "lo": 0.6189891802004147,
+          "hi": 0.7353684233292036,
+          "n_valid_draws": 20000
+        }
+      },
+      "256": {
+        "tstar_acc": {
+          "estimate": 200.0,
+          "lo": 200.0,
+          "hi": 200.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          100,
+          100,
+          200,
+          200,
+          200,
+          300,
+          100,
+          200
+        ],
+        "A_acc_peak": {
+          "estimate": 41.219618249999996,
+          "lo": 35.45551242656249,
+          "hi": 46.354275135937485,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 5.373263999999998,
+          "lo": 4.887152937499996,
+          "hi": 5.842013874999999,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.4704860624999965,
+          "lo": 3.984375187499995,
+          "hi": 4.9479163156249975,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 36.7491321875,
+          "lo": 31.280382250000002,
+          "hi": 41.7925348125,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 300.0,
+          "lo": 300.0,
+          "hi": 300.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          200,
+          300,
+          300,
+          300,
+          400,
+          300,
+          300,
+          300
+        ],
+        "A_bits_peak": {
+          "estimate": 1.027322625,
+          "lo": 0.9023030625,
+          "hi": 1.1250218125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.36015700000000006,
+          "lo": 0.3119775625,
+          "hi": 0.4059401875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.363337875,
+          "lo": 0.3108678125,
+          "hi": 0.4164854296874998,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 0.66398475,
+          "lo": 0.5738245625,
+          "hi": 0.7399934968749997,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.35738562500000004,
+          "step": 5000
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -100.0,
+          "lo": -200.0,
+          "hi": -100.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5552580034184528,
+          "lo": 0.5397020932448058,
+          "hi": 0.5735870579591235,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5552580034184528,
+          "lo": 0.5394829645357573,
+          "hi": 0.5734296051153958,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.6241379413079695,
+          "lo": 0.5911375251379246,
+          "hi": 0.6580152820278541,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6338843258466011,
+          "lo": 0.6000000888204969,
+          "hi": 0.6800105962576434,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.597614497372842,
+          "lo": 0.5826418160841382,
+          "hi": 0.6119740895787714,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6987031217263775,
+          "lo": 0.6564903733454188,
+          "hi": 0.735954783214998,
+          "n_valid_draws": 20000
+        }
+      },
+      "384": {
+        "tstar_acc": {
+          "estimate": 100.0,
+          "lo": 100.0,
+          "hi": 100.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          100,
+          100,
+          100,
+          100,
+          200,
+          100,
+          100,
+          100
+        ],
+        "A_acc_peak": {
+          "estimate": 22.556423749999997,
+          "lo": 20.2907986875,
+          "hi": 24.4791668765625,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 4.7092013749999975,
+          "lo": 4.1666667499999965,
+          "hi": 5.303819374999997,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.140625062499996,
+          "lo": 3.6111111249999963,
+          "hi": 4.756944562499997,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 18.4157986875,
+          "lo": 16.141493121875005,
+          "hi": 20.525173689062505,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 200.0,
+          "lo": 100.0,
+          "hi": 200.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          200,
+          100,
+          100,
+          200,
+          200,
+          200,
+          100,
+          200
+        ],
+        "A_bits_peak": {
+          "estimate": 0.6503519999999999,
+          "lo": 0.6129045000000001,
+          "hi": 0.70062875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.3156175,
+          "lo": 0.2828100625,
+          "hi": 0.344059125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.3323791875,
+          "lo": 0.292927,
+          "hi": 0.36217075,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 0.3179728124999999,
+          "lo": 0.2752995625000001,
+          "hi": 0.3708987875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.3145805,
+          "step": 2800
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -100.0,
+          "lo": -100.0,
+          "hi": 0.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5989979937539207,
+          "lo": 0.5709634537571993,
+          "hi": 0.6223796028447384,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5989979937539207,
+          "lo": 0.5702868830126311,
+          "hi": 0.6221204132159206,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.6658537376323862,
+          "lo": 0.6386555113000731,
+          "hi": 0.6992188335840016,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6733945390455255,
+          "lo": 0.6487604099501374,
+          "hi": 0.7120703286891836,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.6155571788613221,
+          "lo": 0.5985422146439932,
+          "hi": 0.6309916348545054,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6892334209655797,
+          "lo": 0.647924358021835,
+          "hi": 0.7294801606649486,
+          "n_valid_draws": 20000
+        }
+      }
+    }
+  },
+  "secondary_stratum_level": {
+    "contrast": "stratum_level",
+    "verdict": "NOT_SUPPORTED",
+    "gates": {
+      "gate_a": {
+        "pass": true,
+        "criterion": "A_acc(t) has interior peak (0 < t* < 6000) and 95% CI late drop > 0 for all widths >= 64",
+        "details": {
+          "64": {
+            "tstar_acc": 1600.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 46.89236118750001,
+              "lo": 43.33767424687499,
+              "hi": 50.1171873125,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "128": {
+            "tstar_acc": 600.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 44.361979062500005,
+              "lo": 41.354057999999995,
+              "hi": 48.467990500000006,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "256": {
+            "tstar_acc": 200.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 35.07812506249999,
+              "lo": 29.808919240625,
+              "hi": 39.1493056875,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          },
+          "384": {
+            "tstar_acc": 100.0,
+            "interior": true,
+            "drop_peak_to_6000": {
+              "estimate": 16.996527500000006,
+              "lo": 15.11707849375001,
+              "hi": 18.80208312500001,
+              "n_valid_draws": 20000
+            },
+            "pass": true
+          }
+        }
+      },
+      "gate_b": {
+        "pass": true,
+        "criterion": "Peak time t*_acc(w) decreases with width (Spearman rho < 0, 95% CI hi < 0)",
+        "spearman_acc": {
+          "estimate": -0.9999999999999999,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n_valid_draws": 20000,
+          "p_value": 1.4042654220543672e-24
+        },
+        "spearman_bits": {
+          "estimate": -0.9999999999999999,
+          "lo": -1.0,
+          "hi": -0.9746794344808964,
+          "n_valid_draws": 20000,
+          "p_value": 1.4042654220543672e-24
+        },
+        "tstar_acc_by_width": {
+          "32": 3200,
+          "64": 1600,
+          "128": 600,
+          "256": 200,
+          "384": 100
+        },
+        "tstar_bits_by_width": {
+          "32": 2100,
+          "64": 900,
+          "128": 700,
+          "256": 300,
+          "384": 200
+        }
+      },
+      "gate_c": {
+        "pass": false,
+        "criterion": "A_bits(t) stays > 0 (all widths), has interior peak (widths >= 64), and peaks earlier than A_acc(t) (widths >= 64)",
+        "details": {
+          "32": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": true,
+            "peaks_earlier_ci_lo_gt_0": true,
+            "tstar_bits": 2100.0,
+            "tstar_acc": 3200.0,
+            "tstar_diff": {
+              "estimate": 1100.0,
+              "lo": 200.0,
+              "hi": 1600.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "64": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": true,
+            "peaks_earlier_ci_lo_gt_0": true,
+            "tstar_bits": 900.0,
+            "tstar_acc": 1600.0,
+            "tstar_diff": {
+              "estimate": 700.0,
+              "lo": 400.0,
+              "hi": 700.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "128": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 700.0,
+            "tstar_acc": 600.0,
+            "tstar_diff": {
+              "estimate": -100.0,
+              "lo": -200.0,
+              "hi": 100.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "256": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 300.0,
+            "tstar_acc": 200.0,
+            "tstar_diff": {
+              "estimate": -100.0,
+              "lo": -100.0,
+              "hi": -100.0,
+              "n_valid_draws": 20000
+            }
+          },
+          "384": {
+            "stays_positive": true,
+            "interior_bits_peak": true,
+            "peaks_earlier_point": false,
+            "peaks_earlier_ci_lo_gt_0": false,
+            "tstar_bits": 200.0,
+            "tstar_acc": 100.0,
+            "tstar_diff": {
+              "estimate": -100.0,
+              "lo": -100.0,
+              "hi": -100.0,
+              "n_valid_draws": 20000
+            }
+          }
+        }
+      },
+      "gate_d": {
+        "pass": false,
+        "criterion": "q*(t*) within +-0.05 of 0.5 at peak for all widths AND q*(384, 6000) > 0.5 (point and 95% CI lo > 0.5)",
+        "all_widths_peak_in_band": false,
+        "widths_ge64_peak_in_band": false,
+        "peak_checks": {
+          "32": {
+            "qstar_at_peak": {
+              "estimate": 0.5327660906589428,
+              "lo": 0.5047814895581543,
+              "hi": 0.5568501967694983,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "64": {
+            "qstar_at_peak": {
+              "estimate": 0.5320610688328186,
+              "lo": 0.5218691040382593,
+              "hi": 0.5412942862528826,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "128": {
+            "qstar_at_peak": {
+              "estimate": 0.5465275876762153,
+              "lo": 0.5353984779901474,
+              "hi": 0.5569173363682559,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "256": {
+            "qstar_at_peak": {
+              "estimate": 0.5471691677613352,
+              "lo": 0.5308446709566579,
+              "hi": 0.5671607745836134,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": true
+          },
+          "384": {
+            "qstar_at_peak": {
+              "estimate": 0.5931174082145259,
+              "lo": 0.5745454494501379,
+              "hi": 0.6132743770308927,
+              "n_valid_draws": 20000
+            },
+            "within_pm_0.05_of_0.5": false
+          }
+        },
+        "largest_width": 384,
+        "largest_width_late_6000": {
+          "estimate": 0.5766667151999758,
+          "lo": 0.5392857510663089,
+          "hi": 0.6074075160493244,
+          "n_valid_draws": 20000
+        },
+        "largest_width_late_3000": {
+          "estimate": 0.5910714333928573,
+          "lo": 0.55779820942481,
+          "hi": 0.61538460808115,
+          "n_valid_draws": 20000
+        },
+        "late_gt_0.5_point": true,
+        "late_gt_0.5_ci_lo": true
+      }
+    },
+    "per_width": {
+      "32": {
+        "tstar_acc": {
+          "estimate": 3200.0,
+          "lo": 2700.0,
+          "hi": 3200.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          2400,
+          3400,
+          3900,
+          2500,
+          3400,
+          3000,
+          3200,
+          3200
+        ],
+        "A_acc_peak": {
+          "estimate": 50.4687500625,
+          "lo": 45.638020749999995,
+          "hi": 56.684136628124996,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 49.83940975,
+          "lo": 44.64409725,
+          "hi": 55.381944562499996,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 23.39409725,
+          "lo": 17.647135534375,
+          "hi": 29.891493062500004,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 27.0746528125,
+          "lo": 21.1929252703125,
+          "hi": 32.4869794375,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 2100.0,
+          "lo": 1600.0,
+          "hi": 2600.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          1400,
+          2100,
+          1500,
+          1100,
+          2900,
+          2100,
+          2800,
+          2100
+        ],
+        "A_bits_peak": {
+          "estimate": 2.680883375,
+          "lo": 2.374908125,
+          "hi": 3.0827011250000003,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 2.5493594999999996,
+          "lo": 2.1665931875,
+          "hi": 2.9311685625,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 1.203764625,
+          "lo": 1.058483625,
+          "hi": 1.3295432374999991,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 1.47711875,
+          "lo": 1.1094586875,
+          "hi": 1.9437502500000003,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.40063218749999996,
+          "step": 100
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": 1100.0,
+          "lo": 200.0,
+          "hi": 1600.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5327660906589428,
+          "lo": 0.5047814895581543,
+          "hi": 0.5568501967694983,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5327660906589428,
+          "lo": 0.505263157167198,
+          "hi": 0.5605057731389467,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.5347538985310043,
+          "lo": 0.5169409462411476,
+          "hi": 0.5542066363146877,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.6060408153131929,
+          "lo": 0.5647058802911347,
+          "hi": 0.6520048282480883,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.5960195140157918,
+          "lo": 0.5646952793465079,
+          "hi": 0.6342577668249911,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6966930127888469,
+          "lo": 0.629026573246893,
+          "hi": 0.7518205949862226,
+          "n_valid_draws": 20000
+        }
+      },
+      "64": {
+        "tstar_acc": {
+          "estimate": 1600.0,
+          "lo": 1300.0,
+          "hi": 1600.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          1500,
+          1600,
+          1300,
+          1900,
+          1200,
+          1700,
+          1200,
+          1700
+        ],
+        "A_acc_peak": {
+          "estimate": 54.184027750000006,
+          "lo": 50.134548810937495,
+          "hi": 57.7907986875,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 25.711805499999997,
+          "lo": 21.2934028125,
+          "hi": 30.616319374999996,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 7.291666562499999,
+          "lo": 5.815971937499997,
+          "hi": 8.967013939062499,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 46.89236118750001,
+          "lo": 43.33767424687499,
+          "hi": 50.1171873125,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 900.0,
+          "lo": 700.0,
+          "hi": 1000.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          900,
+          1000,
+          1200,
+          1100,
+          400,
+          1000,
+          700,
+          900
+        ],
+        "A_bits_peak": {
+          "estimate": 2.457114125,
+          "lo": 2.1176324984375,
+          "hi": 2.8218008125000003,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 1.102381125,
+          "lo": 0.9733443125000001,
+          "hi": 1.2469191343750001,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.44707275,
+          "lo": 0.36561299999999997,
+          "hi": 0.5436348124999999,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 2.010041375,
+          "lo": 1.7015863750000002,
+          "hi": 2.3459903750000004,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.44707275,
+          "step": 6000
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": 700.0,
+          "lo": 400.0,
+          "hi": 700.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5320610688328186,
+          "lo": 0.5218691040382593,
+          "hi": 0.5412942862528826,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5320610688328186,
+          "lo": 0.5190488858336881,
+          "hi": 0.5413533820937305,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.6044169596945898,
+          "lo": 0.5853256357790328,
+          "hi": 0.6259725412107724,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.5850746908621042,
+          "lo": 0.5270833699999998,
+          "hi": 0.6374046755597121,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.5359254027834962,
+          "lo": 0.5250858658314648,
+          "hi": 0.5474269071491975,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.614287509782682,
+          "lo": 0.5629424476880979,
+          "hi": 0.670608706376412,
+          "n_valid_draws": 20000
+        }
+      },
+      "128": {
+        "tstar_acc": {
+          "estimate": 600.0,
+          "lo": 500.0,
+          "hi": 700.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          700,
+          500,
+          600,
+          400,
+          700,
+          500,
+          400,
+          700
+        ],
+        "A_acc_peak": {
+          "estimate": 49.032118125000004,
+          "lo": 46.08940975,
+          "hi": 53.18142368750001,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 7.3350695624999975,
+          "lo": 6.341145937499998,
+          "hi": 8.250868189062498,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.670139062499998,
+          "lo": 3.9973958749999996,
+          "hi": 5.325520937499998,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 44.361979062500005,
+          "lo": 41.354057999999995,
+          "hi": 48.467990500000006,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 700.0,
+          "lo": 400.0,
+          "hi": 800.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          800,
+          600,
+          800,
+          400,
+          300,
+          300,
+          500,
+          800
+        ],
+        "A_bits_peak": {
+          "estimate": 1.3100341875,
+          "lo": 1.202707125,
+          "hi": 1.456855118749999,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.4214529375,
+          "lo": 0.3567088953125,
+          "hi": 0.47542607500000006,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.3580765000000001,
+          "lo": 0.2923610734375,
+          "hi": 0.416810875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 0.9519576874999998,
+          "lo": 0.8345935624999999,
+          "hi": 1.098131,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.3580765000000001,
+          "step": 6000
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -100.0,
+          "lo": -200.0,
+          "hi": 100.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5465275876762153,
+          "lo": 0.5353984779901474,
+          "hi": 0.5569173363682559,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5465275876762153,
+          "lo": 0.5342539861840692,
+          "hi": 0.5556526660805714,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.5553191719692203,
+          "lo": 0.5042553832503299,
+          "hi": 0.5926470714359906,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.5663157411279695,
+          "lo": 0.5233009533641222,
+          "hi": 0.6107142710204041,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.5854291570361069,
+          "lo": 0.5770365643859574,
+          "hi": 0.594687899028155,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.5840945760022688,
+          "lo": 0.5452273639036798,
+          "hi": 0.6298809727483807,
+          "n_valid_draws": 20000
+        }
+      },
+      "256": {
+        "tstar_acc": {
+          "estimate": 200.0,
+          "lo": 200.0,
+          "hi": 200.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          100,
+          100,
+          200,
+          200,
+          200,
+          200,
+          100,
+          200
+        ],
+        "A_acc_peak": {
+          "estimate": 39.86111118749999,
+          "lo": 34.2708335625,
+          "hi": 44.16232631249999,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 5.729166687499996,
+          "lo": 5.342881937499993,
+          "hi": 6.089409751562497,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.782986124999998,
+          "lo": 4.444444749999996,
+          "hi": 5.0868056249999976,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 35.07812506249999,
+          "lo": 29.808919240625,
+          "hi": 39.1493056875,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 300.0,
+          "lo": 300.0,
+          "hi": 300.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          200,
+          300,
+          300,
+          300,
+          400,
+          300,
+          300,
+          300
+        ],
+        "A_bits_peak": {
+          "estimate": 0.996685125,
+          "lo": 0.8853786453125,
+          "hi": 1.087419125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.37687175,
+          "lo": 0.33109174999999996,
+          "hi": 0.420193,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.38000124999999996,
+          "lo": 0.3285392921875,
+          "hi": 0.4270886875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 0.616683875,
+          "lo": 0.5398864999999999,
+          "hi": 0.676716125,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.37387118750000004,
+          "step": 4200
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -100.0,
+          "lo": -100.0,
+          "hi": -100.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5471691677613352,
+          "lo": 0.5308446709566579,
+          "hi": 0.5671607745836134,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5471691677613352,
+          "lo": 0.5306953070538298,
+          "hi": 0.5662460566372439,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.558273436074731,
+          "lo": 0.5197080646427698,
+          "hi": 0.5892417082888285,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.555045943917164,
+          "lo": 0.5196247509360286,
+          "hi": 0.5947369398337784,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.5908141310725471,
+          "lo": 0.5843094637517077,
+          "hi": 0.5995858125179295,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6128648520896522,
+          "lo": 0.582128014326968,
+          "hi": 0.6468544936904981,
+          "n_valid_draws": 20000
+        }
+      },
+      "384": {
+        "tstar_acc": {
+          "estimate": 100.0,
+          "lo": 100.0,
+          "hi": 100.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_acc_per_seed": [
+          100,
+          100,
+          100,
+          100,
+          200,
+          100,
+          100,
+          100
+        ],
+        "A_acc_peak": {
+          "estimate": 21.210937500000004,
+          "lo": 19.396701250000007,
+          "hi": 22.964409689062506,
+          "n_valid_draws": 20000
+        },
+        "A_acc_3000": {
+          "estimate": 4.809027999999998,
+          "lo": 4.2230906249999975,
+          "hi": 5.334201440624999,
+          "n_valid_draws": 20000
+        },
+        "A_acc_6000": {
+          "estimate": 4.214409999999996,
+          "lo": 3.7195096265624934,
+          "hi": 4.696180812499998,
+          "n_valid_draws": 20000
+        },
+        "A_acc_drop_peak_to_6000": {
+          "estimate": 16.996527500000006,
+          "lo": 15.11707849375001,
+          "hi": 18.80208312500001,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits": {
+          "estimate": 200.0,
+          "lo": 200.0,
+          "hi": 200.0,
+          "n_valid_draws": 20000
+        },
+        "tstar_bits_per_seed": [
+          200,
+          100,
+          100,
+          200,
+          200,
+          200,
+          100,
+          200
+        ],
+        "A_bits_peak": {
+          "estimate": 0.6227852500000001,
+          "lo": 0.5905494375,
+          "hi": 0.6637365624999999,
+          "n_valid_draws": 20000
+        },
+        "A_bits_3000": {
+          "estimate": 0.31088837500000005,
+          "lo": 0.271084125,
+          "hi": 0.343813875,
+          "n_valid_draws": 20000
+        },
+        "A_bits_6000": {
+          "estimate": 0.325502625,
+          "lo": 0.28060662499999994,
+          "hi": 0.361048375,
+          "n_valid_draws": 20000
+        },
+        "A_bits_drop_peak_to_6000": {
+          "estimate": 0.2972826250000001,
+          "lo": 0.2596028750000001,
+          "hi": 0.3391498749999999,
+          "n_valid_draws": 20000
+        },
+        "A_bits_min_t_ge_100": {
+          "value": 0.310129875,
+          "step": 2800
+        },
+        "tstar_acc_minus_bits": {
+          "estimate": -100.0,
+          "lo": -100.0,
+          "hi": -100.0,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak": {
+          "estimate": 0.5931174082145259,
+          "lo": 0.5745454494501379,
+          "hi": 0.6132743770308927,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_peak_adaptive_ci": {
+          "estimate": 0.5931174082145259,
+          "lo": 0.5745454494501379,
+          "hi": 0.6130677677830145,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_3000": {
+          "estimate": 0.5910714333928573,
+          "lo": 0.55779820942481,
+          "hi": 0.61538460808115,
+          "n_valid_draws": 20000
+        },
+        "qstar_acc_at_6000": {
+          "estimate": 0.5766667151999758,
+          "lo": 0.5392857510663089,
+          "hi": 0.6074075160493244,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_peak": {
+          "estimate": 0.6081129726207222,
+          "lo": 0.5949912818444942,
+          "hi": 0.6210670008503782,
+          "n_valid_draws": 20000
+        },
+        "qstar_bits_at_6000": {
+          "estimate": 0.6095652741680103,
+          "lo": 0.5616559566844663,
+          "hi": 0.6549583807580402,
+          "n_valid_draws": 20000
+        }
+      }
+    }
+  }
+}

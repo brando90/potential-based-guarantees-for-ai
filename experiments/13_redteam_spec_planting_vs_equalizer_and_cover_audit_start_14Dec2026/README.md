@@ -1,6 +1,6 @@
 # Experiment 13: Adversarial Red-Team Spec-Defect Planting Game vs. Minimax Equalizer, Exp3, and Cover Audit Allocators
 
-**Status: RUNNING since 12-14-2026 10:19 PST** on personal-google-agy (Antigravity).
+**Status: DONE (SUPPORTED, 12-14-2026 10:40 PST)** on personal-google-agy (Antigravity) — see [results.md](results.md) and [logs/tests.txt](logs/tests.txt) (`7/7` pytest passed, `$0.00` API spend).
 
 **Project:** Sublinear Scalable Oversight (Adversarial Rung L7 + Cover Allocation).
 

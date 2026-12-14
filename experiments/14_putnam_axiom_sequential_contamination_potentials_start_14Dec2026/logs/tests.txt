@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 12 items
+
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[4-0] PASSED [  8%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[4-2] PASSED [ 16%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[4-4] PASSED [ 25%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[6-3] PASSED [ 33%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[8-4] PASSED [ 41%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_admissibility_exhaustive_small_n[8-8] PASSED [ 50%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_admissibility_n200_closed_form_and_mc PASSED [ 58%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_exact_one_over_n_stability PASSED [ 66%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_cover_equalizer_exact_equality_and_l1_across_orders PASSED [ 75%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_complexity_matched_slacks_identical PASSED [ 83%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_azuma_hoeffding_formula PASSED [ 91%]
+experiments/14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026/tests/test_exp14.py::test_saved_logs_and_verdicts_consistent PASSED [100%]
+
+============================== 12 passed in 3.06s ==============================

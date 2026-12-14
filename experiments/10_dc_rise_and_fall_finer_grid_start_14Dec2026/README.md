@@ -1,6 +1,6 @@
 # Experiment 10: Finer time grid for the alignment rise-and-fall (Difficulty Confound)
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETE — `NOT_SUPPORTED` (`2/4` pre-registered gates passed: `(a)` PASS, `(b)` PASS, `(c)` FAIL at $w \ge 128$, `(d)` FAIL at $w \ge 128$; all 5 widths `{32, 64, 128, 256, 384}` × 8 fresh seeds completed in `315.32 s` on 8-worker CPU; `6/6` pytest passed; see [`results.md`](results.md)).**
 
 **Project:** The Difficulty Confound. **Memo:** difficulty-confound memo §4.1, §4.2, §10 E1 (task text below is self-contained) and github.com/brando90/the-difficulty-confound.
 

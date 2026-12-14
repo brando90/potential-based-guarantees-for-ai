@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 8 items
+
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_nrps_matches_bruteforce_and_bounds PASSED [ 12%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_proper_and_error_metrics_exact PASSED [ 25%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_recalibrator_grid_identity_and_simplex PASSED [ 37%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_ewa_regret_bound_and_mixability_synthetic_adversarial PASSED [ 50%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_vectorized_correlations_and_diversity PASSED [ 62%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_bootstrap_reproducibility_and_holm PASSED [ 75%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_all_panels_load_integrity PASSED [ 87%]
+experiments/12_certjudge_cint10_online_proper_transfer_and_label_efficiency_start_14Dec2026/tests/test_exp12.py::test_logged_summary_zero_regret_violations PASSED [100%]
+
+============================== 8 passed in 0.58s ===============================
