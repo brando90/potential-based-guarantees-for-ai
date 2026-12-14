@@ -57,9 +57,11 @@ noncomputable def bump' (κ q1 q2 t : ℝ) : ℝ :=
 theorem bump_hasDeriv (κ q1 q2 t : ℝ) : HasDerivAt (bump κ q1 q2) (bump' κ q1 q2 t) t := by
   unfold bump bump'
   have h1 : HasDerivAt (fun t : ℝ => -(κ * q1 * t)) (-(κ * q1)) t := by
-    simpa using ((hasDerivAt_id t).const_mul (κ * q1)).neg
+    have h := ((hasDerivAt_id t).const_mul (κ * q1)).neg
+    convert h using 1 <;> first | (funext x; rfl) | ring
   have h2 : HasDerivAt (fun t : ℝ => -(κ * q2 * t)) (-(κ * q2)) t := by
-    simpa using ((hasDerivAt_id t).const_mul (κ * q2)).neg
+    have h := ((hasDerivAt_id t).const_mul (κ * q2)).neg
+    convert h using 1 <;> first | (funext x; rfl) | ring
   have := (h1.exp).sub (h2.exp)
   convert this using 1
   ring
