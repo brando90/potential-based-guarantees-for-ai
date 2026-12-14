@@ -1,0 +1,15 @@
+---
+description: Merge with main by default and prefer numbered experiment folders on main over branches; QA is opt-in
+alwaysApply: true
+---
+
+# Merge to main by default, prefer experiment folders over branches
+
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/.cursor/rules/merge-to-main.mdc>
+
+**TLDR:** Commit and push directly to `origin/main` using numbered dated experiment folders rather than branches, PRs, or issues; merge and delete any leftover branch after deterministic verification, and run model-reviewer QA only on explicit opt-in.
+
+- **Merge with `main` by default:** Work goes straight to `origin/main` (`brando90/potential-based-guarantees-for-ai`). **Prefer numbered experiment folders on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`) over branches, PRs, or GitHub issues.**
+- If any non-`main` branch exists locally or on `origin`, inspect its diff against `main` so no work is lost, merge it into `main` by default (no force-push), push `main` to `origin`, and delete the merged branch so only `main` remains on `origin`.
+- Run mandatory deterministic checks before pushing: relevant `pytest` / `test_*.py` suites, `lake build` when Lean files changed, `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown files, no mirrored course files staged, and `git diff --check`.
+- Model-reviewer QA (`light qa`, `mid qa`, `mega qa`) is explicit opt-in only per `agents-config` Hard Rule 3.

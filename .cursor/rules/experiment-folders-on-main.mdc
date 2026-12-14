@@ -1,0 +1,18 @@
+---
+description: Prefer numbered dated experiment folders on main over branches; keep data and code together; no .gitignore edits
+alwaysApply: true
+---
+
+# Experiment folders on main
+
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/.cursor/rules/experiment-folders-on-main.mdc>
+
+**TLDR:** Prefer numbered experiment folders on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`) over branches, PRs, or GitHub issues; keep data and code together, and merge with `main` by default (see [merge-to-main.mdc](merge-to-main.mdc) and [AGENTS.md](../../AGENTS.md)).
+
+- Prefer numbered experiment folders on `main` over branches, PRs, or GitHub issues; merge any non-`main` `origin`/local branch into `main` by default and delete the merged branch.
+- Name every new active experiment `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` (next free two-digit number starting at **`01_`**, plain setup-descriptive name, local `America/Los_Angeles` `<DDMonYYYY>` date per `agents-config` Trigger Rule 88 and `skills/experiment-dates`).
+- Put unstarted proposals in `experiments/ideas/<descriptive_setup>/` (no `_start_`/`_end_`).
+- Keep `README.md`, `PROTOCOL.md`, scripts, configs, `CKPT_*.md`, logs, results, and `results.md` colocated in the experiment folder.
+- Update [experiments/README.md](../../experiments/README.md) in the same commit; `git log --follow` is the date authority.
+- Commit with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not edit root `.gitignore` unless Brando explicitly asks. Credentials and secrets never enter Git.
+- This repo is public: never stage the local course-notes mirror in `paper_latex_and_notes/course_notes_archive/`.

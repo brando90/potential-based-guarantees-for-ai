@@ -1,0 +1,2 @@
+-- Placeholder for the Lean 4 formalization of Cover's 1965 potential-function lemma
+-- and related individual-sequence guarantees. No theorems are stated or proved yet.

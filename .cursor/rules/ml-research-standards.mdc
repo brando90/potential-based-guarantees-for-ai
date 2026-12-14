@@ -1,0 +1,16 @@
+---
+description: Scientific bar - pre-registered PROTOCOL.md, retain NOT_ESTABLISHED gates, Lean 4 + pytest for formal claims, explicit modeling assumptions checked against reality
+alwaysApply: true
+---
+
+# ML research standards
+
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/.cursor/rules/ml-research-standards.mdc>
+
+**TLDR:** Pre-register `PROTOCOL.md` before measured runs, retain all `NOT_ESTABLISHED` gates and counterevidence, back formal mathematical claims (potential-function lemmas, regret bounds) with zero-`sorry` Lean 4 proofs plus deterministic `pytest` checks, and state each modeling assumption explicitly and check it against real model, judge, and agent behavior.
+
+1. **Pre-registered `PROTOCOL.md`:** commit the locked question, hypotheses, metrics, splits, and decision rules **before** measured runs. Use `train` / `validation` / `test` splits only (never "dev set") with zero train/eval overlap.
+2. **Retain all counterevidence:** report `NOT_ESTABLISHED` and `NOT_SUPPORTED` gates with equal prominence to `SUPPORTED` gates.
+3. **Lean 4 + deterministic `pytest` for formal claims:** machine-check theorems (for example Cover's 1965 potential-function lemma and regret bounds) in Lean 4 (pinned toolchain, zero `sorry`, `#print axioms` standard three only, compiler output saved) alongside deterministic seeded `pytest` checks. Model-drafted proofs count only once Lean checks them. Label anything else explicitly (`"numerically checked, Lean pending"`, `"analytical"`, or `"cited"`).
+4. **Assumptions:** individual-sequence guarantees need no distributional assumptions, but the mapping to an AI system does (loss, comparator class, feedback, adaptivity). List those assumptions, test them against real behavior, and record mismatches and the revisions they motivate.
+5. **Research precision:** read every setting, number, and citation from committed files or receipts before writing it; never fabricate numbers or citations.

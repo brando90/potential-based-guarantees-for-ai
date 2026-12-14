@@ -1,0 +1,21 @@
+---
+description: Standalone repo rules for brando90/potential-based-guarantees-for-ai - public, single main branch, numbered experiment folders, planned Lean formalization, no committed course mirror, opt-in QA
+alwaysApply: true
+---
+
+# Repo rules (Brando, 12-14-2026)
+
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/.cursor/rules/repo-rules.mdc>
+
+**TLDR:** Standalone **public** research repository (`brando90/potential-based-guarantees-for-ai`) on potential-function and individual-sequence online-learning guarantees applied to 2026 LLMs and agents, on a single `main` branch; numbered dated experiment folders on `main`; planned Lean 4 formalization; the local course-notes mirror is never committed; model-reviewer QA only when requested.
+
+Read and follow the repository-root [AGENTS.md](../../AGENTS.md) before working in this project ([CLAUDE.md](../../CLAUDE.md) is byte-identical).
+
+1. **Standalone repository identity:** `origin` is `brando90/potential-based-guarantees-for-ai` (not a fork). Work lives on a single `main` branch. The name and title describe the science; do not rename after a person.
+2. **Layout:** four buckets: `experiments/`, `paper_latex_and_notes/` (with `memos/` and `course_notes_references.md`), `src/`, and `lean/`. No results exist yet; never invent any.
+3. **Research workflow:** Prefer numbered dated experiment folders on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`) over branches, PRs, or GitHub issues.
+4. **Public repo:** never commit the raw mirror of course notes, PDFs, or pages (`paper_latex_and_notes/course_notes_archive/` is gitignored); cite original URLs and Wayback snapshots instead.
+5. **Lean:** formalize Cover's 1965 potential-function lemma and regret bounds in `lean/`; state the modeling assumptions each application relies on.
+6. **Opt-in QA:** Model-reviewer QA (`light qa`, `mid qa`, `mega qa`) runs only when Brando explicitly requests it (`agents-config` Hard Rule 3).
+
+@AGENTS.md

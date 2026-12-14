@@ -1,0 +1,17 @@
+---
+description: Every reported number, table, and plot states data split, metric, difference order, uncertainty, and model/compute details
+alwaysApply: true
+---
+
+# Result clarity
+
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/.cursor/rules/result-clarity.mdc>
+
+**TLDR:** A reader must know, without opening code, which data/split a number was computed on, which metric it is, what was subtracted from what, its uncertainty, and which model/judge/compute produced it.
+
+1. **Data & split:** state `train`, `validation`, or held-out `test`, exact `n`, and prior exposure; label in-sample numbers explicitly. For sequential results, state the sequence, its length, and whether inputs were adaptive.
+2. **Metric:** name, one-line definition, range/units, better direction, and baseline/reference scale (for regret: the comparator class); spell out acronyms on first use.
+3. **Differences:** always subtract the same metric on the same data and write the subtraction order and sign meaning in words.
+4. **Uncertainty:** interval type and level, resampling unit, and bootstrap draws.
+5. **Model, judge, harness & compute:** record the exact model or judge, query budget, harness, and hardware/seed details.
+6. **Plots & replies:** call `ax.grid(True)` on every new or regenerated Matplotlib data subplot; keep `results.md` and `CKPT_*.md` live; close replies with `TLDR-end: [potential-based-guarantees-for-ai: <task>] ...`.

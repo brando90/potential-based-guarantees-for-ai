@@ -1,0 +1,5 @@
+name = "potential-based-guarantees"
+defaultTargets = ["PotentialBasedGuarantees"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"

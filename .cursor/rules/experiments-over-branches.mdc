@@ -1,0 +1,13 @@
+---
+description: Strongly prefer numbered experiments/ folders straight on main over Git branches in potential-based-guarantees-for-ai
+alwaysApply: true
+---
+
+# Experiment folders over branches (`potential-based-guarantees-for-ai`)
+
+- **Strongly prefer numbered `experiments/` folders straight on `main` over Git branches or pull requests.** Do not create feature, experiment, or literature-review branches.
+- Place every new experiment, analysis, audit, literature review, or course-note summary in its own numbered folder on `main` named `experiments/<NN>_<slug>_start_<DDMonYYYY>/` (add `_end_<DDMonYYYY>` only when archiving; never reuse or overwrite an existing folder).
+- Keep scripts, configs, `results.md`, plots, and logs inside that experiment folder so `main` stays self-contained.
+- Always `git fetch origin` (and `git pull --rebase origin main` if upstream moved), run the checks in [`AGENTS.md`](../../AGENTS.md), and push verified work straight to `origin/main`.
+- If an external tool or cloud sandbox creates a branch, merge only new non-obsolete work into `main`, verify the merge commit is an ancestor of `origin/main`, then delete the merged branch so only `main` stays on `origin`.
+- See [`AGENTS.md`](../../AGENTS.md), [`CLAUDE.md`](../../CLAUDE.md), [`merge-to-main.mdc`](merge-to-main.mdc), and `~/agents-config/INDEX_RULES.md`.
