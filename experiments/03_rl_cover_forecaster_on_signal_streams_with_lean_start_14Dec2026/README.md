@@ -1,6 +1,6 @@
 # Experiment 03: Cover individual-sequence forecaster for usable-signal streams, with a Lean certificate
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: RUNNING since 2026-12-14 09:44 PST** on personal-codex (codexd), picked by round-robin; log in logs/agent_run.log.
 
 **Project:** RL env scaling startup / Anarres mathematics program. **Memo:** paper_latex_and_notes/memos/rl-env-scaling.md §3.7 and §5 E7; lean/ in this repo.
 
