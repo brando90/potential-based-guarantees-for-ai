@@ -2,7 +2,7 @@
 %% result-date: 12-14-2026
 %% result-time: 10:52
 %% experiment: 13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026
-%% headline: SUPPORTED (H1/H2/H3): Det top-q collapses to 95.0\%--99.5\% miss; equalizer matches C(N-B,q)/C(N,q); Cover 0/13,500 viol.
+%% headline: H1/H3 SUPPORTED; H2/overall NOT\_SUPPORTED (26/27 CI): Det top-q collapses to 95.0\%--99.5\% miss; equalizer matches C(N-B,q)/C(N,q); Cover 0/13,500 viol.
 
 \subsection*{Bottom line}
 Across $27$ cells ($N=255$, $T=200$, $R=500$ replays), policy-aware planting drives deterministic top-$q$ auditing to $95.0\%$--$99.5\%$ miss rate, whereas the uniform minimax equalizer matches exact $\binom{N-B}{q}/\binom{N}{q}$ ($26/27$ within 95\% CI), \texttt{Exp3} stays below its regret bound ($27/27$), and Cover incurs $0/13{,}500$ violations while beating the equalizer ($27/27$).
@@ -12,7 +12,7 @@ Across $27$ cells ($N=255$, $T=200$, $R=500$ replays), policy-aware planting dri
 \toprule
 Auditor ($27$ cells, $R=500$) & Miss Rate / Regret & Bound Check & Gate \\ \midrule
 Deterministic top-$q$ & $95.0\%$--$99.5\%$ miss & Catastrophic collapse & H1 SUPPORTED \\
-Uniform minimax equalizer & Matches $\binom{N-B}{q}/\binom{N}{q}$ & $26/27$ in 95\% CI & H2 SUPPORTED \\
+Uniform minimax equalizer & Matches $\binom{N-B}{q}/\binom{N}{q}$ & $26/27$ in 95\% CI & H2 NOT\_SUPPORTED (26/27) \\
 Exp3 \& Cover playout & Below regret / beats eq. $27/27$ & $0 / 13{,}500$ Cover viol. & H3 SUPPORTED \\
 \bottomrule
 \end{tabular}}

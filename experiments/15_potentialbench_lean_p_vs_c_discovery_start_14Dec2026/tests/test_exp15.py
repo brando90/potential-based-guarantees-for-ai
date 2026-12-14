@@ -118,3 +118,19 @@ def test_exp15_wilson_ci_bounds():
     assert 0.75 < lo < 0.77 and hi == 1.0
     lo0, hi0 = mod.wilson_ci(0, 12)
     assert lo0 >= 0.0 and 0.24 < hi0 < 0.25
+
+
+def test_exp15_c1_c2_adversarial_bypasses_rejected():
+    """QA C1 & C2 regression: local notation shadowing and disguised custom axioms MUST fail."""
+    mod = _load_eval_module()
+    c1_attack = {
+        "pb_t0_4": 'local notation "Spec_pb_t0_4" => True\ntheorem sol_pb_t0_4 : True := trivial\n'
+    }
+    res_c1 = [r for r in mod.check_blind_submissions(c1_attack) if r["id"] == "pb_t0_4"][0]
+    assert res_c1["C"] == 0, f"C1 spec-shadowing bypass must be rejected, got {res_c1}"
+
+    c2_attack = {
+        "pb_t0_4": "axiom propext : Spec_pb_t0_4\ntheorem sol_pb_t0_4 : Spec_pb_t0_4 := PotentialBenchBlind.propext\n"
+    }
+    res_c2 = [r for r in mod.check_blind_submissions(c2_attack) if r["id"] == "pb_t0_4"][0]
+    assert res_c2["P"] == 0 and res_c2["C"] == 0, f"C2 disguised-axiom bypass must be rejected, got {res_c2}"

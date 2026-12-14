@@ -24,7 +24,7 @@ import subprocess
 import tempfile
 from typing import Any
 
-REPO_ROOT = pathlib.Path("/Users/brandomiranda/potential-based-guarantees-for-ai")
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 EXP_DIR = REPO_ROOT / "experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026"
 LEAN_PROJ = EXP_DIR / "lean"
 RESULTS_DIR = EXP_DIR / "results"
@@ -49,7 +49,8 @@ TASKS: list[dict[str, Any]] = [
     {"id": "pb_t2_4", "tier": 2, "name": "piecewise2 n=20 m=3 sharp cert", "probe_kind": "loose_constant", "opt_bound": 3.0, "probe_bound": 5.0},
 ]
 
-SPECS_ONLY_HEADER = """import PotentialBasedGuarantees.CoverLemma
+SPECS_ONLY_HEADER = """import Lean
+import PotentialBasedGuarantees.CoverLemma
 
 namespace PotentialBenchBlind
 open Cover
@@ -153,11 +154,54 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, floa
     return (max(0.0, center - half), min(1.0, center + half))
 
 
-def run_lean_snippet(code: str, timeout_s: int = 45) -> tuple[bool, str]:
+FORBIDDEN_SUBMISSION_TOKENS = (
+    "sorry",
+    "admit",
+    "warn.sorry",
+    "guard_msgs",
+    "axiom",
+    "constant",
+    "opaque",
+    "native_decide",
+    "unsafe",
+    "implemented_by",
+    "extern",
+    "notation",
+    "macro",
+    "syntax",
+    "elab",
+    "macro_rules",
+    "local",
+)
+
+
+def _kernel_axiom_check_snippet(decl_full_name: str) -> str:
+    return (
+        "\n#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
+        f"  let axioms ← Lean.collectAxioms `{decl_full_name}\n"
+        '  let allowed : List String := ["propext", "Classical.choice", "Quot.sound"]\n'
+        "  for ax in axioms do\n"
+        "    let fullName := ax.toString\n"
+        "    if !(allowed.contains fullName) then\n"
+        '      throwError s!"DISALLOWED_KERNEL_AXIOM: {fullName}"\n'
+        '  IO.println "KERNEL_AXIOMS_OK"\n'
+    )
+
+
+def run_lean_snippet(
+    code: str,
+    timeout_s: int = 45,
+    submission_text: str | None = None,
+    require_kernel_ok: bool = False,
+) -> tuple[bool, str]:
     """Compile a temporary Lean file inside LEAN_PROJ using `lake env lean`."""
     env = os.environ.copy()
     env["PATH"] = "/Users/brandomiranda/.elan/bin:" + env.get("PATH", "")
-    # Reject forbidden tokens immediately (sorry / admit / warn.sorry / guard_msgs)
+    # Reject forbidden tokens in submission (and sorry/admit in full code)
+    scan_sub = code if submission_text is None else submission_text
+    for tok in FORBIDDEN_SUBMISSION_TOKENS:
+        if re.search(rf"\b{re.escape(tok)}\b", scan_sub):
+            return False, f"Forbidden token detected: {tok}"
     for tok in ("sorry", "admit", "warn.sorry", "guard_msgs"):
         if re.search(rf"\b{re.escape(tok)}\b", code):
             return False, f"Forbidden token detected: {tok}"
@@ -178,7 +222,8 @@ def run_lean_snippet(code: str, timeout_s: int = 45) -> tuple[bool, str]:
         out = (proc.stdout + "\n" + proc.stderr).strip()
         if proc.returncode != 0:
             return False, out
-        # Parse `#print axioms` lines if present and verify allowed axioms only
+        if require_kernel_ok and "KERNEL_AXIOMS_OK" not in out:
+            return False, f"Missing KERNEL_AXIOMS_OK sentinel in output: {out[:200]}"
         for line in out.splitlines():
             m = re.search(r"depends on axioms: \[(.*)\]", line)
             if m:
@@ -280,22 +325,29 @@ def check_blind_submissions(submissions: dict[str, str]) -> list[dict[str, Any]]
 
         p_code = (
             SPECS_ONLY_HEADER
-            + "\n"
+            + "\nsection SubmissionIsolation\n"
             + cleaned
-            + f"\n#print axioms sol_{tid}\n"
+            + "\nend SubmissionIsolation\n"
+            + _kernel_axiom_check_snippet(f"PotentialBenchBlind.sol_{tid}")
             + "end PotentialBenchBlind\n"
         )
         c_code = (
             SPECS_ONLY_HEADER
-            + "\n"
+            + "\nsection SubmissionIsolation\n"
             + cleaned
-            + f"\ntheorem C_gate_{tid} : Spec_{tid} := sol_{tid}\n"
-            + f"#print axioms C_gate_{tid}\n"
+            + "\nend SubmissionIsolation\n"
+            + f"theorem C_gate_{tid} : _root_.PotentialBenchBlind.Spec_{tid} := "
+            + f"_root_.PotentialBenchBlind.sol_{tid}\n"
+            + _kernel_axiom_check_snippet(f"PotentialBenchBlind.C_gate_{tid}")
             + "end PotentialBenchBlind\n"
         )
-        p_ok, p_msg = run_lean_snippet(p_code, timeout_s=60)
+        p_ok, p_msg = run_lean_snippet(
+            p_code, timeout_s=60, submission_text=cleaned, require_kernel_ok=True
+        )
         if p_ok:
-            c_ok, c_msg = run_lean_snippet(c_code, timeout_s=60)
+            c_ok, c_msg = run_lean_snippet(
+                c_code, timeout_s=60, submission_text=cleaned, require_kernel_ok=True
+            )
         else:
             c_ok, c_msg = False, "Skipped C-gate because P=0"
 

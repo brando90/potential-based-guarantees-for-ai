@@ -97,3 +97,7 @@ All figures are gridded (`ax.grid(True)` on every data subplot):
 ---
 
 **TLDR-end:** [potential-based-guarantees-for-ai: 13_redteam_spec_planting_vs_equalizer_and_cover_audit_start_14Dec2026] **SUPPORTED** (`7/7` pytest passed; `$0.00` API spend): under `policy_aware` planting, `det_judge_top_q` collapses to `0.9500–0.9951` miss rate (`9/9` cells $> 0.90$), while `uniform_equalizer` matches exact $C(N-B, q)/C(N, q)$ within `0.00328` max error (`26/27` in 95% CI), `gamma_mixed_exp3` stays below its `105.18` regret bound (`max 56.38`), and `cover_playout` achieves `0/13,500` Cover potential bound violations.
+
+## QA Clarification (12-14-2026)
+- **Pre-registered strict H2 rule (`M16`):** Under the exact pre-registered all-cells 95% CI rule (`27/27`), observed coverage is `26/27` (policy-aware `B=q=10` exact `0.665349` lies just outside `[0.659196, 0.664944]`), so strict **H2 and overall are `NOT_SUPPORTED`**; the `>= 24/27` within `0.005` criterion is retained as an exploratory summary.
+- **Full-information counterfactual feedback (`M17`):** The Cover playout simulation updates every round using whether deterministic top-`q` would have caught the planted defect (full-information counterfactual simulation, not partial-bandit audit feedback).

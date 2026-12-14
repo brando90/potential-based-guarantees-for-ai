@@ -3,7 +3,7 @@
 **Date:** `12-14-2026` (As of `12-14-2026 11:46 PST`)
 **Status:** COMPLETED — **SUPPORTED** (`H1 = SUPPORTED`, `H2 = SUPPORTED`)
 **Protocol:** [PROTOCOL.md](PROTOCOL.md) (pre-registered prior to measured runs)
-**Lean Source:** [AdmissibleRelaxations.lean](../../../lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean)
+**Lean Source:** [AdmissibleRelaxations.lean](../../lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean)
 **Zero-Mathlib Lake Project:** [lean/lakefile.toml](lean/lakefile.toml) (`leanprover/lean4:v4.36.0`, zero Mathlib, zero external dependencies)
 **Compute / Harness:** Local Mac CPU, Antigravity (`personal-google-agy`), `\$0.00` billed API spend, `seed = 20261214`.
 
@@ -21,7 +21,7 @@
 ## 2. Lean 4.36.0 Formalization & Axiom Audit Receipts (`Lean-checked`)
 
 - **Claim label:** **Lean-checked** (outcome: **passed**) + **numerically checked** (exact `fractions.Fraction` replay).
-- **Receipts:** [results/lean_check_audit.json](results/lean_check_audit.json), [results/lean_check_audit.txt](results/lean_check_audit.txt), [lean/audit_copies/AdmissibleRelaxations.lean](lean/audit_copies/AdmissibleRelaxations.lean) (byte-identical to [AdmissibleRelaxations.lean](../../../lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean)).
+- **Receipts:** [results/lean_check_audit.json](results/lean_check_audit.json), [results/lean_check_audit.txt](results/lean_check_audit.txt), [lean/audit_copies/AdmissibleRelaxations.lean](lean/audit_copies/AdmissibleRelaxations.lean) (byte-identical to [AdmissibleRelaxations.lean](../../lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean)).
 
 | Pillar | Key Kernel-Verified Theorems (`AdmissibleRelaxations.lean`) | Named Non-Vacuous Witness | Mutants Killed |
 |---|---|---|---:|
@@ -61,3 +61,6 @@
 ## 4. Verification Suite
 
 - `pytest -v tests/test_exp22.py`: **6 / 6 PASSED** (`0.34s`), verifying Lean source hygiene, byte-identical audit copy, zero stray `.proofcheck_*.lean` files, `lean_check_audit.json`, `mutation_audit.json`, `exp22_summary.json`, plot existence, exact `3/4` 2-constant-expert witness agreement, and exhaustive 16-sequence 3-expert replay.
+
+## QA Clarification (12-14-2026)
+- **Mutation kill interpretation (`M9`):** The `20/20` mutation kill count measures compilation rejection of the original proof under mutated theorem statements (not semantic unprovability of every mutant; e.g., `M12` and `M19` remain provable by equality in the instantiated construction).

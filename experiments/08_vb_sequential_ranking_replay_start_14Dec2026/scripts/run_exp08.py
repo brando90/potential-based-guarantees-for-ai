@@ -383,7 +383,9 @@ def evaluate_uniform_and_sh(
     tasks_sh = np.where(single_surv, last_elim_t.astype(np.float64), float(n))
     evals_sh = agent_run_t.sum(axis=1).astype(np.float64)
     cost_hetero_sh = (agent_run_t * HETERO_COSTS[None, :]).sum(axis=1)
-    chosen_sh = np.where(single_surv, np.argmax(active_mask, axis=1), true_winner)
+    emp_final = cum_scores[:, -1, :]
+    best_surv = np.argmax(np.where(active_mask, emp_final, -np.inf), axis=1)
+    chosen_sh = np.where(single_surv, np.argmax(active_mask, axis=1), best_surv)
     misses_sh = (chosen_sh != true_winner).astype(np.float64)
 
     res_sh = _summarize_runs(

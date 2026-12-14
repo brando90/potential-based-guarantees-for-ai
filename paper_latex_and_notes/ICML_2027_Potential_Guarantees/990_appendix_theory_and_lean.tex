@@ -4,12 +4,12 @@
 
 % Provenance: lean/README.md, experiments/09, 15, 22 / results/lean_check_audit.json
 All ten Lean~4.36.0 modules reside in \texttt{lean/PotentialBasedGuarantees/} and compile with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}.
-The five core-Lean modules require zero Mathlib dependencies and build in standalone zero-Mathlib Lake workspaces in under 10 seconds on local CPU.
+The six core-Lean modules require zero Mathlib dependencies and build in standalone zero-Mathlib Lake workspaces on local CPU (five build in under 10 seconds; chunked \texttt{CoverCert.lean} at $n=896$ takes approximately 68 seconds).
 
 \paragraph{Exact integer scaling for sequential Rademacher potentials (\texttt{AdmissibleRelaxations.lean}).}
 To avoid real-analysis dependencies while preserving exact mathematical content, \texttt{seqRadTreeSum} sums over all $2^{n-t}$ future Rademacher sign assignments in exact integer arithmetic.
-The scaled relaxation \texttt{seqRadRel} divides by $2^{n-t}$ over Lean's core rational type, enabling constructive proofs of \texttt{admissible\_certifies\_bound}, \texttt{minimaxVal\_admissible}, \texttt{minimaxVal\_le\_of\_admissible}, and \texttt{seqRadRel\_admissible} (43/43 declarations).
-All 20 statement mutations (five per pillar) fail compilation or master-implication verification (100\% kill rate).
+The scaled relaxation \texttt{seqRadRel} divides by $2 \cdot 2^{n-t}$ over Lean's core rational type (for example, sum 24 at $n=4$ yields $24/32 = 0.75$), enabling constructive proofs of \texttt{admissible\_certifies\_bound}, \texttt{minimaxVal\_admissible}, \texttt{minimaxVal\_le\_of\_admissible}, and \texttt{seqRadRel\_admissible} (43/43 declarations).
+All 20 statement mutations (five per pillar) fail compilation of the original proof (100\% compilation-rejection rate).
 
 \paragraph{Shared Python library (\texttt{src/potential\_guarantees/}).}
 The repository provides a dependency-light Python implementation of Cover's randomized symmetric predictor (\texttt{cover.py}), Hedge / MixableEWA / DiscountedHedge (\texttt{ewa.py}), WSR with- and without-replacement betting confidence sequences (\texttt{betting\_cs.py}), and Exp3 / IGW / exact rational equalizer bounds (\texttt{bandits.py}).

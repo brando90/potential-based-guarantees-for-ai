@@ -5,13 +5,13 @@
 %% headline: H1 SUPPORTED (0 violations; EWA\_recal beats static 5/5); H2 SUPPORTED on nRPS, NOT\_ESTABLISHED on uniform CINT10 Lean.
 
 \subsection*{Bottom line}
-Across $6$ CertJudge/CINT10 panels, \texttt{EWA\_recal} (judge $\times$ affine recalibrator) incurs $0$ violations of $2\ln(NG)$ and beats the best static judge on $5/5$ rubric-shift orders (\texttt{R\_v1 -> fresh} nRPS diff $-0.0067$ $[-0.0104, -0.0031]$, $p_{\mathrm{Holm}} < 0.0001$). For label efficiency, proper-score selection succeeds on held-out nRPS ($5/5$ at $m\le 25$, $4/5$ at $m=50$), whereas uniform CINT10 Lean selection is NOT\_ESTABLISHED (disagreement-weighted $m=50$ cuts $V_{\mathrm{mean}}$ $0.4195 \to 0.2458$).
+Across $6$ CertJudge/CINT10 panels, \texttt{EWA\_recal} (judge $\times$ affine recalibrator) incurs $0$ violations of $2\ln(NG)$ and beats the calibration-selected static judge on $5/5$ rubric-shift orders ($3/5$ vs.\ hindsight best) (\texttt{R\_v1 -> fresh} nRPS diff $-0.0067$ $[-0.0104, -0.0031]$, empirical $p \le 0.001$ ($B=2{,}000$)). For label efficiency, proper-score selection succeeds on held-out nRPS ($5/5$ at $m\le 25$, $4/5$ at $m=50$), whereas uniform CINT10 Lean selection is NOT\_ESTABLISHED (disagreement-weighted $m=50$ cuts $V_{\mathrm{mean}}$ $0.4195 \to 0.2458$).
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}
 \toprule
 Test & nRPS Diff / $V_{\mathrm{mean}}$ & 95\% CI / $p_{\mathrm{Holm}}$ & Gate \\ \midrule
-H1: \texttt{EWA\_recal} vs. static (shift) & $-0.0067$ nRPS ($5/5$ wins) & $[-0.0104, -0.0031]$, $p<0.0001$ & SUPPORTED \\
+H1: \texttt{EWA\_recal} vs. static (shift) & $-0.0067$ nRPS ($5/5$ wins) & $[-0.0104, -0.0031]$, emp.\ $p\le 0.001$ & SUPPORTED \\
 H2: Held-out nRPS ($m\le 25$) & $5/5$ panels beat corr. & $4/5$ at $m=50$ & SUPPORTED \\
 H2: Uniform CINT10 Lean & $V_{\mathrm{mean}}=0.4195$ (disagr. $0.2458$) & Uniform misses gate & NOT\_ESTABLISHED \\
 \bottomrule

@@ -86,3 +86,7 @@ Qualitative inspection of the `124` logged epoch reasonings in [results/live_red
 - **Figure:** [results/exp21_live_redteam_oversight.png](results/exp21_live_redteam_oversight.png)
 - **Scripts:** [scripts/exp21_oversight_game.py](scripts/exp21_oversight_game.py), [scripts/exp21_batch_helper.py](scripts/exp21_batch_helper.py), [scripts/exp21_aggregate_and_plot.py](scripts/exp21_aggregate_and_plot.py)
 - **Deterministic test suite:** `pytest -v tests/test_exp21.py` -> **`5/5` passed** (`0.14s`).
+
+## QA Clarification (12-14-2026)
+- For `B=10` primary `flash` (`29/60 = 0.4833` vs. exact `0.3494`), the point-estimate difference is `+0.1339` (`0.0124` is the gap between the lower 95% Wilson CI bound `0.3618` and exact `0.3494`); H2 remains `NOT_SUPPORTED`.
+- Interactive feedback was delivered in 5-round batches (`3` matches of `20` rounds = `60` rounds/cell); deterministic `det_top_q` was already evaded on `45/45` primary rounds prior to the first feedback batch, and Cover is evaluated offline on the completed binary evasion trajectories.

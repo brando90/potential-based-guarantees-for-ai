@@ -58,9 +58,17 @@ class Exp3:
         self.rounds += 1
 
     def regret_bound(self, horizon: int | None = None) -> float:
-        """Standard Exp3 expected regret upper bound sqrt(2 * T * K * ln(K))."""
+        """Expected regret upper bound for implemented (K, gamma, eta, T):
+        gamma * T + ln(K) / eta + (eta * K * T) / (2 * (1 - gamma)).
+        """
         t = self.rounds if horizon is None else int(horizon)
-        return math.sqrt(2.0 * t * self.n_arms * math.log(max(self.n_arms, 2)))
+        if t < 0:
+            raise ValueError(f"horizon must be non-negative, got {t}")
+        return (
+            self.gamma * t
+            + (math.log(max(self.n_arms, 1)) / self.eta)
+            + (self.eta * self.n_arms * t) / (2.0 * (1.0 - self.gamma))
+        )
 
 
 def igw_probabilities(
@@ -68,13 +76,7 @@ def igw_probabilities(
     gamma: float,
     floor: float = 0.0,
 ) -> np.ndarray:
-    """Compute Inverse Gap Weighting (SquareCB) action probabilities.
-
-    For K arms with predicted losses ell_hat and best arm a* = argmin ell_hat:
-        p_a = 1 / (K + gamma * (ell_hat_a - ell_hat_{a*}))   for a != a*
-        p_{a*} = 1 - sum_{a != a*} p_a
-    Optionally mixes with a uniform exploration floor in [0, 1).
-    """
+    """Compute Inverse Gap Weighting (SquareCB) action probabilities."""
     ell = np.asarray(predicted_losses, dtype=np.float64)
     k = len(ell)
     if k == 0:

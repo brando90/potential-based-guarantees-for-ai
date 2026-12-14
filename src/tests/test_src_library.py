@@ -135,3 +135,50 @@ def test_exp3_igw_and_equalizer() -> None:
     # Exact hypergeometric miss probability: N=10, B=2, q=2 -> C(8,2)/C(10,2) = 28/45
     assert minimax_equalizer_miss_prob(10, 2, 2) == Fraction(28, 45)
     assert minimax_equalizer_miss_prob(10, 3, 8) == Fraction(0, 1)
+
+
+def test_qa_regressions_c3_m1_m2_m3_m4() -> None:
+    """Adversarial regression tests for QA findings C3 and M1-M4."""
+    import pytest
+
+    # C3: Off-grid WoR coverage on [1, 0, 0] (true mean = 1/3) must cover 1/3 on ALL 3 possible samples
+    true_mu = 1.0 / 3.0
+    for sample in ([0.0, 0.0], [1.0, 0.0], [0.0, 1.0]):
+        cs = wsr_wor_betting_cs(sample, population_size=3, alpha=0.05, grid_size=201)
+        assert cs.lower <= true_mu <= cs.upper, f"Missed 1/3 on {sample}: [{cs.lower}, {cs.upper}]"
+
+    # C3: Off-grid with-replacement coverage on 2,000 identical 0.999 observations
+    cs_999 = wsr_betting_cs([0.999] * 2000, alpha=0.05, grid_size=201)
+    assert cs_999.lower <= 0.999 <= cs_999.upper
+
+    # M1: Exp3 regret_bound accounts for gamma and eta (K=2, gamma=0.5, T=100 -> >= 25.0)
+    exp3_hi = Exp3(n_arms=2, gamma=0.5, horizon=100)
+    assert exp3_hi.regret_bound(100) >= 25.0
+
+    # M2: cover_expectation_floor preserves exact values (no limit_denominator rounding to 1/2)
+    assert cover_expectation_floor([0.4999999999, 0.4999999999]) < Fraction(1, 2)
+    with pytest.raises(ValueError):
+        cover_lipschitz_check([float("nan"), 0.0], 1)
+    with pytest.raises(ValueError):
+        run_cover_symmetric([0.5], lambda k: 0.5)  # type: ignore[list-item]
+
+    # M3: MixableEWA enforces eta <= 0.5 and rejects mixable_regret_bound after linear update()
+    with pytest.raises(ValueError):
+        MixableEWA(n_experts=2, eta=3.0)
+    mix = MixableEWA(n_experts=2, eta=0.5)
+    mix.update([0.0, 1.0])
+    with pytest.raises(RuntimeError):
+        mix.mixable_regret_bound()
+
+    # M4: DiscountedHedge is log-space stable at eta=1000 and long alternating horizons
+    dh_big = DiscountedHedge(n_experts=2, eta=1000.0, alpha=0.0)
+    dh_big.update([1.0, 1.0])
+    w_big = dh_big.weights()
+    assert np.all(np.isfinite(w_big)) and np.allclose(w_big, [0.5, 0.5])
+
+    dh_alt = DiscountedHedge(n_experts=2, eta=1.0, alpha=0.0)
+    for _ in range(750):
+        dh_alt.update([1.0, 0.0])
+    for _ in range(750):
+        dh_alt.update([0.0, 1.0])
+    assert np.allclose(dh_alt.weights(), [0.5, 0.5], atol=1e-9)

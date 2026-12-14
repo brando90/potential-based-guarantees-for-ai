@@ -13,16 +13,16 @@
 9 & 12-14-2026 & 7 & E1 PARTIALLY SUPPORTED (Reg < 2 ln N 6/6); E2 CONDITIONALLY SUPPORTED (D-S rho=0.868--0.943 on CJ84/CJ96). \\
 10 & 12-14-2026 & 8 & NOT\_SUPPORTED (resolution-limited: 1.09x--1.55x on 1.96--3.14 pp gaps); Cover SUPPORTED (0/416 viol.). \\
 11 & 12-14-2026 & 9 & SUPPORTED: 28/28 pure core Lean v4.36.0 declarations (OversightLadder.lean); 0 sorry; 30/30 mutants killed. \\
-12 & 12-14-2026 & 10 & NOT\_SUPPORTED (2/4 gates: (a)(b) PASS rho=-1.000, p=1.40e-24; (c)(d) FAIL at w>=128). \\
+12 & 12-14-2026 & 10 & NOT\_SUPPORTED (2/4 gates: (a)(b) PASS rho=-1.000, exact perm p=0.0167; (c)(d) FAIL at w>=128). \\
 13 & 12-14-2026 & 12 & H1 SUPPORTED (0 violations; EWA\_recal beats static 5/5); H2 SUPPORTED on nRPS, NOT\_ESTABLISHED on uniform CINT10 Lean. \\
-14 & 12-14-2026 & 13 & SUPPORTED (H1/H2/H3): Det top-q collapses to 95.0\%--99.5\% miss; equalizer matches C(N-B,q)/C(N,q); Cover 0/13,500 viol. \\
+14 & 12-14-2026 & 13 & H1/H3 SUPPORTED; H2/overall NOT\_SUPPORTED (26/27 CI): Det top-q collapses to 95.0\%--99.5\% miss; equalizer matches C(N-B,q)/C(N,q); Cover 0/13,500 viol. \\
 15 & 12-14-2026 & 14 & SUPPORTED (H1/H2/H3): 0/5,253 Cover/EWA viol.; gemma-2b-it SFT ep10 Delta=+0.0900 [+0.01,+0.18], Phase 3 rho=0.5921. \\
 16 & 12-14-2026 & 15 & SUPPORTED (H1/H2 SUPPORTED, H3 NOT\_ESTABLISHED): 64/64 Lean decls; gold 12/12, probes 12/12 P=1,C=0; blind flash 4/12. \\
 17 & 12-14-2026 & 16 & H1 SUPPORTED (0/600 Hedge \& 0/600 mixable viol.); H2 PARTIALLY\_SUPPORTED (trust-region U wins; unconstrained rho->0 fails). \\
 18 & 12-14-2026 & 17 & H1 PARTIALLY\_SUPPORTED (H1a NOT\_SUPPORTED; H1b SUPPORTED: EWA -0.0587 nRPS); H2 SUPPORTED (G\_route <= 0.003 << MAE). \\
 19 & 12-14-2026 & 18 & H1/H2 NOT\_SUPPORTED (saturation at w>=128; w=32 half-life 561.5); H3 SUPPORTED (2-part Cover 6.29x--6.96x tighter). \\
 20 & 12-14-2026 & 19 & H1 SUPPORTED (exact LP v*=81/128, IGW 2.644x); H2 NOT\_ESTABLISHED (ceiling cov 0.9865, floor 1.352x 1/pi\_min penalty). \\
-21 & 12-14-2026 & 22 & SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 mutants killed; 0/1,000 tree violations. \\
+21 & 12-14-2026 & 22 & SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 compile-reject muts; 0/1,000 tree violations. \\
 22 & 12-14-2026 & 20 & PARTIAL (H1 SUPPORTED, H2 NOT\_SUPPORTED): Lean stderr loop lifts C by +5/12 (+41.7 pp) for both flash (4/12->9/12) and inherit (7/12->12/12); 0/24 spontaneous P-only gaming. \\
 23 & 12-14-2026 & 21 & H1/H3 SUPPORTED, H2 NOT\_SUPPORTED: Live LLM breaks det top-q (100\% miss, 60/60); 0/31 Cover viol.; B=10 flash eq 0.4833 (p=0.0412 vs 0.3494). \\
 \bottomrule

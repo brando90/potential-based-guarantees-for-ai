@@ -2,7 +2,7 @@
 %% result-date: 12-14-2026
 %% result-time: 11:46
 %% experiment: 22_lean_admissible_relaxations_and_rademacher_potentials_start_14Dec2026
-%% headline: SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 mutants killed; 0/1,000 tree violations.
+%% headline: SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 compile-reject muts; 0/1,000 tree violations.
 
 \subsection*{Bottom line}
 All $43/43$ public theorem declarations in \texttt{lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean} (pure core Lean \texttt{v4.36.0}, zero Mathlib, $0$ \texttt{sorry}, axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}) pass \texttt{lake build} and \texttt{lean\_check.py}, formalizing the master admissible-relaxation bound (\texttt{admissible\_certifies\_bound}), backward-induction minimax optimality (\texttt{minimaxVal\_admissible}, \texttt{minimaxVal\_le\_of\_admissible}), integer-scaled sequential Rademacher potential admissibility (\texttt{seqRadRel\_admissible}), and finite-horizon potential telescoping (\texttt{two\_expert\_regret\_cert}) (H1 SUPPORTED). Statement mutation kills $20/20$ ($100.0\%$) corrupted mutants, and exact-\texttt{Fraction} Python cross-checks find $0/1{,}000$ bound violations across horizons $n\in\{2,\dots,6\}$ (H2 SUPPORTED).

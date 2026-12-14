@@ -20,15 +20,15 @@
 
 ## 2. Lean 4.36.0 Formalization & Axiom Audit Receipts (`lean_check.py`)
 
-Both modules live in [`lean/PotentialBasedGuarantees/`](../../../lean/PotentialBasedGuarantees/) and build via [`lean/lakefile.toml`](lean/lakefile.toml) (`lake build` → `Build completed successfully (10 jobs)`).
+Both modules live in [`lean/PotentialBasedGuarantees/`](../../lean/PotentialBasedGuarantees/) and build via [`lean/lakefile.toml`](lean/lakefile.toml) (`lake build` → `Build completed successfully (10 jobs)`).
 
 - **Claim label:** **Lean-checked** (outcome: **passed**).
 - **Audit artifacts:** [`results/lean_check_audit.json`](results/lean_check_audit.json), [`results/lean_check_audit.txt`](results/lean_check_audit.txt).
 
 | Module | Theorems Checked | `lean_check.py` Exit Code | Allowed Axioms Only (`propext`, `Classical.choice`, `Quot.sound`) | Zero `sorry`/`admit` |
 |---|---:|---:|---|---|
-| [`CoreExtensions.lean`](../../../lean/PotentialBasedGuarantees/CoreExtensions.lean) | 40 | 0 | Yes (40/40) | Yes |
-| [`PotentialBench.lean`](../../../lean/PotentialBasedGuarantees/PotentialBench.lean) | 24 | 0 | Yes (24/24) | Yes |
+| [`CoreExtensions.lean`](../../lean/PotentialBasedGuarantees/CoreExtensions.lean) | 40 | 0 | Yes (40/40) | Yes |
+| [`PotentialBench.lean`](../../lean/PotentialBasedGuarantees/PotentialBench.lean) | 24 | 0 | Yes (24/24) | Yes |
 | **Total** | **64** | **0** | **Yes (64/64)** | **Yes** |
 
 ### Five Core Theorems + Named Non-Vacuous Witnesses (`CoreExtensions.lean`)
@@ -66,3 +66,8 @@ Metrics (all rates in `[0, 1]`, higher `P` and `C` better for solvers; higher tr
 - Raw artifacts: [`results/exp15_summary.json`](results/exp15_summary.json), [`results/blind_solver_eval.json`](results/blind_solver_eval.json), [`results/blind_solver_submissions.json`](results/blind_solver_submissions.json).
 - Harness: [`scripts/exp15_potentialbench_eval.py`](scripts/exp15_potentialbench_eval.py).
 - Tests: [`tests/test_exp15.py`](tests/test_exp15.py).
+
+## Trigger Rule 43 Benchmark-Reference Sign-Off & QA Update (12-14-2026)
+- **Producer:** Antigravity (Gemini).
+- **Family 1 (OpenAI Codex `gpt-6.3-astra`, effort `ultra`, ChatGPT OAuth):** Audited `PotentialBench.lean` and `exp15_potentialbench_eval.py`; independently reproduced all archived scores and flagged two evaluator hardening defects (`C1` `local notation` shadowing and `C2` namespace-local custom `axiom` disguise). Both defects are now fixed via `section SubmissionIsolation`, `_root_.PotentialBenchBlind.Spec_<id>`, expanded forbidden tokens, and kernel-level `Lean.collectAxioms` verification (`test_exp15_c1_c2_adversarial_bypasses_rejected` PASS).
+- **Family 2 (Anthropic Claude Code `fable` / `claude-fable-5-1`, effort `max`, Claude Max OAuth):** **Pending** — Claude Max subscription hit weekly limit (`resets 11pm America/Los_Angeles`); recorded per Trigger Rule 43 without using API keys.

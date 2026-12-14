@@ -21,10 +21,13 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 02 & \texttt{NOT\_SUPPORTED} & Halving passes 1/4 scales; betting CS passes 0/4 on narrow probe gaps \\
 04 & \texttt{NOT\_SUPPORTED} & Vero arm split-half stability 77.78\% ($< 80\%$ gate) \\
 05 & \texttt{NOT\_SUPPORTED} (Greedy) & Raw greedy crosses 0.10 error at $0.26n$--$0.30n$ ($< n/3$) \\
-06 & \texttt{NOT\_SUPPORTED} ($\varepsilon=0.05$) & Exact query floor $> 45.5$; noisy WoR Type-I $= 0.3432$ \\
+06 & \texttt{NOT\_SUPPORTED} ($\varepsilon=0.05$) & Noisy WoR \texttt{TTJ28} Type-I $= 0.3432$ (and $0.3908$ at $\varepsilon=0.30$) \\
+07 & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Tight \texttt{CJ86} pool sign acc 63.2\%; per-item frontier separation limited \\
 08 & \texttt{NOT\_SUPPORTED} (Ranking) & Tight 1.96--3.14 pp gaps at $N=255$ give $1.09\times$--$1.55\times$ ($< 2\times$) \\
 10 & \texttt{NOT\_SUPPORTED} ((c)(d)) & $A_{\mathrm{bits}}$ peaks later at $w\ge 128$ and $q^*(t^*) > 0.55$ \\
 12 & \texttt{NOT\_ESTABLISHED} (CINT10) & Uniform sampling misses gate ($V_{\mathrm{mean}}=0.4195$ vs.\ disagr.\ $0.2458$) \\
+13 & \texttt{NOT\_SUPPORTED} (H2 strict) & Equalizer CI covers 26/27 cells ($B=q=10$ exact 0.6653 vs.\ $[0.6592, 0.6649]$) \\
+15 & \texttt{NOT\_ESTABLISHED} (H3) & 0-shot blind \texttt{flash} fails via syntax ($P=C=4/12$, $P-C=0$) \\
 16 & \texttt{NOT\_SUPPORTED} (H2c) & Unconstrained $U$ drives $\rho \to 0$; 4-quad IGW trails uniform on pooled $H$ \\
 17 & \texttt{NOT\_SUPPORTED} (H1a) & Randomized Best-of-$n$ increases Goodhart gap ($+0.1086$ on \texttt{All175\_None}) \\
 18 & \texttt{NOT\_SUPPORTED} (H1/H2) & Ceiling saturation at $w\ge 128$ erases 200-step burst signal \\

@@ -2,10 +2,10 @@
 %% result-date: 12-14-2026
 %% result-time: 10:52
 %% experiment: 10_dc_rise_and_fall_finer_grid_start_14Dec2026
-%% headline: NOT\_SUPPORTED (2/4 gates: (a)(b) PASS rho=-1.000, p=1.40e-24; (c)(d) FAIL at w>=128).
+%% headline: NOT\_SUPPORTED (2/4 gates: (a)(b) PASS rho=-1.000, exact perm p=0.0167; (c)(d) FAIL at w>=128).
 
 \subsection*{Bottom line}
-Across a full $5$-width $\times 5$-exposure $\times 8$-seed sweep ($200$ PyTorch MLP trajectories $\times 61$ checkpoints), accuracy alignment peaks shift monotonically earlier with width ($t^*_{\mathrm{acc}} = [3200, 1600, 600, 200, 100]$, Spearman $\rho = -1.000$, $p = 1.40\times 10^{-24}$, gates (a)(b) PASS), but continuous bits-loss alignment $A_{\mathrm{bits}}$ peaks later at $w\ge 128$ and $q^*(t^*) > 0.55$ (gates (c)(d) FAIL).
+Across a full $5$-width $\times 5$-exposure $\times 8$-seed sweep ($200$ PyTorch MLP trajectories $\times 61$ checkpoints), accuracy alignment peaks shift monotonically earlier with width ($t^*_{\mathrm{acc}} = [3200, 1600, 600, 200, 100]$, Spearman $\rho = -1.000$, exact permutation $p = 2/120 = 0.0167$, gates (a)(b) PASS), but continuous bits-loss alignment $A_{\mathrm{bits}}$ peaks later at $w\ge 128$ and $q^*(t^*) > 0.55$ (gates (c)(d) FAIL).
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}

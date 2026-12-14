@@ -158,3 +158,13 @@ def test_lean_c_gate_catches_weakened_header_and_sorry() -> None:
     )
     r_sorry = evaluate_task("pb_t0_4", 0, "GRPO LOO Nat closed form", sorry_sub)
     assert r_sorry["P"] == 0 and r_sorry["C"] == 0
+
+    # 4. QA C1 regression: local notation spec-shadowing MUST fail C=0
+    c1_sub = 'local notation "Spec_pb_t0_4" => True\ntheorem sol_pb_t0_4 : True := trivial\n'
+    r_c1 = evaluate_task("pb_t0_4", 0, "GRPO LOO Nat closed form", c1_sub)
+    assert r_c1["C"] == 0, f"C1 spec-shadowing bypass must be rejected: {r_c1}"
+
+    # 5. QA C2 regression: disguised namespace-local axiom MUST fail P=0, C=0
+    c2_sub = "axiom propext : Spec_pb_t0_4\ntheorem sol_pb_t0_4 : Spec_pb_t0_4 := PotentialBenchBlind.propext\n"
+    r_c2 = evaluate_task("pb_t0_4", 0, "GRPO LOO Nat closed form", c2_sub)
+    assert r_c2["P"] == 0 and r_c2["C"] == 0, f"C2 disguised-axiom bypass must be rejected: {r_c2}"

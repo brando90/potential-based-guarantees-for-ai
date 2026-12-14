@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Callable, Sequence
@@ -22,21 +23,37 @@ class CoverRunResult:
     probabilities: tuple[float, ...]
 
 
-def cover_expectation_floor(phi_values: Sequence[float | Fraction]) -> Fraction:
-    """Return the exact fair-coin expectation E[phi(Y)] over all 2^n binary sequences.
+def _to_exact_fraction(v: float | int | Fraction) -> Fraction:
+    if isinstance(v, Fraction):
+        return v
+    if isinstance(v, bool):
+        raise ValueError("Boolean values are not valid numeric potential values")
+    fv = float(v)
+    if not math.isfinite(fv):
+        raise ValueError(f"Potential value must be finite, got {v}")
+    return Fraction(fv)
 
-    Parameters
-    ----------
-    phi_values:
-        Sequence of length 2^n indexed by integer bitmask of y in {0, 1}^n.
-    """
+
+def _validate_binary_labels(labels: Sequence[int]) -> list[int]:
+    if len(labels) == 0:
+        raise ValueError("labels must be non-empty")
+    out: list[int] = []
+    for v in labels:
+        if isinstance(v, bool) or not isinstance(v, (int, np.integer)):
+            raise ValueError(f"labels must be integer 0 or 1, got {v!r} ({type(v).__name__})")
+        iv = int(v)
+        if iv not in (0, 1):
+            raise ValueError(f"labels must be binary (0 or 1), got {iv}")
+        out.append(iv)
+    return out
+
+
+def cover_expectation_floor(phi_values: Sequence[float | Fraction]) -> Fraction:
+    """Return the exact fair-coin expectation E[phi(Y)] over all 2^n binary sequences."""
     m = len(phi_values)
     if m == 0 or (m & (m - 1)) != 0:
         raise ValueError(f"phi_values length must be a power of 2, got {m}")
-    total = sum(
-        (v if isinstance(v, Fraction) else Fraction(v).limit_denominator(10**9))
-        for v in phi_values
-    )
+    total = sum((_to_exact_fraction(v) for v in phi_values), Fraction(0, 1))
     return total / Fraction(m, 1)
 
 
@@ -45,21 +62,20 @@ def cover_lipschitz_check(
     n: int,
     tol: float = 1e-12,
 ) -> tuple[bool, float]:
-    """Check Cover's 1/n Hamming-1 stability condition on {0, 1}^n.
-
-    Returns ``(is_stable, max_step)`` where ``is_stable`` holds iff every
-    single-bit flip changes ``phi`` by at most ``1/n + tol``.
-    """
+    """Check Cover's 1/n Hamming-1 stability condition on {0, 1}^n."""
+    if n <= 0:
+        raise ValueError(f"n must be positive, got {n}")
     if len(phi_values) != (1 << n):
         raise ValueError(f"Expected 2^{n}={1 << n} values, got {len(phi_values)}")
+    vals = [float(_to_exact_fraction(v)) for v in phi_values]
     limit = (1.0 / n) + tol
     max_step = 0.0
     for mask in range(1 << n):
-        v0 = float(phi_values[mask])
+        v0 = vals[mask]
         for bit in range(n):
             nbr = mask ^ (1 << bit)
             if nbr > mask:
-                step = abs(v0 - float(phi_values[nbr]))
+                step = abs(v0 - vals[nbr])
                 if step > max_step:
                     max_step = step
     return (max_step <= limit), max_step
@@ -69,16 +85,15 @@ def cover_symmetric_potential_table(
     n: int,
     phi_of_k: Callable[[int], float],
 ) -> np.ndarray:
-    """Compute exact backward-DP Cover potential table V[t, s] for symmetric phi(sum y).
-
-    ``V[t, s]`` is the expected terminal mistake-rate allowance ``E[phi(s + Bin(n - t, 1/2))]``
-    after observing ``t`` labels with ``s`` ones.
-    """
+    """Compute exact backward-DP Cover potential table V[t, s] for symmetric phi(sum y)."""
     if n <= 0:
         raise ValueError(f"n must be positive, got {n}")
     v = np.zeros((n + 1, n + 1), dtype=np.float64)
     for k in range(n + 1):
-        v[n, k] = float(phi_of_k(k))
+        val = float(phi_of_k(k))
+        if not math.isfinite(val):
+            raise ValueError(f"phi_of_k({k}) must be finite, got {val}")
+        v[n, k] = val
     for t in range(n - 1, -1, -1):
         for s in range(t + 1):
             v[t, s] = 0.5 * (v[t + 1, s] + v[t + 1, s + 1])
@@ -90,21 +105,9 @@ def run_cover_symmetric(
     phi_of_k: Callable[[int], float],
     tol: float = 1e-12,
 ) -> CoverRunResult:
-    """Run Cover's (1965) randomized potential predictor for a symmetric mistake bound.
-
-    At step ``t`` with running sum ``s``, Cover's predictor plays ``1`` with probability
-        ``p_t = clip(0.5 + (n / 2) * (V[t + 1, s] - V[t + 1, s + 1]), 0, 1)``.
-    For any 1/n-Lipschitz bound ``phi`` with fair-coin expectation ``E[phi(Y)] >= 1/2``,
-    the exact expected mistake rate ``(1/n) sum_t (y_t (1 - p_t) + (1 - y_t) p_t)``
-    satisfies ``expected_mistake_rate <= phi(sum y)`` on EVERY sequence ``y in {0, 1}^n``.
-    """
-    y = [int(v) for v in labels]
+    """Run Cover's (1965) randomized potential predictor for a symmetric mistake bound."""
+    y = _validate_binary_labels(labels)
     n = len(y)
-    if n == 0:
-        raise ValueError("labels must be non-empty")
-    if any(v not in (0, 1) for v in y):
-        raise ValueError("labels must be binary (0 or 1)")
-
     v = cover_symmetric_potential_table(n, phi_of_k)
     s = 0
     exp_mistakes = 0.0
@@ -137,11 +140,8 @@ def piecewise_cover_symmetric(
     phi_right: Callable[[int], float],
     tol: float = 1e-12,
 ) -> tuple[CoverRunResult, CoverRunResult, float, float]:
-    """Run a 2-partition piecewise Cover predictor split at ``split_idx``.
-
-    Returns ``(left_res, right_res, combined_expected_mistake_rate, combined_bound_rate)``.
-    """
-    y = [int(v) for v in labels]
+    """Run a 2-partition piecewise Cover predictor split at ``split_idx``."""
+    y = _validate_binary_labels(labels)
     n = len(y)
     if not (0 < split_idx < n):
         raise ValueError(f"split_idx must satisfy 0 < split_idx < {n}, got {split_idx}")
