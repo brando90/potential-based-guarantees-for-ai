@@ -1,0 +1,41 @@
+seed=20261214 deterministic CPU arm64 Darwin Python 3.11.6
+Anarres 67e10457d40edca9efaaf5673f31fb3a83523ce0 / experiments/mathematics/environment-utility
+$ python3 scripts/summarize_prerl.py
+wrote results/mechanism/prerl_rho_h.csv (16 cells)
+ 14b high_mixed_high_adm        rho=25.4862 H=0.7434
+ 14b high_mixed_low_adm         rho=16.3000 H=0.7759
+ 14b low_mixed_high_adm         rho=4.5893 H=0.1831
+ 14b low_mixed_low_adm          rho=2.5711 H=0.1489
+1p7b high_mixed_high_adm        rho=24.7934 H=0.6215
+1p7b high_mixed_low_adm         rho=11.8309 H=0.6025
+1p7b low_mixed_high_adm         rho=7.0175 H=0.2014
+1p7b low_mixed_low_adm          rho=3.3713 H=0.1447
+  4b high_mixed_high_adm        rho=30.8153 H=0.7439
+  4b high_mixed_low_adm         rho=17.8833 H=0.7544
+  4b low_mixed_high_adm         rho=4.0410 H=0.1253
+  4b low_mixed_low_adm          rho=1.9409 H=0.1065
+  8b high_mixed_high_adm        rho=28.3804 H=0.7813
+  8b high_mixed_low_adm         rho=17.5948 H=0.7830
+  8b low_mixed_high_adm         rho=5.1843 H=0.1805
+  8b low_mixed_low_adm          rho=1.9893 H=0.1140
+$ python3 scripts/reproduce_tables.py
+G=1 step-128 pass@1 (change from scale-matched warm start), percentage points
+ 1p7: HH=19.8 (-0.3)  HL=23.3 (+3.2)  LH=16.2 (-3.9)  LL=22.1 (+2.0)
+  4b: HH=38.8 (+0.4)  HL=44.0 (+5.6)  LH=31.3 (-7.1)  LL=40.8 (+2.4)
+  8b: HH=44.7 (-2.1)  HL=48.4 (+1.6)  LH=43.2 (-3.7)  LL=48.0 (+1.2)
+ 14b: HH=58.6 (+0.9)  HL=63.4 (+5.6)  LH=55.7 (-2.0)  LL=57.9 (+0.2)
+
+Native G=4 endpoint robustness, percentage points
+ 1p7 pi0 per-response=18.07 native-pass@4=43.00
+ 1p7 HL  per-response=23.54 native-pass@4=50.70
+  4b pi0 per-response=37.92 native-pass@4=67.20
+  4b HL  per-response=42.25 native-pass@4=69.20
+  8b pi0 per-response=45.05 native-pass@4=74.70
+  8b HL  per-response=48.66 native-pass@4=77.50
+ 14b pi0 per-response=56.98 native-pass@4=89.00
+ 14b HL  per-response=62.88 native-pass@4=88.20
+published results/mechanism/prerl_rho_h.csv SHA-256 31571791ea0b03cb4c18bb271d688909c8c7c706434d425c4d5ffe8e8b65c30a
+regenerated results/mechanism/prerl_rho_h.csv SHA-256 31571791ea0b03cb4c18bb271d688909c8c7c706434d425c4d5ffe8e8b65c30a
+byte_identical=True
+endpoint coverage G=1 step=128 cells=16 G=4 policies=8
+manifest OK files=130 (immutable mechanism table)

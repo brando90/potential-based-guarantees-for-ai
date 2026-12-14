@@ -1,0 +1,7 @@
+seed=20261214
+PASS test_all_binary_masks
+PASS test_mask_after_baseline
+PASS test_ratios_and_denominators
+PASS test_bernoulli
+....                                                                     [100%]
+4 passed in 0.03s

@@ -1,6 +1,6 @@
 # Experiment 01: rho identity and offline sampler replay on Anarres pre-RL measurements
 
-**Status: RUNNING since 2026-12-14 09:44 PST** on personal-codex (codexd), picked by round-robin; log in logs/agent_run.log.
+**Status: NOT_ESTABLISHED · replay BLOCKED (12-14-2026).** [Identity SUPPORTED](results.md) (numerically checked). [Missing candidate measurements](BLOCKED.md) prevent the full sampler comparison.
 
 **Project:** RL env scaling startup / Anarres mathematics program. **Memo:** paper_latex_and_notes/memos/rl-env-scaling.md §3.1 and §5 E1.
 
@@ -8,11 +8,11 @@
 
 ## Hypothesis
 
-The expected absolute advantage mass of a group obeys a closed form in the success probability p (E sum|A_i| = 2Gp(1-p) for mean-baseline advantage, with an exact LOO-advantage analogue), and recomputing rho from the released response-level metadata reproduces the released rho. Under a static-policy replay, p(1-p)-top-k and SquareCB-IGW samplers produce at least 1.5x the usable signal density rho of uniform sampling at each of the four model scales.
+Analytical hypothesis from the [frozen protocol](PROTOCOL.md) — for independent binary rewards before admission, expected absolute leave-one-out advantage mass is $2Gp(1-p)$. The full mean gives $2(G-1)p(1-p)$. We test the masked identities and ask whether either top-k or IGW improves static density by at least 1.5× at every scale.
 
 ## Data
 
-Public Anarres release: experiments/mathematics/environment-utility/{data/prerl_measurements, scripts/summarize_prerl.py, scripts/reproduce_tables.py, results/} in https://github.com/anarres-organization/anarres. Clone it (shallow) into data_local/anarres. Four scales (Qwen3 Base 1.7B, 4B, 8B, 14B), 4,000 candidate prompts per scale with response-level metadata, four 256-prompt quadrants HH/HL/LH/LL. Do not use or reproduce any private rl-env-scaling data.
+The [public Anarres study](https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0/experiments/mathematics/environment-utility) describes 4,000 candidates per Qwen3 Base scale (cited). The [inventory](logs/inventory.txt) found 1,024 measured prompts per scale, all in the four selected quadrants (numerically checked). Only public data were used.
 
 ## Success criterion
 
@@ -44,4 +44,21 @@ nohup clauded -p "$(cat experiments/01_rl_rho_identity_and_sampler_replay_on_ana
 
 ## Logs and results
 
-Empty until launched: `logs/`, `results.md`.
+See [results](results.md), [the data blocker](BLOCKED.md), [aggregate logs](logs/) and [scripts](scripts/). The launch instructions above are historical. To reproduce the CPU checks from this folder, use Python 3.11, Git and curl. The tests also run under pytest.
+
+```bash
+# For a fresh checkout only
+mkdir -p data_local
+git clone --depth 1 https://github.com/anarres-organization/anarres.git data_local/anarres
+git -C data_local/anarres fetch --depth 1 origin 67e10457d40edca9efaaf5673f31fb3a83523ce0
+git -C data_local/anarres checkout --detach FETCH_HEAD
+
+python3 -Bu scripts/regression.py > logs/regression.txt 2>&1
+python3 -Bu scripts/identity.py > logs/identity.txt 2>&1
+python3 -Bu scripts/test_identity.py > logs/tests.txt 2>&1
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -Bm pytest -p no:cacheprovider -q scripts/test_identity.py >> logs/tests.txt 2>&1
+python3 -Bu scripts/assets.py > logs/assets.txt 2>&1
+python3 -Bu scripts/inventory.py > logs/inventory.txt 2>&1
+```
+
+The public asset listing is live. The pinned inventory exits with code 2 for the missing pool. The regression script writes only inside the ignored clone, apart from the redirected logs.
