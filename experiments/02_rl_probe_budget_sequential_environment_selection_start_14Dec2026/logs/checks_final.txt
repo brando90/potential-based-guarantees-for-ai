@@ -1,0 +1,10 @@
+test seed 20261214
+c++ -std=c++17 -O3 -shared -fPIC -ffp-contract=off scripts/bets.cpp -o data_local/bets.so
+......
+6 passed in 0.82s
+Committed development receipt e3a1ac23ba12ce112ca072c90ec9c9d67c716042
+source 67e10457d40edca9efaaf5673f31fb3a83523ce0 phase test base seed 20261214 Python 3.11.6 NumPy 2.2.6 Darwin arm64 CPU only
+1p7 all budget means verified from arm counts and both trajectories
+4b all budget means verified from arm counts and both trajectories
+8b all budget means verified from arm counts and both trajectories
+14b all budget means verified from arm counts and both trajectories

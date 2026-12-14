@@ -1,0 +1,23 @@
+Committed development receipt e3a1ac23ba12ce112ca072c90ec9c9d67c716042
+source 67e10457d40edca9efaaf5673f31fb3a83523ce0 phase test base seed 20261214 Python 3.11.6 NumPy 2.2.6 Darwin arm64 CPU only
+c++ -std=c++17 -O3 -shared -fPIC -ffp-contract=off scripts/bets.cpp -o data_local/bets.so
+14b verified grouped responses against training cells, held-out overlap 0, both normalizations and published probe cost {'responses_and_verifier_calls': 8192, 'generated_tokens': 73886662.0}
+14b budgets [8000000, 16000000, 24000000] observed mean utility pp in arm order [[-0.23226981044180747, -3.011635227674018, -0.10923654965771401], [2.6068365860966254, 2.920429686785321, 3.533992374898535], [-1.1649844727897614, -0.5605185463495304, -2.7647791202726815], [2.2816048003802005, 3.783339337002119, -0.2145072435733639]]
+14b original forecast max absolute error pp 2.6645352591003757e-15 against freeze, verified original regret pp 0.28763655007226585
+14b seed 20261217 draws 10000 delta 0.05 looks [13, 26, 64, 96, 128, 160, 192, 224, 240, 248, 252, 256]
+14b full HL observed ['HL', 'LL', 'HL'] actual lead pp [1.63056146 2.40198621 2.85170341]
+14b U5 agree=0.84100000 best=0.58833333 regret=0.69608456 fraction=0.05080092
+14b U10 agree=0.91800000 best=0.63203333 regret=0.44482151 fraction=0.10156910
+14b U25 agree=0.99520000 best=0.66500000 regret=0.29342534 fraction=0.25002791
+14b U50 agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=0.50006938
+14b U100 agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=1.00000000
+14b betting agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=0.99940959
+14b halving agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=0.48241188
+14b fixed_HH agree=0.00000000 best=0.00000000 regret=4.42576996 fraction=0.00000000
+14b fixed_HL agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=0.00000000
+14b fixed_LH agree=0.00000000 best=0.00000000 regret=4.80481681 fraction=0.00000000
+14b fixed_LL agree=0.00000000 best=0.33333333 regret=1.35791047 fraction=0.00000000
+14b original agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=1.00000000
+14b crossover agree=1.00000000 best=0.66666667 regret=0.28763655 fraction=1.00000000
+14b betting diagnostics {"early": {"count": 373, "denominator": 10000, "rate": 0.0373, "wilson95": [0.03376008880295819, 0.041195263289265927]}, "miss": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "conditional_miss": {"count": 0, "denominator": 373, "rate": 0.0, "wilson95": [0.0, 0.010193832793015323]}, "any_exclusion": {"count": 68, "denominator": 10000, "rate": 0.0068, "wilson95": [0.005367876155841786, 0.008610899836993606]}, "any_empty": {"count": 0, "denominator": 10000, "rate": 0.0, "wilson95": [0.0, 0.00038399837067659573]}, "stop_counts": {"13": 0, "26": 0, "64": 0, "96": 0, "128": 0, "160": 0, "192": 0, "224": 0, "240": 0, "248": 0, "252": 373, "256": 9627}} gates {"betting": {"agreement": true, "tokens": false, "fixed": true, "crossover": true, "status": "NOT_SUPPORTED"}, "halving": {"agreement": true, "tokens": true, "fixed": true, "crossover": true, "status": "SUPPORTED"}}
+combined {'betting': {'wins': 0, 'unknown': 0, 'verdict': 'NOT_SUPPORTED'}, 'halving': {'wins': 1, 'unknown': 0, 'verdict': 'NOT_SUPPORTED'}}

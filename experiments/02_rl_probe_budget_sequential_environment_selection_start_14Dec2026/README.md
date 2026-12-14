@@ -1,6 +1,6 @@
 # Experiment 02: How cheaply can the best environment be identified? Sequential probe budgets vs Anarres' full probe
 
-**Status: RUNNING since 2026-12-14 09:44 PST** on personal-codex (codexd), picked by round-robin; log in logs/agent_run.log.
+**Status: NOT_SUPPORTED · numerically checked (12-14-2026).** [Results and resolution limits](results.md) · [Frozen protocol](PROTOCOL.md) · [Per-budget estimates](logs/by_budget.csv)
 
 **Project:** RL env scaling startup / Anarres mathematics program. **Memo:** paper_latex_and_notes/memos/rl-env-scaling.md §3.1, §3.4, §3.5, §5.
 
@@ -44,4 +44,27 @@ nohup clauded -p "$(cat experiments/02_rl_probe_budget_sequential_environment_se
 
 ## Logs and results
 
-Empty until launched: `logs/`, `results.md`.
+**Numerically checked.** Betting passed the combined rule at 0 of 4 scales. Halving passed only at 14B. The [train and validation analysis](analysis_development.md) was committed before the test. The released Stage-D denominator is four panels of 256 prompts per scale. The 4,000 prompts in the hypothesis describe the earlier construction pool.
+
+### Reproduction
+
+Run from this experiment directory with Python 3.11, a C++17 compiler and Git. The commands below rerun the upstream checks and compare the entire seeded replay against the committed aggregates without replacing them. The ignored data directory holds the checkout, environment and compiled library. Start with an empty cache or reuse a checkout at the pinned revision.
+
+```bash
+mkdir -p data_local logs
+git clone --depth 1 https://github.com/anarres-organization/anarres.git data_local/anarres
+git -C data_local/anarres fetch --depth 1 origin 67e10457d40edca9efaaf5673f31fb3a83523ce0
+git -C data_local/anarres checkout --detach FETCH_HEAD
+python3.11 -m venv data_local/venv
+data_local/venv/bin/python -m pip install --no-cache-dir numpy==2.2.6 pytest==8.4.2
+data_local/venv/bin/python -Bu scripts/release.py development > logs/local-development.log 2>&1
+data_local/venv/bin/python -Bu scripts/release.py test > logs/local-test.log 2>&1
+data_local/venv/bin/python -Bu scripts/verify.py --repeat > logs/local-repeat.log 2>&1
+data_local/venv/bin/python -Bu -m pytest -q -s -p no:cacheprovider scripts/test_replay.py > logs/local-checks.log 2>&1
+```
+
+The original script order was [release checks](scripts/release.py), [input checks](scripts/check_inputs.py) and [replay](scripts/replay.py) with the argument `development`, followed by the same sequence with `test`. The test entry points check the committed development files before proceeding. [Table generation](scripts/tables.py) reads the JSON logs and the local upstream gate output.
+
+* [Development checks](logs/release_development.txt) and [replay](logs/development.txt)
+* [Test checks and upstream inspection](logs/release_test.txt) and [replay](logs/test.txt)
+* [Repeat verification](logs/repeat.txt) and [deterministic tests](logs/checks_final.txt)
