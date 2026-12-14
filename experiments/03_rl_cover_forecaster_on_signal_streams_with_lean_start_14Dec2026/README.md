@@ -1,6 +1,10 @@
 # Experiment 03: Cover individual-sequence forecaster for usable-signal streams, with a Lean certificate
 
-**Status: RUNNING since 2026-12-14 09:44 PST** on personal-codex (codexd), picked by round-robin; log in logs/agent_run.log.
+**Status: SUPPORTED (12-14-2026).** [Results](results.md) · [Frozen protocol](PROTOCOL.md) · [Lean proof](lean/Signal.lean)
+
+**Numerically checked.** Both expected mistake rates matched their bounds on every order. Both bounds were below ½ in every cell. Sampled predictions can exceed their expected loss.
+
+**Lean-checked.** The [pinned build](logs/lean.txt) verifies both fair means, the prediction identities and the bound relative to the better constant prediction. The guarantee concerns full-information prediction of logged bits. It does not certify a bandit sampler or downstream utility.
 
 **Project:** RL env scaling startup / Anarres mathematics program. **Memo:** paper_latex_and_notes/memos/rl-env-scaling.md §3.7 and §5 E7; lean/ in this repo.
 
@@ -44,4 +48,32 @@ nohup clauded -p "$(cat experiments/03_rl_cover_forecaster_on_signal_streams_wit
 
 ## Logs and results
 
-Empty until launched: `logs/`, `results.md`.
+The [test log](logs/tests.txt), [replay](logs/replay.txt), [aggregate tables](logs/summary.txt) and [axiom audit](logs/audit.txt) record the completed run. The launch instructions above are historical.
+
+### Reproduction
+
+Use this directory in a Git checkout with Python 3.11, pytest, Git and the pinned Lean toolchain. The replay otherwise uses the Python standard library. From a fresh experiment directory, obtain the public input at the recorded revision. Skip acquisition if the pinned shallow clone already exists.
+
+```sh
+set -eu
+pin=67e10457d40edca9efaaf5673f31fb3a83523ce0
+mkdir -p data_local logs
+git clone --depth 1 https://github.com/anarres-organization/anarres.git data_local/anarres >logs/clone.txt 2>&1
+if [ "$(git -C data_local/anarres rev-parse HEAD)" != "$pin" ]; then
+    git -C data_local/anarres fetch --depth 1 origin "$pin" >>logs/clone.txt 2>&1
+    git -C data_local/anarres checkout --detach "$pin" >>logs/clone.txt 2>&1
+fi
+```
+
+Run the following from this directory to regenerate the receipts. The replay also writes [per-cell](logs/cells.csv) and [pooled](logs/totals.csv) aggregates. The audit uses the protocol's Git history. Build times can vary.
+
+```sh
+set -eu
+sh scripts/check.sh >logs/tests.txt 2>&1
+python3 -u scripts/replay.py >logs/replay.txt 2>&1
+python3 scripts/summarize.py >logs/summary.txt 2>&1
+sh scripts/build.sh >logs/lean.txt 2>&1
+python3 scripts/audit.py >logs/audit.txt 2>&1
+```
+
+The local [Lake configuration](lean/lakefile.toml) reads the shared Lean source and builds the extension inside this experiment. From here, `(cd lean && lake build)` builds just the proof and its dependencies.

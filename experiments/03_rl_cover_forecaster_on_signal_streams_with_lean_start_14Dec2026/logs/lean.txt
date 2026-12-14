@@ -1,0 +1,113 @@
+Deterministic proof, no random draws. Replay seed 20261214.
+leanprover/lean4:v4.36.0
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake build
+ℹ [2/6] Built PotentialBasedGuarantees.CoverLemma (486ms)
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:92:0: 'Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:93:0: 'Cover.q_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:94:0: 'Cover.Gk_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/6] Built Signal (1.0s)
+info: Signal.lean:303:0: fair_rate 256
+  (of_decide_eq_true (id (Eq.refl true))) : ↑(fair (phi 256) 256 0) / (2 * ↑256 * ↑(paths 256) * ↑(paths 256)) = 1 / 2
+info: Signal.lean:304:0: fair_rate 128
+  (of_decide_eq_true (id (Eq.refl true))) : ↑(fair (phi 128) 128 0) / (2 * ↑128 * ↑(paths 128) * ↑(paths 128)) = 1 / 2
+info: Signal.lean:305:0: fair_phase_rate 128
+  (of_decide_eq_true
+    (id
+      (Eq.refl
+        true))) : ↑(fair (fun z => fair (phasePhi 128 z) 128 0) 128 0) /
+    (4 * ↑128 * ↑(paths 128) * ↑(paths 128) * ↑(paths 128)) =
+  1 / 2
+info: Signal.lean:306:0: expected_potential 256 (of_decide_eq_true (id (Eq.refl true))) : Cover.Gk (potential 256) 256 [] = 1 / 2
+info: Signal.lean:307:0: SignalCover.repository_predict (n r : Nat) (hn : 0 < n) (ys : List Bool) :
+  Cover.q (potential n) n r ys * (4 * ↑(paths r)) = ↑(predict r (List.foldl step 0 ys))
+info: Signal.lean:308:0: SignalCover.repository_rate (ys : List Bool) (h : ys.length = 256) :
+  Cover.tot (potential 256) 256 [] ys / 256 ≤ ↑(minority ys) / 256 + 1 / (2 * 16)
+info: Signal.lean:309:0: SignalCover.rate_256 (ys : List Bool) (h : ys.length = 256) :
+  ↑(mistakes ys 0) / (2 * 256 * ↑(paths 256)) ≤ ↑(minority ys) / 256 + 1 / (2 * 16)
+info: Signal.lean:310:0: SignalCover.cover_squared (ys : List Bool) :
+  (mistakes ys 0 - 2 * paths ys.length * minority ys) ^ 2 ≤ paths ys.length ^ 2 * ↑ys.length
+info: Signal.lean:311:0: SignalCover.cover_sqrt (ys : List Bool) (s : Int) (pos : 0 < s) (sq : s * s = ↑ys.length) :
+  mistakes ys 0 ≤ paths ys.length * (2 * minority ys + s)
+info: Signal.lean:312:0: SignalCover.cover_identity (ys : List Bool) : mistakes ys 0 = phi ys.length (List.foldl step 0 ys)
+info: Signal.lean:313:0: SignalCover.phase_identity (a b : List Bool) (m : Nat) (ha : a.length = m) (hb : b.length = m) :
+  mistakes a 0 + mistakes b 0 = phasePhi m (List.foldl step 0 a) (List.foldl step 0 b)
+info: Signal.lean:315:0: 'SignalCover.paths_pos' depends on axioms: [propext]
+info: Signal.lean:316:0: 'SignalCover.paths_step' depends on axioms: [propext]
+info: Signal.lean:317:0: 'SignalCover.fair_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:318:0: 'SignalCover.conditional_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:319:0: 'SignalCover.fair_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:320:0: 'SignalCover.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:321:0: 'SignalCover.valid_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:322:0: 'SignalCover.predict_tail' depends on axioms: [propext, Quot.sound]
+info: Signal.lean:323:0: 'SignalCover.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:324:0: 'SignalCover.cover_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:325:0: 'SignalCover.walk_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:326:0: 'SignalCover.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:327:0: 'SignalCover.balance' depends on axioms: [propext, Quot.sound]
+info: Signal.lean:328:0: 'SignalCover.twice_minority' depends on axioms: [propext, Quot.sound]
+info: Signal.lean:329:0: 'SignalCover.cover_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:330:0: 'SignalCover.cover_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:331:0: 'SignalCover.cover_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:332:0: 'SignalCover.rate_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:333:0: 'SignalCover.fair_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:334:0: 'SignalCover.phase_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:335:0: 'SignalCover.fair_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:336:0: 'SignalCover.fair_phase_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:337:0: 'SignalCover.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:338:0: 'SignalCover.expected_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:339:0: 'SignalCover.repository_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signal.lean:340:0: 'SignalCover.repository_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).
+lake env lean Signal.lean
+fair_rate 256
+  (of_decide_eq_true (id (Eq.refl true))) : ↑(fair (phi 256) 256 0) / (2 * ↑256 * ↑(paths 256) * ↑(paths 256)) = 1 / 2
+fair_rate 128
+  (of_decide_eq_true (id (Eq.refl true))) : ↑(fair (phi 128) 128 0) / (2 * ↑128 * ↑(paths 128) * ↑(paths 128)) = 1 / 2
+fair_phase_rate 128
+  (of_decide_eq_true
+    (id
+      (Eq.refl
+        true))) : ↑(fair (fun z => fair (phasePhi 128 z) 128 0) 128 0) /
+    (4 * ↑128 * ↑(paths 128) * ↑(paths 128) * ↑(paths 128)) =
+  1 / 2
+expected_potential 256 (of_decide_eq_true (id (Eq.refl true))) : Cover.Gk (potential 256) 256 [] = 1 / 2
+SignalCover.repository_predict (n r : Nat) (hn : 0 < n) (ys : List Bool) :
+  Cover.q (potential n) n r ys * (4 * ↑(paths r)) = ↑(predict r (List.foldl step 0 ys))
+SignalCover.repository_rate (ys : List Bool) (h : ys.length = 256) :
+  Cover.tot (potential 256) 256 [] ys / 256 ≤ ↑(minority ys) / 256 + 1 / (2 * 16)
+SignalCover.rate_256 (ys : List Bool) (h : ys.length = 256) :
+  ↑(mistakes ys 0) / (2 * 256 * ↑(paths 256)) ≤ ↑(minority ys) / 256 + 1 / (2 * 16)
+SignalCover.cover_squared (ys : List Bool) :
+  (mistakes ys 0 - 2 * paths ys.length * minority ys) ^ 2 ≤ paths ys.length ^ 2 * ↑ys.length
+SignalCover.cover_sqrt (ys : List Bool) (s : Int) (pos : 0 < s) (sq : s * s = ↑ys.length) :
+  mistakes ys 0 ≤ paths ys.length * (2 * minority ys + s)
+SignalCover.cover_identity (ys : List Bool) : mistakes ys 0 = phi ys.length (List.foldl step 0 ys)
+SignalCover.phase_identity (a b : List Bool) (m : Nat) (ha : a.length = m) (hb : b.length = m) :
+  mistakes a 0 + mistakes b 0 = phasePhi m (List.foldl step 0 a) (List.foldl step 0 b)
+'SignalCover.paths_pos' depends on axioms: [propext]
+'SignalCover.paths_step' depends on axioms: [propext]
+'SignalCover.fair_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.conditional_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.fair_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.valid_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.predict_tail' depends on axioms: [propext, Quot.sound]
+'SignalCover.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.cover_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.walk_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.balance' depends on axioms: [propext, Quot.sound]
+'SignalCover.twice_minority' depends on axioms: [propext, Quot.sound]
+'SignalCover.cover_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.cover_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.cover_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.rate_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.fair_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.phase_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.fair_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.fair_phase_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.expected_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.repository_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalCover.repository_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

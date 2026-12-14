@@ -1,0 +1,9 @@
+name = "signal-cover"
+defaultTargets = ["Signal"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"
+srcDir = "../../../lean"
+
+[[lean_lib]]
+name = "Signal"

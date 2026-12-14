@@ -1,0 +1,10 @@
+seed 20261214 frozen protocol aba7cc3f45770e611933b5cd7e2c98d59db38138 experiment 03 date 12-14-2026
+protocol SHA256 62286adc72230858fe022b8a807c60c48da92bb861c304b81e91994c643c7d26
+Signal.lean SHA256 18373ac2195b9dbfbd7c6524484b89ec3d391903a44e95c2c867f64a7339e4d2
+CoverLemma.lean SHA256 e7612135a228569e143de2b31d34bd014eef9a61c96656e2e4923ba37307e5cc
+Lean-checked 26 theorems, 0 placeholders, axioms ['Classical.choice', 'Quot.sound', 'propext']
+tests.txt 30f73a55015f5d897dfce4e8b35b718f8cd4a3a685c6b747602461194b167c65
+replay.txt b385f7555aba83e7df742a86a5f752dbf15275b16a4054c7e0c388c312bc76ab
+summary.txt 427032de6d6054d3322f97db666ae7b80fbf8574c728531419a07d994f115542
+lean.txt a95868584c4f6fc92e1377a7cb6359fd01ecfbc7b6f8490d37329544ee5333fb
+protocol and proof receipts verified

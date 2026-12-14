@@ -1,0 +1,53 @@
+test split | Anarres 67e10457d40edca9efaaf5673f31fb3a83523ce0 | Qwen3 Base | CPU arm64 Darwin 3.11.6 | seed 20261214
+scales ('1p7b', '4b', '8b', '14b') cells {'HH': 'high_mixed_high_adm', 'HL': 'high_mixed_low_adm', 'LH': 'low_mixed_high_adm', 'LL': 'low_mixed_low_adm'} n 256 phase length 128 G 8 random and greedy draws each 1000 Hedge eta 0.20813865278942442
+laws: zero, one, repeat, Laplace | initial repeat 0.5 | uniform start
+unit denominator for rates 59285549689505892056868344324448208820874232148807968788202283012051522375647232 | MC error 0 | strict threshold 1/2
+m 1 states 1 fair 1/2 max flip in counts 0 c 1/2 0.5
+m 2 states 3 fair 1/2 max flip in counts 1 c 1/4 0.25
+m 3 states 6 fair 1/2 max flip in counts 1 c 1/4 0.25
+m 4 states 10 fair 1/2 max flip in counts 1 c 3/16 0.1875
+m 5 states 15 fair 1/2 max flip in counts 1 c 3/16 0.1875
+m 6 states 21 fair 1/2 max flip in counts 1 c 5/32 0.15625
+m 7 states 28 fair 1/2 max flip in counts 1 c 5/32 0.15625
+m 8 states 36 fair 1/2 max flip in counts 1 c 35/256 0.13671875
+m 9 states 45 fair 1/2 max flip in counts 1 c 35/256 0.13671875
+m 10 states 55 fair 1/2 max flip in counts 1 c 63/512 0.123046875
+m 11 states 66 fair 1/2 max flip in counts 1 c 63/512 0.123046875
+m 12 states 78 fair 1/2 max flip in counts 1 c 231/2048 0.11279296875
+m 13 states 91 fair 1/2 max flip in counts 1 c 231/2048 0.11279296875
+m 14 states 105 fair 1/2 max flip in counts 1 c 429/4096 0.104736328125
+m 15 states 120 fair 1/2 max flip in counts 1 c 429/4096 0.104736328125
+m 16 states 136 fair 1/2 max flip in counts 1 c 6435/65536 0.0981903076171875
+m 17 states 153 fair 1/2 max flip in counts 1 c 6435/65536 0.0981903076171875
+m 18 states 171 fair 1/2 max flip in counts 1 c 12155/131072 0.09273529052734375
+m 19 states 190 fair 1/2 max flip in counts 1 c 12155/131072 0.09273529052734375
+m 20 states 210 fair 1/2 max flip in counts 1 c 46189/524288 0.08809852600097656
+m 128 states 8256 fair 1/2 max flip in counts 1 c 11975573020964041433067793888190275875/340282366920938463463374607431768211456 0.03519304608500757
+m 256 states 32896 fair 1/2 max flip in counts 1 c 2884329411724603169044874178931143443870105850987581016304218283632259375395/115792089237316195423570985008687907853269984665640564039457584007913129639936 0.024909554968070076
+manifest, membership, unique IDs by scale, group sizes and released masses verified
+streams 16 groups 4096 responses 32768
+1p7b HH {'mixed': 180, 'admitted': 180, 'mass': 368.25, 'detail_order_matches': True, 'bit_sha256': 'e9e18044982f6454d31846b2dd20086c3c0f72b75580058e74088b45b7f3c475'}
+1p7b HL {'mixed': 173, 'admitted': 173, 'mass': 246.75, 'detail_order_matches': True, 'bit_sha256': '32d3d36af94737d6def50e5b35578d89549bbffd63f9091fce9a6d1819616ed4'}
+1p7b LH {'mixed': 62, 'admitted': 62, 'mass': 103.125, 'detail_order_matches': True, 'bit_sha256': '48c39c9e10e115256d56930e4091c6a66130cd0af3bf372094b96c39779cce88'}
+1p7b LL {'mixed': 43, 'admitted': 43, 'mass': 68.875, 'detail_order_matches': True, 'bit_sha256': 'a31a65fd0a4a9cfbb920ace426a586389efab56b0c433dc0068288f870bc2955'}
+4b HH {'mixed': 219, 'admitted': 219, 'mass': 483.0, 'detail_order_matches': True, 'bit_sha256': '89512455a42ec07c00f3a2b0c511e95155078c82d3f23c1fa358f1a714774586'}
+4b HL {'mixed': 214, 'admitted': 214, 'mass': 362.875, 'detail_order_matches': True, 'bit_sha256': '18689ec84328e5d37da7deb59541fe9d253c74a004ea0d2067ecb761da2f4790'}
+4b LH {'mixed': 37, 'admitted': 37, 'mass': 56.5, 'detail_order_matches': True, 'bit_sha256': '70cf494cf57a0fe008dc70bec0e26eb9594c81673194547513b85a169709557a'}
+4b LL {'mixed': 31, 'admitted': 31, 'mass': 35.75, 'detail_order_matches': True, 'bit_sha256': '1eb403b90c2779777b86dc10a8c4e199aad885824949370ace9b0d94dcf63bb5'}
+8b HH {'mixed': 228, 'admitted': 228, 'mass': 471.25, 'detail_order_matches': True, 'bit_sha256': '0efa6799491224da44d1309174fa4eb90f19f11750e8aaa19219defbc0014a14'}
+8b HL {'mixed': 216, 'admitted': 216, 'mass': 357.0, 'detail_order_matches': True, 'bit_sha256': 'd3466df7c127b8a38ba6c137942ae37876caa0daf8c71c6177efccd79b20b8a2'}
+8b LH {'mixed': 54, 'admitted': 54, 'mass': 74.5, 'detail_order_matches': True, 'bit_sha256': '31b36faeb15080942c6892c5b55b26cb5d01b354885a14b869db9d2d7b3e1a4a'}
+8b LL {'mixed': 33, 'admitted': 33, 'mass': 36.125, 'detail_order_matches': True, 'bit_sha256': '387baeac9f38e4f51b7cd7005c94f601c3e1c4be2359e721d328b0bd1956db41'}
+14b HH {'mixed': 210, 'admitted': 210, 'mass': 446.875, 'detail_order_matches': True, 'bit_sha256': '066d92b7590edc7d7921cb6d6dee3e349afe3de6c8a6aeed7c7863f1b1903e4d'}
+14b HL {'mixed': 218, 'admitted': 218, 'mass': 348.625, 'detail_order_matches': True, 'bit_sha256': 'f7eb732b22e87bb16149a24bafd2d628229045ac65266026ff2e4508d57b9292'}
+14b LH {'mixed': 56, 'admitted': 56, 'mass': 73.0, 'detail_order_matches': True, 'bit_sha256': '6ae32658251e3ed82ce13c04efdb01a222f585eb8ffed0dab5c4952b1916e505'}
+14b LL {'mixed': 42, 'admitted': 42, 'mass': 49.0, 'detail_order_matches': True, 'bit_sha256': 'b3a87ae74ba3d1dbb2d39aca0a4c13708bf2a3dbaad375c224f19420e7f2839c'}
+cells.csv rows 64 sha256 e7f0ac84f0b63f46631bda573d2eaf030e1a1c53bd244a27073c679e61d76418
+totals.csv rows 4 sha256 0680ca8e8afe812ae9d58711fb0b5722c637f6386ee4134538746a95756d6615
+{'family': 'original', 'orders': 16, 'whole_loss': 0.20752674246807007, 'whole_loss_min': 0.13428455496807007, 'whole_loss_max': 0.34912830496807007, 'whole_phi': 0.20752674246807007, 'whole_phi_min': 0.13428455496807007, 'whole_phi_max': 0.34912830496807007, 'whole_gap': 0.0, 'whole_gap_min': 0.0, 'whole_gap_max': 0.0, 'whole_realized': 0.205810546875, 'whole_realized_min': 0.1484375, 'whole_realized_max': 0.3515625, 'whole_violations': 0, 'whole_unequal': 0, 'whole_strict': 16, 'whole_hard_above': 8, 'phase_loss': 0.21781023358500756, 'phase_loss_min': 0.14456804608500756, 'phase_loss_max': 0.35941179608500756, 'phase_phi': 0.21781023358500756, 'phase_phi_min': 0.14456804608500756, 'phase_phi_max': 0.35941179608500756, 'phase_gap': 0.0, 'phase_gap_min': 0.0, 'phase_gap_max': 0.0, 'phase_realized': 0.218505859375, 'phase_realized_min': 0.1484375, 'phase_realized_max': 0.34375, 'phase_violations': 0, 'phase_unequal': 0, 'phase_strict': 16, 'phase_hard_above': 8, 'hedge': 0.2107264414016368, 'hedge_min': 0.1368986243114489, 'hedge_max': 0.35300097537350333, 'best': 0.1826171875, 'best_min': 0.109375, 'best_max': 0.32421875, 'regret': 0.028109253901636783, 'regret_min': 0.027238589893280873, 'regret_max': 0.030643095449138513}
+{'family': 'random', 'orders': 16000, 'whole_loss': 0.20752674246807007, 'whole_loss_min': 0.13428455496807007, 'whole_loss_max': 0.34912830496807007, 'whole_phi': 0.20752674246807007, 'whole_phi_min': 0.13428455496807007, 'whole_phi_max': 0.34912830496807007, 'whole_gap': 0.0, 'whole_gap_min': 0.0, 'whole_gap_max': 0.0, 'whole_realized': 0.20751123046875, 'whole_realized_min': 0.109375, 'whole_realized_max': 0.39453125, 'whole_violations': 0, 'whole_unequal': 0, 'whole_strict': 16000, 'whole_hard_above': 7554, 'phase_loss': 0.21781023358500756, 'phase_loss_min': 0.14456804608500756, 'phase_loss_max': 0.35941179608500756, 'phase_phi': 0.21781023358500756, 'phase_phi_min': 0.14456804608500756, 'phase_phi_max': 0.35941179608500756, 'phase_gap': 0.0, 'phase_gap_min': 0.0, 'phase_gap_max': 0.0, 'phase_realized': 0.21793115234375, 'phase_realized_min': 0.109375, 'phase_realized_max': 0.40625, 'phase_violations': 0, 'phase_unequal': 0, 'phase_strict': 16000, 'phase_hard_above': 6937, 'hedge': 0.2108288242997886, 'hedge_min': 0.13551503009347968, 'hedge_max': 0.3574645523081035, 'best': 0.1826171875, 'best_min': 0.109375, 'best_max': 0.32421875, 'regret': 0.028211636799788622, 'regret_min': 0.026140030093479677, 'regret_max': 0.03324580230810348}
+{'family': 'greedy', 'orders': 16000, 'whole_loss': 0.20752674246807007, 'whole_loss_min': 0.13428455496807007, 'whole_loss_max': 0.34912830496807007, 'whole_phi': 0.20752674246807007, 'whole_phi_min': 0.13428455496807007, 'whole_phi_max': 0.34912830496807007, 'whole_gap': 0.0, 'whole_gap_min': 0.0, 'whole_gap_max': 0.0, 'whole_realized': 0.2073291015625, 'whole_realized_min': 0.08203125, 'whole_realized_max': 0.43359375, 'whole_violations': 0, 'whole_unequal': 0, 'whole_strict': 16000, 'whole_hard_above': 7712, 'phase_loss': 0.21778972577250755, 'phase_loss_min': 0.14456804608500756, 'phase_loss_max': 0.35941179608500756, 'phase_phi': 0.21778972577250755, 'phase_phi_min': 0.14456804608500756, 'phase_phi_max': 0.35941179608500756, 'phase_gap': 0.0, 'phase_gap_min': 0.0, 'phase_gap_max': 0.0, 'phase_realized': 0.217706787109375, 'phase_realized_min': 0.08203125, 'phase_realized_max': 0.42578125, 'phase_violations': 0, 'phase_unequal': 0, 'phase_strict': 16000, 'phase_hard_above': 7355, 'hedge': 0.2156488807992073, 'hedge_min': 0.13274578994762437, 'hedge_max': 0.36314314283896904, 'best': 0.1826171875, 'best_min': 0.109375, 'best_max': 0.32421875, 'regret': 0.03303169329920728, 'regret_min': 0.02337078994762437, 'regret_max': 0.038924392838969035}
+{'family': 'all', 'orders': 32016, 'whole_loss': 0.20752674246807007, 'whole_loss_min': 0.13428455496807007, 'whole_loss_max': 0.34912830496807007, 'whole_phi': 0.20752674246807007, 'whole_phi_min': 0.13428455496807007, 'whole_phi_max': 0.34912830496807007, 'whole_gap': 0.0, 'whole_gap_min': 0.0, 'whole_gap_max': 0.0, 'whole_realized': 0.20741936160825838, 'whole_realized_min': 0.08203125, 'whole_realized_max': 0.43359375, 'whole_violations': 0, 'whole_unequal': 0, 'whole_strict': 32016, 'whole_hard_above': 15274, 'phase_loss': 0.2177999848031485, 'phase_loss_min': 0.14456804608500756, 'phase_loss_max': 0.35941179608500756, 'phase_phi': 0.2177999848031485, 'phase_phi_min': 0.14456804608500756, 'phase_phi_max': 0.35941179608500756, 'phase_gap': 0.0, 'phase_gap_min': 0.0, 'phase_gap_max': 0.0, 'phase_realized': 0.21781931299975013, 'phase_realized_min': 0.08203125, 'phase_realized_max': 0.42578125, 'phase_violations': 0, 'phase_unequal': 0, 'phase_strict': 32016, 'phase_hard_above': 14300, 'hedge': 0.2132375969717129, 'hedge_min': 0.13274578994762437, 'hedge_max': 0.36314314283896904, 'best': 0.1826171875, 'best_min': 0.109375, 'best_max': 0.32421875, 'regret': 0.030620409471712913, 'regret_min': 0.02337078994762437, 'regret_max': 0.038924392838969035}
+H1 SUPPORTED unequal 0
+H2 SUPPORTED qualifying cells 16
+decision SUPPORTED violations 0 checks 64032
