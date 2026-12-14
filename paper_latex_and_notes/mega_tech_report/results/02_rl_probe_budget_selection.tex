@@ -1,0 +1,27 @@
+%% title: Sequential Probe-Budget Environment Selection on Anarres (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 09:57
+%% experiment: 02_rl_probe_budget_sequential_environment_selection_start_14Dec2026
+%% headline: NOT\_SUPPORTED: Sequential halving passes 1/4 scales (48.24\% tokens at 14B); betting CS passes 0/4.
+
+\subsection*{Bottom line}
+Across $10{,}000$ permutations of frozen Anarres pre-RL probes, sequential halving achieves $100.0\%$ top-environment match at $48.24\%$ probe tokens ($+0.0000$ pp regret) on the 14B test scale ($1/4$ scales passed), whereas anytime-valid betting confidence sequences require $99.94\%$--$100.0\%$ of tokens ($0/4$ scales passed).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Method & Scales Passed & 14B Token Share & 14B Match / Regret & Gate \\ \midrule
+Sequential Halving & $1/4$ & $48.24\%$ & $100.0\%$ / $+0.0000$ pp & NOT\_SUPPORTED \\
+Betting CS & $0/4$ & $99.94\%$--$100.0\%$ & Full-probe equivalent & NOT\_SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Small finite probe budgets and narrow inter-environment gaps limit anytime-valid early stopping.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, commit \texttt{d461187}, \texttt{experiments/02\_rl\_probe\_budget\_sequential\_environment\_selection\_start\_14Dec2026/results.md}.
+\end{itemize}

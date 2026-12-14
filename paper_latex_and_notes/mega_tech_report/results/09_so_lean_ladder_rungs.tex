@@ -1,0 +1,27 @@
+%% title: Core-Lean Formalization of the Oversight Assumption Ladder (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 09_so_lean_ladder_rungs_start_14Dec2026
+%% headline: SUPPORTED: 28/28 pure core Lean v4.36.0 declarations (OversightLadder.lean); 0 sorry; 30/30 mutants killed.
+
+\subsection*{Bottom line}
+All $28/28$ declarations in \texttt{lean/PotentialBasedGuarantees/OversightLadder.lean} (Rungs \texttt{Rung0\_Ideal} through \texttt{Rung7\_MinimaxAdversary}, \texttt{CoverStructure}, $3$ specialization lemmas, and $7$ named witnesses) compile in pure core Lean \texttt{v4.36.0} (zero Mathlib, $0$ \texttt{sorry}, standard axioms only), with $30/30$ ($100\%$) statement mutants killed.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Check & Passed / Total & Axioms / Notes & Gate \\ \midrule
+Kernel declarations & $28 / 28$ & \texttt{propext, Classical.choice, Quot.sound} & SUPPORTED \\
+Statement mutation kill & $30 / 30$ ($100\%$) & Zero vacuous survivors & SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Covers discrete finite-population rungs; continuous-time extensions remain future work.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Lean v4.36.0 + Python 3.11.6, 5/5 pytest, commit \texttt{34056a1}, \texttt{experiments/09\_so\_lean\_ladder\_rungs\_start\_14Dec2026/results.md}.
+\end{itemize}

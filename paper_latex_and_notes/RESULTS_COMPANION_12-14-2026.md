@@ -1,10 +1,10 @@
-# Potential-Based Guarantees for AI — Experiments 00–19 Synthesis (12-14-2026)
+# Potential-Based Guarantees for AI — Experiments 00–22 Synthesis (12-14-2026)
 
 **Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/paper_latex_and_notes/RESULTS_COMPANION_12-14-2026.md>
 
-**TLDR:** Consolidated verified results across all 20 completed experiment folders (`00`–`19`), the shared `src/potential_guarantees/` library, and nine Lean `v4.36.0` modules (`0` `sorry`, `0` `native_decide`) in `brando90/potential-based-guarantees-for-ai` as of `12-14-2026`, all executed on local Mac CPU and Lean at `\$0.00` billed API spend (`120/120` unified `pytest` checks passing in `22.70s` across `src/` and Experiments `04`–`10` + `12`–`19`).
+**TLDR:** Consolidated verified results across all 23 completed experiment folders (`00`–`22`), the shared `src/potential_guarantees/` library, ten Lean `v4.36.0` modules (`0` `sorry`, `0` `native_decide`, `135/135` new pure core-Lean declarations), the chronological `mega_tech_report.pdf`, and the unified paper manuscript (`ICML_2027_Potential_Guarantees/{00_main_icml_2027.pdf, 00_main_arxiv.pdf}`) in `brando90/potential-based-guarantees-for-ai` as of `12-14-2026`, all executed on local Mac CPU and Lean at `\$0.00` billed API spend (`136/136` unified `pytest` checks passing across `src/` and Experiments `04`–`10` + `12`–`22`).
 
-Date: `12-14-2026` (As of `12-14-2026 11:32 PST`)
+Date: `12-14-2026` (As of `12-14-2026 12:09 PST`)
 
 ## Bottom Line
 
@@ -34,12 +34,16 @@ Across 20 studies spanning Reinforcement Learning (`RL`) environment selection, 
 | [`17_moj_goodhart_best_of_n_and_anchoring_pool_defense_start_14Dec2026`](../experiments/17_moj_goodhart_best_of_n_and_anchoring_pool_defense_start_14Dec2026/results.md) | Mixture of Judges | `H1 PARTIALLY_SUPPORTED` (`H1a NOT_SUPPORTED`, `H1b SUPPORTED`); `H2 SUPPORTED` | `B=2,000` cluster boot: randomized Best-of-`n` increases Goodhart gap (`+0.1086` on `All175_None`); `EWA` decays anchored weight `0.500 -> 0.033` (`-0.0587 nRPS`, `0/6` viol.); `G_route = -0.0010` (`JRA-175`) & `-0.0142` (`CJ84`) << `SquareCB` MAE (`0.08–0.11`) | `8/8` `pytest` |
 | [`18_dc_order_only_memory_kernel_and_piecewise_cover_start_14Dec2026`](../experiments/18_dc_order_only_memory_kernel_and_piecewise_cover_start_14Dec2026/results.md) | Difficulty Confound | `H1`/`H2` `NOT_SUPPORTED` (saturation); `H3 SUPPORTED` | `416` CPU MLP runs (`214.7s`): `134–199 pp` order-only spread (`rho=-0.636`, `p=9.16e-5`); `w=32` burst half-life `m_1/2=561.5` (`[343.3, 946.0]`, `R^2=0.933`); `2`-partition Cover `6.29x–6.96x` tighter, `0/1,002` Cover & `0/1,503` Hedge violations | `6/6` `pytest` |
 | [`19_vb_generator_bandit_lp_duality_and_partial_monitoring_start_14Dec2026`](../experiments/19_vb_generator_bandit_lp_duality_and_partial_monitoring_start_14Dec2026/results.md) | VeriBench-Inf / PM | `H1 SUPPORTED`; `H2 NOT_ESTABLISHED` | Exact LP `v*=81/128=0.6328125` (gap `0.0`); `IGW` `2.644x [2.626, 2.661]` (`0/2,000` viol.) & `Exp3` `2.265x`; exact rational PM `Theta(T)` vs `Theta(T^(2/3))`; VB255 (`N=776`) IPW WSR ceiling cov `0.9865`, `2.56%` query savings; near-zero floor incurs `1.352x` `1/pi_min` penalty | `8/8` `pytest` |
+| [`20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026`](../experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/results.md) | Core Lean / PotentialBench | `PARTIAL` (`H1 SUPPORTED`, `H2 NOT_SUPPORTED`) | `n=12` tasks, `k<=3` Lean `v4.36.0` stderr repair lifts `C` `+5/12` (`+41.7 pp`) for `flash` (`4/12->9/12`, `75.0%` `[46.8%, 91.1%]`) & `inherit` (`7/12->12/12`, `100.0%` `[75.8%, 100.0%]`); `0/24` spontaneous `P`-only spec weakenings | `5/5` `pytest` |
+| [`21_live_adaptive_llm_redteam_vs_minimax_and_cover_oversight_start_14Dec2026`](../experiments/21_live_adaptive_llm_redteam_vs_minimax_and_cover_oversight_start_14Dec2026/results.md) | Scalable Oversight (Live LLM) | `H1`/`H3` `SUPPORTED`; `H2 NOT_SUPPORTED` | `31` live matches (`620` rounds, `N=255`, `q=25`): live LLM defeats `det_top_q` (`60/60=100%` `[0.940, 1.000]`); `0/31` Cover violations; `4/5` equalizer cells in 95% CI (`B=10` `flash` `29/60=0.4833`, `p=0.0412` vs `0.3494`) | `5/5` `pytest` |
+| [`22_lean_admissible_relaxations_and_rademacher_potentials_start_14Dec2026`](../experiments/22_lean_admissible_relaxations_and_rademacher_potentials_start_14Dec2026/results.md) | Core Lean (Relaxations) | `SUPPORTED` (`H1`/`H2`) | `AdmissibleRelaxations.lean`: `43/43` pure core Lean `v4.36.0` decls (`0` `sorry`, std. axioms only); `20/20` (`100%`) statement mutants killed; `0/1,000` exact-`Fraction` tree violations (`n in {2..6}`) | `lean_check.py` `43/43` + `6/6` `pytest` |
 
-## Shared Library & Lean Summary
+## Shared Library, Lean, & Reports Summary
 
 - **Shared Python library (`src/potential_guarantees/`):** `cover.py`, `ewa.py`, `betting_cs.py`, `bandits.py` (`5/5` tests in `src/tests/test_src_library.py`).
-- **Unified `pytest` verification:** `120 passed in 22.70s` across `src/tests` and all 15 experiment test suites (`04`–`10`, `12`–`19`).
-- **Lean `v4.36.0` verification:** `9` total modules (`0` `sorry`, `0` `native_decide`, standard axioms only), including `92/92` pure core-Lean zero-Mathlib declarations (`OversightLadder.lean` `28/28`, `CoreExtensions.lean` `40/40`, `PotentialBench.lean` `24/24`).
+- **Unified `pytest` verification:** `136/136` passed across `src/tests` and all 18 experiment test suites (`04`–`10`, `12`–`22`).
+- **Lean `v4.36.0` verification:** `10` total modules (`0` `sorry`, `0` `native_decide`, standard axioms only), including `135/135` new pure core-Lean zero-Mathlib declarations (`OversightLadder.lean` `28/28`, `CoreExtensions.lean` `40/40`, `PotentialBench.lean` `24/24`, `AdmissibleRelaxations.lean` `43/43`).
+- **Compiled PDFs:** [`mega_tech_report/mega_tech_report.pdf`](mega_tech_report/mega_tech_report.pdf) (`23` chronological fragments) and [`ICML_2027_Potential_Guarantees/`](ICML_2027_Potential_Guarantees/00_main_icml_2027.tex) (`00_main_icml_2027.pdf`, `00_main_arxiv.pdf`).
 
 ## Caveats and Provenance
 - **Compute & spend:** Experiments `04`–`10` and `12`–`19` ran on Brando Miranda's local Mac (`personal-google-agy`, Antigravity, Python `3.11.6`, Lean `v4.36.0`) at `\$0.00` billed API spend.

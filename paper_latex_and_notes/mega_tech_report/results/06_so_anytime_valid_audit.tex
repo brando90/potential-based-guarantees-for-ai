@@ -1,0 +1,27 @@
+%% title: Anytime-Valid Betting Audits vs. Fixed-$q$ Audits on Frozen Fleets (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 06_so_anytime_valid_audit_start_14Dec2026
+%% headline: NOT\_SUPPORTED at eps\_tol=0.05 (exact floor >45.5); SUPPORTED at eps\_tol=0.30 (2.84x--3.37x savings).
+
+\subsection*{Bottom line}
+Across $10{,}000$ simulated fleets per cell (exact Exp 02 regression verified, $9/9$ SHA-256), $\varepsilon_{\mathrm{tol}}=0.05$ exceeds the exact hypergeometric/Wald query floor ($>45.5$) and without-replacement (WoR) betting on noisy \texttt{TTJ28} judges incurs Type-I error $0.3432$ against latent defects; at $\varepsilon_{\mathrm{tol}}=0.30$, betting CS cuts queries $2.84\times$--$3.37\times$ vs.\ $q=91$ at Type-I $\le 0.0428$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Regime ($10{,}000$ fleets/cell) & Query Ratio vs. $q=91$ & Type-I Error & Gate \\ \midrule
+$\varepsilon_{\mathrm{tol}}=0.05$ (exact / noisy WoR) & Exceeds $45.5$ floor & $0.3432$ (\texttt{TTJ28} noisy) & NOT\_SUPPORTED \\
+$\varepsilon_{\mathrm{tol}}=0.30$ (calibrated) & $2.84\times$--$3.37\times$ fewer & $\le 0.0428$ & SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item WoR betting certifies the realized judge-flag mean, not the latent defect rate when judge false-negative rate is nonzero.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 7/7 pytest, commit \texttt{34056a1}, \texttt{experiments/06\_so\_anytime\_valid\_audit\_start\_14Dec2026/results.md}.
+\end{itemize}

@@ -1,0 +1,28 @@
+%% title: VeriBench-Infinity Generator Bandit, Exact LP Duality, and Partial Monitoring (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:32
+%% experiment: 19_vb_generator_bandit_lp_duality_and_partial_monitoring_start_14Dec2026
+%% headline: H1 SUPPORTED (exact LP v*=81/128, IGW 2.644x); H2 NOT\_ESTABLISHED (ceiling cov 0.9865, floor 1.352x 1/pi\_min penalty).
+
+\subsection*{Bottom line}
+Calibrated to \texttt{veribench.md} generator yields ($2{,}000$ runs, $T=200$), exact LP duality yields $v^* = 81/128 = 0.6328125$ (primal--dual gap $0.0$, $3/8$ dead arms flagged), with IGW achieving $2.644\times$ $[2.626, 2.661]$ yield ($0/2{,}000$ bound viol.) and Exp3 $2.265\times$ (H1 SUPPORTED). Exact rational Bart\'ok et al.\ classification separates tests-only ($\Theta(T)$) from randomized spot-checks ($\Theta(T^{2/3})$); on public \texttt{VB255} ($N=776$), disagreement IPW WSR tightens the hack-gap ceiling ($0.9865$ cov, $2.56\%$ query savings), while the near-zero certified violation floor ($8/776$) incurs a $1.352\times$ $1/\pi_{\min}$ range penalty (H2 NOT\_ESTABLISHED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Component & Metric & Estimate (95\% CI) & Gate \\ \midrule
+LP Duality \& IGW ($2{,}000$) & $v^*$ / IGW ratio & $81/128$ (gap $0$) / $2.644\times$ $[2.626, 2.661]$ & H1 SUPPORTED \\
+PM Classifier (exact $\mathbb{Q}$) & Tests-only vs. spot & $\Theta(T)$ vs. $\Theta(T^{2/3})$ & SUPPORTED \\
+VB255 IPW WSR ($N=776$) & Ceiling vs. floor width & $0.985\times$ ($-2.56\%$ q) vs. $1.352\times$ & H2 NOT\_ESTABLISHED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Confirms the theoretical $1/\pi_{\min}$ importance-weighted range penalty at near-zero prevalence ($1.03\%$).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 8/8 pytest, commit \texttt{20eec46}, \texttt{experiments/19\_vb\_generator\_bandit\_lp\_duality\_and\_partial\_monitoring\_start\_14Dec2026/results.md}.
+\end{itemize}

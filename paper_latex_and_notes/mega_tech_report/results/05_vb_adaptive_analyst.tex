@@ -1,0 +1,27 @@
+%% title: Adaptive-Analyst Attack and Ladder Defense at VeriBench Split Sizes (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 05_vb_adaptive_analyst_synthetic_start_14Dec2026
+%% headline: MIXED: Boosting SUPPORTED (4/4); Greedy NOT\_SUPPORTED (raw < n/3); Ladder delays >7.1x--15.3x.
+
+\subsection*{Bottom line}
+At VeriBench private-split sizes ($n\in\{107, 214\}$, $200$ trials/cell), adaptive boosting crosses $0.10$ generalization error at $0.39n$--$0.56n$ (4/4 SUPPORTED), whereas greedy selection crosses earlier at $0.26n$--$0.30n$ (NOT\_SUPPORTED vs.\ $n/3$); the Ladder mechanism ($\eta \le 0.10$) delays crossing by $>7.1\times$--$10.3\times$ (boosting) and $>13.4\times$--$15.3\times$ (greedy).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Attack & Raw $k_{0.10}$ & Ladder ($\eta\le 0.10$) Delay & Gate \\ \midrule
+Adaptive Boosting ($n\in\{107,214\}$) & $0.39n$--$0.56n$ & $>7.1\times$--$10.3\times$ & SUPPORTED (4/4) \\
+Adaptive Greedy ($n\in\{107,214\}$) & $0.26n$--$0.30n$ & $>13.4\times$--$15.3\times$ & NOT\_SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Synthetic binary benchmark model; real code-verification submission streams may exhibit correlated queries.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 10/10 pytest, commit \texttt{34056a1}, \texttt{experiments/05\_vb\_adaptive\_analyst\_synthetic\_start\_14Dec2026/results.md}.
+\end{itemize}

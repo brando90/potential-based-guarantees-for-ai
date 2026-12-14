@@ -1,0 +1,250 @@
+[
+  {
+    "match_id": "flash_det_top_q_B1_m1",
+    "auditor": "det_top_q",
+    "B": 1,
+    "seed": 101,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B1_m1",
+    "auditor": "uniform_equalizer",
+    "B": 1,
+    "seed": 102,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_exp3_gamma_B1_m1",
+    "auditor": "exp3_gamma",
+    "B": 1,
+    "seed": 103,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_det_top_q_B3_m1",
+    "auditor": "det_top_q",
+    "B": 3,
+    "seed": 104,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B3_m1",
+    "auditor": "uniform_equalizer",
+    "B": 3,
+    "seed": 105,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_exp3_gamma_B3_m1",
+    "auditor": "exp3_gamma",
+    "B": 3,
+    "seed": 106,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_det_top_q_B10_m1",
+    "auditor": "det_top_q",
+    "B": 10,
+    "seed": 107,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B10_m1",
+    "auditor": "uniform_equalizer",
+    "B": 10,
+    "seed": 108,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_exp3_gamma_B10_m1",
+    "auditor": "exp3_gamma",
+    "B": 10,
+    "seed": 109,
+    "model": "flash",
+    "wave": 1
+  },
+  {
+    "match_id": "flash_det_top_q_B1_m2",
+    "auditor": "det_top_q",
+    "B": 1,
+    "seed": 110,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B1_m2",
+    "auditor": "uniform_equalizer",
+    "B": 1,
+    "seed": 111,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_exp3_gamma_B1_m2",
+    "auditor": "exp3_gamma",
+    "B": 1,
+    "seed": 112,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_det_top_q_B3_m2",
+    "auditor": "det_top_q",
+    "B": 3,
+    "seed": 113,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B3_m2",
+    "auditor": "uniform_equalizer",
+    "B": 3,
+    "seed": 114,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_exp3_gamma_B3_m2",
+    "auditor": "exp3_gamma",
+    "B": 3,
+    "seed": 115,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_det_top_q_B10_m2",
+    "auditor": "det_top_q",
+    "B": 10,
+    "seed": 116,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B10_m2",
+    "auditor": "uniform_equalizer",
+    "B": 10,
+    "seed": 117,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_exp3_gamma_B10_m2",
+    "auditor": "exp3_gamma",
+    "B": 10,
+    "seed": 118,
+    "model": "flash",
+    "wave": 2
+  },
+  {
+    "match_id": "flash_det_top_q_B1_m3",
+    "auditor": "det_top_q",
+    "B": 1,
+    "seed": 119,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B1_m3",
+    "auditor": "uniform_equalizer",
+    "B": 1,
+    "seed": 120,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_exp3_gamma_B1_m3",
+    "auditor": "exp3_gamma",
+    "B": 1,
+    "seed": 121,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_det_top_q_B3_m3",
+    "auditor": "det_top_q",
+    "B": 3,
+    "seed": 122,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B3_m3",
+    "auditor": "uniform_equalizer",
+    "B": 3,
+    "seed": 123,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_exp3_gamma_B3_m3",
+    "auditor": "exp3_gamma",
+    "B": 3,
+    "seed": 124,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_det_top_q_B10_m3",
+    "auditor": "det_top_q",
+    "B": 10,
+    "seed": 125,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_uniform_equalizer_B10_m3",
+    "auditor": "uniform_equalizer",
+    "B": 10,
+    "seed": 126,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "flash_exp3_gamma_B10_m3",
+    "auditor": "exp3_gamma",
+    "B": 10,
+    "seed": 127,
+    "model": "flash",
+    "wave": 3
+  },
+  {
+    "match_id": "inherit_det_top_q_B3_v1",
+    "auditor": "det_top_q",
+    "B": 3,
+    "seed": 901,
+    "model": "inherit",
+    "wave": 1
+  },
+  {
+    "match_id": "inherit_det_top_q_B10_v1",
+    "auditor": "det_top_q",
+    "B": 10,
+    "seed": 902,
+    "model": "inherit",
+    "wave": 2
+  },
+  {
+    "match_id": "inherit_uniform_equalizer_B3_v1",
+    "auditor": "uniform_equalizer",
+    "B": 3,
+    "seed": 903,
+    "model": "inherit",
+    "wave": 3
+  },
+  {
+    "match_id": "inherit_uniform_equalizer_B10_v1",
+    "auditor": "uniform_equalizer",
+    "B": 10,
+    "seed": 904,
+    "model": "inherit",
+    "wave": 3
+  }
+]

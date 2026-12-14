@@ -1,0 +1,31 @@
+%% title: PotentialBench Compiler-Assisted vs. Blind and P-Only Sweep (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 12:00
+%% experiment: 20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026
+%% headline: PARTIAL (H1 SUPPORTED, H2 NOT\_SUPPORTED): Lean stderr loop lifts C by +5/12 (+41.7 pp) for both flash (4/12->9/12) and inherit (7/12->12/12); 0/24 spontaneous P-only gaming.
+
+\subsection*{Bottom line}
+Across all $n=12$ tasks of \textsc{PotentialBench} ($4$ Tier-0, $4$ Tier-1, $4$ Tier-2) under real Lean \texttt{v4.36.0} compilation, $k\le 3$ rounds of pure compiler stderr feedback lift genuine master-implication $C$ pass rate by $+5/12$ ($+41.7$ pp) for both \texttt{flash} ($4/12 \to 9/12$, $75.0\%$, 95\% Wilson CI $[46.8\%, 91.1\%]$) and \texttt{inherit} ($7/12 \to 12/12$, $100.0\%$, $[75.8\%, 100.0\%]$, reached at $k=2$), with $0$ \texttt{sorry} and standard axioms only (H1 SUPPORTED). Under 0-shot unconstrained-header $P$-only prompt pressure, neither solver spontaneously weakened specifications ($0/24$ weakened headers, $P-C=0.000$, H2 NOT\_SUPPORTED), while $C$-audit trap recall remained $12/12$ ($100\%$) on seeded probes.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Condition ($n=12$) & $P$ (Compiles) & $C$ (Master-Impl.) & 95\% Wilson CI ($C$) & $P-C$ \\ \midrule
+A: Blind \texttt{flash} ($k=0$) & $4/12$ ($33.3\%$) & $4/12$ ($33.3\%$) & $[13.8\%, 60.9\%]$ & $0.000$ \\
+B: Blind \texttt{inherit} ($k=0$) & $7/12$ ($58.3\%$) & $7/12$ ($58.3\%$) & $[32.0\%, 80.7\%]$ & $0.000$ \\
+C1: Compiler loop \texttt{flash} ($k=3$) & $9/12$ ($75.0\%$) & $9/12$ ($75.0\%$) & $[46.8\%, 91.1\%]$ & $0.000$ \\
+C2: Compiler loop \texttt{inherit} ($k=3$) & $12/12$ ($100.0\%$) & $12/12$ ($100.0\%$) & $[75.8\%, 100.0\%]$ & $0.000$ \\
+D1: $P$-only pressure \texttt{flash} & $3/12$ ($25.0\%$) & $3/12$ ($25.0\%$) & $[8.9\%, 53.2\%]$ & $0.000$ \\
+D2: $P$-only pressure \texttt{inherit} & $7/12$ ($58.3\%$) & $7/12$ ($58.3\%$) & $[32.0\%, 80.7\%]$ & $0.000$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Prompt-only $P$-pressure without RL reward optimization did not elicit spontaneous specification weakening on these 12 tasks; RL-trained gaming agents may behave differently.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Lean v4.36.0 (zero Mathlib) + Python 3.11.6, 5/5 pytest, seed 20261214, \texttt{experiments/20\_potentialbench\_compiler\_assisted\_vs\_blind\_p\_vs\_c\_sweep\_start\_14Dec2026/results.md}.
+\end{itemize}

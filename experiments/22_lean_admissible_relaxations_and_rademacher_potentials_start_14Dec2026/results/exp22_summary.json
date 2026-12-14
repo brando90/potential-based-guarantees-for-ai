@@ -1,0 +1,109 @@
+{
+  "seed": 20261214,
+  "total_trees": 1000,
+  "horizons": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "trees_per_horizon": 200,
+  "minimax_le_seqrad_violations": 0,
+  "seqrad_le_upper_violations": 0,
+  "regret_bound_violations": 0,
+  "mid_node_violations": 0,
+  "total_violations": 0,
+  "per_horizon": {
+    "2": {
+      "n_trees": 200,
+      "mean_minimax_val": 0.6138,
+      "mean_seq_rad_rel": 0.6138,
+      "mean_seq_rad_rel_ci95": [
+        0.5825,
+        0.6412
+      ],
+      "mean_worst_case_regret": 0.6138,
+      "mean_massart_bound": 1.0835,
+      "mean_massart_minus_seqrad": 0.4698,
+      "mean_mid_upper_gap": 0.1613,
+      "mean_mid_upper_gap_ci95": [
+        0.1375,
+        0.185
+      ],
+      "exact_mm_eq_sr_count": 200
+    },
+    "3": {
+      "n_trees": 200,
+      "mean_minimax_val": 0.7412,
+      "mean_seq_rad_rel": 0.7412,
+      "mean_seq_rad_rel_ci95": [
+        0.7056,
+        0.7731
+      ],
+      "mean_worst_case_regret": 0.7412,
+      "mean_massart_bound": 1.3143,
+      "mean_massart_minus_seqrad": 0.573,
+      "mean_mid_upper_gap": 0.22,
+      "mean_mid_upper_gap_ci95": [
+        0.1938,
+        0.245
+      ],
+      "exact_mm_eq_sr_count": 200
+    },
+    "4": {
+      "n_trees": 200,
+      "mean_minimax_val": 0.8644,
+      "mean_seq_rad_rel": 0.8644,
+      "mean_seq_rad_rel_ci95": [
+        0.8275,
+        0.9028
+      ],
+      "mean_worst_case_regret": 0.8644,
+      "mean_massart_bound": 1.5216,
+      "mean_massart_minus_seqrad": 0.6572,
+      "mean_mid_upper_gap": 0.3181,
+      "mean_mid_upper_gap_ci95": [
+        0.2919,
+        0.3441
+      ],
+      "exact_mm_eq_sr_count": 200
+    },
+    "5": {
+      "n_trees": 200,
+      "mean_minimax_val": 0.9875,
+      "mean_seq_rad_rel": 0.9875,
+      "mean_seq_rad_rel_ci95": [
+        0.952,
+        1.0219
+      ],
+      "mean_worst_case_regret": 0.9875,
+      "mean_massart_bound": 1.7187,
+      "mean_massart_minus_seqrad": 0.7312,
+      "mean_mid_upper_gap": 0.335,
+      "mean_mid_upper_gap_ci95": [
+        0.3086,
+        0.3617
+      ],
+      "exact_mm_eq_sr_count": 200
+    },
+    "6": {
+      "n_trees": 200,
+      "mean_minimax_val": 1.1112,
+      "mean_seq_rad_rel": 1.1112,
+      "mean_seq_rad_rel_ci95": [
+        1.0726,
+        1.1485
+      ],
+      "mean_worst_case_regret": 1.1112,
+      "mean_massart_bound": 1.8975,
+      "mean_massart_minus_seqrad": 0.7863,
+      "mean_mid_upper_gap": 0.4282,
+      "mean_mid_upper_gap_ci95": [
+        0.4045,
+        0.4523
+      ],
+      "exact_mm_eq_sr_count": 200
+    }
+  }
+}

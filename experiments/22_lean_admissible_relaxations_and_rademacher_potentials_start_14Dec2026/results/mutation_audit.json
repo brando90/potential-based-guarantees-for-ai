@@ -1,0 +1,229 @@
+{
+  "seed": 20261214,
+  "source_file": "/Users/brandomiranda/potential-based-guarantees-for-ai/lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean",
+  "total_mutants": 20,
+  "killed": 20,
+  "survivors": 0,
+  "kill_rate": 1.0,
+  "elapsed_sec": 37.638,
+  "per_pillar": {
+    "Pillar1": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar2": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar3": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar4": {
+      "total": 5,
+      "killed": 5
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "pillar": "Pillar1",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in admissible_certifies_bound",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.099,
+      "first_error": ".mutant_M01_33702.lean:153:2: error: `grind` failed"
+    },
+    {
+      "id": "M02",
+      "pillar": "Pillar1",
+      "category": "drop_hyp",
+      "description": "Drop admissibility hypothesis hadm in admissible_certifies_bound",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.769,
+      "first_error": ".mutant_M02_33702.lean:173:43: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M03",
+      "pillar": "Pillar1",
+      "category": "strengthen_const",
+      "description": "Tighten Rel 0 [] to Rel 0 [] - 1 in admissible_certifies_bound",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.526,
+      "first_error": ".mutant_M03_33702.lean:153:2: error: `grind` failed"
+    },
+    {
+      "id": "M04",
+      "pillar": "Pillar1",
+      "category": "drop_hyp",
+      "description": "Drop 0 <= q hypothesis in oneStepMinimax_le_any_q",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.412,
+      "first_error": ".mutant_M04_33702.lean:109:2: error: `grind` failed"
+    },
+    {
+      "id": "M05",
+      "pillar": "Pillar1",
+      "category": "flip_ineq",
+      "description": "Flip upper bound 1 to 1/2 in optQ_mem",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.479,
+      "first_error": ".mutant_M05_33702.lean:89:2: error: Type mismatch"
+    },
+    {
+      "id": "M06",
+      "pillar": "Pillar2",
+      "category": "flip_ineq",
+      "description": "Flip minimaxVal <= Rel to Rel <= minimaxVal in minimaxVal_le_of_admissible",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.697,
+      "first_error": ".mutant_M06_33702.lean:235:2: error: Type mismatch"
+    },
+    {
+      "id": "M07",
+      "pillar": "Pillar2",
+      "category": "drop_hyp",
+      "description": "Drop admissibility hypothesis hadm in minimaxVal_le_of_admissible",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.579,
+      "first_error": ".mutant_M07_33702.lean:713:4: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M08",
+      "pillar": "Pillar2",
+      "category": "drop_hyp",
+      "description": "Drop ValidStrategy hypothesis in minimaxVal_le_any_strategy",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.259,
+      "first_error": ""
+    },
+    {
+      "id": "M09",
+      "pillar": "Pillar2",
+      "category": "strengthen_const",
+      "description": "Strengthen minimaxVal 0 [] to minimaxVal 0 [] + 1 in minimaxVal_le_any_strategy",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.675,
+      "first_error": ".mutant_M09_33702.lean:277:2: error: Type mismatch: After simplification, term"
+    },
+    {
+      "id": "M10",
+      "pillar": "Pillar2",
+      "category": "change_const",
+      "description": "Corrupt witness value 1 to 2 in witness_minimax_optimality",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.87,
+      "first_error": ".mutant_M10_33702.lean:293:10: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M11",
+      "pillar": "Pillar3",
+      "category": "drop_hyp",
+      "description": "Drop nonempty experts hypothesis in seqRadRel_admissible",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.372,
+      "first_error": ".mutant_M11_33702.lean:713:34: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M12",
+      "pillar": "Pillar3",
+      "category": "flip_ineq",
+      "description": "Flip minimaxVal <= seqRadRel in minimaxVal_le_seqRadRel",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.317,
+      "first_error": ".mutant_M12_33702.lean:712:2: error: Type mismatch"
+    },
+    {
+      "id": "M13",
+      "pillar": "Pillar3",
+      "category": "flip_ineq",
+      "description": "Flip seqRadRel <= seqRadUpperRel in seqRadRel_le_seqRadUpperRel",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.543,
+      "first_error": ".mutant_M13_33702.lean:756:2: error: Type mismatch"
+    },
+    {
+      "id": "M14",
+      "pillar": "Pillar3",
+      "category": "strengthen_const",
+      "description": "Tighten 1-Lipschitz constant 1 to 1/2 in seqRadRel_step_lipschitz",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.575,
+      "first_error": ".mutant_M14_33702.lean:665:18: error: `grind` failed"
+    },
+    {
+      "id": "M15",
+      "pillar": "Pillar3",
+      "category": "change_const",
+      "description": "Corrupt exact 2-constant-expert n=4 value 3/4 to 1/2 in seqRadRel_two_const_n4",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.76,
+      "first_error": ".mutant_M15_33702.lean:786:2: error: `grind` failed"
+    },
+    {
+      "id": "M16",
+      "pillar": "Pillar4",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in potential_telescoping_bound",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.952,
+      "first_error": ".mutant_M16_33702.lean:840:2: error: Type mismatch: After simplification, term"
+    },
+    {
+      "id": "M17",
+      "pillar": "Pillar4",
+      "category": "flip_sign",
+      "description": "Flip - \u03a6 0 [] to + \u03a6 0 [] in potential_telescoping_bound",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.523,
+      "first_error": ".mutant_M17_33702.lean:840:2: error: Type mismatch: After simplification, term"
+    },
+    {
+      "id": "M18",
+      "pillar": "Pillar4",
+      "category": "strengthen_const",
+      "description": "Drop + seqRadRel [e1, e2] n 0 [] regret term in two_expert_regret_cert",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.677,
+      "first_error": ".mutant_M18_33702.lean:850:2: error: `grind` failed"
+    },
+    {
+      "id": "M19",
+      "pillar": "Pillar4",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in two_expert_regret_cert",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 1.546,
+      "first_error": ".mutant_M19_33702.lean:850:2: error: `grind` failed"
+    },
+    {
+      "id": "M20",
+      "pillar": "Pillar4",
+      "category": "change_const",
+      "description": "Corrupt zero-drift sumRangeFrom = 0 to = 1 in witness_telescoping_and_two_expert",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.003,
+      "first_error": ".mutant_M20_33702.lean:864:25: error: `grind` failed"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+%% title: Mixture of Judges: EWA Regret vs. $2\ln N$ and Label-Free Ambiguity Audit (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 07_moj_regret_and_ambiguity_start_14Dec2026
+%% headline: E1 PARTIALLY SUPPORTED (Reg < 2 ln N 6/6); E2 CONDITIONALLY SUPPORTED (D-S rho=0.868--0.943 on CJ84/CJ96).
+
+\subsection*{Bottom line}
+Across 6 frozen judge panels (25 task clusters), Exponentially Weighted Average (EWA) stays strictly below $2\ln N$ on $6/6$ panels. Label-free ambiguity $D-S$ ($m=25$) predicts mixing gain with $98.7\%$--$99.0\%$ sign accuracy on heterogeneous pools (\texttt{CJ84} $\rho=0.943$ $[0.905, 0.988]$, \texttt{CJ96} $\rho=0.868$ $[0.639, 0.974]$), but drops on tight near-tied \texttt{CJ86} ($\rho=0.629$, $63.2\%$ sign acc).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Panel & EWA Regret $< 2\ln N$ & Mixing Sign Acc ($m=25$) & Spearman $\rho$ (95\% CI) \\ \midrule
+\texttt{CJ84} (heterogeneous) & Pass & $99.0\%$ & $0.943$ $[0.905, 0.988]$ \\
+\texttt{CJ96} (heterogeneous) & Pass & $98.7\%$ & $0.868$ $[0.639, 0.974]$ \\
+\texttt{CJ86} (tight pool) & Pass & $63.2\%$ & $0.629$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Any \texttt{R\_v1} panel split is DIAGNOSTIC ONLY; tight homogeneous pools limit label-free ambiguity separation.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 9/9 pytest, commit \texttt{34056a1}, \texttt{experiments/07\_moj\_regret\_and\_ambiguity\_start\_14Dec2026/results.md}.
+\end{itemize}

@@ -1,0 +1,24 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Discussion: Where Guarantees Buy Protection and Where Limits Bite}
+\label{sec:discussion}
+
+Synthesizing 23 pre-registered studies and ten Lean~4.36.0 modules yields a concrete engineering rulebook for adaptive AI systems.
+
+\paragraph{Where individual-sequence guarantees buy immediate protection.}
+Whenever an evaluation pipeline faces an adaptive adversary, rubric shift, or non-stationary training order, potential-based methods deliver zero-violation guarantees at negligible compute cost.
+Randomized minimax equalizers and Cover playouts eliminate deterministic auditing blind spots that live language-model attackers exploit at 100\% miss rate (Exps~13, 21).
+Online proper-score aggregation (\texttt{EWA\_recal}) neutralizes reference-anchoring contamination and rubric shifts without retraining judges (Exps~07, 12, 17).
+Two-partition piecewise Cover tightens bounds $6.29\times$--$6.96\times$ on phased RLVR streams (Exp~18), and per-sequence potential races separate memorization from shuffled nulls on \textsc{Putnam-AXIOM} (Exp~14).
+In formal verification, compiler-in-the-loop stderr feedback lifts verified proof completion by $+41.7$ pp while master-implication $C$ checks reject 100\% of weakened specifications (Exps~15, 20).
+
+\paragraph{Where finite-horizon boundaries intervene.}
+Pre-registered negative gates prevent over-claiming.
+First, anytime-valid sequential stopping cannot beat information-theoretic resolution limits: separating 1.96--3.14 pp gaps on $N=255$ tasks or auditing at $\varepsilon_{\mathrm{tol}}=0.05$ requires nearly full sampling (Exps~02, 06, 08).
+Second, without-replacement betting certifies the realized judge-flag mean rather than the latent defect rate whenever judge false negatives are nonzero (Exp~06).
+Third, empirical utility models such as $U(\rho, H)$ must be bounded by a trust region so optimizers do not exploit negative slopes outside support (Exp~16).
+Fourth, contextual routing algorithms (\texttt{SquareCB}) lose to strong static judges whenever cross-fitted routing headroom is smaller than oracle estimation error (Exp~17).
+Fifth, importance-weighted confidence sequences pay a $1/\pi_{\min}$ range penalty on rare events ($1.03\%$ prevalence in Exp~19).
+
+\paragraph{Limitations and future work.}
+All 23 experiments ran on local Mac CPU, frozen public datasets, and pure core Lean~4.36.0 at \$0.00 billed API spend, with zero access to private \textsc{VeriBench} splits.
+Extending Experiment~20 to RL-trained specification-gaming agents and unblocking Experiment~01 once candidate-level Anarres probes are released remain high-priority next steps.

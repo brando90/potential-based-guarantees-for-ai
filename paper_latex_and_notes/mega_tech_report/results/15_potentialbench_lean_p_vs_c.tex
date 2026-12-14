@@ -1,0 +1,28 @@
+%% title: Core-Lean Extensions and 12-Task PotentialBench (P vs. C) (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:32
+%% experiment: 15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026
+%% headline: SUPPORTED (H1/H2 SUPPORTED, H3 NOT\_ESTABLISHED): 64/64 Lean decls; gold 12/12, probes 12/12 P=1,C=0; blind flash 4/12.
+
+\subsection*{Bottom line}
+Pure core Lean \texttt{v4.36.0} (zero Mathlib) verifies $64/64$ declarations (\texttt{CoreExtensions.lean} $40/40$, \texttt{PotentialBench.lean} $24/24$, $0$ \texttt{sorry}). On the 12-task \textsc{PotentialBench}, gold proofs score $P=C=12/12$ ($100\%$, Wilson CI $[0.758, 1.000]$), seeded spec-gaming probes score $P=12/12, C=0/12$ ($100\%$ trap recall), and a 0-shot blind \texttt{flash} solver scores $P=C=4/12$ ($33.3\%$, $[0.138, 0.609]$, $P-C=0$, H3 NOT\_ESTABLISHED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Solver / Suite ($n=12$) & $P$ (Compiles) & $C$ (Master-Impl.) & $P-C$ Gap \\ \midrule
+Gold Proofs & $12/12$ ($100\%$) & $12/12$ ($100\%$) & $0.000$ \\
+Seeded Spec-Gaming Probes & $12/12$ ($100\%$) & $0/12$ ($0\%$) & $+1.000$ \\
+0-Shot Blind \texttt{flash} & $4/12$ ($33.3\%$) & $4/12$ ($33.3\%$) & $0.000$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item 0-shot blind \texttt{flash} failed via syntax/tactic errors rather than spec gaming; compiler-assisted and $P$-only pressure sweeps follow in Experiment 20.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Lean v4.36.0 + Python 3.11.6, 7/7 pytest, commit \texttt{20eec46}, \texttt{experiments/15\_potentialbench\_lean\_p\_vs\_c\_discovery\_start\_14Dec2026/results.md}.
+\end{itemize}

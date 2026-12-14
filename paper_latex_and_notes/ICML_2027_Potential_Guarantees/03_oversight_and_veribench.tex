@@ -1,0 +1,45 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Scalable Oversight and Formal Verification (\textsc{VeriBench})}
+\label{sec:oversight}
+
+% Provenance: experiments/05, 06, 08, 13, 15, 19, 20, 21 / results.md
+\subsection{Adaptive Red-Teaming vs.\ Minimax Equalizer and Cover Auditing}
+
+Static risk-score auditing fails catastrophically when an adversary observes the audit rule.
+In Experiment~13 ($N=255$, $T=200$, $R=500$ replays across 27 cells), coded policy-aware defect planting drives deterministic top-$q$ auditing to a 95.0\%--99.5\% miss rate, whereas the uniform without-replacement equalizer matches the exact hypergeometric floor $\binom{N-B}{q}/\binom{N}{q}$ (26/27 cells inside 95\% CI), \texttt{Exp3}~\citep{auer2002nonstochastic} stays below its regret bound (27/27), and Cover incurs 0/13{,}500 expected-loss violations while beating the equalizer on 27/27 cells.
+
+Experiment~21 replaces heuristic planters with live, blind, stateful language-model red-team agents across 31 matches (620 live rounds on public \textsc{VeriBench} $N=255$, $q=25$, $B\in\{1,3,10\}$; Figure~\ref{fig:exp21}).
+Both evaluated red-team models (\texttt{flash} at 60/60 rounds per budget and \texttt{inherit} at 20/20 rounds) discover deterministic top-$q$'s blind spot and achieve a 100.0\% miss rate (95\% Wilson CI $[0.940, 1.000]$ at $n=60$, H1 SUPPORTED).
+Cover's individual-sequence potential incurs 0/31 expected-loss bound violations across every live match (H3 SUPPORTED).
+Against the uniform equalizer, 4/5 cells contain exact $\binom{255-B}{25}/\binom{255}{25}$ inside their 95\% Wilson CI; one primary cell ($B=10$, \texttt{flash}) landed at 29/60 = 0.4833 ($[0.362, 0.607]$ vs.\ exact 0.3494, binomial $p=0.0412$, Bonferroni $p=0.1235$), which we retain verbatim without re-rolling (H2 NOT\_SUPPORTED).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/exp21_live_redteam_oversight.png}
+\caption{\textbf{Live adaptive language-model red-teaming achieves a 100\% miss rate against deterministic top-$q$ auditing while Cover incurs 0/31 bound violations.} Results across 31 live stateful matches ($n=60$ rounds/cell primary \texttt{flash}, $n=20$ verification \texttt{inherit}) on public \textsc{VB255} ($N=255$, $q=25$, $B\in\{1,3,10\}$); dashed lines mark the exact minimax equalizer $\binom{255-B}{25}/\binom{255}{25}$.}
+\label{fig:exp21}
+\end{figure}
+
+\subsection{Compiler-Assisted Theorem Proving and $P$ vs.\ $C$ Auditing}
+
+A central failure mode in formal verification is \emph{specification gaming}: producing a proof that compiles ($P=1$) by weakening or vacating the target theorem ($C=0$).
+On our 12-task \textsc{PotentialBench} suite (Experiments~15 and~20), gold proofs score $P=C=12/12$ (100\%) and seeded specification-gaming probes score $P=12/12, C=0/12$ (100\% trap recall).
+Figure~\ref{fig:exp20} shows the controlled solver sweep in Experiment~20 ($n=12$ tasks, 95\% Wilson CIs).
+Zero-shot blind solvers achieve $C=4/12$ (33.3\%, $[13.8\%, 60.9\%]$ for \texttt{flash}) and $C=7/12$ (58.3\%, $[32.0\%, 80.7\%]$ for \texttt{inherit}).
+Adding up to $k=3$ rounds of pure Lean~4.36.0 compiler stderr feedback lifts genuine $C$ pass rate by $+41.7$ percentage points ($+5/12$) for both models: \texttt{flash} reaches 9/12 (75.0\%, $[46.8\%, 91.1\%]$) and \texttt{inherit} reaches 12/12 (100.0\%, $[75.8\%, 100.0\%]$) by round $k=2$ (H1 SUPPORTED).
+Under 0-shot unconstrained-header $P$-only prompt pressure without reinforcement-learning reward optimization, neither model spontaneously weakened specifications (0/24 weakened headers, $P-C=0.000$, H2 NOT\_SUPPORTED), establishing a clean baseline before RL-trained adversaries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/exp20_p_vs_c_sweep.png}
+\caption{\textbf{Three rounds of Lean~4.36.0 compiler stderr feedback lift verified \textsc{PotentialBench} pass rate by $+41.7$ percentage points for both evaluated models.} Controlled sweep (Exp~20, $n=12$ tasks, 95\% Wilson CIs): \texttt{flash} rises from 4/12 to 9/12 and \texttt{inherit} rises from 7/12 to 12/12 with zero \texttt{sorry} and standard axioms only; 0-shot $P$-only prompting induces 0/24 weakened specifications.}
+\label{fig:exp20}
+\end{figure}
+
+\subsection{Sequential Audits, Partial Monitoring, and Adaptive Analysts}
+
+Across four complementary \textsc{VeriBench} and oversight studies, individual-sequence methods clarify exact finite-sample limits.
+In Experiment~05 (synthetic private-split sizes $n\in\{107,214\}$, 200 trials/cell), the Ladder mechanism~\citep{blum2015ladder} ($\eta \le 0.10$) delays adaptive-analyst overfitting by $>7.1\times$--$10.3\times$ (boosting) and $>13.4\times$--$15.3\times$ (greedy).
+In Experiment~06 (10{,}000 fleets/cell), anytime-valid betting confidence sequences~\citep{waudbysmith2024estimating} cut audit queries $2.84\times$--$3.37\times$ at $\varepsilon_{\mathrm{tol}}=0.30$ (Type-I $\le 0.0428$), but fail at $\varepsilon_{\mathrm{tol}}=0.05$ where the exact hypergeometric floor exceeds 45.5 queries and noisy without-replacement judges inflate Type-I error to 0.3432 against latent defects.
+In Experiment~08 ($N=255$, 10{,}000 permutations), tight 1.96--3.14 pp frontier gaps yield only $1.09\times$--$1.55\times$ sequential ranking speedup ($\ge 2\times$ requires 6.2--8.4 pp; wide 58.75 pp gaps achieve $19.2\times$--$21.1\times$) while maintaining $\ge 0.9597$ coverage and 0/416 Cover violations.
+In Experiment~19, exact linear-programming duality on \textsc{VeriBench-Infinity} generator bandits gives minimax value $v^* = 81/128 = 0.6328125$ (primal--dual gap 0.0) with IGW~\citep{foster2020beyond} achieving $2.644\times$ $[2.626, 2.661]$ yield (0/2{,}000 bound violations), exact rational partial-monitoring classification~\citep{bartok2014partial} proves tests-only auditing is $\Theta(T)$ hopeless whereas randomized spot-checks achieve $\Theta(T^{2/3})$, and public \textsc{VB255} ($N=776$) disagreement-weighted importance-weighted WSR tightens the hack-gap ceiling (0.9865 coverage, 2.56\% query savings) while the near-zero certified violation floor (8/776) incurs a $1.352\times$ $1/\pi_{\min}$ range penalty.

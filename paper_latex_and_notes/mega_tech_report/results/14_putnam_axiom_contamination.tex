@@ -1,0 +1,28 @@
+%% title: Sequential Contamination Potentials on Putnam-AXIOM Baselines and SFT (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:52
+%% experiment: 14_putnam_axiom_sequential_contamination_potentials_start_14Dec2026
+%% headline: SUPPORTED (H1/H2/H3): 0/5,253 Cover/EWA viol.; gemma-2b-it SFT ep10 Delta=+0.0900 [+0.01,+0.18], Phase 3 rho=0.5921.
+
+\subsection*{Bottom line}
+Per-sequence Cover potential races ($\phi_{\mathrm{mem}}$ vs.\ $\phi_{\mathrm{diff}}, \phi_{\mathrm{TFA}}, \phi_{\mathrm{imb}}$) incur $0/5{,}253$ violations ($\max |\mu_A - \phi| = 1.37\times 10^{-15}$). Synthetic memorizers rise monotonically ($+0.0015 \to +0.5000$), $10/10$ shuffled nulls have CI $[0, 0]$, and frozen \texttt{gemma-2b-it} SFT epoch-10 exhibits $\Delta = +0.0900$ $[+0.01, +0.18]$ with Phase-3 Spearman $\rho = 0.5921$ ($p=0.0200$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Check & Observed & 95\% CI / $p$-value & Gate \\ \midrule
+Cover/EWA violations & $0 / 5{,}253$ & $\max$ err $1.37\times 10^{-15}$ & H1 SUPPORTED \\
+Shuffled null controls & $10/10$ at $0$ & All CIs $[0, 0]$ & H2 SUPPORTED \\
+\texttt{gemma-2b-it} SFT ep10 & $\Delta = +0.0900$ & $[+0.01, +0.18]$; $\rho=0.5921$ ($p=0.02$) & H3 SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Evaluated on frozen Putnam-AXIOM logs; real-time online training intervention remains future work.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 12/12 pytest, commit \texttt{2eef1df}, \texttt{experiments/14\_putnam\_axiom\_sequential\_contamination\_potentials\_start\_14Dec2026/results.md}.
+\end{itemize}

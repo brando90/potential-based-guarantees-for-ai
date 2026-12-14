@@ -1,0 +1,28 @@
+%% title: Order-Only Multiset Sweep, Burst Memory Kernel, and Piecewise Cover on RLVR (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:32
+%% experiment: 18_dc_order_only_memory_kernel_and_piecewise_cover_start_14Dec2026
+%% headline: H1/H2 NOT\_SUPPORTED (saturation at w>=128; w=32 half-life 561.5); H3 SUPPORTED (2-part Cover 6.29x--6.96x tighter).
+
+\subsection*{Bottom line}
+Across $416$ CPU MLP runs ($214.7$ s, $0$ saved checkpoints), identical balanced $4{,}680$-pair multisets show $134.07$--$199.21$ pp ordering spread ($\rho = -0.636$, $p = 9.16\times 10^{-5}$), and $200$-step bursts decay exponentially with half-life $m_{1/2} = 561.5$ updates ($[343.3, 946.0]$, $R^2=0.933$) at $w=32$ before saturating at $w\ge 128$ (H1/H2 NOT\_SUPPORTED on all-width gates). On logged Exp 08 RLVR streams, $2$-partition Cover is $6.29\times$--$6.96\times$ tighter with $0/1{,}002$ Cover and $0/1{,}503$ Hedge violations (H3 SUPPORTED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Part & Metric & Observed (95\% CI) & Gate \\ \midrule
+E2: Order-only ($160$ runs) & Spread ($w=32..256$) & $196.8$--$134.1$ pp ($\rho=-0.636$) & NOT\_SUPPORTED \\
+E3: Burst kernel ($256$ runs) & Half-life $m_{1/2}$ ($w=32$) & $561.5$ $[343.3, 946.0]$ ($R^2=0.933$) & NOT\_SUPPORTED \\
+E5: 2-part Cover \& Hedge & Tightness / violations & $6.29\times$--$6.96\times$; $0$ viol. & SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item High-capacity MLPs ($w\ge 128$) saturate near $100\%$ accuracy at $T=3{,}000$, erasing the 200-step burst signal.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 CPU PyTorch, 6/6 pytest, commit \texttt{20eec46}, \texttt{experiments/18\_dc\_order\_only\_memory\_kernel\_and\_piecewise\_cover\_start\_14Dec2026/results.md}.
+\end{itemize}

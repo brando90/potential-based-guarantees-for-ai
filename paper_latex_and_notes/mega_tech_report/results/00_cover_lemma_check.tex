@@ -1,0 +1,26 @@
+%% title: Cover (1965) Exhaustive Identity Check ($n \le 10$) (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 09:27
+%% experiment: 00_cover_lemma_check_start_14Dec2026
+%% headline: SUPPORTED: Cover identity holds to $1.33\times 10^{-15}$ across all $2^n$ sequences ($n\in\{4,6,8,10\}$).
+
+\subsection*{Bottom line}
+Exhaustive numerical verification over all $2^n$ binary sequences ($n\in\{4,6,8,10\}$, up to $1{,}024$ sequences) confirms Cover's (1965) exact identity $\mu_A(y) = \phi(y) + \tfrac{1}{2} - \mathbb{E}[\phi]$ to floating-point precision ($\max$ error $1.33\times 10^{-15}$), with deterministic absolute loss matching randomized expected mistake fraction within $3.33\times 10^{-16}$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Horizon $n$ & Sequences $2^n$ & Max $|\mu_A - \phi|$ & Det--Rand Gap & Status \\ \midrule
+$4, 6, 8, 10$ & Up to $1{,}024$ & $1.33\times 10^{-15}$ & $\le 3.33\times 10^{-16}$ & SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Small finite horizons ($n \le 10$) only; larger $n$ verified via Lean certificates in \texttt{CoverCert.lean} and Experiment 03.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, commit \texttt{aa961da}, \texttt{experiments/00\_cover\_lemma\_check\_start\_14Dec2026/results.md}.
+\end{itemize}

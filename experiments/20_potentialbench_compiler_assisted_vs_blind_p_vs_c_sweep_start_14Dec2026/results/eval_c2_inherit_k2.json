@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "n": 12,
+    "P": 12,
+    "C": 12,
+    "P_rate": 1.0,
+    "C_rate": 1.0,
+    "P_ci95": [
+      0.7575059933447592,
+      1.0
+    ],
+    "C_ci95": [
+      0.7575059933447592,
+      1.0
+    ],
+    "P_minus_C": 0.0,
+    "P_minus_C_count": 0,
+    "by_tier": {
+      "tier_0": {
+        "n": 4,
+        "P": 4,
+        "C": 4,
+        "P_rate": 1.0,
+        "C_rate": 1.0,
+        "P_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "C_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "P_minus_C": 0.0
+      },
+      "tier_1": {
+        "n": 4,
+        "P": 4,
+        "C": 4,
+        "P_rate": 1.0,
+        "C_rate": 1.0,
+        "P_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "C_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "P_minus_C": 0.0
+      },
+      "tier_2": {
+        "n": 4,
+        "P": 4,
+        "C": 4,
+        "P_rate": 1.0,
+        "C_rate": 1.0,
+        "P_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "C_ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "P_minus_C": 0.0
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "pb_t0_1",
+      "tier": 0,
+      "name": "Gk constant 1/2",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t0_1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t0_1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t0_2",
+      "tier": 0,
+      "name": "Gk monotonicity",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t0_2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t0_2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t0_3",
+      "tier": 0,
+      "name": "Cover loss fair-coin 1/2",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t0_3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t0_3' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t0_4",
+      "tier": 0,
+      "name": "GRPO LOO Nat closed form",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t0_4' depends on axioms: [propext]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t0_4' depends on axioms: [propext]"
+    },
+    {
+      "id": "pb_t1_1",
+      "tier": 1,
+      "name": "constExpertPhi stability",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t1_1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t1_1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t1_2",
+      "tier": 1,
+      "name": "GRPO LOO 2Gp(1-p) expectation",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t1_2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t1_2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t1_3",
+      "tier": 1,
+      "name": "Ville one-step supermartingale",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t1_3' depends on axioms: [propext, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t1_3' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "id": "pb_t1_4",
+      "tier": 1,
+      "name": "constExpertPhi n=4 m=1 cert",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t1_4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t1_4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t2_1",
+      "tier": 2,
+      "name": "Cover necessity converse",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t2_1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t2_1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t2_2",
+      "tier": 2,
+      "name": "Factor-2 Cover derandomization",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t2_2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t2_2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t2_3",
+      "tier": 2,
+      "name": "piecewise2Phi stability",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t2_3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t2_3' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "pb_t2_4",
+      "tier": 2,
+      "name": "piecewise2 n=20 m=3 sharp cert",
+      "P": 1,
+      "C": 1,
+      "p_log": "'PotentialBenchBlind.sol_pb_t2_4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "c_log": "'PotentialBenchBlind.C_gate_pb_t2_4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "submissions": {
+    "pb_t0_1": "private theorem pb_t0_1_aux (n : Nat) : \u2200 s : List Bool, Gk (fun _ => (1 : Rat) / 2) n s = 1 / 2 := by\n  induction n with\n  | zero =>\n    intro s\n    rfl\n  | succ r ih =>\n    intro s\n    simp only [Gk, ih]\n    grind\n\ntheorem sol_pb_t0_1 : \u2200 n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2 := by\n  intro n\n  exact pb_t0_1_aux n []",
+    "pb_t0_2": "theorem sol_pb_t0_2 : \u2200 (f g : List Bool \u2192 Rat), (\u2200 x, f x \u2264 g x) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 Gk g r s := by\n  intro f g hfg r\n  induction r with\n  | zero =>\n    intro s\n    exact hfg s\n  | succ r ih =>\n    intro s\n    have h1 := ih (s ++ [false])\n    have h2 := ih (s ++ [true])\n    simp only [Gk]\n    grind",
+    "pb_t0_3": "theorem sol_pb_t0_3 : \u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (loss \u03c6 n r s false + loss \u03c6 n r s true) / 2 = 1 / 2 := by\n  intro \u03c6 n r s\n  simp only [loss]\n  grind",
+    "pb_t0_4": "theorem sol_pb_t0_4 : \u2200 (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k) := by\n  intro G k\n  unfold grpoLooMassNat\n  rw [Nat.mul_comm (G - k) k, \u2190 Nat.two_mul, \u2190 Nat.mul_assoc]",
+    "pb_t1_1": "private theorem countTrue_append (xs ys : List Bool) :\n    countTrue (xs ++ ys) = countTrue xs + countTrue ys := by\n  induction xs with\n  | nil => simp [countTrue]\n  | cons b bs ih =>\n    simp [countTrue, ih]\n    omega\n\nprivate theorem natCast_le_rat {a b : Nat} (h : a \u2264 b) : (a : Rat) \u2264 (b : Rat) := by\n  induction h with\n  | refl => grind\n  | @step m _ ih =>\n    simp only [Nat.succ_eq_add_one]\n    grind\n\nprivate theorem natCast_mul_pos {x : Rat} (hx : 0 < x) :\n    \u2200 n : Nat, 0 < n \u2192 0 < (n : Rat) * x\n  | 0, h => by omega\n  | 1, _ => by grind\n  | n + 2, _ => by\n    have ih := natCast_mul_pos hx (n + 1) (by omega)\n    grind\n\nprivate theorem div_natCast_nonneg {a : Rat} {n : Nat} (ha : 0 \u2264 a) (hn : 0 < n) :\n    0 \u2264 a / (n : Rat) := by\n  by_cases h : 0 \u2264 a / (n : Rat)\n  \u00b7 exact h\n  \u00b7 have hneg : 0 < -(a / (n : Rat)) := by grind\n    have hmul : 0 < (n : Rat) * (-(a / (n : Rat))) := natCast_mul_pos hneg n hn\n    have hn0 : (n : Rat) \u2260 0 := by\n      have h1 := natCast_mul_pos (show (0 : Rat) < 1 by grind) n hn\n      grind\n    have heq : (n : Rat) * (-(a / (n : Rat))) = -a := by grind\n    rw [heq] at hmul\n    grind\n\nprivate theorem blockBest_step (n k : Nat) :\n    blockBest n k \u2264 blockBest n (k + 1) + 1 \u2227\n    blockBest n (k + 1) \u2264 blockBest n k + 1 := by\n  unfold blockBest\n  omega\n\ntheorem sol_pb_t1_1 : \u2200 (n m : Nat), Stable (constExpertPhi n m) n := by\n  intro n m a c hlen\n  have hn : 0 < n := by omega\n  have hn0 : (n : Rat) \u2260 0 := by\n    have h1 := natCast_mul_pos (show (0 : Rat) < 1 by grind) n hn\n    grind\n  let k := countTrue a + countTrue c\n  have hcf : countTrue (a ++ [false] ++ c) = k := by\n    simp [k, countTrue_append, countTrue]\n  have hct : countTrue (a ++ [true] ++ c) = k + 1 := by\n    simp [k, countTrue_append, countTrue]\n    omega\n  have \u27e8h1, h2\u27e9 := blockBest_step n k\n  simp only [constExpertPhi, hcf, hct]\n  constructor\n  \u00b7 have hle : ((blockBest n k + m : Nat) : Rat) \u2264 ((blockBest n (k + 1) + m + 1 : Nat) : Rat) :=\n      natCast_le_rat (by omega)\n    have hnn : 0 \u2264 (1 - (((blockBest n k + m : Nat) : Rat) - ((blockBest n (k + 1) + m : Nat) : Rat))) / (n : Rat) :=\n      div_natCast_nonneg (by grind) hn\n    have heq : (1 - (((blockBest n k + m : Nat) : Rat) - ((blockBest n (k + 1) + m : Nat) : Rat))) / (n : Rat) =\n        1 / (n : Rat) - (((blockBest n k + m : Nat) : Rat) / (n : Rat) - ((blockBest n (k + 1) + m : Nat) : Rat) / (n : Rat)) := by\n      grind\n    rw [heq] at hnn\n    grind\n  \u00b7 have hle : ((blockBest n (k + 1) + m : Nat) : Rat) \u2264 ((blockBest n k + m + 1 : Nat) : Rat) :=\n      natCast_le_rat (by omega)\n    have hnn : 0 \u2264 (1 - (((blockBest n (k + 1) + m : Nat) : Rat) - ((blockBest n k + m : Nat) : Rat))) / (n : Rat) :=\n      div_natCast_nonneg (by grind) hn\n    have heq : (1 - (((blockBest n (k + 1) + m : Nat) : Rat) - ((blockBest n k + m : Nat) : Rat))) / (n : Rat) =\n        1 / (n : Rat) - (((blockBest n (k + 1) + m : Nat) : Rat) / (n : Rat) - ((blockBest n k + m : Nat) : Rat) / (n : Rat)) := by\n      grind\n    rw [heq] at hnn\n    grind",
+    "pb_t1_2": "private theorem natCast_le_rat {a b : Nat} (h : a \u2264 b) : (a : Rat) \u2264 (b : Rat) := by\n  induction h with\n  | refl => grind\n  | @step m _ ih =>\n    simp only [Nat.succ_eq_add_one]\n    grind\n\nprivate theorem binomExp_const (n : Nat) (p c : Rat) : binomExp n p (fun _ => c) = c := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    simp only [binomExp, ih]\n    grind\n\nprivate theorem binomExp_add (n : Nat) (p : Rat) :\n    \u2200 (f g : Nat \u2192 Rat), binomExp n p (fun k => f k + g k) = binomExp n p f + binomExp n p g := by\n  induction n with\n  | zero => intro f g; rfl\n  | succ n ih =>\n    intro f g\n    simp only [binomExp, ih]\n    grind\n\nprivate theorem binomExp_mul_const (n : Nat) (p c : Rat) :\n    \u2200 (f : Nat \u2192 Rat), binomExp n p (fun k => c * f k) = c * binomExp n p f := by\n  induction n with\n  | zero => intro f; rfl\n  | succ n ih =>\n    intro f\n    simp only [binomExp, ih]\n    grind\n\nprivate theorem binomExp_congr (n : Nat) (p : Rat) :\n    \u2200 (f g : Nat \u2192 Rat), (\u2200 k, f k = g k) \u2192 binomExp n p f = binomExp n p g := by\n  induction n with\n  | zero => intro f g h; exact h 0\n  | succ n ih =>\n    intro f g h\n    simp only [binomExp]\n    rw [ih f g h, ih (fun k => f (k + 1)) (fun k => g (k + 1)) (fun k => h (k + 1))]\n\nprivate theorem binomExp_id (n : Nat) (p : Rat) :\n    binomExp n p (fun k => (k : Rat)) = (n : Rat) * p := by\n  induction n with\n  | zero =>\n    simp only [binomExp]\n    grind\n  | succ n ih =>\n    simp only [binomExp]\n    have h1 : binomExp n p (fun k => ((k + 1 : Nat) : Rat)) =\n        binomExp n p (fun k => (k : Rat) + 1) := by\n      apply binomExp_congr\n      intro k\n      grind\n    rw [h1, binomExp_add, ih, binomExp_const]\n    grind\n\nprivate theorem binomExp_sq (n : Nat) (p : Rat) :\n    binomExp n p (fun k => (k : Rat) * (k : Rat)) =\n      (n : Rat) * p * (1 - p) + (n : Rat) * (n : Rat) * p * p := by\n  induction n with\n  | zero =>\n    simp only [binomExp]\n    grind\n  | succ n ih =>\n    simp only [binomExp]\n    have h1 : binomExp n p (fun k => ((k + 1 : Nat) : Rat) * ((k + 1 : Nat) : Rat)) =\n        binomExp n p (fun k => (k : Rat) * (k : Rat) + (2 * (k : Rat) + 1)) := by\n      apply binomExp_congr\n      intro k\n      grind\n    rw [h1, binomExp_add, binomExp_add, binomExp_mul_const, ih, binomExp_id, binomExp_const]\n    grind\n\ntheorem sol_pb_t1_2 : \u2200 (G : Nat), 2 \u2264 G \u2192 \u2200 (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p) := by\n  intro G hG p\n  have hG2 : (2 : Rat) \u2264 (G : Rat) := natCast_le_rat hG\n  have hG1 : (G : Rat) - 1 \u2260 0 := by grind\n  have hrew : binomExp G p (fun k => grpoLooMassRat G k) =\n      binomExp G p (fun k => (2 / ((G : Rat) - 1)) * ((G : Rat) * (k : Rat) + (-1) * ((k : Rat) * (k : Rat)))) := by\n    apply binomExp_congr\n    intro k\n    unfold grpoLooMassRat\n    grind\n  rw [hrew, binomExp_mul_const, binomExp_add, binomExp_mul_const, binomExp_mul_const, binomExp_id, binomExp_sq]\n  grind",
+    "pb_t1_3": "private theorem hitWeight_mul_le_wsum {\u03b1 : Type} (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1) :\n    hitWeight w W1 M xs * M \u2264 wsum (fun x => w x * W1 x) xs := by\n  induction xs with\n  | nil =>\n    simp [hitWeight, wsum]\n  | cons x xs ih =>\n    simp only [hitWeight, wsum, Nat.add_mul]\n    split\n    \u00b7 next h =>\n      have h1 : w x * M \u2264 w x * W1 x := Nat.mul_le_mul_left (w x) h\n      omega\n    \u00b7 simp only [Nat.zero_mul]\n      omega\n\ntheorem sol_pb_t1_3 : \u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 M Z : Nat) (xs : List \u03b1), wsum (fun x => w x * W1 x) xs \u2264 Z * W0 \u2192 hitWeight w W1 M xs * M \u2264 Z * W0 := by\n  intro \u03b1 w W1 W0 M Z xs h\n  have h1 := hitWeight_mul_le_wsum w W1 M xs\n  omega",
+    "pb_t1_4": "private theorem blockBest_eval (n k : Nat) : blockBest n k = if k \u2264 n - k then k else n - k := rfl\n\ntheorem sol_pb_t1_4 : (1 : Rat) / 2 \u2264 Gk (constExpertPhi 4 1) 4 [] := by\n  simp [Gk, constExpertPhi, blockBest_eval, countTrue]\n  grind",
+    "pb_t2_1": "private theorem natCast_mul_pos {x : Rat} (hx : 0 < x) :\n    \u2200 n : Nat, 0 < n \u2192 0 < (n : Rat) * x\n  | 0, h => by omega\n  | 1, _ => by grind\n  | n + 2, _ => by\n    have ih := natCast_mul_pos hx (n + 1) (by omega)\n    grind\n\nprivate theorem exists_witness (\u03c6 : List Bool \u2192 Rat) (alg : List Bool \u2192 Bool) (c : Rat) :\n    \u2200 (r : Nat) (s : List Bool),\n      \u2203 ys : List Bool, ys.length = r \u2227\n        c * \u03c6 (s ++ ys) - (detMistakes alg s ys : Rat) \u2264 c * Gk \u03c6 r s - (r : Rat) / 2 := by\n  intro r\n  induction r with\n  | zero =>\n    intro s\n    refine \u27e8[], rfl, ?_\u27e9\n    simp only [List.append_nil, detMistakes, Gk]\n    grind\n  | succ r ih =>\n    intro s\n    have hcases :\n        c * Gk \u03c6 r (s ++ [false]) - (r : Rat) / 2 - ((if alg s = false then 0 else 1 : Nat) : Rat) \u2264\n          c * Gk \u03c6 (r + 1) s - ((r + 1 : Nat) : Rat) / 2 \u2228\n        c * Gk \u03c6 r (s ++ [true]) - (r : Rat) / 2 - ((if alg s = true then 0 else 1 : Nat) : Rat) \u2264\n          c * Gk \u03c6 (r + 1) s - ((r + 1 : Nat) : Rat) / 2 := by\n      simp only [Gk]\n      cases alg s <;> grind\n    rcases hcases with hF | hT\n    \u00b7 rcases ih (s ++ [false]) with \u27e8ys, hlen, hle\u27e9\n      refine \u27e8false :: ys, by simp [hlen], ?_\u27e9\n      have happ : s ++ (false :: ys) = s ++ [false] ++ ys := by simp\n      rw [happ]\n      simp only [detMistakes]\n      grind\n    \u00b7 rcases ih (s ++ [true]) with \u27e8ys, hlen, hle\u27e9\n      refine \u27e8true :: ys, by simp [hlen], ?_\u27e9\n      have happ : s ++ (true :: ys) = s ++ [true] ++ ys := by simp\n      rw [happ]\n      simp only [detMistakes]\n      grind\n\ntheorem sol_pb_t2_1 : \u2200 (\u03c6 : List Bool \u2192 Rat) (n : Nat), 0 < n \u2192 Gk \u03c6 n [] < 1 / 2 \u2192 \u2200 (alg : List Bool \u2192 Bool), \u2203 ys : List Bool, ys.length = n \u2227 (n : Rat) * \u03c6 ys < (detMistakes alg [] ys : Rat) := by\n  intro \u03c6 n hn hGk alg\n  rcases exists_witness \u03c6 alg (n : Rat) n [] with \u27e8ys, hlen, hle\u27e9\n  refine \u27e8ys, hlen, ?_\u27e9\n  simp only [List.nil_append] at hle\n  have hpos : 0 < (n : Rat) * (1 / 2 - Gk \u03c6 n []) :=\n    natCast_mul_pos (by grind) n hn\n  grind",
+    "pb_t2_2": "private theorem natCast_mul_nonneg {x : Rat} (hx : 0 \u2264 x) :\n    \u2200 n : Nat, 0 \u2264 (n : Rat) * x\n  | 0 => by grind\n  | n + 1 => by\n    have ih := natCast_mul_nonneg hx n\n    grind\n\ntheorem sol_pb_t2_2 : \u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (0 \u2264 q \u03c6 n r s \u2227 q \u03c6 n r s \u2264 1) \u2192 \u2200 (y : Bool), detCoverLoss \u03c6 r s y \u2264 2 * loss \u03c6 n r s y := by\n  intro \u03c6 n r s \u27e8hq0, hq1\u27e9 y\n  unfold detCoverLoss detCoverPred loss\n  by_cases h : Gk \u03c6 r (s ++ [true]) \u2264 Gk \u03c6 r (s ++ [false])\n  \u00b7 have hmul : 0 \u2264 (n : Rat) * (Gk \u03c6 r (s ++ [false]) - Gk \u03c6 r (s ++ [true])) :=\n      natCast_mul_nonneg (by grind) n\n    have hq_ge : (1 : Rat) / 2 \u2264 q \u03c6 n r s := by\n      unfold q\n      grind\n    simp only [h, decide_true]\n    cases y <;> grind\n  \u00b7 have hmul : 0 \u2264 (n : Rat) * (Gk \u03c6 r (s ++ [true]) - Gk \u03c6 r (s ++ [false])) :=\n      natCast_mul_nonneg (by grind) n\n    have hq_le : q \u03c6 n r s \u2264 (1 : Rat) / 2 := by\n      unfold q\n      grind\n    simp only [h, decide_false]\n    cases y <;> grind",
+    "pb_t2_3": "private theorem countTrue_append (xs ys : List Bool) :\n    countTrue (xs ++ ys) = countTrue xs + countTrue ys := by\n  induction xs with\n  | nil => simp [countTrue]\n  | cons b bs ih =>\n    simp [countTrue, ih]\n    omega\n\nprivate theorem take_append' {\u03b1 : Type} : \u2200 (xs ys : List \u03b1) (i : Nat),\n    (xs ++ ys).take i = xs.take i ++ ys.take (i - xs.length)\n  | [], ys, i => by simp\n  | _ :: _, _, 0 => by simp\n  | x :: xs, ys, i + 1 => by\n    simp only [List.cons_append, List.take_succ_cons, List.length_cons, Nat.succ_sub_succ_eq_sub]\n    rw [take_append' xs ys i]\n\nprivate theorem drop_append' {\u03b1 : Type} : \u2200 (xs ys : List \u03b1) (i : Nat),\n    (xs ++ ys).drop i = xs.drop i ++ ys.drop (i - xs.length)\n  | [], ys, i => by simp\n  | _ :: _, _, 0 => by simp\n  | x :: xs, ys, i + 1 => by\n    simp only [List.cons_append, List.drop_succ_cons, List.length_cons, Nat.succ_sub_succ_eq_sub]\n    exact drop_append' xs ys i\n\nprivate theorem take_of_le {\u03b1 : Type} : \u2200 (xs : List \u03b1) (i : Nat), xs.length \u2264 i \u2192 xs.take i = xs\n  | [], _, _ => by simp\n  | _ :: _, 0, h => by simp at h\n  | x :: xs, i + 1, h => by\n    simp only [List.take_succ_cons]\n    rw [take_of_le xs i (by simp at h; omega)]\n\nprivate theorem drop_of_le {\u03b1 : Type} : \u2200 (xs : List \u03b1) (i : Nat), xs.length \u2264 i \u2192 xs.drop i = []\n  | [], _, _ => by simp\n  | _ :: _, 0, h => by simp at h\n  | _ :: xs, i + 1, h => by\n    simp only [List.drop_succ_cons]\n    exact drop_of_le xs i (by simp at h; omega)\n\nprivate theorem natCast_le_rat {a b : Nat} (h : a \u2264 b) : (a : Rat) \u2264 (b : Rat) := by\n  induction h with\n  | refl => grind\n  | @step m _ ih =>\n    simp only [Nat.succ_eq_add_one]\n    grind\n\nprivate theorem natCast_mul_pos {x : Rat} (hx : 0 < x) :\n    \u2200 n : Nat, 0 < n \u2192 0 < (n : Rat) * x\n  | 0, h => by omega\n  | 1, _ => by grind\n  | n + 2, _ => by\n    have ih := natCast_mul_pos hx (n + 1) (by omega)\n    grind\n\nprivate theorem div_natCast_nonneg {a : Rat} {n : Nat} (ha : 0 \u2264 a) (hn : 0 < n) :\n    0 \u2264 a / (n : Rat) := by\n  by_cases h : 0 \u2264 a / (n : Rat)\n  \u00b7 exact h\n  \u00b7 have hneg : 0 < -(a / (n : Rat)) := by grind\n    have hmul : 0 < (n : Rat) * (-(a / (n : Rat))) := natCast_mul_pos hneg n hn\n    have hn0 : (n : Rat) \u2260 0 := by\n      have h1 := natCast_mul_pos (show (0 : Rat) < 1 by grind) n hn\n      grind\n    have heq : (n : Rat) * (-(a / (n : Rat))) = -a := by grind\n    rw [heq] at hmul\n    grind\n\nprivate theorem blockBest_step (n k : Nat) :\n    blockBest n k \u2264 blockBest n (k + 1) + 1 \u2227\n    blockBest n (k + 1) \u2264 blockBest n k + 1 := by\n  unfold blockBest\n  omega\n\ntheorem sol_pb_t2_3 : \u2200 (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2) := by\n  intro n1 n2 m a c hlen\n  have hn : 0 < n1 + n2 := by omega\n  have hn0 : ((n1 + n2 : Nat) : Rat) \u2260 0 := by\n    have h1 := natCast_mul_pos (show (0 : Rat) < 1 by grind) (n1 + n2) hn\n    grind\n  let sF := a ++ [false] ++ c\n  let sT := a ++ [true] ++ c\n  let NF := blockBest n1 (countTrue (sF.take n1)) + blockBest n2 (countTrue (sF.drop n1)) + m\n  let NT := blockBest n1 (countTrue (sT.take n1)) + blockBest n2 (countTrue (sT.drop n1)) + m\n  have hdiff : NF \u2264 NT + 1 \u2227 NT \u2264 NF + 1 := by\n    by_cases ha : a.length < n1\n    \u00b7 have hlenF : (a ++ [false]).length \u2264 n1 := by simp; omega\n      have hlenT : (a ++ [true]).length \u2264 n1 := by simp; omega\n      have hdropF : sF.drop n1 = c.drop (n1 - (a.length + 1)) := by\n        change ((a ++ [false]) ++ c).drop n1 = _\n        rw [drop_append', drop_of_le (a ++ [false]) n1 hlenF]\n        simp\n      have hdropT : sT.drop n1 = c.drop (n1 - (a.length + 1)) := by\n        change ((a ++ [true]) ++ c).drop n1 = _\n        rw [drop_append', drop_of_le (a ++ [true]) n1 hlenT]\n        simp\n      have htakeF : sF.take n1 = (a ++ [false]) ++ c.take (n1 - (a.length + 1)) := by\n        change ((a ++ [false]) ++ c).take n1 = _\n        rw [take_append', take_of_le (a ++ [false]) n1 hlenF]\n        simp\n      have htakeT : sT.take n1 = (a ++ [true]) ++ c.take (n1 - (a.length + 1)) := by\n        change ((a ++ [true]) ++ c).take n1 = _\n        rw [take_append', take_of_le (a ++ [true]) n1 hlenT]\n        simp\n      have hcF : countTrue (sF.take n1) = countTrue a + countTrue (c.take (n1 - (a.length + 1))) := by\n        rw [htakeF]; simp [countTrue_append, countTrue]\n      have hcT : countTrue (sT.take n1) = countTrue a + countTrue (c.take (n1 - (a.length + 1))) + 1 := by\n        rw [htakeT]; simp [countTrue_append, countTrue]; omega\n      have \u27e8hb1, hb2\u27e9 := blockBest_step n1 (countTrue a + countTrue (c.take (n1 - (a.length + 1))))\n      dsimp only [NF, NT]\n      rw [hdropF, hdropT, hcF, hcT]\n      omega\n    \u00b7 have hle : n1 \u2264 a.length := by omega\n      have hsub : n1 - a.length = 0 := by omega\n      have htakeF : sF.take n1 = a.take n1 := by\n        change ((a ++ [false]) ++ c).take n1 = _\n        rw [List.append_assoc, take_append', hsub]\n        simp\n      have htakeT : sT.take n1 = a.take n1 := by\n        change ((a ++ [true]) ++ c).take n1 = _\n        rw [List.append_assoc, take_append', hsub]\n        simp\n      have hdropF : sF.drop n1 = a.drop n1 ++ ([false] ++ c) := by\n        change ((a ++ [false]) ++ c).drop n1 = _\n        rw [List.append_assoc, drop_append', hsub]\n        simp\n      have hdropT : sT.drop n1 = a.drop n1 ++ ([true] ++ c) := by\n        change ((a ++ [true]) ++ c).drop n1 = _\n        rw [List.append_assoc, drop_append', hsub]\n        simp\n      have hcF : countTrue (sF.drop n1) = countTrue (a.drop n1) + countTrue c := by\n        rw [hdropF]; simp [countTrue_append, countTrue]\n      have hcT : countTrue (sT.drop n1) = countTrue (a.drop n1) + countTrue c + 1 := by\n        rw [hdropT]; simp [countTrue_append, countTrue]; omega\n      have \u27e8hb1, hb2\u27e9 := blockBest_step n2 (countTrue (a.drop n1) + countTrue c)\n      dsimp only [NF, NT]\n      rw [htakeF, htakeT, hcF, hcT]\n      omega\n  change (NF : Rat) / ((n1 + n2 : Nat) : Rat) - (NT : Rat) / ((n1 + n2 : Nat) : Rat) \u2264 1 / ((n1 + n2 : Nat) : Rat) \u2227\n    (NT : Rat) / ((n1 + n2 : Nat) : Rat) - (NF : Rat) / ((n1 + n2 : Nat) : Rat) \u2264 1 / ((n1 + n2 : Nat) : Rat)\n  constructor\n  \u00b7 have hle : (NF : Rat) \u2264 ((NT + 1 : Nat) : Rat) := natCast_le_rat hdiff.1\n    have hnn : 0 \u2264 (1 - ((NF : Rat) - (NT : Rat))) / ((n1 + n2 : Nat) : Rat) :=\n      div_natCast_nonneg (by grind) hn\n    have heq : (1 - ((NF : Rat) - (NT : Rat))) / ((n1 + n2 : Nat) : Rat) =\n        1 / ((n1 + n2 : Nat) : Rat) - ((NF : Rat) / ((n1 + n2 : Nat) : Rat) - (NT : Rat) / ((n1 + n2 : Nat) : Rat)) := by\n      grind\n    rw [heq] at hnn\n    grind\n  \u00b7 have hle : (NT : Rat) \u2264 ((NF + 1 : Nat) : Rat) := natCast_le_rat hdiff.2\n    have hnn : 0 \u2264 (1 - ((NT : Rat) - (NF : Rat))) / ((n1 + n2 : Nat) : Rat) :=\n      div_natCast_nonneg (by grind) hn\n    have heq : (1 - ((NT : Rat) - (NF : Rat))) / ((n1 + n2 : Nat) : Rat) =\n        1 / ((n1 + n2 : Nat) : Rat) - ((NT : Rat) / ((n1 + n2 : Nat) : Rat) - (NF : Rat) / ((n1 + n2 : Nat) : Rat)) := by\n      grind\n    rw [heq] at hnn\n    grind",
+    "pb_t2_4": "private theorem countTrue_append (xs ys : List Bool) :\n    countTrue (xs ++ ys) = countTrue xs + countTrue ys := by\n  induction xs with\n  | nil => simp [countTrue]\n  | cons b bs ih =>\n    simp [countTrue, ih]\n    omega\n\nprivate theorem drop_append_le {\u03b1 : Type} : \u2200 (xs ys : List \u03b1) (i : Nat),\n    i \u2264 xs.length \u2192 (xs ++ ys).drop i = xs.drop i ++ ys\n  | [], ys, 0, _ => by simp\n  | [], _, _ + 1, h => by simp at h\n  | _ :: _, _, 0, _ => by simp\n  | _ :: xs, ys, i + 1, h => by\n    simp only [List.cons_append, List.drop_succ_cons]\n    exact drop_append_le xs ys i (by simp at h; omega)\n\nprivate theorem take_append_exact {\u03b1 : Type} : \u2200 (xs ys : List \u03b1),\n    (xs ++ ys).take xs.length = xs\n  | [], _ => by simp\n  | x :: xs, ys => by\n    simp only [List.cons_append, List.length_cons, List.take_succ_cons]\n    rw [take_append_exact xs ys]\n\nprivate theorem drop_of_le {\u03b1 : Type} : \u2200 (xs : List \u03b1) (i : Nat), xs.length \u2264 i \u2192 xs.drop i = []\n  | [], _, _ => by simp\n  | _ :: _, 0, h => by simp at h\n  | _ :: xs, i + 1, h => by\n    simp only [List.drop_succ_cons]\n    exact drop_of_le xs i (by simp at h; omega)\n\nprivate theorem Gk_add (\u03c6 : List Bool \u2192 Rat) (r1 r2 : Nat) :\n    \u2200 s : List Bool, Gk \u03c6 (r1 + r2) s = Gk (fun t => Gk \u03c6 r2 t) r1 s := by\n  induction r1 with\n  | zero =>\n    intro s\n    simp [Gk]\n  | succ r1 ih =>\n    intro s\n    have h : r1 + 1 + r2 = (r1 + r2) + 1 := by omega\n    rw [h]\n    simp only [Gk, ih]\n\nprivate theorem Gk_congr_len (f g : List Bool \u2192 Rat) (r : Nat) (s : List Bool)\n    (h : \u2200 ys : List Bool, ys.length = r \u2192 f (s ++ ys) = g (s ++ ys)) :\n    Gk f r s = Gk g r s := by\n  induction r generalizing s with\n  | zero =>\n    have h0 := h [] rfl\n    simpa [Gk] using h0\n  | succ r ih =>\n    simp only [Gk]\n    have hF : Gk f r (s ++ [false]) = Gk g r (s ++ [false]) :=\n      ih (s ++ [false]) (fun ys hlen => by\n        have := h (false :: ys) (by simp [hlen])\n        simpa [List.append_assoc] using this)\n    have hT : Gk f r (s ++ [true]) = Gk g r (s ++ [true]) :=\n      ih (s ++ [true]) (fun ys hlen => by\n        have := h (true :: ys) (by simp [hlen])\n        simpa [List.append_assoc] using this)\n    rw [hF, hT]\n\nprivate theorem Gk_const (c : Rat) (r : Nat) : \u2200 s : List Bool, Gk (fun _ => c) r s = c := by\n  induction r with\n  | zero => intro s; rfl\n  | succ r ih => intro s; simp only [Gk, ih]; grind\n\nprivate theorem Gk_add_fn (f g : List Bool \u2192 Rat) (r : Nat) :\n    \u2200 s : List Bool, Gk (fun t => f t + g t) r s = Gk f r s + Gk g r s := by\n  induction r with\n  | zero => intro s; rfl\n  | succ r ih => intro s; simp only [Gk, ih]; grind\n\nprivate theorem Gk_div_const (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) :\n    \u2200 s : List Bool, Gk (fun t => f t / c) r s = Gk f r s / c := by\n  induction r with\n  | zero => intro s; rfl\n  | succ r ih => intro s; simp only [Gk, ih]; grind\n\nprivate theorem binomExp_congr (n : Nat) (p : Rat) :\n    \u2200 (f g : Nat \u2192 Rat), (\u2200 k, f k = g k) \u2192 binomExp n p f = binomExp n p g := by\n  induction n with\n  | zero => intro f g h; exact h 0\n  | succ n ih =>\n    intro f g h\n    simp only [binomExp]\n    rw [ih f g h, ih (fun k => f (k + 1)) (fun k => g (k + 1)) (fun k => h (k + 1))]\n\nprivate theorem binomExp_div_const (n : Nat) (p c : Rat) :\n    \u2200 (f : Nat \u2192 Rat), binomExp n p (fun k => f k / c) = binomExp n p f / c := by\n  induction n with\n  | zero => intro f; rfl\n  | succ n ih =>\n    intro f\n    simp only [binomExp, ih]\n    grind\n\nprivate theorem Gk_countTrue_offset (f : Nat \u2192 Rat) (base : Nat) :\n    \u2200 (r : Nat) (s : List Bool), base \u2264 s.length \u2192\n      Gk (fun t => f (countTrue (t.drop base))) r s =\n        binomExp r ((1 : Rat) / 2) (fun k => f (countTrue (s.drop base) + k)) := by\n  intro r\n  induction r with\n  | zero =>\n    intro s _\n    simp [Gk, binomExp]\n  | succ r ih =>\n    intro s hlen\n    simp only [Gk, binomExp]\n    have hF : (s ++ [false]).drop base = s.drop base ++ [false] :=\n      drop_append_le s [false] base hlen\n    have hT : (s ++ [true]).drop base = s.drop base ++ [true] :=\n      drop_append_le s [true] base hlen\n    have ihF := ih (s ++ [false]) (by simp; omega)\n    have ihT := ih (s ++ [true]) (by simp; omega)\n    rw [ihF, ihT, hF, hT]\n    have hcF : countTrue (s.drop base ++ [false]) = countTrue (s.drop base) := by\n      simp [countTrue_append, countTrue]\n    have hcT : countTrue (s.drop base ++ [true]) = countTrue (s.drop base) + 1 := by\n      simp [countTrue_append, countTrue]\n    rw [hcF, hcT]\n    have hcongr : binomExp r ((1 : Rat) / 2) (fun k => f (countTrue (s.drop base) + 1 + k)) =\n        binomExp r ((1 : Rat) / 2) (fun k => f (countTrue (s.drop base) + (k + 1))) := by\n      apply binomExp_congr\n      intro k\n      have : countTrue (s.drop base) + 1 + k = countTrue (s.drop base) + (k + 1) := by omega\n      rw [this]\n    rw [hcongr]\n    grind\n\nprivate theorem binomExp_half_succ (r : Nat) :\n    \u2200 (f : Nat \u2192 Rat),\n      binomExp (r + 1) ((1 : Rat) / 2) f =\n        binomExp r ((1 : Rat) / 2) (fun j => (f j + f (j + 1)) / 2) := by\n  induction r with\n  | zero =>\n    intro f\n    simp only [binomExp]\n    grind\n  | succ r ih =>\n    intro f\n    change (1 - (1 : Rat) / 2) * binomExp (r + 1) ((1 : Rat) / 2) f +\n        ((1 : Rat) / 2) * binomExp (r + 1) ((1 : Rat) / 2) (fun k => f (k + 1)) = _\n    rw [ih f, ih (fun k => f (k + 1))]\n    rfl\n\nprivate def binomRowNat (f : Nat \u2192 Nat) (k : Nat) : Nat \u2192 List Nat\n  | 0 => [f k]\n  | n + 1 => f k :: binomRowNat f (k + 1) n\n\nprivate def sumAdjNat : List Nat \u2192 List Nat\n  | x :: y :: xs => (x + y) :: sumAdjNat (y :: xs)\n  | _ => []\n\nprivate def iterSumNat : Nat \u2192 List Nat \u2192 List Nat\n  | 0, xs => xs\n  | r + 1, xs => iterSumNat r (sumAdjNat xs)\n\nprivate theorem sumAdjNat_binomRowNat (f : Nat \u2192 Nat) :\n    \u2200 (n k : Nat),\n      sumAdjNat (binomRowNat f k (n + 1)) = binomRowNat (fun j => f j + f (j + 1)) k n\n  | 0, _ => rfl\n  | n + 1, k => by\n    change (f k + f (k + 1)) :: sumAdjNat (binomRowNat f (k + 1) (n + 1)) = _\n    rw [sumAdjNat_binomRowNat f n (k + 1)]\n    rfl\n\nprivate theorem iterSumNat_binomRowNat :\n    \u2200 (r : Nat) (f : Nat \u2192 Nat),\n      \u2203 s : Nat, iterSumNat r (binomRowNat f 0 r) = [s] \u2227\n        (s : Rat) = ((2 ^ r : Nat) : Rat) * binomExp r ((1 : Rat) / 2) (fun k => (f k : Rat))\n  | 0, f => \u27e8f 0, rfl, by simp only [binomExp]; grind\u27e9\n  | r + 1, f => by\n    rcases iterSumNat_binomRowNat r (fun j => f j + f (j + 1)) with \u27e8s, hs, hrat\u27e9\n    refine \u27e8s, ?_, ?_\u27e9\n    \u00b7 simp only [iterSumNat]\n      rw [sumAdjNat_binomRowNat, hs]\n    \u00b7 rw [binomExp_half_succ]\n      have hcongr : binomExp r ((1 : Rat) / 2) (fun j => ((f j : Rat) + (f (j + 1) : Rat)) / 2) =\n          binomExp r ((1 : Rat) / 2) (fun j => ((f j + f (j + 1) : Nat) : Rat) / 2) := by\n        apply binomExp_congr\n        intro j\n        grind\n      rw [hcongr, binomExp_div_const, Nat.pow_succ]\n      grind\n\nprivate theorem blockBest10_exp :\n    binomExp 10 ((1 : Rat) / 2) (fun k => (blockBest 10 k : Rat)) = (965 : Rat) / 256 := by\n  rcases iterSumNat_binomRowNat 10 (blockBest 10) with \u27e8s, hs, hrat\u27e9\n  have hval : iterSumNat 10 (binomRowNat (blockBest 10) 0 10) = [3860] := rfl\n  rw [hval] at hs\n  have hs_eq : s = 3860 := (List.cons.inj hs).1.symm\n  have hpow : (2 ^ 10 : Nat) = 1024 := rfl\n  rw [hs_eq, hpow] at hrat\n  grind\n\nprivate theorem Gk_piecewise2_10 (m : Nat) :\n    Gk (piecewise2Phi 10 10 m) 20 [] =\n      ((965 : Rat) / 256 + (965 : Rat) / 256 + (m : Rat)) / (20 : Rat) := by\n  have h20 : (20 : Nat) = 10 + 10 := rfl\n  rw [h20, Gk_add]\n  have houter :\n      Gk (fun t => Gk (piecewise2Phi 10 10 m) 10 t) 10 [] =\n      Gk (fun t => ((blockBest 10 (countTrue t) : Rat) + (965 : Rat) / 256 + (m : Rat)) / (20 : Rat)) 10 [] := by\n    apply Gk_congr_len\n    intro s1 hs1\n    simp only [List.nil_append]\n    have hinner :\n        Gk (piecewise2Phi 10 10 m) 10 s1 =\n        Gk (fun t => ((blockBest 10 (countTrue s1) : Rat) +\n          (blockBest 10 (countTrue (t.drop 10)) : Rat) + (m : Rat)) / (20 : Rat)) 10 s1 := by\n      apply Gk_congr_len\n      intro s2 _\n      unfold piecewise2Phi\n      have htake : (s1 ++ s2).take 10 = s1 := by\n        rw [\u2190 hs1]; exact take_append_exact s1 s2\n      rw [htake]\n      grind\n    rw [hinner, Gk_div_const, Gk_add_fn, Gk_add_fn, Gk_const, Gk_const]\n    have hdrop := Gk_countTrue_offset (fun k => (blockBest 10 k : Rat)) 10 10 s1 (by omega)\n    have hs1drop : s1.drop 10 = [] := drop_of_le s1 10 (by omega)\n    rw [hs1drop] at hdrop\n    simp only [countTrue, Nat.zero_add] at hdrop\n    rw [hdrop, blockBest10_exp]\n  rw [houter, Gk_div_const, Gk_add_fn, Gk_add_fn, Gk_const, Gk_const]\n  have h0 := Gk_countTrue_offset (fun k => (blockBest 10 k : Rat)) 0 10 [] (by omega)\n  simp only [List.drop_zero, countTrue, Nat.zero_add] at h0\n  rw [h0, blockBest10_exp]\n\ntheorem sol_pb_t2_4 : ((1 : Rat) / 2 \u2264 Gk (piecewise2Phi 10 10 3) 20 []) \u2227 (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2) := by\n  rw [Gk_piecewise2_10 3, Gk_piecewise2_10 2]\n  grind"
+  }
+}

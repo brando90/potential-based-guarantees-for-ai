@@ -1,0 +1,28 @@
+%% title: Formal-Verification Environment Bandit Replay on Anarres Vero (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 04_rl_formal_verification_env_bandit_replay_start_14Dec2026
+%% headline: NOT\_SUPPORTED (fragility): IGW 1.55x yield at B=16, but split-half stability 77.78\% (<80\%); 0/40,000 Cover violations.
+
+\subsection*{Bottom line}
+Reproducing exact Vero counts ($1{,}653/2{,}776$ passes; $289$ mixed groups), Inverse Gap Weighting (IGW) achieves $1.55\times$ yield (95\% CI $[1.52\times, 1.58\times]$) at $B=16$ ($n=2{,}000$ replays) with $0/40{,}000$ Cover violations, but arm-ranking split-half stability is $77.78\%$ ($< 80\%$ gate), flagging concentration fragility.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Metric & Estimate & 95\% CI / Threshold & Gate \\ \midrule
+IGW yield ratio ($B=16$, $n=2{,}000$) & $1.55\times$ & $[1.52\times, 1.58\times]$ & Pass \\
+Split-half stability & $77.78\%$ & $\ge 80\%$ required & NOT\_SUPPORTED \\
+Cover violations & $0 / 40{,}000$ & $0$ & Pass \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item High variance across small formal-verification task groups destabilizes top-arm rankings under half-splits.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 7/7 pytest, commit \texttt{34056a1}, \texttt{experiments/04\_rl\_formal\_verification\_env\_bandit\_replay\_start\_14Dec2026/results.md}.
+\end{itemize}

@@ -1,0 +1,9 @@
+name = "admissible-relaxations"
+defaultTargets = ["AdmissibleRelaxationsAudit"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"
+srcDir = "../../../lean"
+
+[[lean_lib]]
+name = "AdmissibleRelaxationsAudit"

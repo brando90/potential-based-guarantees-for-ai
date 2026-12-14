@@ -1,0 +1,27 @@
+%% title: Sequential Ranking Replay on Public VeriBench Matrices ($N=255$) (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 10:35
+%% experiment: 08_vb_sequential_ranking_replay_start_14Dec2026
+%% headline: NOT\_SUPPORTED (resolution-limited: 1.09x--1.55x on 1.96--3.14 pp gaps); Cover SUPPORTED (0/416 viol.).
+
+\subsection*{Bottom line}
+Across $10{,}000$ permutations of public $N=255$, $K=4$ VeriBench matrices, anytime-valid WoR betting CS maintains $\ge 0.9597$ coverage ($16/16$ cells) and Cover incurs $0/416$ violations, but tight $1.96$--$3.14$ pp frontier gaps yield only $1.09\times$--$1.55\times$ query savings ($\ge 2\times$ requires $6.2$--$8.4$ pp; wide $58.75$ pp gaps achieve $19.2\times$--$21.1\times$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Gap Regime ($N=255$, $10{,}000$ perms) & Query Speedup & WoR CS Coverage & Cover Violations \\ \midrule
+Tight ($1.96$--$3.14$ pp) & $1.09\times$--$1.55\times$ & $\ge 0.9597$ ($16/16$) & $0 / 416$ \\
+Wide ($58.75$ pp) & $19.2\times$--$21.1\times$ & $\ge 0.9597$ & $0 / 416$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Resolution-limited by finite $N=255$ whenever top systems differ by $< 5$ pp.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 6/6 pytest, commit \texttt{34056a1}, \texttt{experiments/08\_vb\_sequential\_ranking\_replay\_start\_14Dec2026/results.md}.
+\end{itemize}

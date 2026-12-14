@@ -1,0 +1,266 @@
+{
+  "project": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/22_lean_admissible_relaxations_and_rademacher_potentials_start_14Dec2026/lean",
+  "file": "audit_copies/AdmissibleRelaxations.lean",
+  "declarations": [
+    "PotentialBasedGuarantees.AdmissibleRelaxations.clamp01_mem",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.optQ_mem",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_strategy_valid",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.optQ_achieves_oneStepMinimax",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.oneStepMinimax_le_any_q",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.oneStepMinimaxVal_mono",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_step_invariant",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_certifies_bound",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_admissible_constant_relaxation",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_terminal",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_step",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_admissible",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxRem_le_of_admissible",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_of_admissible",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_any_strategy_rem",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_any_strategy",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_certifies_bound",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_minimax_optimality",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.pastLossFrom_append_singleton",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.pastLossInt_append_singleton",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_cons_ne_nil",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_mem_le",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_shift",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_scale_two",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_lipschitz",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_add_le",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_congr",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_shift",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_lipschitz",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_subadditive",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_step_eq",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_terminal",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_step_lipschitz",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_admissible",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_seqRadRel",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_le_seqRadUpperRel",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_certifies_regret",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_two_const_n4",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_seqRadRel_admissible",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_rem",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_bound",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.two_expert_regret_cert",
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_telescoping_and_two_expert"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean audit_copies/AdmissibleRelaxations.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "]\n'PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_step_lipschitz' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_admissible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_seqRadRel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_le_seqRadUpperRel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_certifies_regret' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_two_const_n4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.witness_seqRadRel_admissible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_rem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.two_expert_regret_cert' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.AdmissibleRelaxations.witness_telescoping_and_two_expert' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "axioms": {
+    "PotentialBasedGuarantees.AdmissibleRelaxations.clamp01_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.optQ_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_strategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.optQ_achieves_oneStepMinimax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.oneStepMinimax_le_any_q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.oneStepMinimaxVal_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_step_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.admissible_certifies_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_admissible_constant_relaxation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxRem_le_of_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_of_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_any_strategy_rem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_any_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_certifies_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_minimax_optimality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.pastLossFrom_append_singleton": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.pastLossInt_append_singleton": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_cons_ne_nil": [],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_mem_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_scale_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_lipschitz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.listMaxInt_add_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_congr": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_lipschitz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_subadditive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadTreeSum_step_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_step_lipschitz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.minimaxVal_le_seqRadRel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_le_seqRadUpperRel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_certifies_regret": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.seqRadRel_two_const_n4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_seqRadRel_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_rem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.potential_telescoping_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.two_expert_regret_cert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdmissibleRelaxations.witness_telescoping_and_two_expert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

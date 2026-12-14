@@ -1,0 +1,41 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Supplementary Material: Complete 23-Experiment Ledger}
+\label{supp:ledger}
+
+% Provenance: paper_latex_and_notes/RESULTS_COMPANION_12-14-2026.md and Exps 20-22 results.md
+This supplementary section is compiled in the full arXiv build (\texttt{00\_main\_arxiv.pdf}) and omitted from the venue build (\texttt{00\_main\_icml\_2027.pdf}).
+Table~\ref{tab:supp_master} lists all 23 experiments (Experiments~00--22) with their domain, primary verdict, and headline quantitative evidence.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Master ledger of all 23 experiments (00--22) in \texttt{brando90/potential-based-guarantees-for-ai}.} Every entry traces directly to its committed \texttt{results.md} receipt.}
+\label{tab:supp_master}
+\FitWidth{\begin{tabular}{@{}l l l l@{}}
+\toprule
+Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
+00 & Core Cover (1965) & \texttt{SUPPORTED} & Max identity err $1.33\times 10^{-15}$ ($n\le 10$) \\
+01 & RL / Anarres math & \texttt{NOT\_ESTABLISHED} & LOO mass $4.402$; 2{,}976/4{,}000 probes missing \\
+02 & RL / Anarres math & \texttt{NOT\_SUPPORTED} & Halving 1/4 scales (48.24\% tokens at 14B) \\
+03 & RL / Anarres math & \texttt{SUPPORTED} & 0/64{,}032 Cover viol.; Lean 0.03125 cert \\
+04 & RL / Anarres Vero & \texttt{NOT\_SUPPORTED} & IGW $1.55\times$; split-half 77.78\%; 0/40k viol. \\
+05 & VeriBench (synth.) & \texttt{MIXED} & Boosting 4/4; Ladder delays $>7.1\times$--$15.3\times$ \\
+06 & Scalable Oversight & \texttt{NOT\_SUPP} (0.05) / \texttt{SUPP} (0.30) & $2.84\times$--$3.37\times$ savings at $\varepsilon=0.30$ \\
+07 & Mixture of Judges & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Reg $< 2\ln N$ 6/6; $D-S$ $\rho=0.868$--$0.943$ \\
+08 & VeriBench (public) & \texttt{NOT\_SUPP} (Rank) / \texttt{SUPP} (Cover) & Tight gaps $1.09\times$--$1.55\times$; 0/416 viol. \\
+09 & Oversight (Lean) & \texttt{SUPPORTED} & 28/28 core Lean decls; 30/30 mutants killed \\
+10 & Difficulty Confound & \texttt{NOT\_SUPPORTED} (2/4) & 200 runs; $t^*_{\mathrm{acc}}$ $\rho=-1.000$ \\
+11 & Difficulty Confound & Complete (exploratory) & Reproduces $q^* \approx 0.633$--$0.650$ \\
+12 & CertJudge / CINT10 & \texttt{H1 SUPP}; \texttt{H2 MIXED} & \texttt{EWA\_recal} beats static 5/5 ($-0.0067$ nRPS) \\
+13 & Oversight (L7) & \texttt{SUPPORTED} & Det top-$q$ 95--99.5\% miss; 0/13.5k Cover viol. \\
+14 & Putnam-AXIOM & \texttt{SUPPORTED} & 0/5{,}253 viol.; SFT ep10 $\Delta=+0.0900$ \\
+15 & Core Lean / PBench & \texttt{SUPPORTED} & 64/64 Lean decls; probes 12/12 $P=1,C=0$ \\
+16 & RL / Verifier Hedge & \texttt{H1 SUPP}; \texttt{H2 PARTIAL} & 0/1{,}200 Hedge viol.; trust-region $U$ $+0.88$ pp \\
+17 & Mixture of Judges & \texttt{H1 PARTIAL}; \texttt{H2 SUPP} & EWA $-0.0587$ nRPS anchoring; $G_{\mathrm{route}}\le 0.003$ \\
+18 & Difficulty Confound & \texttt{H1/H2 NOT\_SUPP}; \texttt{H3 SUPP} & 416 MLP runs; 2-part Cover $6.29\times$--$6.96\times$ tighter \\
+19 & VB-Inf / PM & \texttt{H1 SUPP}; \texttt{H2 NOT\_EST} & Exact LP $v^*=81/128$; IGW $2.644\times$; PM $\Theta(T^{2/3})$ \\
+20 & PotentialBench Sweep & \texttt{H1 SUPP}; \texttt{H2 NOT\_SUPP} & Compiler loop $+41.7$ pp (7/12$\to$12/12); 0/24 gaming \\
+21 & Live LLM Red-Team & \texttt{H1/H3 SUPP}; \texttt{H2 NOT\_SUPP} & Det top-$q$ 100\% miss (60/60); 0/31 Cover viol. \\
+22 & Core Lean Relax. & \texttt{SUPPORTED} & 43/43 Lean decls; 20/20 mutants; 0/1k tree viol. \\
+\bottomrule
+\end{tabular}}
+\end{table}

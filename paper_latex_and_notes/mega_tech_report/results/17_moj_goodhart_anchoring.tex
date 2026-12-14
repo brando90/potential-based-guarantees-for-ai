@@ -1,0 +1,28 @@
+%% title: Best-of-$n$ Goodhart Pressure, Anchoring Defense, and SquareCB Routing Headroom (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:32
+%% experiment: 17_moj_goodhart_best_of_n_and_anchoring_pool_defense_start_14Dec2026
+%% headline: H1 PARTIALLY\_SUPPORTED (H1a NOT\_SUPPORTED; H1b SUPPORTED: EWA -0.0587 nRPS); H2 SUPPORTED (G\_route <= 0.003 << MAE).
+
+\subsection*{Bottom line}
+With $B=2{,}000$ task-clustered bootstrap draws, Best-of-$n$ judge randomization increases Goodhart gap on frozen pools ($+0.1086$ $[+0.0478, +0.1996]$ on \texttt{All175\_None}, H1a NOT\_SUPPORTED). Under reference-anchoring contamination ($T=117$), EWA ($\eta=0.5$) decays anchored weight $0.500 \to 0.033$ and cuts nRPS by $-0.0587$ $[-0.0774, -0.0376]$ ($p=0.0005$, $0/6$ violations, H1b SUPPORTED). Cross-fitted routing headroom is near zero ($-0.0010$ on \texttt{JRA-175}, $-0.0142$ on \texttt{CJ84}), well below \texttt{SquareCB} MAE ($0.08$--$0.11$, H2 SUPPORTED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Sub-Gate & Panel & nRPS / Gap Diff (95\% CI) & Gate \\ \midrule
+H1a: Rand Best-of-$16$ & \texttt{All175\_None} & $+0.1086$ $[+0.0478, +0.1996]$ & NOT\_SUPPORTED \\
+H1b: EWA Anchoring Def. & Off-ref ($T=117$) & $-0.0587$ $[-0.0774, -0.0376]$ nRPS & SUPPORTED \\
+H2: Cross-fit $G_{\mathrm{route}}$ & \texttt{JRA-175} / \texttt{CJ84} & $-0.0010$ / $-0.0142$ ($\ll$ MAE) & SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Static top judges strictly dominate contextual \texttt{SquareCB} across the entire cost--nRPS Pareto front on these panels.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 8/8 pytest, commit \texttt{20eec46}, \texttt{experiments/17\_moj\_goodhart\_best\_of\_n\_and\_anchoring\_pool\_defense\_start\_14Dec2026/results.md}.
+\end{itemize}

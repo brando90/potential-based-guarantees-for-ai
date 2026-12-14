@@ -1,0 +1,28 @@
+%% title: Difficulty Confound Crossover Exposure $q^*$ Re-Analysis (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 09:55
+%% experiment: 11_difficulty_confound_qstar_crossover_start_14Dec2026
+%% headline: Complete (exploratory): Reproduces crossover exposure $q^* \approx 0.63$--$0.65$ at largest widths.
+
+\subsection*{Bottom line}
+Exploratory re-analysis of committed Difficulty Confound CSVs (Experiments 03, 04, 06) reproduces the crossover exposure $q^*$ per width and training step with seed-bootstrap 95\% intervals, matching the memo's \S 4.2 values.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Source Study & Largest-Width $q^*$ & 95\% Seed Bootstrap CI & Status \\ \midrule
+DC Exp 03 & $0.633$ & $[0.550, 0.700]$ & Reproduced \\
+DC Exp 04 & $0.650$ & $[0.500, 0.800]$ & Reproduced \\
+DC Exp 06 & $0.646$ & $[0.599, 0.694]$ & Reproduced \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Exploratory re-analysis on committed summary CSVs; pre-registered fine-grid check appears in Experiment 10.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, commit \texttt{91b0205}, \texttt{experiments/11\_difficulty\_confound\_qstar\_crossover\_start\_14Dec2026/results.md}.
+\end{itemize}

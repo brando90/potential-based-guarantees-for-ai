@@ -1,0 +1,28 @@
+%% title: Verifier Hedge on VeriBench v1 and Forecast-Guided $U(\rho, H)$ Sampler (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:32
+%% experiment: 16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026
+%% headline: H1 SUPPORTED (0/600 Hedge \& 0/600 mixable viol.); H2 PARTIALLY\_SUPPORTED (trust-region U wins; unconstrained rho->0 fails).
+
+\subsection*{Bottom line}
+On $n=9{,}278$ VeriBench v1 cells ($K=5$ verifiers), Hedge incurs $0/600$ linear and $0/600$ mixable violations across random, system-clustered, and adaptive best-of-5 streams. On the 14B OpenR1-Math utility surface ($16$M tokens), trust-region $U(\rho,H)$ ($-0.797$ pp $[-0.813, -0.766]$) beats uniform ($+0.880$ pp) and top-64 ($+14.197$ pp), while unconstrained optimization exploits $\beta_\rho < 0$ by driving $\rho \to 0$ (spurious $+114.26$ pp).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Part / Condition & Metric & Estimate (95\% CI) & Gate \\ \midrule
+H1: Verifier Hedge ($n=9{,}278$) & Bound violations & $0/600$ lin., $0/600$ mix. & SUPPORTED \\
+H2b: Trust-region $U(\rho,H)$ ($16$M) & Utility vs. unif. & $+0.880$ pp ($-0.797$ vs $-1.677$) & SUPPORTED \\
+H2b caveat: Unconstrained $U$ & Extrapolation & $\rho \to 9.5\times 10^{-12}$ ($+114$ pp) & Trust region req. \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Floored 4-quadrant IGW trails uniform on pooled 1,024-prompt $H(q)$ (H2c NOT\_SUPPORTED), though it beats uniform on the published 4-env 14B panel.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, 9/9 pytest, commit \texttt{20eec46}, \texttt{experiments/16\_rl\_verifier\_hedge\_and\_forecast\_guided\_sampler\_start\_14Dec2026/results.md}.
+\end{itemize}

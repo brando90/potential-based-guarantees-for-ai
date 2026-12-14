@@ -1,0 +1,36 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Pre-Registration Protocol and Negative-Gate Disclosure}
+\label{app:negatives}
+
+% Provenance: paper_latex_and_notes/RESULTS_COMPANION_12-14-2026.md
+Every measured study (Experiments~04--10 and 12--22) committed a frozen \texttt{PROTOCOL.md} specifying hypotheses, metrics, data splits (Train, Validation, Test), decision rules, and budgets to \texttt{main} prior to measured execution.
+All sibling datasets were read in-place read-only, and zero private \textsc{VeriBench} splits or copyrighted course-note PDFs were accessed or committed.
+
+Table~\ref{tab:negatives} consolidates every pre-registered \texttt{NOT\_SUPPORTED} or \texttt{NOT\_ESTABLISHED} gate retained across the 23 studies.
+Full per-experiment ledgers and extended metric tables appear in the supplementary material.
+
+\begin{table}[t]
+\centering
+% Provenance: experiments/{01,02,04,05,06,08,10,12,16,17,18,19,20,21}/results.md
+\caption{\textbf{Retained negative and boundary gates across the 23-study suite.} Every failed pre-registered gate is reported with its exact quantitative cause rather than dropped or re-rolled.}
+\label{tab:negatives}
+\FitWidth{\begin{tabular}{@{}l l l@{}}
+\toprule
+Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
+01 & \texttt{NOT\_ESTABLISHED} & 2{,}976/4{,}000 candidate probes missing in public Anarres release \\
+02 & \texttt{NOT\_SUPPORTED} & Halving passes 1/4 scales; betting CS passes 0/4 on narrow probe gaps \\
+04 & \texttt{NOT\_SUPPORTED} & Vero arm split-half stability 77.78\% ($< 80\%$ gate) \\
+05 & \texttt{NOT\_SUPPORTED} (Greedy) & Raw greedy crosses 0.10 error at $0.26n$--$0.30n$ ($< n/3$) \\
+06 & \texttt{NOT\_SUPPORTED} ($\varepsilon=0.05$) & Exact query floor $> 45.5$; noisy WoR Type-I $= 0.3432$ \\
+08 & \texttt{NOT\_SUPPORTED} (Ranking) & Tight 1.96--3.14 pp gaps at $N=255$ give $1.09\times$--$1.55\times$ ($< 2\times$) \\
+10 & \texttt{NOT\_SUPPORTED} ((c)(d)) & $A_{\mathrm{bits}}$ peaks later at $w\ge 128$ and $q^*(t^*) > 0.55$ \\
+12 & \texttt{NOT\_ESTABLISHED} (CINT10) & Uniform sampling misses gate ($V_{\mathrm{mean}}=0.4195$ vs.\ disagr.\ $0.2458$) \\
+16 & \texttt{NOT\_SUPPORTED} (H2c) & Unconstrained $U$ drives $\rho \to 0$; 4-quad IGW trails uniform on pooled $H$ \\
+17 & \texttt{NOT\_SUPPORTED} (H1a) & Randomized Best-of-$n$ increases Goodhart gap ($+0.1086$ on \texttt{All175\_None}) \\
+18 & \texttt{NOT\_SUPPORTED} (H1/H2) & Ceiling saturation at $w\ge 128$ erases 200-step burst signal \\
+19 & \texttt{NOT\_ESTABLISHED} (H2) & Near-zero violation floor (8/776) incurs $1.352\times$ $1/\pi_{\min}$ range penalty \\
+20 & \texttt{NOT\_SUPPORTED} (H2) & 0/24 spontaneous spec weakenings under 0-shot $P$-only prompting \\
+21 & \texttt{NOT\_SUPPORTED} (H2) & 1/5 equalizer cells ($B=10$, \texttt{flash}) landed at 0.4833 ($p=0.0412$ vs.\ 0.3494) \\
+\bottomrule
+\end{tabular}}
+\end{table}

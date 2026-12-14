@@ -1,0 +1,16 @@
+% !TEX root = 00_main_icml_2027.tex
+% Move 1 (Hook / problem): Adaptive AI pipelines break i.i.d. evaluation assumptions.
+% Move 2 (Prior assumption): Standard AI evaluation and oversight rely on stationary, non-adaptive distributions.
+% Move 3 (Alternative): Individual-sequence potential functions and admissible relaxations certify bounds on every sequence.
+% Move 4 (Instantiation): Ten Lean 4.36.0 modules (135 new zero-Mathlib declarations, 0 sorry) plus 23 pre-registered studies.
+% Move 5 (Evaluation): Zero Cover/Hedge/EWA expected-loss violations across checked streams, alongside exact empirical boundaries.
+% Move 6 (Vision): From distributional heuristics to kernel-checked, sequence-level AI guarantees.
+\begin{abstract}
+Adaptive agents, shifting rubrics, and iterative benchmark querying break the stationary, independent-and-identically-distributed assumptions behind standard AI evaluation.
+Most oversight protocols, judge ensembles, and reinforcement-learning curricula still certify performance only under fixed data distributions.
+We study an alternative grounded in individual-sequence online learning: potential functions, minimax equalizers, and admissible relaxations that certify performance on every sequence without stochastic assumptions.
+We formalize all three theoretical pillars in Lean~4.36.0 across ten modules with zero \texttt{sorry} statements---including 135 new zero-Mathlib declarations covering Cover's potential lemma, an eight-rung oversight assumption ladder, backward-induction minimax optimality, sequential Rademacher potentials, and a 12-task specification-gaming benchmark (\textsc{PotentialBench})---and test them across 23 pre-registered empirical studies spanning scalable oversight, formal code verification, language-model judges, reinforcement-learning environments, training-history difficulty confounds, and math contamination.
+Every checked potential and regret bound holds with zero empirical expected-loss violations across over 140{,}000 trajectories, live adaptive language-model red-teaming defeats deterministic auditing at 100\% miss rate (60/60 rounds) whereas Cover's potential stays violation-free (0/31 matches), and compiler-in-the-loop Lean repair lifts verified theorem proving on \textsc{PotentialBench} by $+41.7$ percentage points (from 7/12 to 12/12).
+Pre-registered negative gates simultaneously map the exact operational boundaries: finite-horizon stopping hits information-theoretic floors on tight gaps, unconstrained utility optimization extrapolates outside its trust region, and rare-event importance weighting incurs a $1/\pi_{\min}$ width penalty.
+Together, these proofs and empirical boundaries move adaptive AI evaluation from distributional heuristics to machine-checked, individual-sequence guarantees.
+\end{abstract}

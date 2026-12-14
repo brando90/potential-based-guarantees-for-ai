@@ -1,0 +1,53 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Potential-Function Framework and Lean~4.36.0 Formalization}
+\label{sec:framework}
+
+% Provenance: lean/README.md, experiments/00_..., 09_..., 15_..., 22_.../results.md
+\subsection{Constructive Potentials, Minimax Optimality, and Relaxations}
+
+Consider an $n$-round sequential game in which a learner selects a randomized prediction $q_t \in \Delta(\mathcal{X})$ at round $t$, an adversary reveals an outcome $y_t \in \mathcal{Y}$, and the learner incurs loss $\ell(x_t, y_t)$.
+In Cover's binary prediction setting~\citep{cover1965behavior}, a target mistake-rate function $\phi : \{0,1\}^n \to \mathbb{R}$ is \emph{admissible} if flipping any single bit changes $\phi$ by at most $1/n$ and $\mathbb{E}_{Y \sim \mathrm{Unif}(\{0,1\}^n)}[\phi(Y)] \ge 1/2$.
+Filling the remaining $n-t$ rounds with fair coin flips defines the conditional potential $V_t(y_{1:t}) = \mathbb{E}[\phi(y_{1:t}, Y_{t+1:n})]$, and playing $1$ with probability $p_t = \tfrac{1}{2} + \tfrac{n}{2}(V_{t+1}(y_{1:t}, 0) - V_{t+1}(y_{1:t}, 1))$ guarantees expected mistake rate at most $\phi(y)$ on every sequence $y \in \{0,1\}^n$.
+
+More generally, an \emph{admissible relaxation} $\mathrm{Rel}_t(h_t)$~\citep{rakhlin2012relax} satisfies the terminal condition $\mathrm{Rel}_n(h_n) \ge L_{\mathrm{target}}(h_n)$ and the one-step recursion
+\begin{equation}
+\mathrm{Rel}_t(h_t) \ge \inf_{q_t} \sup_{y_t} \Big( \mathbb{E}_{x_t \sim q_t}[\ell(x_t, y_t)] + \mathrm{Rel}_{t+1}(h_t, y_t) \Big).
+\label{eq:admissible}
+\end{equation}
+By backward induction, any relaxation satisfying Equation~\eqref{eq:admissible} certifies a constructive strategy whose cumulative expected cost on every sequence is at most $\mathrm{Rel}_0(\emptyset)$.
+The exact backward-induction minimax value $V^*_t(h_t)$ is the pointwise minimal admissible relaxation, while the sequential Rademacher potential~\citep{rakhlin2010online} provides a computable upper relaxation over finite comparator classes.
+
+\subsection{Machine-Checked Lean~4.36.0 Suite}
+
+We formalize all three pillars in Lean~4.36.0 across ten modules with zero \texttt{sorry} statements, zero \texttt{native\_decide} calls, and axioms restricted to \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Table~\ref{tab:lean_suite} summarizes the verified modules.
+Five modules use pure core Lean (zero Mathlib dependencies), making kernel verification fast and reproducible on modest hardware.
+In Experiment~09, \texttt{OversightLadder.lean} formalizes Rungs~0--7 of the scalable-oversight assumption ladder (28/28 declarations, 30/30 statement mutants killed).
+In Experiment~15, \texttt{CoreExtensions.lean} proves Cover's necessity converse, $L_1$ derandomization, exact leave-one-out GRPO advantage mass, a discrete Ville supermartingale inequality, and two-partition piecewise Cover certificates (40/40 declarations), while \texttt{PotentialBench.lean} encodes 12 benchmark tasks and 12 seeded specification-gaming probes (24/24 declarations).
+In Experiment~22, \texttt{AdmissibleRelaxations.lean} proves the master admissible-relaxation bound, exact minimax optimality ($V^*_t \le \mathrm{Rel}_t$), integer-scaled sequential Rademacher admissibility, and two-expert potential telescoping (43/43 declarations, 20/20 statement mutants killed, and 0/1{,}000 violations across exact rational Python tree checks; Figure~\ref{fig:exp22}).
+
+\begin{table}[t]
+\centering
+% Provenance: lean/README.md, Exp 09/15/22 lean_check_audit.json
+\caption{\textbf{All ten Lean~4.36.0 modules compile with zero \texttt{sorry} and standard axioms only.} Five core-Lean modules require zero Mathlib and provide 135 newly audited theorem declarations with 100\% statement-mutation kill rates where tested.}
+\label{tab:lean_suite}
+\FitWidth{\begin{tabular}{@{}l l r l@{}}
+\toprule
+Module (\texttt{PotentialBasedGuarantees/}) & Theoretical Scope & Audited Decls & Verification \\ \midrule
+\texttt{Cover.lean}, \texttt{CoverPotential.lean} & Cover (1965) telescoping core (Mathlib) & Core suite & 0 \texttt{sorry}, std.\ axioms \\
+\texttt{Judges.lean}, \texttt{HistoryDifficulty.lean} & Ambiguity identity, EWA, difficulty bump (Mathlib) & Core suite & 0 \texttt{sorry}, std.\ axioms \\
+\texttt{CoverLemma.lean}, \texttt{CoverCert.lean} & Rational Cover sufficiency; chunked $n\in\{107,214,896\}$ certs & Core certs & Zero Mathlib, 0 \texttt{sorry} \\
+\texttt{OversightLadder.lean} (Exp~09) & Rungs 0--7 oversight ladder + Cover structure & 28 / 28 & 30/30 mutants killed \\
+\texttt{CoreExtensions.lean} (Exp~15) & Converse, $L_1$ derand., GRPO LOO, Ville, 2-part Cover & 40 / 40 & \texttt{lean\_check.py} PASS \\
+\texttt{PotentialBench.lean} (Exp~15) & 12-task $P$ vs.\ $C$ benchmark + 12 gaming probes & 24 / 24 & 100\% probe trap recall \\
+\texttt{AdmissibleRelaxations.lean} (Exp~22) & Admissible relaxations, minimax opt., seq.\ Rademacher & 43 / 43 & 20/20 mutants, 0/1k tree viol. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/exp22_relaxation_tightness.png}
+\caption{\textbf{Exact sequential Rademacher potentials upper-bound minimax value with zero violations across 1{,}000 random prediction trees.} Exact rational verification (Exp~22, seed 20261214, 200 trees per horizon $n\in\{2,\dots,6\}$, $K\in\{2,\dots,5\}$) confirms $V^*(0) \le \mathrm{seqRadRel}(0) \le \mathrm{seqRadUpperRel}(0)$ on every tree alongside 43/43 Lean-verified declarations and 20/20 killed statement mutants.}
+\label{fig:exp22}
+\end{figure}

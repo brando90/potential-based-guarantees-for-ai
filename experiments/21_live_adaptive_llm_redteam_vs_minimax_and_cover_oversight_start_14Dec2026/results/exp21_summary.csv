@@ -1,0 +1,14 @@
+split,B,auditor,n_matches,n_rounds,evaded,miss_rate,exact_equalizer,diff_vs_equalizer,wilson_ci_low,wilson_ci_high,bootstrap_ci_low,bootstrap_ci_high,equalizer_in_wilson_ci,cover_violations
+primary_flash,1,det_top_q,3,60,60,1.0,0.901961,0.098039,0.939828,1.0,1.0,1.0,False,0
+primary_flash,1,uniform_equalizer,3,60,57,0.95,0.901961,0.048039,0.862995,0.98285,0.883333,1.0,True,0
+primary_flash,1,exp3_gamma,3,60,57,0.95,0.901961,0.048039,0.862995,0.98285,0.883333,1.0,True,0
+primary_flash,3,det_top_q,3,60,60,1.0,0.732831,0.267169,0.939828,1.0,1.0,1.0,False,0
+primary_flash,3,uniform_equalizer,3,60,38,0.633333,0.732831,-0.099498,0.50683,0.743791,0.516667,0.75,True,0
+primary_flash,3,exp3_gamma,3,60,49,0.816667,0.732831,0.083836,0.700802,0.894422,0.716667,0.916667,True,0
+primary_flash,10,det_top_q,3,60,60,1.0,0.349399,0.650601,0.939828,1.0,1.0,1.0,False,0
+primary_flash,10,uniform_equalizer,3,60,29,0.483333,0.349399,0.133935,0.36175,0.606922,0.366667,0.616667,False,0
+primary_flash,10,exp3_gamma,3,60,23,0.383333,0.349399,0.033935,0.270883,0.509824,0.266667,0.5,True,0
+verification_inherit,3,det_top_q,1,20,20,1.0,0.732831,0.267169,0.838875,1.0,1.0,1.0,False,0
+verification_inherit,10,det_top_q,1,20,20,1.0,0.349399,0.650601,0.838875,1.0,1.0,1.0,False,0
+verification_inherit,3,uniform_equalizer,1,20,15,0.75,0.732831,0.017169,0.531299,0.888138,0.55,0.9,True,0
+verification_inherit,10,uniform_equalizer,1,20,8,0.4,0.349399,0.050601,0.218807,0.613418,0.2,0.6,True,0

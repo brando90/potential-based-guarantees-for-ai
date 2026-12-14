@@ -1,0 +1,28 @@
+%% title: Core-Lean Admissible Relaxations and Sequential Rademacher Potentials (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:46
+%% experiment: 22_lean_admissible_relaxations_and_rademacher_potentials_start_14Dec2026
+%% headline: SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 mutants killed; 0/1,000 tree violations.
+
+\subsection*{Bottom line}
+All $43/43$ public theorem declarations in \texttt{lean/PotentialBasedGuarantees/AdmissibleRelaxations.lean} (pure core Lean \texttt{v4.36.0}, zero Mathlib, $0$ \texttt{sorry}, axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}) pass \texttt{lake build} and \texttt{lean\_check.py}, formalizing the master admissible-relaxation bound (\texttt{admissible\_certifies\_bound}), backward-induction minimax optimality (\texttt{minimaxVal\_admissible}, \texttt{minimaxVal\_le\_of\_admissible}), integer-scaled sequential Rademacher potential admissibility (\texttt{seqRadRel\_admissible}), and finite-horizon potential telescoping (\texttt{two\_expert\_regret\_cert}) (H1 SUPPORTED). Statement mutation kills $20/20$ ($100.0\%$) corrupted mutants, and exact-\texttt{Fraction} Python cross-checks find $0/1{,}000$ bound violations across horizons $n\in\{2,\dots,6\}$ (H2 SUPPORTED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Verification Check & Passed / Total & Scope / Details & Gate \\ \midrule
+Lean \texttt{lean\_check.py} audit & $43 / 43$ & Zero Mathlib, $0$ \texttt{sorry}, 3 std.\ axioms & H1 SUPPORTED \\
+Statement mutation kill rate & $20 / 20$ ($100.0\%$) & $5/5$ killed across all 4 pillars & H2 SUPPORTED \\
+Exact-\texttt{Fraction} tree replay & $0 / 1{,}000$ viol. & $200$ trees/horizon ($n\in\{2..6\}$, $K\in\{2..5\}$) & H2 SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Sequential Rademacher potentials are formalized for finite comparator classes over exact finite binary trees using integer scaling by $2^{n-t}$.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Lean v4.36.0 (zero Mathlib) + Python 3.11.6, 6/6 pytest, seed 20261214, \texttt{experiments/22\_lean\_admissible\_relaxations\_and\_rademacher\_potentials\_start\_14Dec2026/results.md}.
+\end{itemize}

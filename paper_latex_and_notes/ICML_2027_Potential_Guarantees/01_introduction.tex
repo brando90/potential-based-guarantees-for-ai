@@ -1,0 +1,29 @@
+% !TEX root = 00_main_icml_2027.tex
+\section{Introduction}
+\label{sec:intro}
+
+Deployed language models and coding agents operate in feedback loops rather than static test sets.
+Users adapt prompts after observing model errors, benchmark leaderboards leak into subsequent training runs, and automated verifiers face agents that search for specification blind spots.
+When an evaluation stream responds to earlier decisions, classical concentration inequalities no longer guarantee that test scores reflect true reliability.
+
+Prior evaluation and oversight methods largely assume that inputs arrive independently from a fixed distribution.
+Fixed-budget random audits assume defects are planted independently of the auditor's policy.
+Judge ensembles select top raters using correlation on a static validation set, and reinforcement-learning curricula rank environments using fixed pre-training probes.
+Each assumption fails as soon as an adversary, rubric shift, or adaptive training schedule changes the sequence in response to prior outputs.
+
+Individual-sequence online learning flips this premise by certifying bounds that hold on every sequence, regardless of how it was generated~\citep{cover1965behavior,cesabianchi2006prediction}.
+Cover's potential-function lemma shows that any stable mistake bound whose fair-coin expectation is at least $1/2$ yields an explicit randomized predictor that meets the bound on every binary sequence~\citep{cover1965behavior}.
+Admissible relaxations and sequential Rademacher complexity generalize this constructive principle from binary mistake bounds to minimax regret over arbitrary comparator classes~\citep{rakhlin2010online,rakhlin2012relax}.
+
+We instantiate this framework across both formal verification and empirical AI systems.
+On the formal side, we build ten machine-checked Lean~4.36.0 modules containing zero \texttt{sorry} statements and zero non-standard axioms, including 135 new pure core-Lean declarations (zero Mathlib) spanning Cover's necessity and derandomization theorems, an eight-rung oversight assumption ladder, backward-induction minimax optimality, sequential Rademacher potentials, and a 12-task specification-gaming benchmark (\textsc{PotentialBench}).
+On the empirical side, we release a shared Python library (\texttt{src/potential\_guarantees/}) and execute 23 pre-registered studies (Experiments~00--22) across six application domains: scalable oversight, formal code verification (\textsc{VeriBench}), mixture-of-judges aggregation, reinforcement-learning environment selection, training-history difficulty confounds, and \textsc{Putnam-AXIOM} contamination detection.
+
+Our evaluation establishes both where individual-sequence guarantees protect adaptive pipelines and where finite-horizon reality limits them.
+Across all checked Cover, Hedge, and exponentially weighted average (\textsc{EWA}) trajectories, expected-loss bounds hold with zero violations.
+In live adaptive red-teaming on public \textsc{VeriBench} tasks ($N=255$, $q=25$), stateful language-model attackers achieve a 100.0\% miss rate (60/60 rounds) against deterministic risk-score auditing, whereas randomized equalizers and Cover's potential maintain their guarantees (0/31 Cover violations).
+On \textsc{PotentialBench}, three rounds of Lean compiler stderr feedback lift verified proof completion by $+41.7$ percentage points for both evaluated models (4/12 to 9/12 and 7/12 to 12/12).
+Equally important, our pre-registered negative gates document sharp practical limits: tight 1.96--3.14 percentage-point gaps on $N=255$ tasks cannot be separated with $2\times$ fewer queries, without-replacement betting on noisy judges certifies realized flag means rather than latent defects, unconstrained utility optimization extrapolates to $\rho \to 0$ without a trust region, and near-zero defect floors incur a $1/\pi_{\min}$ importance-weighting width penalty.
+
+These findings establish an evidence-backed template for trustworthy AI evaluation.
+Rather than treating worst-case online-learning theory as either vacuous or universally sufficient, we pair kernel-checked proofs with pre-registered empirical boundary tests so practitioners know exactly which assumptions buy real safety and where finite-sample limits intervene.

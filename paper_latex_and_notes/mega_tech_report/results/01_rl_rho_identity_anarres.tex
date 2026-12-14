@@ -1,0 +1,27 @@
+%% title: Anarres Pre-RL $\rho$ Identity and Offline Sampler Replay (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 09:52
+%% experiment: 01_rl_rho_identity_and_sampler_replay_on_anarres_prerl_start_14Dec2026
+%% headline: NOT\_ESTABLISHED (replay BLOCKED): Advantage-mass identity holds; 2,976/4,000 candidate probes missing in public release.
+
+\subsection*{Bottom line}
+The advantage-mass identity between mean and leave-one-out ($G/(G-1)$) GRPO scaling is reproduced numerically ($4.402$ mass per million tokens), but offline sampler replay is blocked because $2{,}976/4{,}000$ candidate-level probes are absent from the public Anarres release.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Check & Denominator & Observed Value & Gate \\ \midrule
+Advantage-mass identity & Public pre-RL rows & $4.402$ mass/M-tok ($G/(G-1)$) & Numerically checked \\
+Offline candidate replay & $4{,}000$ candidates & $2{,}976$ missing & BLOCKED / NOT\_ESTABLISHED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Replay requires the unreleased candidate-level probe table; documented transparently in \texttt{BLOCKED.md}.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 local CPU, commit \texttt{cf315cd}, \texttt{experiments/01\_rl\_rho\_identity\_and\_sampler\_replay\_on\_anarres\_prerl\_start\_14Dec2026/results.md}.
+\end{itemize}

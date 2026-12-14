@@ -1,0 +1,28 @@
+%% title: Cover Individual-Sequence Forecaster on Signal Streams with Lean Certificate (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 09:57
+%% experiment: 03_rl_cover_forecaster_on_signal_streams_with_lean_start_14Dec2026
+%% headline: SUPPORTED: 0/64,032 expected-loss violations; 16/16 cells non-vacuous (<0.5); Lean 0.03125 bound.
+
+\subsection*{Bottom line}
+Cover's potential forecaster incurs $0 / 64{,}032$ expected-loss bound violations across $16/16$ non-vacuous ($< 0.5$) usable-signal stream cells, achieving mean loss $0.207527$ vs.\ Hedge $0.210726$, backed by kernel-checked Lean \texttt{CoverLemma.lean} and \texttt{CoverCert.lean} certificates.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Metric & Observed & Baseline / Bound & Status \\ \midrule
+Bound violations & $0 / 64{,}032$ & $0$ required & SUPPORTED \\
+Mean expected loss & $0.207527$ & Hedge $0.210726$ & SUPPORTED \\
+Lean certificate slack & $0.03125$ & $n\in\{107,214,896\}$ & Lean-checked \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Applies to binary usable-signal indicators; multi-level reward streams require scalarized or mixture potentials.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Python 3.11.6 + Lean v4.36.0, commit \texttt{17e2dd4}, \texttt{experiments/03\_rl\_cover\_forecaster\_on\_signal\_streams\_with\_lean\_start\_14Dec2026/results.md}.
+\end{itemize}
