@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 5 items
+
+experiments/09_so_lean_ladder_rungs_start_14Dec2026/tests/test_exp09.py::test_lean_source_hygiene PASSED [ 20%]
+experiments/09_so_lean_ladder_rungs_start_14Dec2026/tests/test_exp09.py::test_lake_build_log_clean PASSED [ 40%]
+experiments/09_so_lean_ladder_rungs_start_14Dec2026/tests/test_exp09.py::test_lean_check_audit_passed PASSED [ 60%]
+experiments/09_so_lean_ladder_rungs_start_14Dec2026/tests/test_exp09.py::test_mutation_suite_zero_survivors PASSED [ 80%]
+experiments/09_so_lean_ladder_rungs_start_14Dec2026/tests/test_exp09.py::test_exact_rational_numerical_crosschecks PASSED [100%]
+
+============================== 5 passed in 0.09s ===============================

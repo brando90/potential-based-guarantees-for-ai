@@ -1,0 +1,9 @@
+name = "oversight-ladder"
+defaultTargets = ["OversightLadderAudit"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"
+srcDir = "../../../lean"
+
+[[lean_lib]]
+name = "OversightLadderAudit"

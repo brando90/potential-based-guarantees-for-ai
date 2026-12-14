@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 9 items
+
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_nrps_exact_against_direct_summation PASSED [ 11%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_ambiguity_identity_synthetic_under_1e12 PASSED [ 22%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_ambiguity_identity_all_real_panels_under_1e12 PASSED [ 33%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_ewa_half_mixability_and_2lnN_bound_all_panels PASSED [ 44%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_ewa_half_worst_case_synthetic_adversary PASSED [ 55%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_hindsight_simplex_qp_optimality PASSED [ 66%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_panel_integrity_and_rv1_diagnostic_tags PASSED [ 77%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_holm_bonferroni_and_simplex_projection PASSED [ 88%]
+experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_deterministic_reproducibility PASSED [100%]
+
+============================== 9 passed in 0.79s ===============================

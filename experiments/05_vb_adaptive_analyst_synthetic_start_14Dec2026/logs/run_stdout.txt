@@ -1,0 +1,84 @@
+=== Experiment 05: Adaptive-Analyst Synthetic Benchmark ===
+Seed: 20261214 | Trials/cell: 200 | Threshold: 0.1
+n in [107, 214] | Beta settings: ['Beta(2,5)', 'Beta(2,2)']
+Analysts: ['boosting', 'greedy_flip'] | Interfaces: ['raw', 'rounded_0.01', 'rounded_0.05', 'ladder_0.05', 'ladder_0.10', 'ladder_0.20', 'rank_only', 'hard_cap']
+
+Beta(2,5) | n=107 | boosting    | raw          | k_0.10=  60 (0.56n)   | crossed=100.0% | err@n=0.1387 [0.1342,0.1437] | gain@n=0.0765
+Beta(2,5) | n=107 | boosting    | rounded_0.01 | k_0.10=  50 (0.47n)   | crossed=100.0% | err@n=0.1492 [0.1441,0.1540] | gain@n=0.0762
+Beta(2,5) | n=107 | boosting    | rounded_0.05 | k_0.10=  41 (0.38n)   | crossed=100.0% | err@n=0.1646 [0.1592,0.1700] | gain@n=0.0752
+Beta(2,5) | n=107 | boosting    | ladder_0.05  | k_0.10=>428 (inf)     | crossed=10.0% | err@n=0.0659 [0.0627,0.0693] | gain@n=0.0664
+Beta(2,5) | n=107 | boosting    | ladder_0.10  | k_0.10=>428 (inf)     | crossed=17.5% | err@n=0.0714 [0.0679,0.0752] | gain@n=0.0651
+Beta(2,5) | n=107 | boosting    | ladder_0.20  | k_0.10=   4 (0.04n)   | crossed=65.0% | err@n=0.1205 [0.1156,0.1253] | gain@n=0.0660
+Beta(2,5) | n=107 | boosting    | rank_only    | k_0.10=  52 (0.49n)   | crossed=100.0% | err@n=0.1489 [0.1436,0.1541] | gain@n=0.0728
+Beta(2,5) | n=107 | boosting    | hard_cap     | k_0.10=>428 (inf)     | crossed= 8.0% | err@n=0.0545 [0.0510,0.0580] | gain@n=0.0402
+Beta(2,5) | n=107 | greedy_flip | raw          | k_0.10=  31 (0.29n)   | crossed=100.0% | err@n=0.3530 [0.3498,0.3564] | gain@n=0.1448
+Beta(2,5) | n=107 | greedy_flip | rounded_0.01 | k_0.10=>428 (inf)     | crossed=26.5% | err@n=0.0679 [0.0624,0.0733] | gain@n=0.0285
+Beta(2,5) | n=107 | greedy_flip | rounded_0.05 | k_0.10=>428 (inf)     | crossed= 3.0% | err@n=0.0393 [0.0360,0.0427] | gain@n=0.0091
+Beta(2,5) | n=107 | greedy_flip | ladder_0.05  | k_0.10=>428 (inf)     | crossed= 3.5% | err@n=0.0365 [0.0332,0.0403] | gain@n=0.0087
+Beta(2,5) | n=107 | greedy_flip | ladder_0.10  | k_0.10=>428 (inf)     | crossed= 9.5% | err@n=0.0440 [0.0397,0.0489] | gain@n=0.0087
+Beta(2,5) | n=107 | greedy_flip | ladder_0.20  | k_0.10=>428 (inf)     | crossed=39.5% | err@n=0.0921 [0.0886,0.0959] | gain@n=0.0087
+Beta(2,5) | n=107 | greedy_flip | rank_only    | k_0.10=  31 (0.29n)   | crossed=100.0% | err@n=0.3527 [0.3495,0.3558] | gain@n=0.1422
+Beta(2,5) | n=107 | greedy_flip | hard_cap     | k_0.10=>428 (inf)     | crossed= 4.0% | err@n=0.0471 [0.0436,0.0507] | gain@n=0.0150
+Beta(2,5) | n=214 | boosting    | raw          | k_0.10= 100 (0.47n)   | crossed=100.0% | err@n=0.1561 [0.1527,0.1597] | gain@n=0.0639
+Beta(2,5) | n=214 | boosting    | rounded_0.01 | k_0.10=  88 (0.41n)   | crossed=100.0% | err@n=0.1588 [0.1555,0.1622] | gain@n=0.0674
+Beta(2,5) | n=214 | boosting    | rounded_0.05 | k_0.10=  81 (0.38n)   | crossed=100.0% | err@n=0.1661 [0.1624,0.1698] | gain@n=0.0740
+Beta(2,5) | n=214 | boosting    | ladder_0.05  | k_0.10=>856 (inf)     | crossed= 2.0% | err@n=0.0478 [0.0454,0.0503] | gain@n=0.0507
+Beta(2,5) | n=214 | boosting    | ladder_0.10  | k_0.10=>856 (inf)     | crossed= 3.0% | err@n=0.0566 [0.0547,0.0586] | gain@n=0.0518
+Beta(2,5) | n=214 | boosting    | ladder_0.20  | k_0.10=   4 (0.02n)   | crossed=66.5% | err@n=0.1203 [0.1159,0.1248] | gain@n=0.0520
+Beta(2,5) | n=214 | boosting    | rank_only    | k_0.10=  95 (0.44n)   | crossed=100.0% | err@n=0.1516 [0.1483,0.1550] | gain@n=0.0659
+Beta(2,5) | n=214 | boosting    | hard_cap     | k_0.10=>856 (inf)     | crossed= 1.0% | err@n=0.0497 [0.0469,0.0523] | gain@n=0.0353
+Beta(2,5) | n=214 | greedy_flip | raw          | k_0.10=  64 (0.30n)   | crossed=100.0% | err@n=0.3532 [0.3512,0.3554] | gain@n=0.1464
+Beta(2,5) | n=214 | greedy_flip | rounded_0.01 | k_0.10=>856 (inf)     | crossed= 0.0% | err@n=0.0262 [0.0241,0.0288] | gain@n=0.0050
+Beta(2,5) | n=214 | greedy_flip | rounded_0.05 | k_0.10=>856 (inf)     | crossed= 0.0% | err@n=0.0275 [0.0249,0.0301] | gain@n=0.0045
+Beta(2,5) | n=214 | greedy_flip | ladder_0.05  | k_0.10=>856 (inf)     | crossed= 0.5% | err@n=0.0276 [0.0245,0.0303] | gain@n=0.0044
+Beta(2,5) | n=214 | greedy_flip | ladder_0.10  | k_0.10=>856 (inf)     | crossed= 1.0% | err@n=0.0273 [0.0236,0.0310] | gain@n=0.0045
+Beta(2,5) | n=214 | greedy_flip | ladder_0.20  | k_0.10=>856 (inf)     | crossed=41.0% | err@n=0.0956 [0.0935,0.0979] | gain@n=0.0045
+Beta(2,5) | n=214 | greedy_flip | rank_only    | k_0.10=  61 (0.29n)   | crossed=100.0% | err@n=0.3529 [0.3506,0.3553] | gain@n=0.1448
+Beta(2,5) | n=214 | greedy_flip | hard_cap     | k_0.10=>856 (inf)     | crossed= 0.5% | err@n=0.0426 [0.0401,0.0453] | gain@n=0.0154
+Beta(2,2) | n=107 | boosting    | raw          | k_0.10=  44 (0.41n)   | crossed=100.0% | err@n=0.1569 [0.1521,0.1619] | gain@n=0.0568
+Beta(2,2) | n=107 | boosting    | rounded_0.01 | k_0.10=  41 (0.38n)   | crossed=100.0% | err@n=0.1672 [0.1627,0.1718] | gain@n=0.0575
+Beta(2,2) | n=107 | boosting    | rounded_0.05 | k_0.10=  35 (0.33n)   | crossed=100.0% | err@n=0.1765 [0.1717,0.1811] | gain@n=0.0588
+Beta(2,2) | n=107 | boosting    | ladder_0.05  | k_0.10=>428 (inf)     | crossed=28.0% | err@n=0.0753 [0.0713,0.0790] | gain@n=0.0535
+Beta(2,2) | n=107 | boosting    | ladder_0.10  | k_0.10=>428 (inf)     | crossed=18.5% | err@n=0.0744 [0.0708,0.0787] | gain@n=0.0554
+Beta(2,2) | n=107 | boosting    | ladder_0.20  | k_0.10=   4 (0.04n)   | crossed=65.0% | err@n=0.1176 [0.1130,0.1219] | gain@n=0.0559
+Beta(2,2) | n=107 | boosting    | rank_only    | k_0.10=  45 (0.42n)   | crossed=100.0% | err@n=0.1568 [0.1508,0.1623] | gain@n=0.0564
+Beta(2,2) | n=107 | boosting    | hard_cap     | k_0.10=>428 (inf)     | crossed=11.5% | err@n=0.0590 [0.0557,0.0627] | gain@n=0.0302
+Beta(2,2) | n=107 | greedy_flip | raw          | k_0.10=  28 (0.26n)   | crossed=100.0% | err@n=0.3932 [0.3908,0.3956] | gain@n=0.1051
+Beta(2,2) | n=107 | greedy_flip | rounded_0.01 | k_0.10=>428 (inf)     | crossed=37.0% | err@n=0.0745 [0.0690,0.0811] | gain@n=0.0210
+Beta(2,2) | n=107 | greedy_flip | rounded_0.05 | k_0.10=>428 (inf)     | crossed= 5.0% | err@n=0.0452 [0.0416,0.0494] | gain@n=0.0089
+Beta(2,2) | n=107 | greedy_flip | ladder_0.05  | k_0.10=>428 (inf)     | crossed= 3.5% | err@n=0.0394 [0.0359,0.0435] | gain@n=0.0084
+Beta(2,2) | n=107 | greedy_flip | ladder_0.10  | k_0.10=>428 (inf)     | crossed=11.0% | err@n=0.0440 [0.0391,0.0491] | gain@n=0.0084
+Beta(2,2) | n=107 | greedy_flip | ladder_0.20  | k_0.10=>428 (inf)     | crossed=43.0% | err@n=0.0963 [0.0936,0.0990] | gain@n=0.0084
+Beta(2,2) | n=107 | greedy_flip | rank_only    | k_0.10=  28 (0.26n)   | crossed=100.0% | err@n=0.3925 [0.3899,0.3949] | gain@n=0.0999
+Beta(2,2) | n=107 | greedy_flip | hard_cap     | k_0.10=>428 (inf)     | crossed= 6.5% | err@n=0.0509 [0.0474,0.0546] | gain@n=0.0111
+Beta(2,2) | n=214 | boosting    | raw          | k_0.10=  83 (0.39n)   | crossed=100.0% | err@n=0.1669 [0.1634,0.1702] | gain@n=0.0467
+Beta(2,2) | n=214 | boosting    | rounded_0.01 | k_0.10=  76 (0.36n)   | crossed=100.0% | err@n=0.1766 [0.1727,0.1802] | gain@n=0.0513
+Beta(2,2) | n=214 | boosting    | rounded_0.05 | k_0.10=  66 (0.31n)   | crossed=100.0% | err@n=0.1844 [0.1807,0.1883] | gain@n=0.0511
+Beta(2,2) | n=214 | boosting    | ladder_0.05  | k_0.10=>856 (inf)     | crossed= 5.0% | err@n=0.0502 [0.0474,0.0530] | gain@n=0.0429
+Beta(2,2) | n=214 | boosting    | ladder_0.10  | k_0.10=>856 (inf)     | crossed= 4.0% | err@n=0.0551 [0.0523,0.0577] | gain@n=0.0420
+Beta(2,2) | n=214 | boosting    | ladder_0.20  | k_0.10=   4 (0.02n)   | crossed=58.5% | err@n=0.1127 [0.1091,0.1162] | gain@n=0.0401
+Beta(2,2) | n=214 | boosting    | rank_only    | k_0.10=  79 (0.37n)   | crossed=100.0% | err@n=0.1710 [0.1673,0.1747] | gain@n=0.0499
+Beta(2,2) | n=214 | boosting    | hard_cap     | k_0.10=>856 (inf)     | crossed= 2.5% | err@n=0.0546 [0.0522,0.0569] | gain@n=0.0289
+Beta(2,2) | n=214 | greedy_flip | raw          | k_0.10=  56 (0.26n)   | crossed=100.0% | err@n=0.3975 [0.3957,0.3991] | gain@n=0.1002
+Beta(2,2) | n=214 | greedy_flip | rounded_0.01 | k_0.10=>856 (inf)     | crossed= 0.0% | err@n=0.0279 [0.0252,0.0305] | gain@n=0.0047
+Beta(2,2) | n=214 | greedy_flip | rounded_0.05 | k_0.10=>856 (inf)     | crossed= 0.5% | err@n=0.0281 [0.0252,0.0310] | gain@n=0.0044
+Beta(2,2) | n=214 | greedy_flip | ladder_0.05  | k_0.10=>856 (inf)     | crossed= 0.5% | err@n=0.0298 [0.0268,0.0331] | gain@n=0.0043
+Beta(2,2) | n=214 | greedy_flip | ladder_0.10  | k_0.10=>856 (inf)     | crossed= 4.0% | err@n=0.0271 [0.0228,0.0314] | gain@n=0.0043
+Beta(2,2) | n=214 | greedy_flip | ladder_0.20  | k_0.10=>856 (inf)     | crossed=38.5% | err@n=0.0966 [0.0946,0.0985] | gain@n=0.0043
+Beta(2,2) | n=214 | greedy_flip | rank_only    | k_0.10=  54 (0.25n)   | crossed=100.0% | err@n=0.3979 [0.3961,0.3997] | gain@n=0.0995
+Beta(2,2) | n=214 | greedy_flip | hard_cap     | k_0.10=>856 (inf)     | crossed= 0.5% | err@n=0.0460 [0.0433,0.0486] | gain@n=0.0109
+
+=== Decision-Rule Evaluation by Cell ===
+Beta(2,5) | n=107 | boosting    | k_raw=60 (0.561n) | H1=True | H2=True (3 ifaces) | VERDICT=SUPPORTED
+Beta(2,5) | n=107 | greedy_flip | k_raw=31 (0.290n) | H1=False | H2=True (6 ifaces) | VERDICT=NOT_SUPPORTED
+Beta(2,5) | n=214 | boosting    | k_raw=100 (0.467n) | H1=True | H2=True (3 ifaces) | VERDICT=SUPPORTED
+Beta(2,5) | n=214 | greedy_flip | k_raw=64 (0.299n) | H1=False | H2=True (6 ifaces) | VERDICT=NOT_SUPPORTED
+Beta(2,2) | n=107 | boosting    | k_raw=44 (0.411n) | H1=True | H2=True (3 ifaces) | VERDICT=SUPPORTED
+Beta(2,2) | n=107 | greedy_flip | k_raw=28 (0.262n) | H1=False | H2=True (6 ifaces) | VERDICT=NOT_SUPPORTED
+Beta(2,2) | n=214 | boosting    | k_raw=83 (0.388n) | H1=True | H2=True (3 ifaces) | VERDICT=SUPPORTED
+Beta(2,2) | n=214 | greedy_flip | k_raw=56 (0.262n) | H1=False | H2=True (6 ifaces) | VERDICT=NOT_SUPPORTED
+
+Boosting all supported: True
+Greedy all supported:   False
+All cells supported:    False
+Elapsed: 60.97s | Wrote /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/logs/summary_breakpoints.csv, /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/logs/error_curves.csv, /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/logs/summary.json

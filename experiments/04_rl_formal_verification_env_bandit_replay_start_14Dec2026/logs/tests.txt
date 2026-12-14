@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 7 items
+
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_vero_data_reproduces_headline_counts PASSED [ 14%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_reproduced_measurement_matches_released_json PASSED [ 28%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_cover_potential_exact_stability_and_mean_half[4] PASSED [ 42%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_cover_potential_exact_stability_and_mean_half[8] PASSED [ 57%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_replay_determinism_under_fixed_seed PASSED [ 71%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_saved_summary_verdict_and_zero_cover_violations PASSED [ 85%]
+experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/tests/test_exp04.py::test_figures_exist_and_nonempty PASSED [100%]
+
+============================== 7 passed in 0.16s ===============================

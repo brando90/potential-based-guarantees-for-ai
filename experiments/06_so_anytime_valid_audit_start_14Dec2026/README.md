@@ -1,6 +1,6 @@
 # Experiment 06: Anytime-valid betting audit vs fixed-q audits on frozen fleet data
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETED — `NOT_SUPPORTED` (primary `eps_tol = 0.05`, `delta = 0.05`)** (completed 14 Dec 2026; Step A Exp 02 regression exact match; `7/7` pytest PASS; betting CS passes anytime Type-I `<= 0.0352` and time-uniform CS coverage `>= 0.9604` on WR & ideal WoR, fails `E[q] <= 45.5` speed gate by information-theoretic lower bound `52`/`173.5`, exposes noisy-judge WoR finite-population gap on TTJ28, and passes both gates at secondary `eps_tol = 0.30`). See [`results.md`](results.md).
 
 **Project:** Sublinear Scalable Oversight. **Memo:** paper_latex_and_notes/memos/scalable-oversight.md §2.2 and §6 Exp A.
 

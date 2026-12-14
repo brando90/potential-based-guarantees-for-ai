@@ -1,0 +1,7 @@
+ℹ [2/8] Replayed PotentialBasedGuarantees.CoverLemma
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:92:0: 'Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:93:0: 'Cover.q_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:94:0: 'Cover.Gk_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/8] Built PotentialBasedGuarantees.OversightLadder (1.3s)
+✔ [6/8] Built OversightLadderAudit (242ms)
+Build completed successfully (8 jobs).

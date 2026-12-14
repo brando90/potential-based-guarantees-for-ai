@@ -1,0 +1,310 @@
+{
+  "seed": 20261214,
+  "total_mutants": 30,
+  "killed": 30,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "total_elapsed_s": 41.313,
+  "results": [
+    {
+      "id": "M01",
+      "rung": "Rung0",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in rung0_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.467,
+      "first_error": ".mutant_M01_as7d52dd.lean:179:35: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M02",
+      "rung": "Rung0",
+      "category": "change_const",
+      "description": "Strengthen 2^t to 3^t in rung0_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.195,
+      "first_error": ".mutant_M02_muww361q.lean:179:35: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M03",
+      "rung": "Rung0",
+      "category": "drop_hyp",
+      "description": "Drop coverage hypothesis hcov in rung0_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.213,
+      "first_error": ".mutant_M03_c07uywzv.lean:186:15: error: Function expected at"
+    },
+    {
+      "id": "M04",
+      "rung": "Rung0",
+      "category": "weaken_hyp",
+      "description": "Weaken hm : 1 <= m to 0 <= m in rung0_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.299,
+      "first_error": ".mutant_M04_17q5mbnr.lean:168:45: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M05",
+      "rung": "Rung0",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in rung0_miss_bound_rat",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.806,
+      "first_error": ".mutant_M05_c96rxzj5.lean:199:2: error: Tactic `apply` failed: could not unify the conclusion of `rat_div_le_div_of_mul_le hNpos h2pos`"
+    },
+    {
+      "id": "M06",
+      "rung": "Rung1",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in rung1_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.321,
+      "first_error": ".mutant_M06_w1yt2dqg.lean:282:35: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M07",
+      "rung": "Rung1",
+      "category": "change_const",
+      "description": "Strengthen 2^t to 4^t in rung1_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.239,
+      "first_error": ".mutant_M07_roxem26x.lean:282:35: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M08",
+      "rung": "Rung1",
+      "category": "drop_hyp",
+      "description": "Drop coverage hypothesis hcov in rung1_miss_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.331,
+      "first_error": ".mutant_M08_i5j2jbgo.lean:289:15: error: Function expected at"
+    },
+    {
+      "id": "M09",
+      "rung": "Rung1",
+      "category": "drop_hyp",
+      "description": "Drop sensitivity equality hs : r.s = r.D in rung1_specializes_to_rung0",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.353,
+      "first_error": ".mutant_M09_mgsj92ot.lean:958:43: error: unsolved goals"
+    },
+    {
+      "id": "M10",
+      "rung": "Rung1",
+      "category": "change_const",
+      "description": "Strengthen 1/2^t to 1/3^t in rung1_miss_bound_rat",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 2.168,
+      "first_error": ".mutant_M10__wyfkazw.lean:304:2: error: Tactic `apply` failed: could not unify the conclusion of `rat_div_le_div_of_mul_le hDNpos h2pos`"
+    },
+    {
+      "id": "M11",
+      "rung": "Rung2",
+      "category": "weaken_hyp",
+      "description": "Weaken alpha < s to alpha <= s in Rung2_TwoSided",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.232,
+      "first_error": ".mutant_M11_6xyk9k2a.lean:507:69: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M12",
+      "rung": "Rung2",
+      "category": "flip_ineq",
+      "description": "Flip a0 < a1 to a1 < a0 in rung2_midpoint_separation",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.215,
+      "first_error": ".mutant_M12_p4zwypuj.lean:508:4: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M13",
+      "rung": "Rung2",
+      "category": "drop_hyp",
+      "description": "Drop hq : 0 < q in rung2_chebyshev_uniform_bound",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.269,
+      "first_error": ".mutant_M13_vrgo21lx.lean:530:43: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M14",
+      "rung": "Rung2",
+      "category": "flip_ineq",
+      "description": "Flip monotonicity direction in rung2_signal_gap_monotonicity",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 2.217,
+      "first_error": ".mutant_M14_bdyyk245.lean:625:2: error: Tactic `apply` failed: could not unify the conclusion of `rat_div_le_div_of_mul_le hden2_pos hden1_p"
+    },
+    {
+      "id": "M15",
+      "rung": "Rung2",
+      "category": "drop_hyp",
+      "description": "Drop halpha : r.alpha = 0 in rung2_specializes_to_rung1",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.292,
+      "first_error": ".mutant_M15_el2sffor.lean:979:85: error: unsolved goals"
+    },
+    {
+      "id": "M16",
+      "rung": "Rung4",
+      "category": "flip_ineq",
+      "description": "Flip rho <= varFactor to varFactor <= rho in rung4_varFactor_ge_rho",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.233,
+      "first_error": ".mutant_M16_sh82bysr.lean:698:2: error: `grind` failed"
+    },
+    {
+      "id": "M17",
+      "rung": "Rung4",
+      "category": "change_const",
+      "description": "Tighten ceiling 1/rho to 1/(2*rho) in rung4_kEff_ceiling",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.992,
+      "first_error": ".mutant_M17_pce6cpev.lean:708:2: error: Tactic `apply` failed: could not unify the conclusion of `rat_div_le_div_of_mul_le hdeff hrho_pos`"
+    },
+    {
+      "id": "M18",
+      "rung": "Rung4",
+      "category": "drop_hyp",
+      "description": "Drop hrho_pos : 0 < r.rho in rung4_kEff_ceiling",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.259,
+      "first_error": ".mutant_M18_6425j0w2.lean:735:2: error: Function expected at"
+    },
+    {
+      "id": "M19",
+      "rung": "Rung4",
+      "category": "flip_ineq",
+      "description": "Flip kEff <= K to K <= kEff in rung4_kEff_le_K",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.27,
+      "first_error": ".mutant_M19_8awn_bbo.lean:726:2: error: `grind` failed"
+    },
+    {
+      "id": "M20",
+      "rung": "Rung4",
+      "category": "drop_hyp",
+      "description": "Drop hrho : r.rho = 0 in rung4_specializes_to_independent",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.246,
+      "first_error": ".mutant_M20_sg07aqwq.lean:998:60: error: unsolved goals"
+    },
+    {
+      "id": "M21",
+      "rung": "Rung7",
+      "category": "weaken_hyp",
+      "description": "Weaken q + B <= N to q + B <= N + 1 in Rung7_MinimaxAdversary",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.229,
+      "first_error": ".mutant_M21_patn7qmp.lean:822:4: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M22",
+      "rung": "Rung7",
+      "category": "change_const",
+      "description": "Require B + 1 disjoint defects in rung7_deterministic_evasion",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.273,
+      "first_error": ".mutant_M22_3nf1l4n3.lean:825:4: error: Type mismatch"
+    },
+    {
+      "id": "M23",
+      "rung": "Rung7",
+      "category": "drop_hyp",
+      "description": "Drop budget bound hQ : Q.length <= r.q in rung7_deterministic_evasion",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.24,
+      "first_error": ".mutant_M23_zsj4iisw.lean:821:4: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M24",
+      "rung": "Rung7",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in rung7_without_replacement_le_iid",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.299,
+      "first_error": ".mutant_M24_1cofkfcb.lean:875:4: error: Type mismatch"
+    },
+    {
+      "id": "M25",
+      "rung": "Rung7",
+      "category": "change_const",
+      "description": "Shift B to B + 1 on RHS of rung7_equalizer_symmetry",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.265,
+      "first_error": ".mutant_M25_ksg3w5yp.lean:862:65: error: unsolved goals"
+    },
+    {
+      "id": "M26",
+      "rung": "Cover",
+      "category": "flip_ineq",
+      "description": "Flip <= to >= in cover_structure_guarantee",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.275,
+      "first_error": ".mutant_M26_87_hst4s.lean:925:2: error: Type mismatch"
+    },
+    {
+      "id": "M27",
+      "rung": "Cover",
+      "category": "change_const",
+      "description": "Weaken hAvg threshold 1/2 to 1/4 in CoverStructure",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.251,
+      "first_error": ".mutant_M27_c_cdiyee.lean:925:22: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M28",
+      "rung": "Cover",
+      "category": "drop_hyp",
+      "description": "Drop length hypothesis hy : ys.length = c.n in cover_structure_guarantee",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.249,
+      "first_error": ".mutant_M28_5e_5pdt5.lean:948:2: error: Function expected at"
+    },
+    {
+      "id": "M29",
+      "rung": "Cover",
+      "category": "change_const",
+      "description": "Tighten probability upper bound q <= 1 to q <= 1/2 in cover_structure_valid_prob",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.247,
+      "first_error": ".mutant_M29_1qgt52ek.lean:931:2: error: Type mismatch"
+    },
+    {
+      "id": "M30",
+      "rung": "Cover",
+      "category": "drop_hyp",
+      "description": "Drop hs : s.length + 1 + r = c.n in cover_structure_valid_prob",
+      "status": "KILLED",
+      "returncode": 1,
+      "elapsed_s": 1.356,
+      "first_error": ""
+    }
+  ]
+}

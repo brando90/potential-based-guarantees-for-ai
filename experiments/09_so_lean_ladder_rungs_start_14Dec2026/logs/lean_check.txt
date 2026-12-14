@@ -1,0 +1,176 @@
+{
+  "project": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/09_so_lean_ladder_rungs_start_14Dec2026/lean",
+  "file": "../../../lean/PotentialBasedGuarantees/OversightLadder.lean",
+  "declarations": [
+    "PotentialBasedGuarantees.OversightLadder.rung0_one_sub_eps_eq",
+    "PotentialBasedGuarantees.OversightLadder.rung0_miss_bound",
+    "PotentialBasedGuarantees.OversightLadder.rung0_miss_bound_rat",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung0",
+    "PotentialBasedGuarantees.OversightLadder.rung1_one_sub_seps_eq",
+    "PotentialBasedGuarantees.OversightLadder.rung1_miss_bound",
+    "PotentialBasedGuarantees.OversightLadder.rung1_miss_bound_rat",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung1",
+    "PotentialBasedGuarantees.OversightLadder.rung2_midpoint_separation",
+    "PotentialBasedGuarantees.OversightLadder.rung2_chebyshev_uniform_bound",
+    "PotentialBasedGuarantees.OversightLadder.rung2_signal_gap_monotonicity",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung2",
+    "PotentialBasedGuarantees.OversightLadder.rung4_varFactor_ge_rho",
+    "PotentialBasedGuarantees.OversightLadder.rung4_kEff_ceiling",
+    "PotentialBasedGuarantees.OversightLadder.rung4_kEff_le_K",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung4",
+    "PotentialBasedGuarantees.OversightLadder.rung7_deterministic_evasion",
+    "PotentialBasedGuarantees.OversightLadder.fallingFact_add",
+    "PotentialBasedGuarantees.OversightLadder.rung7_equalizer_symmetry",
+    "PotentialBasedGuarantees.OversightLadder.rung7_without_replacement_le_iid",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung7_evasion",
+    "PotentialBasedGuarantees.OversightLadder.witness_rung7_equalizer",
+    "PotentialBasedGuarantees.OversightLadder.cover_structure_guarantee",
+    "PotentialBasedGuarantees.OversightLadder.cover_structure_valid_prob",
+    "PotentialBasedGuarantees.OversightLadder.witness_cover",
+    "PotentialBasedGuarantees.OversightLadder.rung1_specializes_to_rung0",
+    "PotentialBasedGuarantees.OversightLadder.rung2_specializes_to_rung1",
+    "PotentialBasedGuarantees.OversightLadder.rung4_specializes_to_independent"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean ../../../lean/PotentialBasedGuarantees/OversightLadder.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "t, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung7_deterministic_evasion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.fallingFact_add' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung7_equalizer_symmetry' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung7_without_replacement_le_iid' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.witness_rung7_evasion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.witness_rung7_equalizer' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.cover_structure_guarantee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.cover_structure_valid_prob' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.witness_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung1_specializes_to_rung0' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung2_specializes_to_rung1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.OversightLadder.rung4_specializes_to_independent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "axioms": {
+    "PotentialBasedGuarantees.OversightLadder.rung0_one_sub_eps_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung0_miss_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung0_miss_bound_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung1_one_sub_seps_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung1_miss_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung1_miss_bound_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung2_midpoint_separation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung2_chebyshev_uniform_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung2_signal_gap_monotonicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung4_varFactor_ge_rho": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung4_kEff_ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung4_kEff_le_K": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung7_deterministic_evasion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.fallingFact_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung7_equalizer_symmetry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung7_without_replacement_le_iid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung7_evasion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_rung7_equalizer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.cover_structure_guarantee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.cover_structure_valid_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.witness_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung1_specializes_to_rung0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung2_specializes_to_rung1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.OversightLadder.rung4_specializes_to_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

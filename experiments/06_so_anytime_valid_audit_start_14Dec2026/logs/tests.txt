@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 7 items
+
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_step_a_exp02_regression_exact_match PASSED [ 14%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_betting_wealth_nonnegative_and_deterministic PASSED [ 28%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_supermartingale_ville_property_wr_and_wor PASSED [ 42%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_wor_deterministic_certification_when_impossible PASSED [ 57%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_batch_checkpoints_valid PASSED [ 71%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_information_theoretic_hypergeometric_floor PASSED [ 85%]
+experiments/06_so_anytime_valid_audit_start_14Dec2026/tests/test_exp06.py::test_saved_artifacts_and_coverage_gates PASSED [100%]
+
+============================== 7 passed in 3.25s ===============================

@@ -1,6 +1,6 @@
 # Experiment 04: Bandit replay over formal-verification environments from Anarres' Vero repeated measurement
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETED — NOT_SUPPORTED (concentration fragility)** (completed 14 Dec 2026; H1 PASS, H2 PASS via contextual IGW `1.55x` `[1.52x, 1.58x]` at budget 16, H3 FAIL with `77.78% < 80%` 50/50 split-half best-arm stability; `0/40,000` Cover bound violations; `7/7` pytest passed; see [results.md](results.md)).
 
 **Project:** RL env scaling startup / Anarres cyber formal-verification program. **Memo:** paper_latex_and_notes/memos/rl-env-scaling.md §3.1, §3.2 and §5 E4/E6.
 

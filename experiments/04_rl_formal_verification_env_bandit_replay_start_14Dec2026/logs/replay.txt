@@ -1,0 +1,83 @@
+Experiment 04 Offline Bandit Replay (seed=20261214, n_replays=2000, n_boot=2000)
+Verified loaded Vero receipts: 1653/2776 strict passes, 289 mixed groups across 8 arms.
+
+=== Arm Table (8 arms = 4 repositories x 2 modes) ===
+Arm                          Specs FullMix MeanPairMix PairRate MeanTok(M) MeanTurns SigRepo
+arithmetic-v2:proof            191     112       65.33   0.3421      7.254     100.0    True
+arithmetic-v2:codeproof        191      96       54.50   0.2853      7.584     100.0    True
+verified-bitmasks:proof        124      39       20.50   0.1653      6.966     100.0    True
+verified-bitmasks:codeproof    124      42       22.83   0.1841      7.912     100.0    True
+piggybank-v2:proof              23       0        0.00   0.0000      2.724      60.8   False
+piggybank-v2:codeproof          23       0        0.00   0.0000      2.805      64.0   False
+primepy:proof                    9       0        0.00   0.0000      3.650      72.0   False
+primepy:codeproof                9       0        0.00   0.0000      5.554      84.0   False
+
+=== PRIMARY REPLAY: Pairwise-Replicate Mixed Groups per Attempt (seed=20261214, n=2,000) ===
+  B Policy           Yield/Att [95% CI]         Ratio vs Unif [95% CI]      CumRegret  SigShare  Mix/Mtok  Mix/100t
+-------------------------------------------------------------------------------------------------------------------
+  4 uniform          20.27 [19.65, 20.92]       1.00x [1.00, 1.00]              180.3    0.5035      3.64     23.79
+  4 oracle_best_arm  65.37 [64.72, 66.01]       3.23x [3.12, 3.34]               -0.2    1.0000      9.01     65.37
+  4 Exp3.S           21.29 [20.57, 21.98]       1.05x [1.01, 1.10]              176.2    0.5125      3.80     24.88
+  4 discounted_UCB   20.38 [19.87, 20.93]       1.01x [0.97, 1.05]              179.8    0.4993      3.68     23.96
+  4 IGW              23.61 [22.83, 24.31]       1.16x [1.11, 1.22]              166.9    0.5474      4.12     27.29
+  8 uniform          20.70 [20.26, 21.13]       1.00x [1.00, 1.00]              357.1    0.5079      3.70     24.26
+  8 oracle_best_arm  65.79 [65.35, 66.21]       3.18x [3.11, 3.25]               -3.6    1.0000      9.07     65.79
+  8 Exp3.S           22.39 [21.87, 22.89]       1.08x [1.05, 1.11]              343.6    0.5262      3.97     26.08
+  8 discounted_UCB   20.35 [20.12, 20.59]       0.98x [0.96, 1.01]              359.8    0.5000      3.66     23.92
+  8 IGW              27.16 [26.55, 27.77]       1.31x [1.27, 1.36]              305.4    0.5927      4.63     30.98
+ 16 uniform          20.32 [20.03, 20.62]       1.00x [1.00, 1.00]              720.1    0.4978      3.67     23.90
+ 16 oracle_best_arm  65.76 [65.44, 66.09]       3.24x [3.18, 3.29]               -6.9    1.0000      9.07     65.76
+ 16 Exp3.S           23.41 [23.00, 23.82]       1.15x [1.13, 1.18]              670.7    0.5469      4.09     27.07
+ 16 discounted_UCB   23.46 [23.21, 23.68]       1.15x [1.13, 1.18]              670.0    0.5438      4.10     27.15
+ 16 IGW              31.52 [31.05, 31.98]       1.55x [1.52, 1.58]              541.1    0.6575      5.16     35.14
+ 32 uniform          20.21 [19.99, 20.43]       1.00x [1.00, 1.00]             1443.9    0.4956      3.65     23.80
+ 32 oracle_best_arm  65.48 [65.27, 65.70]       3.24x [3.20, 3.28]               -4.6    1.0000      9.03     65.48
+ 32 Exp3.S           24.82 [24.53, 25.10]       1.23x [1.21, 1.25]             1296.5    0.5706      4.26     28.46
+ 32 discounted_UCB   25.76 [25.59, 25.93]       1.27x [1.26, 1.29]             1266.5    0.5822      4.40     29.41
+ 32 IGW              36.44 [36.11, 36.80]       1.80x [1.78, 1.83]              924.5    0.7232      5.74     39.76
+
+=== SECONDARY REPLAY: Per-Specification Binary Mixed Indicator (seed=20311214, n=2,000) ===
+ 16 uniform          0.2177 [0.2132, 0.2221]      1.00x [1.00, 1.00]         regret= 5.90 sig_share=0.4990
+ 16 oracle_best_arm  0.5872 [0.5818, 0.5923]      2.70x [2.64, 2.76]         regret=-0.01 sig_share=1.0000
+ 16 Exp3.S           0.2712 [0.2652, 0.2772]      1.25x [1.21, 1.28]         regret= 5.04 sig_share=0.6118
+ 16 discounted_UCB   0.2794 [0.2742, 0.2848]      1.28x [1.25, 1.32]         regret= 4.91 sig_share=0.6109
+ 16 IGW              0.3435 [0.3368, 0.3504]      1.58x [1.53, 1.62]         regret= 3.89 sig_share=0.7010
+
+=== 50/50 SPLIT-HALF BEST-ARM STABILITY (Concentration Fragility) ===
+Criterion=mixed_count  : exact_indep=0.7778 (n=1296), mc_indep=0.7660 [0.7470, 0.7855], sync=0.6667 (n=3)
+  exact winner shares: {'arithmetic-v2:proof': 0.6373456790123457, 'arithmetic-v2:codeproof': 0.3333333333333333, 'verified-bitmasks:proof': 0.012345679012345678, 'verified-bitmasks:codeproof': 0.016975308641975308}
+Criterion=mixed_rate   : exact_indep=0.6790 (n=1296), mc_indep=0.6650 [0.6445, 0.6845], sync=0.3333 (n=3)
+  exact winner shares: {'arithmetic-v2:proof': 0.625, 'arithmetic-v2:codeproof': 0.27469135802469136, 'verified-bitmasks:proof': 0.032407407407407406, 'verified-bitmasks:codeproof': 0.06790123456790123}
+Criterion=rho_per_mtok : exact_indep=0.8333 (n=1296), mc_indep=0.8295 [0.8130, 0.8445], sync=0.6667 (n=3)
+  exact winner shares: {'arithmetic-v2:proof': 0.6689814814814815, 'arithmetic-v2:codeproof': 0.3055555555555556, 'verified-bitmasks:proof': 0.009259259259259259, 'verified-bitmasks:codeproof': 0.016203703703703703}
+
+=== SECONDARY TABLE: Cover (1965) Potential-Based Mistake Bound (Primary Replay) ===
+  B Policy            SigRate   E[Loss]  E[phi(y)]  Max(L-phi)  Viol  NonVac%
+-----------------------------------------------------------------------------
+  4 uniform            0.5035   0.50025    0.50025    0.00e+00     0    62.5%
+  4 oracle_best_arm    1.0000   0.18750    0.18750    0.00e+00     0   100.0%
+  4 Exp3.S             0.5125   0.48625    0.48625    0.00e+00     0    65.4%
+  4 discounted_UCB     0.4993   0.55750    0.55750    0.00e+00     0    48.4%
+  4 IGW                0.5474   0.48037    0.48037    0.00e+00     0    66.0%
+  8 uniform            0.5079   0.50216    0.50216    0.00e+00     0    28.7%
+  8 oracle_best_arm    1.0000   0.13672    0.13672    0.00e+00     0   100.0%
+  8 Exp3.S             0.5262   0.49109    0.49109    0.00e+00     0    32.0%
+  8 discounted_UCB     0.5000   0.63672    0.63672    0.00e+00     0     0.0%
+  8 IGW                0.5927   0.46403    0.46403    0.00e+00     0    41.5%
+ 16 uniform            0.4978   0.50003    0.50003    0.00e+00     0    45.4%
+ 16 oracle_best_arm    1.0000   0.09819    0.09819    0.00e+00     0   100.0%
+ 16 Exp3.S             0.5469   0.48144    0.48144    0.00e+00     0    52.9%
+ 16 discounted_UCB     0.5438   0.55435    0.55435    0.00e+00     0     5.7%
+ 16 IGW                0.6575   0.42135    0.42135    0.00e+00     0    73.7%
+ 32 uniform            0.4956   0.50074    0.50074    0.00e+00     0    36.8%
+ 32 oracle_best_arm    1.0000   0.06997    0.06997    0.00e+00     0   100.0%
+ 32 Exp3.S             0.5706   0.47263    0.47263    0.00e+00     0    53.7%
+ 32 discounted_UCB     0.5822   0.48780    0.48780    0.00e+00     0    59.5%
+ 32 IGW                0.7232   0.34643    0.34643    0.00e+00     0    94.2%
+
+=== PRE-REGISTERED DECISION RULE VERDICT ===
+H1 (Regression 1,653/2,776 & 289 mixed): PASS
+H2 (Bandit yield ratio >= 1.5x & 95% CI > 1.0 at B=16): PASS (best=IGW, ratio=1.5507x [1.5193, 1.5839])
+H3 (Split-half best-arm stability >= 0.80): FAIL (exact independent mixed_count=0.7778, mixed_rate=0.6790, rho=0.8333)
+Cover bound violations across all 40,000 primary sequences: 0
+FINAL VERDICT: NOT_SUPPORTED

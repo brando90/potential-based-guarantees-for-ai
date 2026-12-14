@@ -1,6 +1,6 @@
 # Experiment 07: Judges as experts: regret curves vs 2 ln N, and label-free ambiguity audit of mixing gain
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETE (14 Dec 2026)** — E1 PARTIALLY SUPPORTED (`Reg < 2 ln N` 6/6; theoretical `2 ln N / T >= 1e-2` 6/6; observed per-item regret `>= 1e-2` 1/6); E2 CONDITIONALLY SUPPORTED (identity exact `< 1e-15`; `m=25` sign-rule `98.7–99.0%` on heterogeneous pools `CJ84`/`CJ96`, `63.2%` on tight frontier pool `CJ86`); 9/9 `pytest` passed. See [results.md](results.md).
 
 **Project:** Mixture of Judges. **Memo:** paper_latex_and_notes/memos/mixture-of-judges.md §6 E1 and E2.
 

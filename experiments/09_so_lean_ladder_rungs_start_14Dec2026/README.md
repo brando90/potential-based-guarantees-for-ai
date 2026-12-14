@@ -1,6 +1,6 @@
 # Experiment 09: Model-proposed, Lean-verified rungs of the assumption ladder
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETED — SUPPORTED** (14 Dec 2026; 6 assumption structures, 28/28 declarations kernel-verified in pure core Lean 4.36.0 with zero Mathlib, 30/30 statement mutants killed, 5/5 pytest passed; see [`results.md`](results.md)).
 
 **Project:** Sublinear Scalable Oversight (differential testing against reality). **Memo:** paper_latex_and_notes/memos/scalable-oversight.md §5 and §6 Exp G; lean/ in this repo.
 

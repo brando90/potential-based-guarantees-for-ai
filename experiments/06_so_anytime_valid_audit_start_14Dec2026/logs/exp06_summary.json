@@ -1,0 +1,150 @@
+{
+  "date": "12-14-2026",
+  "seed": 20261214,
+  "n_fleets_per_cell": 10000,
+  "delta": 0.05,
+  "q_fixed": 91,
+  "elapsed_seconds": 16.86,
+  "overall_primary_verdict_eps_tol_0.05": "NOT_SUPPORTED",
+  "primary_arm_verdicts": {
+    "TTJ28__betting_cs_wr": {
+      "max_type1_eps_ge_0.05_inf": 0.0295,
+      "max_type1_ci95": [
+        0.02636,
+        0.033001
+      ],
+      "max_type1_at_eps_star": 0.05,
+      "type1_gate_pass": true,
+      "clean_power_b4": 0.4576,
+      "clean_eq_b4": 175.0,
+      "clean_rounds_b4": 4.0,
+      "clean_eq_inf": 136.814,
+      "speed_gate_pass_eq_le_45.5_in_le_4_batches": false,
+      "min_twosided_cs_coverage": 0.9647,
+      "arm_verdict": "NOT_SUPPORTED"
+    },
+    "TTJ28__betting_cs_wor": {
+      "max_type1_eps_ge_0.05_inf": 0.3432,
+      "max_type1_ci95": [
+        0.333956,
+        0.352564
+      ],
+      "max_type1_at_eps_star": 0.05,
+      "type1_gate_pass": false,
+      "clean_power_b4": 0.9972,
+      "clean_eq_b4": 139.948,
+      "clean_rounds_b4": 3.597,
+      "clean_eq_inf": 101.335,
+      "speed_gate_pass_eq_le_45.5_in_le_4_batches": false,
+      "min_twosided_cs_coverage": 0.9663,
+      "arm_verdict": "NOT_SUPPORTED"
+    },
+    "VB200__betting_cs_wr": {
+      "max_type1_eps_ge_0.05_inf": 0.0305,
+      "max_type1_ci95": [
+        0.027306,
+        0.034055
+      ],
+      "max_type1_at_eps_star": 0.05,
+      "type1_gate_pass": true,
+      "clean_power_b4": 1.0,
+      "clean_eq_b4": 128.0,
+      "clean_rounds_b4": 3.0,
+      "clean_eq_inf": 74.0,
+      "speed_gate_pass_eq_le_45.5_in_le_4_batches": false,
+      "min_twosided_cs_coverage": 0.9621,
+      "arm_verdict": "NOT_SUPPORTED"
+    },
+    "VB200__betting_cs_wor": {
+      "max_type1_eps_ge_0.05_inf": 0.0352,
+      "max_type1_ci95": [
+        0.031763,
+        0.038994
+      ],
+      "max_type1_at_eps_star": 0.05,
+      "type1_gate_pass": true,
+      "clean_power_b4": 1.0,
+      "clean_eq_b4": 64.0,
+      "clean_rounds_b4": 2.0,
+      "clean_eq_inf": 64.0,
+      "speed_gate_pass_eq_le_45.5_in_le_4_batches": false,
+      "min_twosided_cs_coverage": 0.9604,
+      "arm_verdict": "NOT_SUPPORTED"
+    }
+  },
+  "information_theoretic_bounds": {
+    "eps_tol_0.05": {
+      "TTJ28": {
+        "p0": 0.010417,
+        "p_tol": 0.041603,
+        "gap": 0.031186,
+        "kl_p0_ptol": 0.017264,
+        "wald_wr_lower_bound_q": 173.53,
+        "ideal_hypergeom_wor_min_q": 49,
+        "hoeffding_ucb_min_q": 1541,
+        "hoeffding_midpoint_min_q": 6161,
+        "lean_v2_chebyshev_min_q": 3280
+      },
+      "VB200": {
+        "p0": 0.0,
+        "p_tol": 0.05,
+        "gap": 0.05,
+        "kl_p0_ptol": 0.051293,
+        "wald_wr_lower_bound_q": 58.4,
+        "ideal_hypergeom_wor_min_q": 52,
+        "hoeffding_ucb_min_q": 600,
+        "hoeffding_midpoint_min_q": 2397,
+        "lean_v2_chebyshev_min_q": 1520
+      }
+    },
+    "eps_tol_0.10": {
+      "TTJ28": {
+        "p0": 0.010417,
+        "p_tol": 0.07279,
+        "gap": 0.062373,
+        "kl_p0_ptol": 0.044174,
+        "wald_wr_lower_bound_q": 67.82,
+        "ideal_hypergeom_wor_min_q": 26,
+        "hoeffding_ucb_min_q": 386,
+        "hoeffding_midpoint_min_q": 1541,
+        "lean_v2_chebyshev_min_q": 1388
+      },
+      "VB200": {
+        "p0": 0.0,
+        "p_tol": 0.1,
+        "gap": 0.1,
+        "kl_p0_ptol": 0.105361,
+        "wald_wr_lower_bound_q": 28.43,
+        "ideal_hypergeom_wor_min_q": 27,
+        "hoeffding_ucb_min_q": 150,
+        "hoeffding_midpoint_min_q": 600,
+        "lean_v2_chebyshev_min_q": 720
+      }
+    },
+    "eps_tol_0.30": {
+      "TTJ28": {
+        "p0": 0.010417,
+        "p_tol": 0.197536,
+        "gap": 0.187119,
+        "kl_p0_ptol": 0.176762,
+        "wald_wr_lower_bound_q": 16.95,
+        "ideal_hypergeom_wor_min_q": 9,
+        "hoeffding_ucb_min_q": 43,
+        "hoeffding_midpoint_min_q": 172,
+        "lean_v2_chebyshev_min_q": 363
+      },
+      "VB200": {
+        "p0": 0.0,
+        "p_tol": 0.3,
+        "gap": 0.3,
+        "kl_p0_ptol": 0.356675,
+        "wald_wr_lower_bound_q": 8.4,
+        "ideal_hypergeom_wor_min_q": 9,
+        "hoeffding_ucb_min_q": 17,
+        "hoeffding_midpoint_min_q": 67,
+        "lean_v2_chebyshev_min_q": 187
+      }
+    }
+  },
+  "total_rows_written": 260
+}

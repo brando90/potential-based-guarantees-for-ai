@@ -1,6 +1,6 @@
 # Experiment 05: Adaptive-analyst attack and defense at private-split sizes (synthetic)
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETE (12-14-2026)** — `SUPPORTED` on 4/4 Blum–Hardt boosting cells (`raw` crosses `0.10` at `0.39n–0.56n`; `ladder_0.05`, `ladder_0.10`, and `hard_cap` delay `>7.1x–10.3x`); `NOT_SUPPORTED` on strict all-cells conjunction because greedy coordinate-flipping breaks `raw` faster than `n/3` (`0.26n–0.30n`, though 6 defended interfaces delay `>13.4x`). See [results.md](results.md) and [logs/tests.txt](logs/tests.txt) (`10/10` pytest passing).
 
 **Project:** VeriBench. **Memo:** veribench Experiment 4 (task text below is self-contained; the memo is not in this repo).
 

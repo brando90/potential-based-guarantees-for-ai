@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 10 items
+
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_ladder_hand_calculated_blum_hardt_algorithm1 PASSED [ 10%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_ladder_monotonicity_and_max_updates[0.05] PASSED [ 20%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_ladder_monotonicity_and_max_updates[0.1] PASSED [ 30%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_ladder_monotonicity_and_max_updates[0.2] PASSED [ 40%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_round_to_grid_exact PASSED [ 50%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_true_and_empirical_risk_identities PASSED [ 60%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_hard_cap_freezes_after_cap PASSED [ 70%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_deterministic_reproducibility PASSED [ 80%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_blum_hardt_thm31_bounds_vacuous_at_private_sizes PASSED [ 90%]
+experiments/05_vb_adaptive_analyst_synthetic_start_14Dec2026/tests/test_exp05.py::test_first_crossing_helper PASSED [100%]
+
+============================== 10 passed in 0.16s ==============================

@@ -1,0 +1,36 @@
+Statement-mutation suite (seed=20261214, total_mutants=30)
+Source: /Users/brandomiranda/potential-based-guarantees-for-ai/lean/PotentialBasedGuarantees/OversightLadder.lean
+Project: /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/09_so_lean_ladder_rungs_start_14Dec2026/lean
+----------------------------------------------------------------------------------------
+M01 | Rung0  | flip_ineq    | KILLED   |  1.47s | Flip <= to >= in rung0_miss_bound
+M02 | Rung0  | change_const | KILLED   |  1.20s | Strengthen 2^t to 3^t in rung0_miss_bound
+M03 | Rung0  | drop_hyp     | KILLED   |  1.21s | Drop coverage hypothesis hcov in rung0_miss_bound
+M04 | Rung0  | weaken_hyp   | KILLED   |  1.30s | Weaken hm : 1 <= m to 0 <= m in rung0_miss_bound
+M05 | Rung0  | flip_ineq    | KILLED   |  1.81s | Flip <= to >= in rung0_miss_bound_rat
+M06 | Rung1  | flip_ineq    | KILLED   |  1.32s | Flip <= to >= in rung1_miss_bound
+M07 | Rung1  | change_const | KILLED   |  1.24s | Strengthen 2^t to 4^t in rung1_miss_bound
+M08 | Rung1  | drop_hyp     | KILLED   |  1.33s | Drop coverage hypothesis hcov in rung1_miss_bound
+M09 | Rung1  | drop_hyp     | KILLED   |  1.35s | Drop sensitivity equality hs : r.s = r.D in rung1_specializes_to_rung0
+M10 | Rung1  | change_const | KILLED   |  2.17s | Strengthen 1/2^t to 1/3^t in rung1_miss_bound_rat
+M11 | Rung2  | weaken_hyp   | KILLED   |  1.23s | Weaken alpha < s to alpha <= s in Rung2_TwoSided
+M12 | Rung2  | flip_ineq    | KILLED   |  1.22s | Flip a0 < a1 to a1 < a0 in rung2_midpoint_separation
+M13 | Rung2  | drop_hyp     | KILLED   |  1.27s | Drop hq : 0 < q in rung2_chebyshev_uniform_bound
+M14 | Rung2  | flip_ineq    | KILLED   |  2.22s | Flip monotonicity direction in rung2_signal_gap_monotonicity
+M15 | Rung2  | drop_hyp     | KILLED   |  1.29s | Drop halpha : r.alpha = 0 in rung2_specializes_to_rung1
+M16 | Rung4  | flip_ineq    | KILLED   |  1.23s | Flip rho <= varFactor to varFactor <= rho in rung4_varFactor_ge_rho
+M17 | Rung4  | change_const | KILLED   |  1.99s | Tighten ceiling 1/rho to 1/(2*rho) in rung4_kEff_ceiling
+M18 | Rung4  | drop_hyp     | KILLED   |  1.26s | Drop hrho_pos : 0 < r.rho in rung4_kEff_ceiling
+M19 | Rung4  | flip_ineq    | KILLED   |  1.27s | Flip kEff <= K to K <= kEff in rung4_kEff_le_K
+M20 | Rung4  | drop_hyp     | KILLED   |  1.25s | Drop hrho : r.rho = 0 in rung4_specializes_to_independent
+M21 | Rung7  | weaken_hyp   | KILLED   |  1.23s | Weaken q + B <= N to q + B <= N + 1 in Rung7_MinimaxAdversary
+M22 | Rung7  | change_const | KILLED   |  1.27s | Require B + 1 disjoint defects in rung7_deterministic_evasion
+M23 | Rung7  | drop_hyp     | KILLED   |  1.24s | Drop budget bound hQ : Q.length <= r.q in rung7_deterministic_evasion
+M24 | Rung7  | flip_ineq    | KILLED   |  1.30s | Flip <= to >= in rung7_without_replacement_le_iid
+M25 | Rung7  | change_const | KILLED   |  1.26s | Shift B to B + 1 on RHS of rung7_equalizer_symmetry
+M26 | Cover  | flip_ineq    | KILLED   |  1.27s | Flip <= to >= in cover_structure_guarantee
+M27 | Cover  | change_const | KILLED   |  1.25s | Weaken hAvg threshold 1/2 to 1/4 in CoverStructure
+M28 | Cover  | drop_hyp     | KILLED   |  1.25s | Drop length hypothesis hy : ys.length = c.n in cover_structure_guarantee
+M29 | Cover  | change_const | KILLED   |  1.25s | Tighten probability upper bound q <= 1 to q <= 1/2 in cover_structure_valid_prob
+M30 | Cover  | drop_hyp     | KILLED   |  1.36s | Drop hs : s.length + 1 + r = c.n in cover_structure_valid_prob
+----------------------------------------------------------------------------------------
+SUMMARY: killed=30/30 (100.0%), survived=0, wall_clock=41.31s

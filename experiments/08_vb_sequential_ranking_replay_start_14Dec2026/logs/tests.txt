@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/brandomiranda/potential-based-guarantees-for-ai
+plugins: anyio-4.11.0, hypothesis-6.173.1, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 6 items
+
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_public_matrices_complete_and_bounded PASSED [ 16%]
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_wsr_wor_null_type1_error_control PASSED [ 33%]
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_wsr_wor_cs_anytime_coverage_valid PASSED [ 50%]
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_discordance_iw_zero_leakage_and_null_validity PASSED [ 66%]
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_cover_forecaster_exact_identity_and_zero_violations PASSED [ 83%]
+experiments/08_vb_sequential_ranking_replay_start_14Dec2026/tests/test_exp08.py::test_saved_summary_artifacts_and_verdict_consistent PASSED [100%]
+
+============================== 6 passed in 0.22s ===============================

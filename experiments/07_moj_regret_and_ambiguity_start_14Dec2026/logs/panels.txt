@@ -1,0 +1,83 @@
+# Discovered Per-Item Multi-Judge Forecast Panels (Read-Only In-Place)
+
+Note: `/Users/brandomiranda/Putnam2024-Evals/` was inspected and contains only
+problem definitions (`data/putnam_2024_A.json`, `putnam_2024_B.json`) and raw
+solution generations (`generations/`), with 0 cached per-item judge forecast files.
+All panels below were loaded in-place read-only with simplex and NaN validation.
+Any panel built on previously seen `R_v1` human ratings is tagged `DIAGNOSTIC ONLY`.
+
+## CJ84_llm_46x100 [PRIMARY (fresh / non-R_v1)]
+- Description: Cert-Judge Exp 84 raw LLM judge setups (frontier + API + open-weight) on 100 human-rated VeriBench items (CJ72 live ratings)
+- Dimensions: N=46 judges, T=100 items, K=6 rating classes, 25 task clusters
+- Target type: human_ratings (mean ratings/item = 3.16)
+- Splits: {'test': 40, 'train': 40, 'validation': 20}
+- Judges (46): H2_astra, H2_opus, H3_astra_native_probs, Kimi K3__P69_F1, Kimi K3__PH4_F1, Kimi K3__PH4_F2, Kimi K3__PH4_F2_renorm, Kimi K3__PH4_F3_gauss075, Kimi K3__PH4_F3_onehot, Qwen3-14B__P69_F1, ... (+36 more)
+- Source paths:
+  - /Users/brandomiranda/cert-judge/experiments/84_open_vs_frontier_vs_api_judges_same_items_start_02Dec2026/results/scored/predictions.npz
+  - /Users/brandomiranda/cert-judge/experiments/72_rescore_frozen_forecasts_316_vb_ratings_start_01Dec2026/results/ratings_item_hist_N_live.csv
+
+## CJ86_frontier_6x100 [PRIMARY (fresh / non-R_v1)]
+- Description: Cert-Judge Exp 86 complete frontier judge-prompt configs (Astra PF/CoT, Opus PF, Neon PF, Sonnet PF, Grok PF) on 100 human-rated items (CJ72)
+- Dimensions: N=6 judges, T=100 items, K=6 rating classes, 25 task clusters
+- Target type: human_ratings (mean ratings/item = 3.16)
+- Splits: {'test': 40, 'train': 40, 'validation': 20}
+- Judges (6): C01_astra_PF, C03_astra_COT, C04_opus_PF, C09_neon_PF, C11_sonnet_PF, C12_grok_PF
+- Source paths:
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C01_astra_PF.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C03_astra_COT.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C04_opus_PF.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C09_neon_PF.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C11_sonnet_PF.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/86_frontier_only_gate_leave_judge_out_start_03Dec2026/forecasts/C12_grok_PF.jsonl
+  - /Users/brandomiranda/cert-judge/experiments/72_rescore_frozen_forecasts_316_vb_ratings_start_01Dec2026/results/ratings_item_hist_N_live.csv
+
+## TTJ28_new_7x100 [PRIMARY (fresh / non-R_v1)]
+- Description: TTJ Exp 28 multi-family distributional judges (Argon, Opus, Astra, Qwen3-4B/8B logits, H2 Astra/Opus) on 100 fresh human-rated items
+- Dimensions: N=7 judges, T=100 items, K=6 rating classes, 25 task clusters
+- Target type: human_ratings (mean ratings/item = 2.50)
+- Splits: {'test': 40, 'train': 40, 'val': 20}
+- Judges (7): H2_astra, H2_opus, h4_agy_argon, h4_agy_opus, h4_codex_astra, qwen3_4b_logit, qwen3_8b_logit
+- Source paths:
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_argon_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_opus_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_codex_astra_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/qwen3_4b_logit_6144.json
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/qwen3_8b_logit_6144.json
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/judge_scores_h2_11-26-2026.csv
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_new_11-26-2026.csv
+
+## CJ96_openweight_72x249 [PRIMARY (fresh / non-R_v1)]
+- Description: Cert-Judge Exp 96 72 open-weight judge setups (12 models x 6 prompts) on 249 items (25 tasks), scored against frontier-panel target distribution F
+- Dimensions: N=72 judges, T=249 items, K=6 rating classes, 25 task clusters
+- Target type: frontier_panel_F (mean ratings/item = 10.45)
+- Splits: {'all': 249}
+- Judges (72): gemma3_4b|H0, gemma3_4b|D0, gemma3_4b|P1, gemma3_4b|P4, gemma3_4b|P8, gemma3_4b|LEX, gemma3_12b|H0, gemma3_12b|D0, gemma3_12b|P1, gemma3_12b|P4, ... (+62 more)
+- Source paths:
+  - /Users/brandomiranda/cert-judge/experiments/96_small_open_weight_judges_scored_against_frontier_panel_target_start_07Dec2026/results/forecasts_F_all_groups.npz
+
+## TTJ28_Rv1_old_11x75 [DIAGNOSTIC ONLY (previously seen R_v1)]
+- Description: [DIAGNOSTIC ONLY - previously seen R_v1 split] TTJ Exp 28 11 multi-family judges on 75 R_v1 human-rated items
+- Dimensions: N=11 judges, T=75 items, K=6 rating classes, 25 task clusters
+- Target type: human_ratings (mean ratings/item = 2.60)
+- Splits: {'test': 30, 'train': 30, 'val': 15}
+- Judges (11): H0_opus, H0_sol, H1_sol, H2_astra, H2_opus, H2_sol, h4_agy_argon, h4_agy_opus, h4_codex_astra, qwen3_4b_logit, ... (+1 more)
+- Source paths:
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_argon_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_opus_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_codex_astra_11-26-2026.jsonl
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/qwen3_4b_logit_6144.json
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/qwen3_8b_logit_6144.json
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/judge_scores_h2_11-26-2026.csv
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_old_11-26-2026.csv
+
+## CINT10_Rv1_3x60 [DIAGNOSTIC ONLY (previously seen R_v1)]
+- Description: [DIAGNOSTIC ONLY - previously seen R_v1 split] CINT Exp 10 3 judges (Astra, Opus 5.5, Grok 4.7) on 60 overlapping R_v1 human-rated items
+- Dimensions: N=3 judges, T=60 items, K=6 rating classes, 25 task clusters
+- Target type: human_ratings (mean ratings/item = 2.60)
+- Splits: {'test': 20, 'train': 30, 'val': 10}
+- Judges (3): astra_codex, opus55_claude, grok47_cli
+- Source paths:
+  - /Users/brandomiranda/correlation-is-not-trust/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_astra_codex.csv
+  - /Users/brandomiranda/correlation-is-not-trust/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_opus55_claude.csv
+  - /Users/brandomiranda/correlation-is-not-trust/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_grok47_cli.csv
+  - /Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_old_11-26-2026.csv

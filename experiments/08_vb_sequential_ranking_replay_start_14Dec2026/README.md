@@ -1,6 +1,6 @@
 # Experiment 08: Sequential ranking replay on saved VeriBench per-task matrices
 
-**Status: NOT STARTED, waiting on round-robin** (planned 14 Dec 2026; no agent launched; no results exist).
+**Status: COMPLETED — `NOT_SUPPORTED` on primary VB255 proof-pass (resolution-limited; `1.48x–1.55x` vs `2x` target; `17.5x–21.1x` on wide-gap control; `0/416` Cover violations; `6/6` pytest passed)** (completed 14 Dec 2026, `$0.00` API spend; see [`results.md`](results.md)).
 
 **Project:** VeriBench. **Memo:** veribench memo §4.2, §4.3, §5.2 and Experiment 1 (task text below is self-contained).
 

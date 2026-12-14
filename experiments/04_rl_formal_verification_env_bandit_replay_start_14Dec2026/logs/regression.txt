@@ -1,0 +1,64 @@
+Running Anarres aggregator:
+  /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python3 /Users/brandomiranda/anarres/data/formal-verification/vero/aggregate_codex_sol_measurements.py --protocol /Users/brandomiranda/anarres/data/formal-verification/vero/policy-probe-protocol.codex-sol-v2.json --queue /Users/brandomiranda/anarres/data/formal-verification/vero/probe-queue.codex-sol-v2.json --authorization /Users/brandomiranda/anarres/data/formal-verification/vero/execution-authorization.codex-sol-v2.json --grades /Users/brandomiranda/anarres/data/formal-verification/vero/results/repeated-measurement.codex-sol-v2/grades --output /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/logs/reproduced_measurement.json
+Aggregator stdout: wrote the ready GPT-5.6 Sol measurement to /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/logs/reproduced_measurement.json
+
+Exact comparison against released measurement.json (tol=1e-12): 0 differences
+
+=== Headline Counts Reproduced ===
+Decision: ready
+Attempts: 32 (scored=31, integrity_failure=1)
+Pooled strict successes: 1653 / 2776 (0.595461)
+Mixed specification groups: 289 / 694 (proof=151, codeproof=138)
+Total model tokens: 177,798,149 (177.798M)
+Agent wall seconds: 13471.09 (3.742 h)
+Planning USD: $134.54
+
+=== Signal Concentration Across 4 Development Repositories x 2 Modes ===
+Repository           Mode       Specs  StrictPass  MixedGrp  MixedRate   AdvMass  Tokens(M)  Rho/Mtok       H
+-------------------------------------------------------------------------------------------------------------
+arithmetic-v2        proof        191   224/764         112     0.5864    261.33     29.017    9.0062  0.5747
+verified-bitmasks    proof        124   235/496          39     0.3145     82.00     27.865    2.9428  0.3105
+piggybank-v2         proof         23    92/92            0     0.0000      0.00     10.897    0.0000  0.0000
+primepy              proof          9    36/36            0     0.0000      0.00     14.599    0.0000  0.0000
+arithmetic-v2        codeproof    191   553/764          96     0.5026    218.00     30.335    7.1864  0.4924
+verified-bitmasks    codeproof    124   385/496          42     0.3387     91.33     31.647    2.8860  0.3327
+piggybank-v2         codeproof     23    92/92            0     0.0000      0.00     11.222    0.0000  0.0000
+primepy              codeproof      9    36/36            0     0.0000      0.00     22.216    0.0000  0.0000
+
+=== Per-Attempt Summary (32 Grade Receipts) ===
+Attempt ID                               Outcome             Pass/Tot Turns Tools Tokens(M)  Wall(s) Stop
+---------------------------------------------------------------------------------------------------------------
+arithmetic-v2-codeproof-sol-v2-r01       scored              190/191    100   116     8.407    534.2 max_turns
+arithmetic-v2-codeproof-sol-v2-r02       scored              117/191    100   131     9.369    549.2 max_turns
+arithmetic-v2-codeproof-sol-v2-r03       scored              114/191    100   108     7.024    489.1 max_turns
+arithmetic-v2-codeproof-sol-v2-r04       scored              132/191    100   118     5.535    736.5 max_turns
+arithmetic-v2-proof-sol-v2-r01           scored               37/191    100   120     7.324    297.2 max_turns
+arithmetic-v2-proof-sol-v2-r02           integrity_failure     0/191    100   123     7.128    474.5 max_turns
+arithmetic-v2-proof-sol-v2-r03           scored               84/191    100   125     7.266    394.5 max_turns
+arithmetic-v2-proof-sol-v2-r04           scored              103/191    100   116     7.299    445.7 max_turns
+piggybank-v2-codeproof-sol-v2-r01        scored               23/23      61    67     2.590    301.5 stop
+piggybank-v2-codeproof-sol-v2-r02        scored               23/23      59    69     2.432    271.5 stop
+piggybank-v2-codeproof-sol-v2-r03        scored               23/23      67    78     2.840    323.0 stop
+piggybank-v2-codeproof-sol-v2-r04        scored               23/23      69    74     3.359    344.8 stop
+piggybank-v2-proof-sol-v2-r01            scored               23/23      63    66     2.414    261.8 stop
+piggybank-v2-proof-sol-v2-r02            scored               23/23      64    68     3.580    304.9 stop
+piggybank-v2-proof-sol-v2-r03            scored               23/23      53    58     2.247    312.1 stop
+piggybank-v2-proof-sol-v2-r04            scored               23/23      63    67     2.655    267.8 stop
+primepy-codeproof-sol-v2-r01             scored                9/9       86    93     5.958    570.6 stop
+primepy-codeproof-sol-v2-r02             scored                9/9       79    86     5.233    573.6 stop
+primepy-codeproof-sol-v2-r03             scored                9/9       97   106     6.114    606.2 stop
+primepy-codeproof-sol-v2-r04             scored                9/9       74    81     4.911    471.9 stop
+primepy-proof-sol-v2-r01                 scored                9/9       86    92     4.217    485.1 stop
+primepy-proof-sol-v2-r02                 scored                9/9       75    79     4.436    339.4 stop
+primepy-proof-sol-v2-r03                 scored                9/9       72    78     3.287    365.4 stop
+primepy-proof-sol-v2-r04                 scored                9/9       55    61     2.659    339.5 stop
+verified-bitmasks-codeproof-sol-v2-r01   scored              108/124    100   117     6.830    634.5 max_turns
+verified-bitmasks-codeproof-sol-v2-r02   scored              104/124    100   124     9.100    434.9 max_turns
+verified-bitmasks-codeproof-sol-v2-r03   scored               68/124    100   117     8.321    549.6 max_turns
+verified-bitmasks-codeproof-sol-v2-r04   scored              105/124    100   118     7.397    519.9 max_turns
+verified-bitmasks-proof-sol-v2-r01       scored               68/124    100   113     6.300    343.7 max_turns
+verified-bitmasks-proof-sol-v2-r02       scored               72/124    100   113     6.897    325.5 max_turns
+verified-bitmasks-proof-sol-v2-r03       scored               34/124    100   126     8.159    325.7 max_turns
+verified-bitmasks-proof-sol-v2-r04       scored               61/124    100   121     6.509    277.1 max_turns
+
+REGRESSION_CHECK: PASS
