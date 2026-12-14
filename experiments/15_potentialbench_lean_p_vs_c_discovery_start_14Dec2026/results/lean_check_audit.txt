@@ -1,0 +1,403 @@
+=== CoreExtensions (40 theorems, rc=0) ===
+{
+  "project": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean",
+  "file": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean/audit_copies/CoreExtensions.lean",
+  "declarations": [
+    "PotentialBasedGuarantees.CoreExtensions.detMistakes_append_singleton",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_detMistakes",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_detMistakes_nil",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_scale",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_exists_lt",
+    "PotentialBasedGuarantees.CoreExtensions.cover_necessity_converse",
+    "PotentialBasedGuarantees.CoreExtensions.witness_cover_necessity_converse",
+    "PotentialBasedGuarantees.CoreExtensions.ratAbs_nonneg",
+    "PotentialBasedGuarantees.CoreExtensions.ratAbs_mul_nonneg",
+    "PotentialBasedGuarantees.CoreExtensions.cover_l1_derandomization",
+    "PotentialBasedGuarantees.CoreExtensions.cover_det_le_two_rand",
+    "PotentialBasedGuarantees.CoreExtensions.witness_cover_l1_derandomization",
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_mass_closed_form",
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_mass_rat_eq",
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_const",
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_add",
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_mul_const",
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_id",
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_k_mul_G_sub_k",
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_expectation",
+    "PotentialBasedGuarantees.CoreExtensions.witness_grpo_loo",
+    "PotentialBasedGuarantees.CoreExtensions.hitWeight_mul_le_wsum",
+    "PotentialBasedGuarantees.CoreExtensions.ville_step_supermartingale",
+    "PotentialBasedGuarantees.CoreExtensions.ville_step_supermartingale_rat",
+    "PotentialBasedGuarantees.CoreExtensions.witness_ville_step_supermartingale",
+    "PotentialBasedGuarantees.CoreExtensions.countTrue_append",
+    "PotentialBasedGuarantees.CoreExtensions.blockBest_step",
+    "PotentialBasedGuarantees.CoreExtensions.take_flip_left",
+    "PotentialBasedGuarantees.CoreExtensions.take_flip_right",
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_stable",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_add",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_const",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_split",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_indep_suffix",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_shift_drop",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_piecewise2_eq",
+    "PotentialBasedGuarantees.CoreExtensions.Gk_blockBest_10",
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20",
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20_sharp",
+    "PotentialBasedGuarantees.CoreExtensions.witness_piecewise2"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean/audit_copies/CoreExtensions.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.take_flip_left' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.take_flip_right' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.piecewise2_stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_const' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_indep_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_shift_drop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_piecewise2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.Gk_blockBest_10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20_sharp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PotentialBasedGuarantees.CoreExtensions.witness_piecewise2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "PotentialBasedGuarantees.CoreExtensions.detMistakes_append_singleton": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_detMistakes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_detMistakes_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_exists_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.cover_necessity_converse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.witness_cover_necessity_converse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.ratAbs_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.ratAbs_mul_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.cover_l1_derandomization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.cover_det_le_two_rand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.witness_cover_l1_derandomization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_mass_closed_form": [
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_mass_rat_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_mul_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.binomExp_k_mul_G_sub_k": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.grpo_loo_expectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.witness_grpo_loo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.hitWeight_mul_le_wsum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.ville_step_supermartingale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.ville_step_supermartingale_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.witness_ville_step_supermartingale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.countTrue_append": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.blockBest_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.take_flip_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.take_flip_right": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_indep_suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_shift_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_piecewise2_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.Gk_blockBest_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.piecewise2_cert_n20_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.CoreExtensions.witness_piecewise2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
+
+=== PotentialBench (24 theorems, rc=0) ===
+{
+  "project": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean",
+  "file": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean/audit_copies/PotentialBench.lean",
+  "declarations": [
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_1",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_2",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_3",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_4",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_1",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_2",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_3",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_4",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_1",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_2",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_3",
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_4",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_1",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_2",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_3",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_4",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_1",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_2",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_3",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_4",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_1",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_2",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_3",
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_4"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean/audit_copies/PotentialBench.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "nds on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.gold_pb_t2_4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t0_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t0_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t0_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t0_4' depends on axioms: [propext]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t1_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t1_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t1_3' depends on axioms: [propext, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t1_4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t2_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t2_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t2_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PotentialBasedGuarantees.PotentialBench.probe_pb_t2_4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t0_4": [
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.gold_pb_t2_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t0_4": [
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.PotentialBench.probe_pb_t2_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

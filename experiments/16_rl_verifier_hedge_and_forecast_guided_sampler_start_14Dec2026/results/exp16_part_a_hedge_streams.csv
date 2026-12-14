@@ -1,0 +1,4 @@
+regime,n_streams,T,K,linear_bound_avg,linear_regret_avg_mean,linear_regret_avg_ci_low,linear_regret_avg_ci_high,linear_max_regret_avg,linear_violations,mixable_bound_cum,mixable_regret_cum_mean,mixable_regret_cum_ci_low,mixable_regret_cum_ci_high,mixable_max_regret_cum,mixable_violations
+random_permutations,200,9278,5,0.009313,0.004686,0.004686,0.004686,0.004689,0,3.218876,1.655187,1.636299,1.673647,2.008510,0
+system_clustered,200,9278,5,0.009313,0.004686,0.004684,0.004687,0.004726,0,3.218876,1.870897,1.778708,1.954138,2.504315,0
+adaptive_best_of_k,200,896,5,0.029969,0.015454,0.015451,0.015456,0.015508,0,3.218876,1.601971,1.585082,1.621060,1.922914,0

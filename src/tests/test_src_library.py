@@ -1,0 +1,137 @@
+"""Deterministic unit tests for the shared src/potential_guarantees library."""
+
+from __future__ import annotations
+
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import numpy as np
+
+SRC_ROOT = Path(__file__).resolve().parents[1]
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
+
+from potential_guarantees import (
+    DiscountedHedge,
+    Exp3,
+    Hedge,
+    IGW,
+    MixableEWA,
+    cover_expectation_floor,
+    cover_lipschitz_check,
+    hoeffding_anytime_cs,
+    igw_probabilities,
+    minimax_equalizer_miss_prob,
+    piecewise_cover_symmetric,
+    run_cover_symmetric,
+    wsr_betting_cs,
+    wsr_wor_betting_cs,
+)
+
+
+def test_cover_exhaustive_zero_violations_n6() -> None:
+    """Exact Cover predictor achieves 0 violations on all 2^6 = 64 binary sequences."""
+    n = 6
+    # Admissible symmetric bound: phi(k) = min(k, n-k)/n + 0.5 / sqrt(n)
+    # Check exact fair-coin expectation >= 1/2 and 1/n-Lipschitz stability first.
+    offset = 0.5 / math.sqrt(n)
+    phi_k = lambda k: min(k, n - k) / n + offset
+    phi_vals = [phi_k(bin(mask).count("1")) for mask in range(1 << n)]
+
+    exp_floor = cover_expectation_floor(phi_vals)
+    assert float(exp_floor) >= 0.5
+    is_stable, max_step = cover_lipschitz_check(phi_vals, n)
+    assert is_stable
+    assert max_step <= (1.0 / n) + 1e-12
+
+    for mask in range(1 << n):
+        labels = [(mask >> i) & 1 for i in range(n)]
+        res = run_cover_symmetric(labels, phi_k)
+        assert not res.violated, (
+            f"Violation on {labels}: rate={res.expected_mistake_rate} > bound={res.bound_rate}"
+        )
+
+
+def test_piecewise_cover_zero_violations() -> None:
+    """2-partition piecewise Cover achieves 0 violations on concatenated shifted blocks."""
+    n1, n2 = 10, 10
+    phi1 = lambda k: min(k, n1 - k) / n1 + 0.5 / math.sqrt(n1)
+    phi2 = lambda k: min(k, n2 - k) / n2 + 0.5 / math.sqrt(n2)
+    labels = [0, 0, 1, 0, 0, 0, 0, 0, 1, 0] + [1, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+    left, right, comb_rate, comb_bound = piecewise_cover_symmetric(labels, 10, phi1, phi2)
+    assert not left.violated
+    assert not right.violated
+    assert comb_rate <= comb_bound + 1e-12
+
+
+def test_hedge_and_mixable_ewa_bounds() -> None:
+    """Hedge and MixableEWA stay strictly below their theoretical regret bounds."""
+    rng = np.random.default_rng(42)
+    T, K = 200, 5
+    hedge = Hedge(n_experts=K, horizon=T)
+    mix = MixableEWA(n_experts=K, eta=0.5)
+    disc = DiscountedHedge(n_experts=K, eta=0.3, alpha=0.05)
+
+    for _ in range(T):
+        losses = rng.uniform(0.0, 1.0, size=K)
+        losses[2] *= 0.4
+        hedge.update(losses)
+        disc.update(losses)
+
+        # Squared (Brier) loss on [0, 1] is 0.5-exp-concave -> constant regret <= ln(K) / 0.5
+        y = float(rng.integers(0, 2))
+        preds = rng.uniform(0.0, 1.0, size=K)
+        preds[2] = 0.8 * y + 0.1
+        mix.update_squared_loss(preds, y)
+
+    assert hedge.regret() <= hedge.regret_bound(T) + 1e-12
+    assert mix.regret() <= mix.mixable_regret_bound() + 1e-9
+    assert math.isclose(float(np.sum(disc.weights())), 1.0, rel_tol=1e-12)
+
+
+def test_wsr_betting_cs_coverage_and_wor_tightening() -> None:
+    """WSR betting CS covers the true mean and WoR shrinks to exact mean at n=N."""
+    rng = np.random.default_rng(123)
+    # IID coverage across 100 trials (must cover >= 92/100 at alpha=0.05)
+    covered = 0
+    for _ in range(100):
+        x = rng.binomial(1, 0.35, size=120).astype(float)
+        cs = wsr_betting_cs(x, alpha=0.05, grid_size=101)
+        if cs.lower <= 0.35 <= cs.upper:
+            covered += 1
+    assert covered >= 92
+
+    # Finite population WoR: observing full population collapses width to 0
+    pop = np.array([1.0] * 12 + [0.0] * 28)
+    rng.shuffle(pop)
+    cs_full = wsr_wor_betting_cs(pop, population_size=40, alpha=0.05, grid_size=201)
+    assert cs_full.lower <= 0.30 <= cs_full.upper
+    assert cs_full.width <= 0.011
+
+    cs_hoeff = hoeffding_anytime_cs(pop, alpha=0.05)
+    assert cs_hoeff.lower <= 0.30 <= cs_hoeff.upper
+
+
+def test_exp3_igw_and_equalizer() -> None:
+    """Exp3, IGW probabilities, and exact hypergeometric equalizer match analytical formulas."""
+    p = igw_probabilities([0.1, 0.3, 0.6], gamma=10.0, floor=0.0)
+    assert math.isclose(float(np.sum(p)), 1.0, rel_tol=1e-12)
+    assert p[0] > p[1] > p[2] > 0.0
+
+    igw = IGW(n_arms=3, gamma=5.0, floor=0.1)
+    rng = np.random.default_rng(7)
+    arm, prob = igw.select_arm([0.2, 0.5, 0.8], rng)
+    assert 0 <= arm < 3 and prob > 0.0
+
+    exp3 = Exp3(n_arms=3, gamma=0.05, horizon=100)
+    for _ in range(100):
+        a, pr = exp3.select_arm(rng)
+        exp3.update(a, 0.1 if a == 0 else 0.7, prob=pr)
+    assert exp3.rounds == 100
+    assert exp3.regret_bound(100) > 0.0
+
+    # Exact hypergeometric miss probability: N=10, B=2, q=2 -> C(8,2)/C(10,2) = 28/45
+    assert minimax_equalizer_miss_prob(10, 2, 2) == Fraction(28, 45)
+    assert minimax_equalizer_miss_prob(10, 3, 8) == Fraction(0, 1)

@@ -26,7 +26,7 @@ Then read [README.md](README.md), including the core research questions and appl
   - [paper_latex_and_notes/](paper_latex_and_notes/README.md): papers, research notes, project memos (`memos/`), and [course-notes references](paper_latex_and_notes/course_notes_references.md).
   - [src/](src/README.md): shared code (online learners, potential computations, simulations) and shared prompts.
   - [lean/](lean/README.md): Lean 4 (`v4.36.0`) formalization of Cover's 1965 potential-function lemma, regret bounds, and relaxations.
-- **Status:** Active (`12-14-2026`). All six research memos, 15 experiment folders (`00`–`14`), and seven Lean 4.36.0 modules (`Cover.lean`, `CoverPotential.lean`, `Judges.lean`, `HistoryDifficulty.lean`, `CoverLemma.lean`, `CoverCert.lean`, `OversightLadder.lean`) are committed on `main`. Never invent results, numbers, or citations.
+- **Status:** Active (`12-14-2026`). All six research memos, 20 experiment folders (`00`–`19`), the shared `src/potential_guarantees/` Python library (`120/120` unified `pytest` checks), and nine Lean 4.36.0 modules (`Cover.lean`, `CoverPotential.lean`, `Judges.lean`, `HistoryDifficulty.lean`, `CoverLemma.lean`, `CoverCert.lean`, `OversightLadder.lean`, `CoreExtensions.lean`, `PotentialBench.lean`) are committed on `main`. Never invent results, numbers, or citations.
 
 ## 2. Research workflow: numbered dated experiment folders straight to `main`
 

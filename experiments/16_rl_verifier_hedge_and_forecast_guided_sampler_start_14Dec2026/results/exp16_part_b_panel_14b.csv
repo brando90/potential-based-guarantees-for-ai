@@ -1,0 +1,8 @@
+rule,mean_observed_utility_pp,regret_pp,rank_accuracy
+rho_H_equation_7,3.0200,0.2867,0.7778
+max_H,3.0200,0.2867,0.6111
+fixed_HL,3.0200,0.2867,0.6944
+max_rho,-1.1167,4.4233,0.4444
+max_rho_times_H,-1.1167,4.4233,0.4444
+uniform,0.5900,2.7167,NaN
+floored_IGW_U,1.2133,2.0934,0.7778

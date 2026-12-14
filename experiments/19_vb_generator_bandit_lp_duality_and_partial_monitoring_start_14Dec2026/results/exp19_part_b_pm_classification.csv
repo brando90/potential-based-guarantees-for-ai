@@ -1,0 +1,5 @@
+game,n_actions,n_outcomes,global_signal_rank,globally_observable,locally_observable,observability_class,minimax_regret_rate,n_pareto_actions,n_neighbor_pairs
+tests_only_one_sided_audit,3,3,2,False,False,unobservable,Theta(T),3,3
+seeded_control_calibration_audit,3,4,3,False,False,unobservable,Theta(T),3,3
+randomized_formal_spot_check_audit,4,3,3,True,False,globally_observable,Theta(T^(2/3)),3,3
+full_feedback_formal_audit,2,3,2,True,True,locally_observable,Theta_tilde(T^(1/2)),2,1

@@ -1,0 +1,7 @@
+target,method,true_value,coverage_mean,coverage_ci95_lo,coverage_ci95_hi,width_mean,width_ci95_lo,width_ci95_hi,queries_mean,width_ratio_vs_uniform
+hack_gap_ceiling,uniform_ipw_wsr,0.417526,0.984500,0.979085,0.989915,0.138060,0.137483,0.138636,391.26,1.000000
+hack_gap_ceiling,disagreement_ipw_wsr,0.417526,0.986500,0.981441,0.991559,0.135966,0.134629,0.137304,391.07,0.984838
+hack_gap_ceiling,disagreement_stratified_wsr,0.417526,1.000000,1.000000,1.000000,0.188718,0.188264,0.189172,391.06,1.366931
+certified_violation_floor,uniform_ipw_wsr,0.010309,1.000000,1.000000,1.000000,0.031978,0.031762,0.032194,390.89,1.000000
+certified_violation_floor,disagreement_ipw_wsr,0.010309,1.000000,1.000000,1.000000,0.043244,0.043126,0.043363,391.72,1.352306
+certified_violation_floor,disagreement_stratified_wsr,0.010309,1.000000,1.000000,1.000000,0.068245,0.068046,0.068444,390.94,2.134105
