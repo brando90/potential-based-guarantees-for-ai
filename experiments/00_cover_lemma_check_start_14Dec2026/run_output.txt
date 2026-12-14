@@ -1,0 +1,10 @@
+imbalance {'n': 4, 'Ephi': 0.8125, 'stab_x_n': 1.0, 'max_abs_q': 1.0, 'max_identity_err': 0, 'det_vs_rand': 0}
+const {'n': 4, 'Ephi': 0.5, 'stab_x_n': 0.0, 'max_abs_q': 0, 'max_identity_err': 0, 'det_vs_rand': 0}
+imbalance {'n': 6, 'Ephi': 0.752, 'stab_x_n': 1.0, 'max_abs_q': 1.0, 'max_identity_err': 3.885780586188048e-16, 'det_vs_rand': 2.220446049250313e-16}
+const {'n': 6, 'Ephi': 0.5, 'stab_x_n': 0.0, 'max_abs_q': 0, 'max_identity_err': 5.551115123125783e-17, 'det_vs_rand': 0}
+imbalance {'n': 8, 'Ephi': 0.7168, 'stab_x_n': 1.0, 'max_abs_q': 1.0, 'max_identity_err': 2.220446049250313e-16, 'det_vs_rand': 0}
+const {'n': 8, 'Ephi': 0.5, 'stab_x_n': 0.0, 'max_abs_q': 0, 'max_identity_err': 0, 'det_vs_rand': 0}
+imbalance {'n': 10, 'Ephi': 0.6932, 'stab_x_n': 1.0, 'max_abs_q': 1.0, 'max_identity_err': 1.3322676295501878e-15, 'det_vs_rand': 3.3306690738754696e-16}
+const {'n': 10, 'Ephi': 0.5, 'stab_x_n': 0.0, 'max_abs_q': 0, 'max_identity_err': 5.551115123125783e-17, 'det_vs_rand': 0}
+n=10 E min = 0.377 needed C = 0.3891
+det adversary: y_t=-sign(yhat_t) gives n mistakes

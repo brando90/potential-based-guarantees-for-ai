@@ -7,6 +7,7 @@
 3. There is a new section on **Cover's 1965 potential-function lemma**, individual-sequence guarantees, and where they apply to oversight (§2.5).
 
 The earlier version is kept as `scalable-oversight.v1.bak.md`. While revising I also fixed ten broken cross-references, where a section sign had been turned into a backtick.
+
 **Status of this note:** research memo, nothing has been run for it. Every theorem marked **[cited]** was checked against the source text listed in §7. Anything marked **[derived here]** is a short elementary argument written for this memo; it still needs a proof in Lean or on paper before it goes into a paper.
 
 ---
@@ -41,10 +42,10 @@ The audit units, oracles and adversaries in this memo are the ones that 2026 age
 
 Three facts about this setting drive the theory choices below.
 1. **Verifiers are cheap but partial.** Lean checks that a proof proves its stated theorem, but not that the theorem or spec says what a human meant. This is the repo's $P$-vs-$C$ split. Tests and execution verifiers likewise check behaviour, not intent. So the objects that need oversight are **specs and intent**, not proofs. Spec oversight is where sublinear sampling, judges, and interaction apply.
-2. **RL post-training makes the adversarial model the default, not a worst case.** An agent trained to maximize a judge or test reward is trained to find inputs where the reward signal is wrong. That is the planting adversary of `2.3 and rung L7.
+2. **RL post-training makes the adversarial model the default, not a worst case.** An agent trained to maximize a judge or test reward is trained to find inputs where the reward signal is wrong. That is the planting adversary of §2.3 and rung L7.
    - The same pressure acts *across* training steps. The sequence of reward-hacking attempts is non-stationary and adapts to the monitor.
-   - This is why individual-sequence guarantees (`2.5, Cover) and anytime-valid monitors (`2.2) fit better than i.i.d. guarantees.
-3. **Models can now write and check math.** Frontier models do competition math and write Lean 4. So the formalization itself can be partly automated, with the Lean kernel as the trust anchor: models propose bounds and formalizations, and Lean accepts or rejects them (`2.6).
+   - This is why individual-sequence guarantees (§2.5, Cover) and anytime-valid monitors (§2.2) fit better than i.i.d. guarantees.
+3. **Models can now write and check math.** Frontier models do competition math and write Lean 4. So the formalization itself can be partly automated, with the Lean kernel as the trust anchor: models propose bounds and formalizations, and Lean accepts or rejects them (§2.6).
    - This changes the *cost* of climbing the assumption ladder, not its logic.
    - It also adds a new oversight target: the model-written *statements* of assumptions. These fall under spec coverage $C$, exactly like any other spec.
 
@@ -82,11 +83,13 @@ Sources: the repo README and experiment files on `main` (read through the GitHub
   - `no-gold-ref-judge` (private)
   - `veribench` (private; source of VB200)
   - `tvdmi-judge-asymptotics`
-- **Rakhlin library:** `/workspace/online-learning-research/rakhlin-library/` had only MIT 9.520 Fall 2018 class PDFs and no `INDEX.md` when the first version was written. By revision 2 it also held Rakhlin–Sridharan notes, Foster–Rakhlin, the Rakhlin–Sridharan 2016 tutorial (the Cover exposition used in §2.5), and Rubinfeld 6.5240 F24/F26 material. There is still no `INDEX.md`. I fetched the primary sources myself into `/workspace/online-learning-research/so-sources/`: Rakhlin–Sridharan notes, Foster–Rakhlin arXiv:2312.16730, Brown-Cohen et al. arXiv:2311.14125, and Angelopoulos et al. arXiv:2301.09633, each as PDF plus `pdftotext`.
+- **Rakhlin library:** the local mirror of the online-learning course notes (not committed to this public repository; see `paper_latex_and_notes/course_notes_references.md`) had only MIT 9.520 Fall 2018 class PDFs and no `INDEX.md` when the first version was written. By revision 2 it also held Rakhlin-Sridharan notes, Foster-Rakhlin, the Rakhlin-Sridharan 2016 tutorial (the Cover exposition used in §2.5), and Rubinfeld 6.5240 F24/F26 material. There is still no `INDEX.md`. I fetched the primary sources myself into a local working folder: Rakhlin-Sridharan notes, Foster-Rakhlin arXiv:2312.16730, Brown-Cohen et al. arXiv:2311.14125, and Angelopoulos et al. arXiv:2301.09633, each as PDF plus `pdftotext`.
 
 ---
 
 ## 2. Formal problem setups
+
+**2026 reading (§0.5).** "The agent" below is a 2026 frontier LLM agent, often RL post-trained. The cheap judge $J$ is typically an LLM judge or a reward model. The gold oracle is a human or a Lean-constructed mutation probe. For long-horizon, tool-using agents, a "unit" can be a trajectory step: a tool call, a file edit, or an intermediate plan.
 
 **Common notation.** The agent emits $N$ units (specs/theorem statements/trace steps) $x_1,\dots,x_N$. The ground-truth defect indicators are $y_i\in\{0,1\}$, with $B=\sum_i y_i$ defects and defect rate $\varepsilon^\star=B/N$. A query reveals the verdict $J(x_i)\in\{0,1\}$ of a judge (human, LLM, or Lean-backed check). The cost is the number of queries $q$, plus the number of adaptive **rounds** $r$ when wall-clock time matters.
 
@@ -139,6 +142,7 @@ with $\mathrm{kl}(\delta,1-\delta)\ge\ln(1/(2.4\delta))$. Track-and-Stop attains
   - *identify the worst stratum*: best-arm identification on defect rates;
   - *certify every stratum below $\varepsilon$*: a thresholding variant.
 - The $T^\star$ weights $w^\star(\mu)$ give the optimal fraction of audit budget per stratum. This is the principled replacement for i.i.d.-uniform A3 when defects cluster.
+- *2026 reading:* the strata can be trajectory phases of a long-horizon agent (planning, tool use, final answer) or reward-model score buckets from RL post-training.
 - *Caveat [derived here]:* the cited theorem is for BAI. The thresholding/certification analogue uses the same change-of-measure argument but is not the cited statement.
 
 **Validity under adaptive (model-guided) sampling.**
@@ -157,7 +161,7 @@ $$\min_{\text{auditor}}\ \max_{S:|S|=B}\ \Pr[\text{miss}]\;=\;\frac{\binom{N-B}{
 - For $B=1$, detection probability $1-\delta$ requires $q\ge(1-\delta)N$.
 - This is a clean, finite, Lean-friendly theorem that strengthens `single_bug_linear_lower_bound` into an equality. The minimax-swap viewpoint is Rakhlin–Sridharan Ch. 26 ("The Minimax Theorem", including a proof via exponential weights) **[cited, table of contents and chapter]**.
 
-**Repeated game (many episodes / many agents).**
+**Repeated game (many episodes / many agents; in 2026, successive RL post-training checkpoints or deployment episodes).**
 - At each round $t=1..T$:
   1. The auditor picks an audit strategy $a_t\in\mathcal A$, such as "uniform", "judge-top-$k$", "stratum $c$", "longest specs", or "specs with many dependents".
   2. The agent produces outputs.
@@ -222,8 +226,8 @@ $$\hat\theta^{PP}=\frac1N\sum_{i=1}^N f(\tilde X_i)-\frac1n\sum_{i=1}^n\big(f(X_
 ### 2.5 Cover's 1965 potential-function lemma and individual-sequence guarantees
 
 **Sources checked.**
-- Rakhlin–Sridharan lecture notes, Ch. 2 (Prop. 2.1) and `25.2.
-- Rakhlin–Sridharan, *A Tutorial on Online Supervised Learning with Applications to Node Classification in Social Networks* (2016), `1 (Lemma 1), `5.1–5.2 (the algorithm, Eqs. 16 and 18), and `8 (Lemma 7, adaptive adversaries).
+- Rakhlin–Sridharan lecture notes, Ch. 2 (Prop. 2.1) and §25.2.
+- Rakhlin–Sridharan, *A Tutorial on Online Supervised Learning with Applications to Node Classification in Social Networks* (2016), §1 (Lemma 1), §5.1–5.2 (the algorithm, Eqs. 16 and 18), and §8 (Lemma 7, adaptive adversaries).
 - Cover's paper itself (Proc. 4th Prague Conf., 1965, as listed in the tutorial's references) was **not** read directly. Everything below is as stated in Rakhlin and Sridharan's expositions.
 - Convention: the notes use $\{0,1\}$ labels and the tutorial uses $\{\pm1\}$. They are equivalent.
 
@@ -233,17 +237,17 @@ $$\hat\theta^{PP}=\frac1N\sum_{i=1}^N f(\tilde X_i)-\frac1n\sum_{i=1}^n\big(f(X_
 - Every algorithm averages exactly $1/2$ over the uniform distribution on sequences, because on coin flips each prediction is wrong with probability $1/2$ (tutorial, Eq. 4) **[cited]**.
 
 **Cover's lemma (Lemma 1 of the tutorial; Prop. 2.1 of the notes) [cited].** Call $\phi:\{0,1\}^n\to\mathbb R$ *stable* (bounded differences) if
-$|\phi(a)-\phi(a')|\le \tfrac1n\qquad\text{for all } a,a'\in\{0,1\}^n \text{ that differ in one coordinate}.$
+$$|\phi(a)-\phi(a')|\le \tfrac1n\qquad\text{for all } a,a'\in\{0,1\}^n \text{ that differ in one coordinate}.$$
 For a stable $\phi$, there is an algorithm with $\mu_A(y)=\phi(y)$ for every sequence $y$ **iff** $\mathbb E\,\phi=\tfrac12$ under the uniform distribution.
 - Equivalently, **the inequality form**: there is a randomized algorithm with $\mu_A(y)\le\phi(y)$ for *every* sequence iff $\mathbb E\phi\ge\tfrac12$ (tutorial, "immediate consequence").
 - *Necessity* is easy. If an algorithm achieves the bound, average over coin flips: $\tfrac12\le \mathbb E\phi$.
 - *Sufficiency* is the surprise. **Checking one probabilistic inequality certifies the existence of a strategy with a per-sequence mistake bound.** The tutorial puts it this way: "Existence of a forecasting strategy with a given mistake bound for an arbitrary sequence can be verified by checking a probabilistic inequality."
 
 **The algorithm (tutorial Eq. 16) [cited].** On round $t$, after seeing $y_{1:t-1}$, predict $+1$ with probability $(1+q_t^\ast)/2$ under $\pm1$ labels, where
-$q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:t-1},\,\underbrace{-1}_{y_t},\,\varepsilon_{t+1:n})-\phi(y_{1:t-1},\,\underbrace{+1}_{y_t},\,\varepsilon_{t+1:n})\Big].$
+$$q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:t-1},\,\underbrace{-1}_{y_t},\,\varepsilon_{t+1:n})-\phi(y_{1:t-1},\,\underbrace{+1}_{y_t},\,\varepsilon_{t+1:n})\Big].$$
 - In words: **predict toward the label that gives the higher potential $\phi$ when the future is filled with uniform coin flips.**
 - If the two values are equal, $q_t^\ast=0$ and the prediction is a fair coin. If they differ by the maximum $1/n$ allowed by stability, the prediction is deterministic.
-- The Rademacher future is "purely an outcome of the minimax analysis", and no generative model of $y$ is assumed (tutorial, `5.1).
+- The Rademacher future is "purely an outcome of the minimax analysis", and no generative model of $y$ is assumed (tutorial, §5.1).
 
 **Equalizer strategy.**
 - The proof in the tutorial's appendix (for the $k$-ary extension, Lemma 2) picks the prediction distribution so that **all choices of the next label give the same expected cost-to-go**. The text says "we can choose $q_n$ to equalize the choices of $y_n$", and calls the construction a water-filling step (tutorial, around Eq. 57 and Fig. 3) **[cited]**.
@@ -257,25 +261,25 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
 - Adaptive adversaries and side information: Lemma 7 extends the characterization to $x_t$ and $y_t$ chosen **adversarially and adaptively**. The coin-flip expectation is replaced by an expectation over predictable trees $z$, and the smallest penalty becomes the **sequential Rademacher complexity** $\sup_z\mathcal R^{\rm seq}(\mathcal F,z)$ **[cited]**.
 
 **Individual-sequence, no-stochastic-assumption guarantees.**
-- A bound of the form $\forall y:\ \mu_A(y)\le\phi(y)$ holds for every sequence, including sequences produced by an adaptive adversary that reacts to the forecaster's past moves (tutorial `9; notes Ch. 3 discuss adaptive environments and "Cover's impossibility result" for deterministic learners).
-- This is a stronger robustness statement than an i.i.d. guarantee. It is the right one when the data come from an optimizing agent whose distribution shifts in response to the oversight policy, as in RL post-training against a judge or monitor (`0.5).
+- A bound of the form $\forall y:\ \mu_A(y)\le\phi(y)$ holds for every sequence, including sequences produced by an adaptive adversary that reacts to the forecaster's past moves (tutorial §9; notes Ch. 3 discuss adaptive environments and "Cover's impossibility result").
+- This is a stronger robustness statement than an i.i.d. guarantee. It is the right one when the data come from an optimizing agent whose distribution shifts in response to the oversight policy, as in RL post-training against a judge or monitor (§0.5).
 
 **What carries over to oversight [derived here, unless marked].**
 
 1. **Predicting whether the next audited unit will be defective (streaming audit).**
    - Suppose a deployment produces a stream of agent outputs, for example RL rollouts or agent tasks, and a gold check occasionally labels "defective / not".
    - Model this as bit prediction of the defect indicator $d_t\in\{0,1\}$.
-   - Choose a potential that is small when defects are predictable from audit-time side information $x_t$ (judge score, task family, trajectory length, tool-call count). For example, $\phi(x;d)=d_H(d,\mathcal F|_x)+C$, with the canonical $C$ equal to the (sequential) Rademacher complexity of the detector class $\mathcal F$ (tutorial `8) **[cited for the construction]**.
+   - Choose a potential that is small when defects are predictable from audit-time side information $x_t$ (judge score, task family, trajectory length, tool-call count). For example, $\phi(x;d)=d_H(d,\mathcal F|_x)+C$, with the canonical $C$ equal to the (sequential) Rademacher complexity of the detector class $\mathcal F$ (tutorial §8) **[cited for the construction]**.
    - Cover's algorithm then flags units with a guarantee on **every** stream, with no assumption that defects are i.i.d.
-   - This gives an *allocation* policy for which units are likely defective. It does **not** by itself certify a rate. Certification still needs the sampled gold labels of `2.1–2.2 or PPI.
+   - This gives an *allocation* policy for which units are likely defective. It does **not** by itself certify a rate. Certification still needs the sampled gold labels of §2.1–2.2 or PPI.
 
 2. **Choosing which audit heuristic or judge to use, per sequence.**
    - Aggregation over $N$ potentials gives a guarantee against $\min_j\phi_j$ plus $O(\sqrt{\log N/n})$ on every sequence (tutorial, Eq. 8).
    - For oversight, the "experts" are audit heuristics or judges. The guarantee is **sequence-dependent**: if *some* heuristic happens to be good on *this* agent's stream, the aggregate is nearly as good, even if that heuristic differs from stream to stream.
-   - This complements the Exp3/EWA view in `2.3–2.4. Those give regret against the best *fixed* expert, while a Cover-style potential can encode a best-*per-sequence* or combinatorial benchmark.
+   - This complements the Exp3/EWA view in §2.3–2.4. Those give regret against the best *fixed* expert, while a Cover-style potential can encode a best-*per-sequence* or combinatorial benchmark.
 
 3. **Equalizing audits against a policy-aware agent.**
-   - The minimax result of `2.3 says that uniform random auditing is the minimax audit within one library. It is also an **equalizer**: its miss probability $\binom{N-B}{q}/\binom{N}{q}$ is the same for *every* placement of the $B$ defects, so the agent's placement choice is irrelevant.
+   - The minimax result of §2.3 says that uniform random auditing is the minimax audit within one library. It is also an **equalizer**: its miss probability $\binom{N-B}{q}/\binom{N}{q}$ is the same for *every* placement of the $B$ defects, so the agent's placement choice is irrelevant.
    - Any deterministic or score-based audit can be "beaten" by placing the defect where the audit does not look.
    - Cover's construction shows the general pattern for sequential problems. The auditor picks its randomized action to equalize the adversary's moves, and the resulting value is controlled by a potential.
    - Caveat: the lemma is stated for bit *prediction* with full feedback. Applying it to audit *selection* with partial (bandit) feedback, where the auditor sees a verdict only for the units it queries, is **not** covered by the cited statement. It would need a label-efficient or partial-monitoring variant.
@@ -285,7 +289,7 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
    - A per-sequence guarantee, $\forall$ streams, lets you state "the audit-allocation policy's mistake rate is at most $\phi(\text{stream})$" without a stationarity assumption.
    - It does **not** remove the need for DT. Whether the gold labels used to score mistakes are themselves correct is rung L10.
 
-5. **Lean formalization target (`2.6).**
+5. **Lean formalization target (§2.6).**
    - Cover's lemma is finite and combinatorial: hypercube, bounded differences, expectations over coin flips. It is a plausible Lean target that needs no measure theory beyond finite sums over $\{0,1\}^n$.
    - A natural statement: $\text{stable }\phi\ \Rightarrow\ \big(\mathbb E\phi\ge\tfrac12\ \iff\ \exists\ \text{randomized strategy }A:\ \forall y,\ \mu_A(y)\le\phi(y)\big)$, proved by backward induction, the "potential function" argument the tutorial mentions.
    - The equalizer/water-filling step at each round is an explicit finite construction. That lets a model-proposed proof be checked end to end.
@@ -296,7 +300,7 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
 **Principle.** Models propose, Lean's kernel disposes, and DT checks the hypotheses.
 - A model-written proof that Lean accepts is as trustworthy as any other Lean proof. The kernel does not care who wrote it.
 - What remains untrusted is (i) whether the Lean *statement* is the intended one, and (ii) whether its *hypotheses* hold of real agents and judges.
-- (i) is spec coverage $C$, the project's own oversight target. (ii) is DT (`4(e)).
+- (i) is spec coverage $C$, the project's own oversight target. (ii) is DT (§4(e)).
 
 **Workflow.**
 1. **Propose.** A prover model (or a coding agent driving Lean) proposes the next rung's theorem statement and proof: L2 Hoeffding, the L4 correlated-judge bound, the L7 minimax equality, or Cover's lemma.
@@ -307,11 +311,11 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
    - Add **mutation tests of statements**: weaken a hypothesis or strengthen a conclusion and confirm that the proof *fails*. A statement that survives mutation is suspicious, like the VAC/WEAK mutations in CINT10.
    - Sublinearly audit the model-written statements themselves with the project's own audit (a human or a trusted judge on a sample). The ladder's statements are specs too.
 4. **Auto-formalize the assumption ladder.**
-   - Encode the ladder (`5) as a Lean module of *assumption structures*, one per rung, for example `structure NoisyJudge where s α : ℚ; hs : s ≤ 1; …`.
+   - Encode the ladder (§5) as a Lean module of *assumption structures*, one per rung, for example `structure NoisyJudge where s α : ℚ; hs : s ≤ 1; …`.
    - Write each theorem as `theorem ... (A : Rung k) ...`.
    - Record rung implications as lemmas `Rung k → Rung (k−1)` under the ideal parameters.
    - Models translate the natural-language registry (A1–A6 in `dt_assumption_registry.md`) into these structures. Lean checks that the theorems use exactly the declared hypotheses, and `#print axioms` and the dependency graph show which assumptions each guarantee rests on.
-5. **Bind hypotheses to measurements.** Each hypothesis parameter gets a DT estimator and CI. An executable Lean or Python auditor then instantiates the theorem at the **worst-case** CI endpoint. This makes the `4(e) bridge $\Pr[\text{err}]\le\delta+\delta_{\rm DT}$ mechanical.
+5. **Bind hypotheses to measurements.** Each hypothesis parameter gets a DT estimator and CI. An executable Lean or Python auditor then instantiates the theorem at the **worst-case** CI endpoint. This makes the §4(e) bridge $\Pr[\text{err}]\le\delta+\delta_{\rm DT}$ mechanical.
 6. **Counterexample search.** Models look for instances where a rung's conclusion fails when a hypothesis is dropped, which is the contrapositive of "the assumption is needed". Lean checks the counterexample. This is the same move as in Brando's `provable-reward-hacking-tests-vs-proofs` repo: Lean-checked counterexamples showing when passing tests is not meeting the spec.
 
 **What this buys, and what it does not.**
@@ -338,6 +342,11 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
 | T12 | Debate with $O(1)$ human-oracle queries | Brown-Cohen–Irving–Piliouras 2311.14125, Thms 5.1, 5.3 | $B=1$ regime |
 | T13 | Batched MAB: BaSE is rate-optimal (up to logs) with few batches; matching lower bounds even with adaptive batch sizes | Gao, Han, Ren, Zhou, arXiv:1904.01763 (abstract) | parallel audits |
 | T14 | Label-efficient prediction: matching bounds for a fixed query budget | Cesa-Bianchi–Lugosi–Stoltz 2005 (abstract) | budgeted human labels |
+| T15 | Cover's lemma: for stable $\phi$, $\phi$ achievable iff $\mathbb E\phi=1/2$; inequality form: $\exists A\ \forall y:\ \mu_A(y)\le\phi(y)$ iff $\mathbb E\phi\ge1/2$ | Rakhlin–Sridharan notes Prop. 2.1; R–S tutorial 2016 Lemma 1 | individual-sequence audit-allocation guarantees |
+| T16 | Cover algorithm: $q_t^\ast=n\,\mathbb E_\varepsilon[\phi(y_{1:t-1},-1,\varepsilon_{t+1:n})-\phi(y_{1:t-1},+1,\varepsilon_{t+1:n})]$; doubly randomized version Eq. 18 | R–S tutorial 2016, Eqs. 16, 18, Lemma 3 | predict toward the higher-potential label |
+| T17 | Equalizer/water-filling choice in the backward-induction proof; adversary coin flips are an equalizer | R–S tutorial 2016, appendix near Eq. 57; notes p. 57 | uniform random audit as an equalizer |
+| T18 | Adaptive adversary + side information: achievability iff a tree-based coin-flip expectation of $\phi$ is $\ge1/2$; minimal penalty = sequential Rademacher complexity | R–S tutorial 2016, Lemma 7 and §8 | guarantees against adaptive agents |
+| T19 | Aggregation: $\min_j\phi_j+c\sqrt{\log N/n}$ is achievable if each $\phi_j$ is | R–S tutorial 2016, Eq. 8 | per-sequence best audit heuristic |
 | D1–D5 | Facts 2.1–2.3, the minimax miss formula, and $K_{\rm eff}$ | **derived here**, elementary | Lean targets |
 
 ---
@@ -355,6 +364,8 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
    - **Interaction:** a red-team prover or debate, with $O(1)$ human queries (T11, T12).
    - **Cheap full coverage, then a sublinear audit of the coverage:** run Lean, linters, or an LLM judge on all $N$, then use PPI or active inference so that a sublinear human sample *calibrates* the judge (T8, T9).
 4. **Confidence gets "higher" only if the judge's blind spots are measured.** Report guarantees per defect class, as $\varepsilon_c$-certificates, and treat classes with $s_c\approx\alpha$ as *uncovered*, not as certified.
+5. **2026 specifics.** For long-horizon agents, "output" includes the trajectory (tool calls, edits, intermediate claims), not only the final artifact. Cheap verifiers (tests, execution, Lean proof checks) cover *behaviour* and *proofs*, but intent and spec coverage still need judges plus sampled gold labels. For RL post-trained agents, expect the defect distribution to shift toward judge blind spots, so measure $s_c$ per class on post-RL outputs and not only on pre-RL outputs.
+6. **Cover-style allocation (§2.5).** If the goal is to *find* defects with a limited gold-label budget on a stream, Cover's algorithm with a detector-class potential prioritizes likely-defective units, with a per-sequence mistake guarantee. Certification of a defect *rate* still needs sampled gold labels or PPI.
 
 ### (b) How can parallelism help? What are the trade-offs? Does output-to-output dependence limit it?
 
@@ -369,6 +380,8 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
   - This is the same move as error amplification and as Lean's own lemma decomposition. Dependence becomes a *depth* cost only when there are no emitted certificates.
   - **Trade-off:** emitted claims enlarge the object and add a new spec-coverage question ("are the intermediate claims the right ones?").
 - **Wall-clock model.** Let $c_J$ be the cost per query and $L$ the latency per round. Non-adaptive: time $\approx L$, cost $\approx c_J q_{\rm worst}$. Sequential: time $\approx L\cdot\#\text{rounds}$, cost $\approx c_J\,\mathbb E[\tau]$. Pick the number of batches by minimizing $L\cdot\#\text{rounds}+c_J\,\mathbb E[\tau]$. For human judges, $c_J$ dominates and adaptivity wins. For LLM judges, $L$ often dominates and one round wins.
+
+- **2026 specifics.** Long-horizon trajectories have $O\to O$ dependence by construction: later tool calls depend on earlier tool results. Emitting intermediate claims (plans, post-conditions after each tool call, lemma statements) makes per-step checks local and parallel. Many cheap LLM-judge calls can run in parallel across steps. Human review cannot, so spend it on PPI calibration samples.
 
 ### (c) The most current MIT notes, plus the illegible name
 
@@ -387,6 +400,8 @@ $q_t^\ast(y_{1:t-1}) \;=\; n\cdot \mathbb E_{\varepsilon_{t+1:n}}\Big[\phi(y_{1:
 ### (d) Encode increasingly accurate assumptions so the Lean proofs approach reality (ladder in §5)
 
 Guiding principle: **make every theorem a function of measurable parameters**, with $(s_c,\alpha_c,\rho,\Delta,r,\ldots)$ as explicit hypotheses rather than baked-in constants. Each rung relaxes one assumption and *strictly generalizes* the rung below it, so the earlier theorem is the special case with the parameter set to its ideal value (for example $\rho=0$ or $\alpha=0$). Every rung needs a concrete satisfiability witness, as the repo already does, so that the hypotheses are not vacuous.
+
+**2026 addition: let models climb the ladder.** Use models strong at math and Lean 4 to propose each rung's statement and proof, and have Lean check them (§2.6). Auto-formalize the ladder as a chain of assumption structures with machine-checked specialization lemmas $\text{Rung }k\Rightarrow\text{Rung }(k-1)$ at ideal parameters. Add statement-level audits (witnesses, mutation tests of statements, sampled human review) so that auto-formalization does not quietly weaken the claims.
 
 ### (e) Can differential testing against reality make the assumptions accurate?
 
@@ -408,24 +423,25 @@ Guiding principle: **make every theorem a function of measurable parameters**, w
    - DT on the judge cannot reveal blind spots that the gold oracle shares (Fact 2.3 applied to the human). Use orthogonal gold sources: Lean-checked mutation probes like CINT10 (defects known by construction), execution, and human experts.
    - Passing DT only means "not falsified on this distribution."
    - An adaptive agent can behave differently once it knows the audit (Goodhart). Assume the adversarial rung (L7) for anything safety-critical.
+7. **2026 addition: model-assisted DT.** Models can generate the DT probes: Lean-verified mutations (BUG/WEAK/OVERC/VAC-style) with defects known by construction, and red-team agents that plant defects adaptively (Exp C). Because the defects are Lean-verified, the gold label does not depend on a human or LLM judge. DT can also be run *during* RL post-training, comparing assumption parameters before and after RL, since reward optimization is the most likely cause of drift toward judge blind spots.
 
 ---
 
 ## 5. Ladder of Lean-formalizable assumptions (idealized → realistic) and how DT validates each
 
-| Rung | Assumption (Lean hypothesis) | Theorem shape | Repo status | DT probe / falsifier | Data |
-|---|---|---|---|---|---|
-| L0 | Perfect judge; i.i.d. uniform queries; $\varepsilon$-far | miss $\le(1-\varepsilon)^q$ | Core.lean ✔ | n/a (ideal) | — |
-| L1 | One-sided noisy judge, sensitivity $s$, $\alpha=0$ | miss $\le(1-\varepsilon s)^q$ | Core.lean ✔ | $\hat\alpha>0.01$ falsifies (it did) | CINT10, TTJ28 |
-| L2 | Two-sided $(s,\alpha)$, independent queries | both errors $\le e^{-q\varepsilon^2(s-\alpha)^2/2}$ (Hoeffding) | TwoSided.lean has the Chebyshev version; **Hoeffding/Chernoff TODO** | backtest false-accept/false-reject vs. bound (Exp 02 found +0.007 heterogeneity) | TTJ28 cv5 |
-| L3 | Class-dependent $s_c$; blind-spot classes $\mathcal C_0$ with $s_c\le\alpha$ | guarantee only on visible mass $\varepsilon_{\rm vis}=\sum_{c\notin\mathcal C_0}\varepsilon_c$; impossibility for $\mathcal C_0$ (Fact 2.3) | partly (`blind_spot_zero_detection`) | per-class lower CI on $s_c-\alpha$; a class with CI containing 0 goes into $\mathcal C_0$ | CINT10 mutation classes |
-| L4 | Correlated judge errors: latent difficulty $Z_i$, errors i.i.d. given $Z_i$; pairwise $\rho$ | variance $\times(1+(K-1)\rho)/K$; Chebyshev/Bernstein with $K_{\rm eff}$ | TODO (A6 falsified) | $\hat\rho$ between families and repeats; check the bound with $K_{\rm eff}$ | TTJ28, CINT10 repeats |
-| L5 | Without replacement; stratified/clustered defects | hypergeometric miss formula; Neyman / $w^\star$ allocation | TODO | uniform vs. stratified vs. contiguous miss rate at fixed $q$ | VB200, Exp 01 synthetic |
-| L6 | Dependence DAG (degree $\Delta$, radius $r$) | query cost $O(\Delta^r)$ per local check; with emitted certificates, depth $O(1)$ | Exp 04 planned | standalone vs. radius-$r$-context judge accuracy; measured $\Delta,r$ | veribench specs |
-| L7 | Adaptive adversary placing $B$ defects knowing the policy | minimax miss $=\binom{N-B}{q}/\binom{N}{q}$ (§2.3); Exp3 regret across episodes | lower-bound half ✔ (B=1) | red-team planting game (Exp C below) | synthetic + CINT10 mutations |
-| L8 | Non-stationarity: parameters drift over time | anytime-valid CS / e-process monitors; regret vs. shifting comparator | TODO | sequential monitor false-alarm and detection delay on time-ordered logs | live runs |
-| L9 | Sparse critical defects ($B=1$) with a prover/red-team | IPP/debate-style: $O(1)$ human queries given prover soundness; guarantee conditional on red-team recall $\geq\beta$ | Exp 03 (amplification) planned | measure red-team recall on planted bugs; DT the "recall $\ge\beta$" hypothesis | planted BUG/WEAK |
-| L10 | Imperfect gold oracle (human error $\eta$) | PPI with noisy gold; bounds degrade by $O(\eta)$ | TODO | inter-human agreement; Lean-constructed probes as gold | TTJ28 445 ratings |
+| Rung | Assumption (Lean hypothesis) | Theorem shape | Repo status | DT probe / falsifier | Data | Auto-formalization / model role (§2.6) |
+|---|---|---|---|---|---|---|
+| L0 | Perfect judge; i.i.d. uniform queries; $\varepsilon$-far | miss $\le(1-\varepsilon)^q$ | Core.lean ✔ | n/a (ideal) | — | exact counting; easy auto-formalization target |
+| L1 | One-sided noisy judge, sensitivity $s$, $\alpha=0$ | miss $\le(1-\varepsilon s)^q$ | Core.lean ✔ | $\hat\alpha>0.01$ falsifies (it did) | CINT10, TTJ28 | as L0 |
+| L2 | Two-sided $(s,\alpha)$, independent queries | both errors $\le e^{-q\varepsilon^2(s-\alpha)^2/2}$ (Hoeffding) | TwoSided.lean has the Chebyshev version; **Hoeffding/Chernoff TODO** | backtest false-accept/false-reject vs. bound (Exp 02 found +0.007 heterogeneity) | TTJ28 cv5 | model-proposed Hoeffding proof; specialization L2$\Rightarrow$L1 at $\alpha=0$ |
+| L3 | Class-dependent $s_c$; blind-spot classes $\mathcal C_0$ with $s_c\le\alpha$ | guarantee only on visible mass $\varepsilon_{\rm vis}=\sum_{c\notin\mathcal C_0}\varepsilon_c$; impossibility for $\mathcal C_0$ (Fact 2.3) | partly (`blind_spot_zero_detection`) | per-class lower CI on $s_c-\alpha$; a class with CI containing 0 goes into $\mathcal C_0$ | CINT10 mutation classes | model proposes per-class statements + impossibility (Fact 2.3) |
+| L4 | Correlated judge errors: latent difficulty $Z_i$, errors i.i.d. given $Z_i$; pairwise $\rho$ | variance $\times(1+(K-1)\rho)/K$; Chebyshev/Bernstein with $K_{\rm eff}$ | TODO (A6 falsified) | $\hat\rho$ between families and repeats; check the bound with $K_{\rm eff}$ | TTJ28, CINT10 repeats | model proposes $K_{\rm eff}$ bound; DT supplies $\rho$ CI |
+| L5 | Without replacement; stratified/clustered defects | hypergeometric miss formula; Neyman / $w^\star$ allocation | TODO | uniform vs. stratified vs. contiguous miss rate at fixed $q$ | VB200, Exp 01 synthetic | hypergeometric counting in $\mathrm{Nat}$ |
+| L6 | Dependence DAG (degree $\Delta$, radius $r$) | query cost $O(\Delta^r)$ per local check; with emitted certificates, depth $O(1)$ | Exp 04 planned | standalone vs. radius-$r$-context judge accuracy; measured $\Delta,r$ | veribench specs | needs a dependency-DAG model; auto-formalize with care (mapping risk) |
+| L7 | Adaptive adversary placing $B$ defects knowing the policy | minimax miss $=\binom{N-B}{q}/\binom{N}{q}$ (§2.3); Exp3 regret across episodes | lower-bound half ✔ (B=1) | red-team planting game (Exp C below) | synthetic + CINT10 mutations | model-proposed minimax equality + witness; mutation-test the statement |
+| L8 | Non-stationarity: parameters drift over time | anytime-valid CS / e-process monitors; regret vs. shifting comparator | TODO | sequential monitor false-alarm and detection delay on time-ordered logs | live runs | finite-horizon Ville by induction; Cover-style per-sequence allocation (§2.5) |
+| L9 | Sparse critical defects ($B=1$) with a prover/red-team | IPP/debate-style: $O(1)$ human queries given prover soundness; guarantee conditional on red-team recall $\geq\beta$ | Exp 03 (amplification) planned | measure red-team recall on planted bugs; DT the "recall $\ge\beta$" hypothesis | planted BUG/WEAK | formalize the protocol assumptions explicitly; DT red-team recall |
+| L10 | Imperfect gold oracle (human error $\eta$) | PPI with noisy gold; bounds degrade by $O(\eta)$ | TODO | inter-human agreement; Lean-constructed probes as gold | TTJ28 445 ratings | PPI with noisy gold; DT inter-human agreement |
 
 **Lean engineering notes.**
 - Keep $\mathrm{Nat}$/$\mathbb Q$ exact arithmetic for counting statements (L0, L7). Those are the repo's strength: zero Mathlib, axioms `propext` and `Quot.sound` only.
@@ -470,11 +486,24 @@ Guiding principle: **make every theorem a function of measurable parameters**, w
 - *Metrics:* accuracy drop (pp), context size as a fraction of $N$, critical-path depth, total queries, and wall-clock time at a fixed number of parallel judges.
 - *Success:* emitted certificates reduce depth to $O(1)$ rounds at ≤15 pp accuracy loss.
 
+**Exp F (revision 2): Cover-style individual-sequence audit allocation vs. i.i.d.-style baselines.**
+- *Protocol:* build streams of agent outputs, e.g. TTJ28/VB200 items in time order, plus RL-checkpoint streams if available. Include (i) stationary, (ii) drifting, and (iii) adaptive streams, where a red-team planter reacts to the allocator's past flags.
+- At each step the allocator predicts "defective?" using side information (judge score, task family, length), and a gold label is revealed with probability $p\in\{0.1,0.2,1\}$.
+- Compare: Cover's algorithm (tutorial Eq. 16/18) with the detector-class potential $\phi=d_H+\mathcal R^{\rm seq}$; exponential weights over the same detectors; a fixed judge threshold; random.
+- *Metrics:* mistake rate against $\phi(\text{stream})$ on each stream type; defect recall at a fixed gold budget; guarantee violations (count of streams where the mistake rate exceeds $\phi$); compute per prediction (exact expectation vs. the doubly randomized playout).
+- *Success:* no guarantee violations beyond Monte-Carlo error on any stream type, including adaptive ones, and recall at least as good as exponential weights.
+
+**Exp G (revision 2): model-proposed, Lean-verified ladder rungs.**
+- *Protocol:* give a frontier Lean-capable model the ladder (§5) and ask it to (i) auto-formalize rungs L2-Hoeffding, L4, L7 (minimax equality) and Cover's lemma as assumption structures plus theorems, (ii) prove them, and (iii) prove the specialization lemmas $\text{Rung }k\Rightarrow\text{Rung }(k-1)$.
+- Run the kernel check, axiom audit, witness check, and statement-mutation tests. A human reviews a sample of statements against the intended natural-language claims.
+- *Metrics:* fraction of rungs kernel-accepted without `sorry`; attempts per accepted rung; mutation-survival rate of statements (should be 0); specialization lemmas proved; statement-vs-intent mismatch rate in the human sample; wall-clock and cost.
+- *Success:* at least two new rungs accepted with witnesses and specialization lemmas, zero surviving statement mutations, and a measured mismatch rate to decide how much human statement review is needed.
+
 ---
 
 ## 7. Sources actually checked for this memo
 
-Local copies are in `/workspace/online-learning-research/so-sources/`.
+Local copies of the fetched sources were kept alongside the working notes.
 
 - A. Rakhlin, K. Sridharan, *Statistical Learning and Sequential Prediction* (lecture notes), https://web.mit.edu/rakhlin/www/courses/stat928/stat928_notes.pdf: Lemma 18.1 (EWA), Prop. 14.2 (sequential Rademacher), Lemma 28.1 (online-to-batch), Ch. 26 (minimax theorem).
 - D. Foster, A. Rakhlin, *Foundations of RL and Interactive Decision Making*, arXiv:2312.16730 (PDF fetched Dec 14, 2026): Prop. 2.4, Prop. 3.3 (Exp3), Thm 8.1 (constrained-DEC lower bound), Ville's inequality usage. Theorem numbering may differ across arXiv versions.
@@ -490,6 +519,9 @@ Local copies are in `/workspace/online-learning-research/so-sources/`.
 - Z. Gao, Y. Han, Z. Ren, Z. Zhou, *Batched Multi-armed Bandits Problem*, arXiv:1904.01763 (abstract).
 - N. Cesa-Bianchi, G. Lugosi, G. Stoltz, *Minimizing Regret with Label Efficient Prediction*, IEEE Trans. Inf. Theory 2005 (abstract and Theorem 1 heading; the rate formula was not extractable).
 - R. Rubinfeld, MIT 6.5240 F26 course page (fetched).
+- A. Rakhlin, K. Sridharan, *A Tutorial on Online Supervised Learning with Applications to Node Classification in Social Networks*, preprint, Aug 31, 2016: §1 Lemma 1 and Example 1, Eq. 8 (aggregation), §5.1–5.2 Eqs. 16–18 and Lemma 3, §8 Lemma 7, appendix near Eq. 57 (equalizer/water-filling). Used for Cover's lemma in §2.5.
+- Rakhlin–Sridharan notes, Ch. 2 (Prop. 2.1, stability condition (2.3)), §25.2 (relaxation proof of Prop. 2.1), p. 57 (coin-flip equalizer), Ch. 3 (adaptive environments; "Cover's impossibility result").
+- T. Cover, *Behaviour of sequential predictors of binary sequences*, Proc. 4th Prague Conf., 1965: **not read directly**; cited only as the origin, via the R–S expositions above.
 - The repo files listed in §1.
 
 **Not verified, so not cited as theorems:** Goldreich's property-testing textbook, thresholding-bandit papers, policy-regret/partial-monitoring results, and the exact label-efficient rate.
@@ -508,3 +540,7 @@ Local copies are in `/workspace/online-learning-research/so-sources/`.
 8. **The DEC idea is conjectural** here: the DEC of audit classes has not been computed.
 9. **Theory gap for the prover route.** Debate and IPP results assume an honest prover strategy exists and is efficient, and the debate paper's guarantees are for its formal model. Its fit to LLM red-teamers is an assumption to DT (rung L9).
 10. **Data naming/provenance.** The Exp 02 judge names (e.g., "GPT-6 Astra", "Gemini 4 Argon") and datasets come from the repo. I did not re-run any of the numbers quoted from Exp 02.
+11. **Auto-formalization can weaken statements.** A model may formalize a rung with a subtly weaker statement or a stronger hypothesis. The kernel will accept it. Mitigations: witnesses, specialization lemmas, statement-mutation tests, and sampled human statement review (§2.6).
+12. **Model-generated DT probes inherit generator bias.** Lean-verified mutations have known defects, but they may not match the defects real agents produce. Compare mutation-probe statistics with defects found in real agent outputs (VB200).
+13. **Cover's lemma is about prediction, not certification.** Its guarantees bound mistake rates of a predictor on a sequence. They do not by themselves give confidence intervals for defect rates, and the cited form assumes full feedback after each prediction. Oversight with partial audit feedback needs a label-efficient or partial-monitoring extension, which is not established here.
+14. **RL-induced non-stationarity.** Post-training against judges or verifiers changes both the agent and, if co-trained, the judge. Per-sequence guarantees help with allocation, but DT parameters must be re-estimated per checkpoint.

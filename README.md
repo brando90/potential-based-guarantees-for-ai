@@ -4,7 +4,7 @@
 
 **TLDR:** Some learning guarantees hold on **every individual sequence**, with no stochastic assumption about the data. The starting point is Cover's 1965 result: if a target bound $\phi$ on the number of mistakes changes by at most $1/n$ when one label is flipped, and $\mathbb{E}\phi \ge 1/2$ when the labels are fair coin flips, then some algorithm makes at most $\phi$ mistakes on every sequence. It predicts toward the label whose potential is higher when the remaining future is filled in with random coin flips. This "potential function" / "relax-and-randomize" idea, together with minimax regret and its modern descendants (sequential Rademacher complexity, relaxations), is the core method of this repository. The goal is to apply it to 2026 AI systems, meaning LLMs and agents whose inputs are adversarial, non-stationary, or adaptively chosen, and to use today's models' strength at mathematics and Lean 4 to formalize and stress-test the guarantees.
 
-**Status:** Skeleton set up (`12-14-2026`). No experiments have been run and no Lean declarations have been checked yet. Placeholder locations are listed below for the project memos and the course-notes references.
+**Status:** Active (`12-14-2026`). Two research memos are committed: scalable oversight (revision 2) and post-Putnam-AXIOM potential functions. Experiment 00 numerically checks the Cover (1965) identity for $n \le 10$ ([`results.md`](experiments/00_cover_lemma_check_start_14Dec2026/results.md)). No Lean declarations have been checked yet.
 
 **Author:** Brando Miranda
 
@@ -59,12 +59,12 @@ Each memo maps potential-function and online-learning tools onto one application
 
 | Thread | Memo path | Status |
 |---|---|---|
-| Scalable oversight | [`paper_latex_and_notes/memos/scalable-oversight.md`](paper_latex_and_notes/memos/scalable-oversight.md) | committed |
+| Scalable oversight | [`paper_latex_and_notes/memos/scalable-oversight.md`](paper_latex_and_notes/memos/scalable-oversight.md) | committed (revision 2) |
 | LLM judges / mixture of judges | `paper_latex_and_notes/memos/mixture-of-judges.md` | placeholder, not yet added |
-| RL environments | `paper_latex_and_notes/memos/rl-env-scaling.md` | written, held back from this public repo (contains private fellowship/startup details); pending Brando's decision |
+| RL environments | `paper_latex_and_notes/memos/rl-env-scaling.md` | written, held back from this public repo pending Brando's decision |
 | Difficulty confound | `paper_latex_and_notes/memos/difficulty-confound.md` | placeholder, not yet added |
 | VeriBench | `paper_latex_and_notes/memos/veribench.md` | placeholder, not yet added |
-| Post-Putnam-AXIOM math reasoning | `paper_latex_and_notes/memos/post-putnam-axiom-potential-functions.md` | placeholder, not yet added |
+| Post-Putnam-AXIOM math reasoning | [`paper_latex_and_notes/memos/post-putnam-axiom-potential-functions.md`](paper_latex_and_notes/memos/post-putnam-axiom-potential-functions.md) | committed |
 
 ## Lean 4 formalization (planned)
 
