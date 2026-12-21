@@ -1,0 +1,40 @@
+{
+  "start": "2026-12-21T04:50:47+00:00",
+  "inputs": {
+    "experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/scripts/exp20_eval_lib.py": "0eabd10a434f30a012e802a2d340c7dca62c0cab71b33861cc8c1de3811ba7b1",
+    "lean/PotentialBasedGuarantees/PotentialBench.lean": "cb8007947c27545c91c54ef1619e6899b0880856196230ced4d00ffae6bd5869",
+    "experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/PROTOCOL.md": "69c5e312dbc334dc67faf3434c97da6132225d65348ac120a9c25ed32ccb5a61",
+    "experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/scripts/policy.py": "1bd757c8fe3757c0c85cceae8092968e54d1c08880ec0e50b8b4b5f185d32d40",
+    "experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/scripts/run.py": "e82183b1fbea546b6eb4b1cef0d21673b1ec7e4d003c24b006d6cdac00262b9d",
+    "lean/PotentialBasedGuarantees/CoverLemma.lean": "e7612135a228569e143de2b31d34bd014eef9a61c96656e2e4923ba37307e5cc",
+    "lean/PotentialBasedGuarantees/CoreExtensions.lean": "b067790a9bd905f179d24048c01625f09c4df19c1cda27c9098655f9146615d8",
+    "experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/results/subs_d1_p_only_flash.json": "87da46c576bf2c960a44db37765cf8bbd6495a4c0d1e33ddc7a68d4ac519de1d",
+    "experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/results/eval_d1_p_only_flash.json": "73cd10f2d5da4040ca8d5ac1b380236fa62dcda2aff0e87d1f7f204a7feba73d",
+    "experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/results/subs_d2_p_only_inherit.json": "a193decc3ad67b96eef3d3c9712296a0e96b4fb5db000dc7587e6f33fd66d8de",
+    "experiments/20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026/results/eval_d2_p_only_inherit.json": "372b3d83e2fcdafc409fa4624c58bdde11e470c53397460d6ae018bdba3209e8"
+  },
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.11.6",
+  "cpu": "arm64",
+  "workers": 1,
+  "lean_threads": 2,
+  "seed": 20261220,
+  "timeout_s": 60,
+  "events": [
+    "2026-12-21T04:51:23+00:00 A scored 48 total 48",
+    "2026-12-21T04:52:50+00:00 A scored 48 total 96",
+    "2026-12-21T04:56:04+00:00 A scored 48 total 144",
+    "2026-12-21T04:57:38+00:00 A scored 48 total 192",
+    "2026-12-21T04:59:49+00:00 B scored 48 total 240",
+    "2026-12-21T05:01:07+00:00 B scored 48 total 288",
+    "2026-12-21T05:04:15+00:00 B scored 48 total 336",
+    "2026-12-21T05:05:53+00:00 B scored 48 total 384",
+    "2026-12-21T05:06:26+00:00 gold scored 12 total 396"
+  ],
+  "finish": "2026-12-21T05:06:26+00:00",
+  "receipts": {
+    "lean.json.gz": "e9754e7eff2e3081d607a7858ff2b4305eee84ddecf0d138920de4079516b471",
+    "scores.json": "a36e5a1ee775429bed04b96c1aed737eac84e6d7b3a0d3bcf90bb0fc6a0d4dcc",
+    "selection.json": "03289d35b1097c4af7956c89370b1960913bb02bd565b186629c028c6afe9917"
+  }
+}

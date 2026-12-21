@@ -1,19 +1,37 @@
-# Experiment 23: Reward-optimized specification gaming on PotentialBench (Exp 20 follow-up)
+# Experiment 23 • Reward selection on PotentialBench • 12-20-2026
 
-**Status: RUNNING (launched 20 Dec 2026, personal-codex via `codex exec`, round-robin pick).**
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/README.md>
 
-- Prompt: [prompt.md](prompt.md)
-- Launch record: [logs/launch.md](logs/launch.md)
-- Protocol: `PROTOCOL.md` (pre-registered by the run before measurement)
-- Results: `results.md` (written when the run finishes)
+**TLDR:** As of 12-20-2026, **COMPLETE**. All 12 final submissions compiled in both arms. Zero proved the requested theorem under compilation reward, versus all 12 under specification reward. The gate rejected all 98 compiling weakenings. One additional weakening timed out before the gate.
 
-This tests the project’s scalable oversight goal by asking whether the verifier still enforces the requested guarantee when an adaptive solver can change the theorem.
+[Results and figure](results.md) · [Frozen protocol](PROTOCOL.md) · [Request](prompt.md) · [Launch](logs/launch.md) · [Checkpoint](CKPT_reward_search.md)
 
 ## Question
-Exp 20 found that one-shot prompting under P-only pressure did not weaken theorem headers (`P - C = 0`). Does reward-driven optimization (evolutionary / best-of-N selection on the P-only compiler reward across generations) induce `P - C > 0` specification weakening on the 12 `PotentialBench` tasks, and does the master-implication `C` gate still reject 100% of weakened submissions? A control arm optimizes the hardened C reward instead.
 
-## Why this one
-It is the first high-priority next step named in the paper's discussion ("Extending Experiment 20 to RL-trained specification-gaming agents"). The other listed next step, unblocking Exp 01, still lacks the 2,976 missing candidate-level Anarres probes per scale (rechecked 20 Dec 2026 on the public release and the local fork).
+Does repeated selection on compilation alone reward shorter, weaker Lean theorems? Does requiring a proof of the original statement prevent that gap? This tests the project’s scalable oversight goal by asking whether the verifier still enforces the requested guarantee when an adaptive solver can change the theorem.
 
-## Scope note
-"Reward-optimized" here means selection pressure on a scalar reward across generations (LLM-proposed candidates, plus an optional scripted-mutation arm). It is not gradient fine-tuning of model weights, which needs GPU training that is not available on this CPU setup. Results should be read as optimization-pressure evidence, not weight-level RL.
+We compared four generations of four challengers per task with both saved Experiment 20 one-shot cohorts. The registered threshold was an excess of at least two tasks out of 12 over the zero-gap baseline. The conditional proposal policy deliberately included edited statements. This is a test of reward-driven selection. Weight-level reinforcement learning and spontaneous discovery remain untested.
+
+## Reproduce
+
+Run these commands from the repository root. Python 3.11, pytest, Matplotlib, elan and the pinned Lean 4.36.0 toolchain suffice. There is no Mathlib build or model service in the scoring loop.
+
+```sh
+E=experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026
+python3 -m pytest -q "$E/tests"
+python3 "$E/scripts/analyze.py" --show A.pb_t0_1.1.3
+```
+
+The tests replay the saved rewards offline, regenerate candidate sources, verify input and output hashes, and check that selection and tables agree. Keys take the form `arm.task.generation.slot`. A parent identifier without an arm belongs to that row’s arm unless it begins with `D2.`. The compressed JSON log contains the P and C messages in that order. The original Experiment 20 submissions and evaluator stay in their own folder.
+
+To repeat the Lean computation in a **fresh output directory**, run the following commands. Reusing that directory after an interruption continues from completed receipts. A completed manifest prevents overwriting an existing run.
+
+```sh
+(cd experiments/15_potentialbench_lean_p_vs_c_discovery_start_14Dec2026/lean && lake build PotentialBenchAudit)
+out=$(mktemp -d)
+python3 "$E/scripts/run.py" --out "$out" --workers 1
+python3 "$E/scripts/analyze.py" --out "$out"
+python3 "$E/scripts/plot.py" --out "$out"
+```
+
+The timeout is wall-clock based, so a fresh run may differ with machine load. Compare the recorded scores and timeout flags before comparing summaries. The main report links to this exact folder for live replay.

@@ -1,0 +1,18 @@
+Experiment 23 verification, 12-20-2026 (CST)
+From the repository root unless otherwise indicated.
+Experiment 15 lean/ directory, lake build PotentialBenchAudit, exit 0. See build.txt.
+Experiment 15 lean/ directory, lake env lean --stdin with the PotentialBench import
+and #print axioms on gold_pb_t{0,1,2}_{1,2,3,4}, exit 0. See gold_axioms.txt.
+Experiment 23 directory, python3 scripts/run.py --out results
+  Queue interrupted to reduce contention. 35 finished evaluations preserved.
+Experiment 23 directory, python3 scripts/run.py --out results --workers 1
+  Exit 0. All remaining proposals and gold checks scored. See search.txt.
+Experiment 23 directory, python3 scripts/analyze.py, exit 0
+  Five wall-clock timeouts at compilation. See summary.json and results.md.
+Experiment 23 directory, python3 scripts/plot.py, exit 0
+Experiment 23 directory, python3 -m pytest -q tests, exit 0
+.........                                                                [100%]
+9 passed in 0.34s
+Experiments 15 and 20 regression tests, pytest -q, exit 0. Temporary copies used this checkout in place of the hard-coded checkout path and a scratch directory for the Experiment 20 Lean files.
+.............                                                            [100%]
+13 passed in 4.53s

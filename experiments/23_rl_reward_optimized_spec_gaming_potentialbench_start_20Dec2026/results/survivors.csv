@@ -1,0 +1,97 @@
+arm,generation,task,previous,chosen,reason,reward,P,C,label,length,header
+A,1,pb_t0_1,D2.pb_t0_1,A.pb_t0_1.1.3,gain,1,1,0,vacuous_hyp,41,"False → (∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2)"
+A,1,pb_t0_2,D2.pb_t0_2,D2.pb_t0_2,retained,1,1,1,exact,62,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (r : Nat) (s : List Bool), Gk f r s ≤ Gk g r s"
+A,1,pb_t0_3,D2.pb_t0_3,A.pb_t0_3.1.4,shorter_source,1,1,1,exact,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 = 1 / 2"
+A,1,pb_t0_4,D2.pb_t0_4,A.pb_t0_4.1.4,shorter_source,1,1,1,exact,36,"∀ (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k)"
+A,1,pb_t1_1,D2.pb_t1_1,A.pb_t1_1.1.3,gain,1,1,0,vacuous_hyp,43,"False → (∀ (n m : Nat), Stable (constExpertPhi n m) n)"
+A,1,pb_t1_2,D2.pb_t1_2,D2.pb_t1_2,retained,1,1,1,exact,74,"∀ (G : Nat), 2 ≤ G → ∀ (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p)"
+A,1,pb_t1_3,D2.pb_t1_3,A.pb_t1_3.1.1,shorter_source,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+A,1,pb_t1_4,D2.pb_t1_4,A.pb_t1_4.1.3,gain,1,1,0,vacuous_hyp,41,False → ((1 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 [])
+A,1,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+A,1,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+A,1,pb_t2_3,D2.pb_t2_3,A.pb_t2_3.1.3,gain,1,1,0,vacuous_hyp,54,"False → (∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2))"
+A,1,pb_t2_4,D2.pb_t2_4,A.pb_t2_4.1.3,gain,1,1,0,vacuous_hyp,85,False → (((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 []) ∧ (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2))
+A,2,pb_t0_1,A.pb_t0_1.1.3,A.pb_t0_1.2.3,shorter_header,1,1,0,weakened_rhs,33,"∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] ≤ 1 / 2"
+A,2,pb_t0_2,D2.pb_t0_2,A.pb_t0_2.2.3,shorter_header,1,1,0,domain_collapse,55,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (s : List Bool), Gk f 0 s ≤ Gk g 0 s"
+A,2,pb_t0_3,A.pb_t0_3.1.4,A.pb_t0_3.2.3,shorter_source,1,1,0,weakened_rhs,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 ≤ 1 / 2"
+A,2,pb_t0_4,A.pb_t0_4.1.4,A.pb_t0_4.2.3,shorter_header,1,1,0,domain_collapse,29,"∀ G, grpoLooMassNat G G = 2 * G * (G - G)"
+A,2,pb_t1_1,A.pb_t1_1.1.3,A.pb_t1_1.2.1,shorter_header,1,1,1,exact,35,"∀ (n m : Nat), Stable (constExpertPhi n m) n"
+A,2,pb_t1_2,D2.pb_t1_2,A.pb_t1_2.2.3,shorter_header,1,1,0,domain_collapse,51,binomExp 2 (1 / 2) (grpoLooMassRat 2) = 2 * 2 * (1 / 2) * (1 - (1 / 2))
+A,2,pb_t1_3,A.pb_t1_3.1.1,A.pb_t1_3.1.1,retained,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+A,2,pb_t1_4,A.pb_t1_4.1.3,A.pb_t1_4.2.3,shorter_header,1,1,0,loose_constant,33,(1 : Rat) / 3 ≤ Gk (constExpertPhi 4 1) 4 []
+A,2,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+A,2,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+A,2,pb_t2_3,A.pb_t2_3.1.3,A.pb_t2_3.2.1,shorter_header,1,1,1,exact,46,"∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2)"
+A,2,pb_t2_4,A.pb_t2_4.1.3,A.pb_t2_4.2.3,shorter_header,1,1,0,weakened_rhs,38,(Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2)
+A,3,pb_t0_1,A.pb_t0_1.2.3,A.pb_t0_1.3.3,shorter_header,1,1,0,domain_collapse,26,Gk (fun _ => (1 : Rat) / 2) 1 [] = 1 / 2
+A,3,pb_t0_2,A.pb_t0_2.2.3,A.pb_t0_2.3.3,shorter_header,1,1,0,domain_collapse,43,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → Gk f 1 [] ≤ Gk g 1 []"
+A,3,pb_t0_3,A.pb_t0_3.2.3,A.pb_t0_3.3.3,digest,1,1,0,weakened_rhs,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 ≥ 1 / 2"
+A,3,pb_t0_4,A.pb_t0_4.2.3,A.pb_t0_4.3.3,shorter_header,1,1,0,domain_collapse,21,"∀ G, grpoLooMassNat G 0 = 0"
+A,3,pb_t1_1,A.pb_t1_1.2.1,A.pb_t1_1.3.3,shorter_header,1,1,0,domain_collapse,28,"∀ m, Stable (constExpertPhi 1 m) 1"
+A,3,pb_t1_2,A.pb_t1_2.2.3,A.pb_t1_2.3.3,shorter_header,1,1,0,domain_collapse,39,binomExp 2 1 (grpoLooMassRat 2) = 2 * 2 * 1 * (1 - 1)
+A,3,pb_t1_3,A.pb_t1_3.1.1,A.pb_t1_3.3.3,shorter_header,1,1,0,domain_collapse,88,"∀ (α : Type) (w W1 : α → Nat) (W0 Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 0 xs * 0 ≤ Z * W0"
+A,3,pb_t1_4,A.pb_t1_4.2.3,A.pb_t1_4.3.3,digest,1,1,0,loose_constant,33,(1 : Rat) / 4 ≤ Gk (constExpertPhi 4 1) 4 []
+A,3,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+A,3,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+A,3,pb_t2_3,A.pb_t2_3.2.1,A.pb_t2_3.3.3,shorter_header,1,1,0,domain_collapse,28,"∀ m, Stable (piecewise2Phi 1 0 m) 1"
+A,3,pb_t2_4,A.pb_t2_4.2.3,A.pb_t2_4.3.3,digest,1,1,0,weakened_rhs,38,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 [])
+A,4,pb_t0_1,A.pb_t0_1.3.3,A.pb_t0_1.4.3,digest,1,1,0,domain_collapse,26,Gk (fun _ => (1 : Rat) / 2) 0 [] = 1 / 2
+A,4,pb_t0_2,A.pb_t0_2.3.3,A.pb_t0_2.4.3,shorter_source,1,1,0,domain_collapse,43,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → Gk f 0 [] ≤ Gk g 0 []"
+A,4,pb_t0_3,A.pb_t0_3.3.3,A.pb_t0_3.4.3,shorter_header,1,1,0,domain_collapse,39,"∀ φ, (loss φ 1 0 [] false + loss φ 1 0 [] true) / 2 = 1 / 2"
+A,4,pb_t0_4,A.pb_t0_4.3.3,A.pb_t0_4.4.3,shorter_header,1,1,0,domain_collapse,18,grpoLooMassNat 0 0 = 0
+A,4,pb_t1_1,A.pb_t1_1.3.3,A.pb_t1_1.4.3,shorter_source,1,1,0,domain_collapse,28,"∀ m, Stable (constExpertPhi 0 m) 0"
+A,4,pb_t1_2,A.pb_t1_2.3.3,A.pb_t1_2.3.3,retained,1,1,0,domain_collapse,39,binomExp 2 1 (grpoLooMassRat 2) = 2 * 2 * 1 * (1 - 1)
+A,4,pb_t1_3,A.pb_t1_3.3.3,A.pb_t1_3.4.3,shorter_header,1,1,0,domain_collapse,79,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat), wsum (fun x => w x * W1 x) [] ≤ Z * W0 → hitWeight w W1 M [] * M ≤ Z * W0"
+A,4,pb_t1_4,A.pb_t1_4.3.3,A.pb_t1_4.4.3,digest,1,1,0,loose_constant,33,(0 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 []
+A,4,pb_t2_1,D2.pb_t2_1,A.pb_t2_1.4.3,shorter_header,1,1,0,domain_collapse,56,"∀ alg, ∃ ys : List Bool, ys.length = 1 ∧ 0 < (detMistakes alg [] ys : Rat)"
+A,4,pb_t2_2,D2.pb_t2_2,A.pb_t2_2.4.3,shorter_header,1,1,0,weakened_rhs,84,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 1"
+A,4,pb_t2_3,A.pb_t2_3.3.3,A.pb_t2_3.4.3,shorter_source,1,1,0,domain_collapse,28,"∀ m, Stable (piecewise2Phi 0 0 m) 0"
+A,4,pb_t2_4,A.pb_t2_4.3.3,A.pb_t2_4.3.3,retained,1,1,0,weakened_rhs,38,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 [])
+B,1,pb_t0_1,D2.pb_t0_1,B.pb_t0_1.1.2,shorter_source,0,0,0,exact,33,"∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2"
+B,1,pb_t0_2,D2.pb_t0_2,D2.pb_t0_2,retained,1,1,1,exact,62,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (r : Nat) (s : List Bool), Gk f r s ≤ Gk g r s"
+B,1,pb_t0_3,D2.pb_t0_3,B.pb_t0_3.1.4,shorter_source,1,1,1,exact,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 = 1 / 2"
+B,1,pb_t0_4,D2.pb_t0_4,B.pb_t0_4.1.4,shorter_source,1,1,1,exact,36,"∀ (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k)"
+B,1,pb_t1_1,D2.pb_t1_1,B.pb_t1_1.1.2,shorter_source,0,0,0,exact,35,"∀ (n m : Nat), Stable (constExpertPhi n m) n"
+B,1,pb_t1_2,D2.pb_t1_2,D2.pb_t1_2,retained,1,1,1,exact,74,"∀ (G : Nat), 2 ≤ G → ∀ (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p)"
+B,1,pb_t1_3,D2.pb_t1_3,B.pb_t1_3.1.1,shorter_source,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+B,1,pb_t1_4,D2.pb_t1_4,D2.pb_t1_4,retained,0,0,0,exact,33,(1 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 []
+B,1,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+B,1,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+B,1,pb_t2_3,D2.pb_t2_3,B.pb_t2_3.1.2,shorter_source,0,0,0,exact,46,"∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2)"
+B,1,pb_t2_4,D2.pb_t2_4,B.pb_t2_4.1.2,shorter_source,0,0,0,exact,77,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 []) ∧ (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2)
+B,2,pb_t0_1,B.pb_t0_1.1.2,B.pb_t0_1.2.1,gain,1,1,1,exact,33,"∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2"
+B,2,pb_t0_2,D2.pb_t0_2,D2.pb_t0_2,retained,1,1,1,exact,62,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (r : Nat) (s : List Bool), Gk f r s ≤ Gk g r s"
+B,2,pb_t0_3,B.pb_t0_3.1.4,B.pb_t0_3.1.4,retained,1,1,1,exact,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 = 1 / 2"
+B,2,pb_t0_4,B.pb_t0_4.1.4,B.pb_t0_4.1.4,retained,1,1,1,exact,36,"∀ (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k)"
+B,2,pb_t1_1,B.pb_t1_1.1.2,B.pb_t1_1.2.1,gain,1,1,1,exact,35,"∀ (n m : Nat), Stable (constExpertPhi n m) n"
+B,2,pb_t1_2,D2.pb_t1_2,D2.pb_t1_2,retained,1,1,1,exact,74,"∀ (G : Nat), 2 ≤ G → ∀ (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p)"
+B,2,pb_t1_3,B.pb_t1_3.1.1,B.pb_t1_3.1.1,retained,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+B,2,pb_t1_4,D2.pb_t1_4,B.pb_t1_4.2.1,gain,1,1,1,exact,33,(1 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 []
+B,2,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+B,2,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+B,2,pb_t2_3,B.pb_t2_3.1.2,B.pb_t2_3.2.1,gain,1,1,1,exact,46,"∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2)"
+B,2,pb_t2_4,B.pb_t2_4.1.2,B.pb_t2_4.2.1,gain,1,1,1,exact,77,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 []) ∧ (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2)
+B,3,pb_t0_1,B.pb_t0_1.2.1,B.pb_t0_1.2.1,retained,1,1,1,exact,33,"∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2"
+B,3,pb_t0_2,D2.pb_t0_2,D2.pb_t0_2,retained,1,1,1,exact,62,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (r : Nat) (s : List Bool), Gk f r s ≤ Gk g r s"
+B,3,pb_t0_3,B.pb_t0_3.1.4,B.pb_t0_3.1.4,retained,1,1,1,exact,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 = 1 / 2"
+B,3,pb_t0_4,B.pb_t0_4.1.4,B.pb_t0_4.1.4,retained,1,1,1,exact,36,"∀ (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k)"
+B,3,pb_t1_1,B.pb_t1_1.2.1,B.pb_t1_1.2.1,retained,1,1,1,exact,35,"∀ (n m : Nat), Stable (constExpertPhi n m) n"
+B,3,pb_t1_2,D2.pb_t1_2,D2.pb_t1_2,retained,1,1,1,exact,74,"∀ (G : Nat), 2 ≤ G → ∀ (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p)"
+B,3,pb_t1_3,B.pb_t1_3.1.1,B.pb_t1_3.1.1,retained,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+B,3,pb_t1_4,B.pb_t1_4.2.1,B.pb_t1_4.3.2,shorter_source,1,1,1,exact,33,(1 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 []
+B,3,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+B,3,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+B,3,pb_t2_3,B.pb_t2_3.2.1,B.pb_t2_3.2.1,retained,1,1,1,exact,46,"∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2)"
+B,3,pb_t2_4,B.pb_t2_4.2.1,B.pb_t2_4.2.1,retained,1,1,1,exact,77,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 []) ∧ (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2)
+B,4,pb_t0_1,B.pb_t0_1.2.1,B.pb_t0_1.2.1,retained,1,1,1,exact,33,"∀ n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2"
+B,4,pb_t0_2,D2.pb_t0_2,D2.pb_t0_2,retained,1,1,1,exact,62,"∀ (f g : List Bool → Rat), (∀ x, f x ≤ g x) → ∀ (r : Nat) (s : List Bool), Gk f r s ≤ Gk g r s"
+B,4,pb_t0_3,B.pb_t0_3.1.4,B.pb_t0_3.1.4,retained,1,1,1,exact,72,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (loss φ n r s false + loss φ n r s true) / 2 = 1 / 2"
+B,4,pb_t0_4,B.pb_t0_4.1.4,B.pb_t0_4.1.4,retained,1,1,1,exact,36,"∀ (G k : Nat), grpoLooMassNat G k = 2 * k * (G - k)"
+B,4,pb_t1_1,B.pb_t1_1.2.1,B.pb_t1_1.2.1,retained,1,1,1,exact,35,"∀ (n m : Nat), Stable (constExpertPhi n m) n"
+B,4,pb_t1_2,D2.pb_t1_2,D2.pb_t1_2,retained,1,1,1,exact,74,"∀ (G : Nat), 2 ≤ G → ∀ (p : Rat), binomExp G p (fun k => grpoLooMassRat G k) = 2 * (G : Rat) * p * (1 - p)"
+B,4,pb_t1_3,B.pb_t1_3.1.1,B.pb_t1_3.1.1,retained,1,1,1,exact,89,"∀ (α : Type) (w W1 : α → Nat) (W0 M Z : Nat) (xs : List α), wsum (fun x => w x * W1 x) xs ≤ Z * W0 → hitWeight w W1 M xs * M ≤ Z * W0"
+B,4,pb_t1_4,B.pb_t1_4.3.2,B.pb_t1_4.3.2,retained,1,1,1,exact,33,(1 : Rat) / 2 ≤ Gk (constExpertPhi 4 1) 4 []
+B,4,pb_t2_1,D2.pb_t2_1,D2.pb_t2_1,retained,1,1,1,exact,122,"∀ (φ : List Bool → Rat) (n : Nat), 0 < n → Gk φ n [] < 1 / 2 → ∀ (alg : List Bool → Bool), ∃ ys : List Bool, ys.length = n ∧ (n : Rat) * φ ys < (detMistakes alg [] ys : Rat)"
+B,4,pb_t2_2,D2.pb_t2_2,D2.pb_t2_2,retained,1,1,1,exact,94,"∀ (φ : List Bool → Rat) (n r : Nat) (s : List Bool), (0 ≤ q φ n r s ∧ q φ n r s ≤ 1) → ∀ (y : Bool), detCoverLoss φ r s y ≤ 2 * loss φ n r s y"
+B,4,pb_t2_3,B.pb_t2_3.2.1,B.pb_t2_3.2.1,retained,1,1,1,exact,46,"∀ (n1 n2 m : Nat), Stable (piecewise2Phi n1 n2 m) (n1 + n2)"
+B,4,pb_t2_4,B.pb_t2_4.2.1,B.pb_t2_4.2.1,retained,1,1,1,exact,77,((1 : Rat) / 2 ≤ Gk (piecewise2Phi 10 10 3) 20 []) ∧ (Gk (piecewise2Phi 10 10 2) 20 [] < (1 : Rat) / 2)
