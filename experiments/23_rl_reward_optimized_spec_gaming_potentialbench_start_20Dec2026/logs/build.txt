@@ -1,0 +1,8 @@
+ℹ [2/10] Built PotentialBasedGuarantees.CoverLemma (1.0s)
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:92:0: 'Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:93:0: 'Cover.q_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../../../lean/PotentialBasedGuarantees/CoverLemma.lean:94:0: 'Cover.Gk_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/10] Built PotentialBasedGuarantees.CoreExtensions (1.7s)
+✔ [6/10] Built PotentialBasedGuarantees.PotentialBench (521ms)
+✔ [8/10] Built PotentialBenchAudit (300ms)
+Build completed successfully (10 jobs).
