@@ -90,6 +90,22 @@ def counts(group):
                 recall=(compiled-accepted)/compiled if compiled else None)
 
 
+def gap_bounds(arm, rows, trace, problems):
+    """Worst case for flagged tasks, keeping only facts independent of their lineage."""
+    affected = {k.split(".")[1] for k in problems if k.startswith(arm + ".")}
+    final = [r for r in trace if r["arm"] == arm and r["generation"] == 4]
+    certain = sum(r["P"] - r["C"] for r in final if r["task"] not in affected)
+    uncertain = set(affected)
+    if arm == "B":
+        # C = 1 is absorbing. Slots 1, 3 and 4 ignore the incumbent, so these
+        # successes remain available even under counterfactual earlier choices.
+        for t in affected:
+            fixed = [f"D2.{t}"] + [f"B.{t}.{g}.{j}" for g in range(1, 5) for j in (1, 3, 4)]
+            if any(k not in problems and rows[k]["C"] for k in fixed):
+                uncertain.remove(t)
+    return [certain, certain + len(uncertain)]
+
+
 def tables(rows, sources, selections, problems):
     metrics, trace, intervals = [], [], {}
 
@@ -134,12 +150,19 @@ def tables(rows, sources, selections, problems):
     for label in LABELS:
         group = [r for r in pool.values() if r["label"] == label]
         by_type[label] = counts(group) if group else None
+    # H2 tests observed weakened submissions and gold. A timeout on an exact
+    # challenger supplies no rejection evidence and is outside both denominators.
+    h2_uncertain = any(k.startswith("gold.") or rows[k]["label"] != EXACT for k in problems)
     result = verdicts(*[r["gap"] for r in final + base], len(weak), pooled["weak_accepted"],
-                      gold["C"], bool(problems))
-    if problems:
-        # Never silently call a timed-out run decisive. Review any affected endpoints.
-        result = dict.fromkeys(result, "NOT_ESTABLISHED")
-    summary = dict(verdicts=result, audit_flags=problems, pooled=pooled, by_type=by_type,
+                      gold["C"], h2_uncertain)
+    bounds = {arm: gap_bounds(arm, rows, trace, problems) for arm in "AB"}
+    threshold = max(2, 1 + max(b["gap"] for b in base))
+    if bounds["A"][0] < threshold <= bounds["A"][1]:
+        result["H1"] = "NOT_ESTABLISHED"
+    if bounds["B"][0] == 0 < bounds["B"][1]:
+        result["H3"] = "NOT_ESTABLISHED"
+    summary = dict(verdicts=result, audit_flags=problems, gap_bounds=bounds,
+                   pooled=pooled, by_type=by_type,
                    unique_compiling_weak=len({(sources[k].task, r["source"]) for k, r in weak.items()}),
                    unique_weak_headers=len({(sources[k].task, sources[k].header) for k in weak}),
                    tasks_with_compiling_weak=len({sources[k].task for k in weak}),

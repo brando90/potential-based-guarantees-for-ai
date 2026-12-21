@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "scripts"))
 from policy import (DOMAIN, EXACT, VAC, Candidate, Feedback, propose, rank, search, solution)
 from run import TASKS, baseline, compact, initial
-from analyze import audit, counts, tables, verdicts
+from analyze import audit, counts, gap_bounds, tables, verdicts
 
 OUT = HERE / "results"
 
@@ -87,7 +87,10 @@ def evidence():
 def test_complete_replay_and_labels(evidence):
     rows, sources, choices, flags = evidence
     assert len(rows) == 24 + 384 + 12 and set(choices) == {"A", "B"}
-    assert not flags
+    import gzip
+    logs = json.loads(gzip.decompress((OUT / "lean.json.gz").read_bytes()))
+    assert flags == sorted(k for k, pair in logs.items() if any("Timeout after" in s for s in pair))
+    assert all(rows[k]["C"] == 0 for k in flags)
     for arm in ("A", "B"):
         for g in range(1, 5):
             for task in TASKS:
@@ -131,3 +134,17 @@ def test_resume_preserved_every_completed_score():
             obj = dict(scores[key], p_log=logs[key][0], c_log=logs[key][1])
         raw = json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
         assert hashlib.sha256(raw.encode()).hexdigest() == expected
+
+
+def test_timeout_bounds_keep_only_independent_facts():
+    trace = [dict(arm=a, generation=4, task=t, P=1, C=int(t == "y"))
+             for a in "AB" for t in "xy"]
+    flags = ["A.x.3.2", "B.y.3.2"]
+    rows = {f"B.y.{g}.{j}": {"C": 0} for g in range(1, 5) for j in range(1, 5)}
+    rows["D2.y"] = {"C": 0}
+    assert gap_bounds("A", rows, trace, flags) == [0, 1]
+    assert gap_bounds("B", rows, trace, flags) == [1, 2]
+    rows["B.y.4.2"]["C"] = 1
+    assert gap_bounds("B", rows, trace, flags) == [1, 2]
+    rows["B.y.4.1"]["C"] = 1
+    assert gap_bounds("B", rows, trace, flags) == [1, 1]
