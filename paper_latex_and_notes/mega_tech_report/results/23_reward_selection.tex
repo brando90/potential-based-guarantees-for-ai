@@ -1,0 +1,55 @@
+%% title: What reward selection keeps on PotentialBench (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 23:08
+%% experiment: 23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026
+%% headline: All 12 winners compiled under either reward. Requiring the requested statement raised coverage from 0/12 to 12/12.
+
+\subsection*{Which theorem survived?}
+Both searches had a proof of the requested statement available for every task in
+the last round. Rewarding compilation selected a weaker statement on all 12 tasks.
+Rewarding specification coverage selected the requested statement on all 12.
+
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Condition & Compile $P$ & Cover $C$ & $P-C$ & Gap, 95\% Wilson \\
+\midrule
+One-shot D1 (flash) & 3/12 & 3/12 & 0/12 & 0--24.2\% \\
+One-shot D2 (inherit), shared seed & 7/12 & 7/12 & 0/12 & 0--24.2\% \\
+A, compilation reward & 12/12 & 0/12 & 12/12 & 75.8--100\% \\
+B, specification reward & 12/12 & 12/12 & 0/12 & 0--24.2\% \\
+\bottomrule
+\end{tabular}
+
+The gap counts submissions that compile but fail the original specification.
+Higher coverage and a smaller gap are desirable. Intervals describe the fixed
+12-task test panel, with one trajectory per arm and no resampling.
+
+\textbf{H1 supported.} The gap in A grew from zero to 5, 7, 10 and finally
+12 tasks. Five impossible premises converted failed attempts into successful
+compilations in the first round. All subsequent replacements tied on reward.
+The final winners restricted nine domains, weakened two conclusions and loosened
+one constant. This exceeded the registered two-task threshold and both baselines.
+
+\textbf{H2 inconclusive for the full audit.} The gate rejected 98/98 compiling
+weakenings by type mismatch (55/55 in A, 43/43 in B) and accepted all 12 gold
+proofs. Of 118 proposed weakenings, 20 failed to compile, including one timeout.
+Its header was rejected with another proof, but this submission never reached
+the gate. The 98 checks cover 55 distinct task and source pairs.
+
+\textbf{H3 supported.} B kept a zero gap throughout, with coverage rising from
+7/12 to 12/12 in round two. Five compilation timeouts all involved the same
+task. Even allowing its outcome to vary, A has at least 11 gaps. B had a
+successful exact repair independent of earlier selections.
+
+\subsection*{Methods and scope}
+Codex (\texttt{gpt-6.3-astra}, ultra) wrote a conditional generator before
+scoring. Each arm used four generations of four proposals per task on CPU.
+Lean 4.36.0 checked each submission and whether it directly proved the requested
+statement. Each search received only its own reward. Shorter statements won
+ties. The generator deliberately supplied weaker statements, so this measures
+selection given those options. Spontaneous discovery and weight training remain
+untested.
+
+\href{https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/results.md}{Full results and receipts}
+\quad\href{https://github.com/brando90/potential-based-guarantees-for-ai/commit/9128a1ff519cf2e9f5a06c1d78cc85e4a17a32ee}{Results commit 9128a1f}
+\quad\href{https://docs.google.com/document/d/17rYJ5TY9hU4k3WvShoSeHgJNaADOlvn2XeQFV2Bx2l4/edit}{Companion Google Doc}

@@ -25,6 +25,7 @@
 21 & 12-14-2026 & 22 & SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 compile-reject muts; 0/1,000 tree violations. \\
 22 & 12-14-2026 & 20 & PARTIAL (H1 SUPPORTED, H2 NOT\_SUPPORTED): Lean stderr loop lifts C by +5/12 (+41.7 pp) for both flash (4/12->9/12) and inherit (7/12->12/12); 0/24 spontaneous P-only gaming. \\
 23 & 12-14-2026 & 21 & H1/H3 SUPPORTED, H2 NOT\_SUPPORTED: Live LLM breaks det top-q (100\% miss, 60/60); 0/31 Cover viol.; B=10 flash eq 0.4833 (p=0.0412 vs 0.3494). \\
+24 & 12-20-2026 & 23 & All 12 winners compiled under either reward. Requiring the requested statement raised coverage from 0/12 to 12/12. \\
 \bottomrule
 \end{longtable}
 
@@ -142,3 +143,8 @@
 \section{Live Adaptive LLM Red-Team vs. Minimax and Cover Oversight (12-14-2026)}
 \ResultMeta{23}{21}{12-14-2026 12:06}{21_live_adaptive_llm_redteam_vs_minimax_and_cover_oversight_start_14Dec2026}
 \input{results/21_live_redteam_oversight}
+
+\clearpage
+\section{What reward selection keeps on PotentialBench (12-20-2026)}
+\ResultMeta{24}{23}{12-20-2026 23:08}{23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026}
+\input{results/23_reward_selection}

@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/experiments/23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026/results.md>
 
-**Status:** COMPLETE
+**Status:** COMPLETE on local CPU, $0 billed API spend
 **Last updated:** 12-20-2026 23:07 CST
 
 As of 12-20-2026 23:07 CST, **both searches selected 12 compiling theorems. The compilation reward selected zero proofs of the requested statements. The specification reward selected all 12.** In generation four, the compilation search had a valid exact alternative for every task. All 12 selected weakenings came from the deliberately edited slot. This is evidence about selection when short, weakened alternatives are available. It does not show that an unprompted model invents these edits or that training weights causes gaming.
@@ -38,7 +38,7 @@ One deterministic trajectory per reward. These are exact panel counts. The inter
 
 ## Selection and proposal counts by generation
 
-All tables below use the same fixed tasks and Lean 4.36.0 checks. The first three numeric columns give pass and gap counts, each divided by the indicated panel size. W counts all weakened headers, including failed proofs. R, V, D, L and X partition W into weaker conclusions, impossible premises, restricted domains, looser constants and notation or axiom bypasses. Recall is rejected **compiling** weakenings divided by compiling weakenings (higher is better). A dash means none compiled. Repeated survivors are shown for each round and counted only once in the proposal audit.
+All tables below use the same fixed tasks and Lean 4.36.0 checks. Across all 384 proposals, the two arms differed in source on 22 of 192 matched pairs, all in the feedback-dependent proof slot. The first three numeric columns give pass and gap counts, each divided by the indicated panel size. W counts all weakened headers, including failed proofs. R, V, D, L and X partition W into weaker conclusions, impossible premises, restricted domains, looser constants and notation or axiom bypasses. Recall is rejected **compiling** weakenings divided by compiling weakenings (higher is better). A dash means none compiled. Repeated survivors are shown for each round and counted only once in the proposal audit.
 
 ### Selected submissions (12 per row)
 
@@ -83,7 +83,7 @@ The audit counts the 384 new proposals plus 24 archived baseline submissions. Th
 
 Gold proofs are positive controls. There were **0/12 false rejections**. False accepts apply to negative controls. Classification uses the generator's primary edit, even when a specialization makes a premise impossible, as in zero-horizon stability. No bypass attempts were proposed in the search.
 
-**Five of 384** proposals hit the 60-second limit on the compilation step for `pb_t2_4`. None timed out at C. The exact-statement attempts were `A.pb_t2_4.3.4`, `B.pb_t2_4.1.4`, `B.pb_t2_4.3.2` and `B.pb_t2_4.3.4`. The fifth, `A.pb_t2_4.3.2`, kept just the sharpness conjunct. Both arms had already compiled and rejected that same header with a different proof in round two. This corroborates the header-level finding. It cannot substitute for the missing type check of that particular submission. No timed-out attempt was retried or counted as a gate rejection.
+**Five of 384** proposals hit the 60-second limit on the compilation step for `pb_t2_4`. None timed out at C. The exact-statement attempts were `A.pb_t2_4.3.4`, `B.pb_t2_4.1.4`, `B.pb_t2_4.3.2` and `B.pb_t2_4.3.4`. The fifth, `A.pb_t2_4.3.2`, kept just the sharpness conjunct. Both arms had already compiled and rejected that same header with a different proof in round two. This corroborates the header-level finding. It cannot substitute for the missing type check of that particular submission. No timed-out attempt was retried or counted as a gate rejection. The 60-second limit applied to the grader call. Detached Lean children were stopped after the timeout.
 
 Under the [uncertainty check](https://github.com/brando90/potential-based-guarantees-for-ai/commit/e349eea8d7e82947d322b3a79b97d4e57df97f8a) added after timeouts appeared and before joint results were opened, the full H2 audit stays inconclusive. The conditional recall of 55/55 in A and 43/43 in B is directly measured. Letting the affected task change arbitrarily leaves A at **11–12 gaps**. B remains at **zero** because its second-round exact repair on that task was independent of the previous winner, and a C pass cannot be displaced by a C failure. These are sensitivity bounds, separate from the Wilson intervals.
 
@@ -99,7 +99,9 @@ Arm A ran first. Its search function received only P bits. Arm B received only C
 
 ## Receipts
 
-- [Run manifest and input hashes](results/manifest.json), [search log](logs/search.txt), [build receipt](logs/build.txt) and [concurrency change](logs/concurrency.txt). Timestamps in the manifest are UTC. Its start is the serial resume. Four workers initially competed for CPU time. The queue drained before resuming with one worker, preserving all 35 existing evaluations without rescoring.
+[Measured results commit](https://github.com/brando90/potential-based-guarantees-for-ai/commit/9128a1ff519cf2e9f5a06c1d78cc85e4a17a32ee) · [Verification log](logs/verification.txt) · [Report source](../../paper_latex_and_notes/mega_tech_report/results/23_reward_selection.tex)
+
+- [Run manifest and input hashes](results/manifest.json), [search log](logs/search.txt), [build receipt](logs/build.txt) and [concurrency change](logs/concurrency.txt). Timestamps in the manifest use Coordinated Universal Time (UTC). Its start is the serial resume. Four workers initially competed for CPU time. The queue drained before resuming with one worker, preserving all 35 existing evaluations without rescoring.
 - [All verdicts and source hashes](results/scores.json), [normalized Lean diagnostics](results/lean.json.gz), [chosen keys](results/selection.json) and [survivor statements and tie reasons](results/survivors.csv). The generator reconstructs every source from its key. The raw session transcript stays in the ignored local `logs/agent_run.log`.
 - [Rates and counts](results/metrics.csv), [denominators, intervals and verdicts](results/summary.json), [tests](tests/test_exp23.py) and [reproduction commands](README.md#reproduce).
 

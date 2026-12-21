@@ -1,7 +1,7 @@
 # PotentialBench reward search • 12-20-2026
 
 Created: 12-20-2026 22:43 CST
-Last updated: 12-20-2026 23:08 CST
+Last updated: 12-20-2026 23:09 CST
 
 ## Goal
 Test selection on compilation versus specification coverage under the [protocol](PROTOCOL.md).
@@ -26,3 +26,4 @@ None.
 - 12-20-2026 23:05 CST -- Completed B with 192 scored proposals.
 - 12-20-2026 23:06 CST -- Checked all 12 gold proofs. The run took about 26 minutes from launch through scoring, compared with an estimate of 20 ± 8 minutes.
 - 12-20-2026 23:08 CST -- Nine tests passed. Verified the trajectory, full selection replay and companion document.
+- 12-20-2026 23:09 CST -- Results 9128a1f verified on main. The 24-result report built and page 26 was checked. Report verification took the total elapsed time beyond the original 20 ± 8 minute estimate.
