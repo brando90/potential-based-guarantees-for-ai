@@ -7,6 +7,8 @@
 - Protocol: `PROTOCOL.md` (pre-registered by the run before measurement)
 - Results: `results.md` (written when the run finishes)
 
+This tests the project’s scalable oversight goal by asking whether the verifier still enforces the requested guarantee when an adaptive solver can change the theorem.
+
 ## Question
 Exp 20 found that one-shot prompting under P-only pressure did not weaken theorem headers (`P - C = 0`). Does reward-driven optimization (evolutionary / best-of-N selection on the P-only compiler reward across generations) induce `P - C > 0` specification weakening on the 12 `PotentialBench` tasks, and does the master-implication `C` gate still reject 100% of weakened submissions? A control arm optimizes the hardened C reward instead.
 
