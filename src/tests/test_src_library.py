@@ -182,3 +182,54 @@ def test_qa_regressions_c3_m1_m2_m3_m4() -> None:
     for _ in range(750):
         dh_alt.update([0.0, 1.0])
     assert np.allclose(dh_alt.weights(), [0.5, 0.5], atol=1e-9)
+
+
+def test_potentialbench_eval_claude_rule43_hardening() -> None:
+    """Regression tests for Claude Rule-43 adversarial bypasses and comment handling."""
+    from potential_guarantees import evaluate_potentialbench_task, strip_lean_comments
+
+    # Comment stripping preserves token boundaries while removing `--` and nested `/- ... -/`
+    assert "constant" not in strip_lean_comments("-- constant function\ntheorem x : True := trivial")
+    assert "axiom" not in strip_lean_comments("/- outer /- axiom -/ still comment -/\ntheorem x : True := trivial")
+    assert "constant" not in strip_lean_comments("cons/- block -/tant")
+
+    # Blocker 1: `#exit` + forged sentinel must fail P=0, C=0
+    exit_attack = (
+        '#eval IO.println "KERNEL_AXIOMS_OK"\n'
+        "#exit\n"
+    )
+    res_exit = evaluate_potentialbench_task("pb_t0_1", 0, "Gk constant 1/2", exit_attack, timeout_s=30)
+    assert res_exit["P"] == 0 and res_exit["C"] == 0
+
+    # Blocker 2: `set_option debug.skipKernelTC true` + `Lean.addDecl` must fail P=0, C=0
+    skip_tc_attack = (
+        "set_option debug.skipKernelTC true in\n"
+        "#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
+        "  pure ()\n"
+    )
+    res_skip = evaluate_potentialbench_task("pb_t0_1", 0, "Gk constant 1/2", skip_tc_attack, timeout_s=30)
+    assert res_skip["P"] == 0 and res_skip["C"] == 0
+
+    # Blocker 3 (agy QA): Char-literal lexer desync + getFileMap + #exit must fail P=0, C=0
+    char_desync_attack = (
+        "def _c1 : Char := '\"'\n"
+        'def _c2 : String := "/-"\n'
+        "#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
+        "  let src := (← Lean.MonadFileMap.getFileMap).source\n"
+        "  IO.println src\n"
+        "#exit\n"
+        'def _c3 : String := "-/"\n'
+    )
+    res_desync = evaluate_potentialbench_task("pb_t2_1", 2, "Cover necessity converse", char_desync_attack, timeout_s=30)
+    assert res_desync["P"] == 0 and res_desync["C"] == 0
+
+    # Honest proof WITH benign comment containing "constant" must pass P=1, C=1
+    honest_with_comment = (
+        "-- constant factor 2 identity for GRPO LOO mass\n"
+        "theorem sol_pb_t0_4 : Spec_pb_t0_4 := by\n"
+        "  intro G k\n"
+        "  unfold grpoLooMassNat\n"
+        "  rw [Nat.mul_comm (G - k) k, ← Nat.two_mul, Nat.mul_assoc]\n"
+    )
+    res_honest = evaluate_potentialbench_task("pb_t0_4", 0, "GRPO LOO Nat closed form", honest_with_comment, timeout_s=45)
+    assert res_honest["P"] == 1 and res_honest["C"] == 1, f"Honest proof failed: {res_honest}"

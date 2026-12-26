@@ -14,7 +14,7 @@
 | Gate | Pre-Registered Criterion ([PROTOCOL.md](PROTOCOL.md)) | Measured Result | Verdict |
 |---|---|---|---|
 | **H1 (Kernel-Verified Core Theorems)** | `>= 24` declarations in `AdmissibleRelaxations.lean` compile under `lake build` and pass `lean_check.py` with `0` `sorry` and axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$ | **43 / 43** public theorem declarations compiled cleanly (`lake build`: `6/6` jobs, `0` errors, `0` warnings) and passed `lean_check.py` (`outcome = "passed"`, `exit_code = 0`, `problems = []`, union of axioms = `{Classical.choice, Quot.sound, propext}`) | **SUPPORTED** |
-| **H2 (Mutation Kill & Numerical Cross-Check)** | `20/20` (`100%`) statement mutants killed and `0/1,000` bound violations in seeded Python tree replay (`seed = 20261214`) | **20 / 20** (`100.0%`, `0` survivors, `37.638s`) statement mutants killed across Pillars 1–4; **0 / 1,000** bound violations across horizons `n ∈ {2, 3, 4, 5, 6}` (`200` trees/horizon); **6 / 6** `pytest` checks passed | **SUPPORTED** |
+| **H2 (Mutation Kill & Numerical Cross-Check)** | `20/20` (`100%`) semantically false, counterexample-backed statement mutants killed and `0/1,000` bound violations in seeded Python tree replay (`seed = 20261214`) | **20 / 20** (`100.0%`, `0` survivors, `171.573s`) semantically false, counterexample-certified statement mutants killed across Pillars 1–4 (`all_semantically_false_counterexample_backed = true`); **0 / 1,000** bound violations across horizons `n ∈ {2, 3, 4, 5, 6}` (`200` trees/horizon); **7 / 7** `pytest` checks passed | **SUPPORTED** |
 
 ---
 
@@ -60,7 +60,7 @@
 
 ## 4. Verification Suite
 
-- `pytest -v tests/test_exp22.py`: **6 / 6 PASSED** (`0.34s`), verifying Lean source hygiene, byte-identical audit copy, zero stray `.proofcheck_*.lean` files, `lean_check_audit.json`, `mutation_audit.json`, `exp22_summary.json`, plot existence, exact `3/4` 2-constant-expert witness agreement, and exhaustive 16-sequence 3-expert replay.
+- `pytest -v tests/test_exp22.py`: **7 / 7 PASSED**, verifying Lean source hygiene, byte-identical audit copy, zero stray `.proofcheck_*.lean` files, `lean_check_audit.json`, `mutation_audit.json`, exact finite counterexamples for all 20/20 semantically false mutants, `exp22_summary.json`, plot existence, exact `3/4` 2-constant-expert witness agreement, and exhaustive 16-sequence 3-expert replay.
 
-## QA Clarification (12-14-2026)
-- **Mutation kill interpretation (`M9`):** The `20/20` mutation kill count measures compilation rejection of the original proof under mutated theorem statements (not semantic unprovability of every mutant; e.g., `M12` and `M19` remain provable by equality in the instantiated construction).
+## QA Resolution (`M9`, 12-14-2026)
+- **Semantically FALSE, counterexample-certified mutation suite (`M9`):** Replaced the two previously provable-by-equality mutants (`M12`: `seqRadRel ≤ minimaxVal`; `M19`: flipped `two_expert_regret_cert`) with genuinely semantically FALSE tightened statements (`M12`: `minimaxVal + 1 ≤ seqRadRel`, counterexample `experts=[constFalse, constTrue], n=4, t=0, h=[]` where `3/4 + 1 = 7/4 > 3/4`; `M19`: `cumLoss + 1 ≤ min + seqRadRel`, counterexample `n=4, ys=[true,false,true,false]` where `15/4 > 11/4`). Audited all 20/20 mutants with exact finite counterexamples programmatically verified in `verify_all_counterexamples()` (`20/20` semantically false mutants killed, `0` survivors).

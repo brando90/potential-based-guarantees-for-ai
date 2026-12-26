@@ -59,16 +59,29 @@ def test_lean_check_audit_passed() -> None:
 
 def test_mutation_suite_zero_survivors() -> None:
     summary = json.loads((LOGS_DIR / "mutations.json").read_text())
-    assert summary["total_mutants"] >= 20
+    assert summary["total_mutants"] == 30
     assert summary["survived"] == 0
-    assert summary["killed"] == summary["total_mutants"]
+    assert summary["killed"] == 30
     assert summary["kill_rate_pct"] == 100.0
+    assert summary["all_semantically_false_counterexample_backed"] is True
     rungs = {}
     for row in summary["results"]:
         assert row["status"] == "KILLED"
+        assert isinstance(row.get("counterexample"), str) and len(row["counterexample"]) > 0
+        assert row.get("counterexample_verified") is True
         rungs[row["rung"]] = rungs.get(row["rung"], 0) + 1
     for r in ("Rung0", "Rung1", "Rung2", "Rung4", "Rung7", "Cover"):
-        assert rungs[r] >= 5
+        assert rungs[r] == 5
+
+
+def test_mutation_counterexamples_semantically_false() -> None:
+    import sys
+    sys.path.insert(0, str(EXP_DIR / "scripts"))
+    import run_mutations as mod
+
+    checks = mod.verify_all_counterexamples()
+    assert len(checks) == 30
+    assert all(checks.values())
 
 
 def test_exact_rational_numerical_crosschecks() -> None:

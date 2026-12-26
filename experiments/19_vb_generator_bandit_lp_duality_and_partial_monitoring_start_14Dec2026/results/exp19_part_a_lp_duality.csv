@@ -1,6 +1,6 @@
 arm,p_star,is_dead_zero_yield,is_active_support
-exp20_rare_trigger_2e64,0.812500000000,False,True
-exp18_onept_modulo,0.187500000000,False,True
+exp20_rare_trigger_2e64,1.000000000000,False,True
+exp18_onept_modulo,0.000000000000,False,False
 exp24_organic_agent_bug,0.000000000000,False,False
 exp22_ioi_single_site,0.000000000000,False,False
 exp20_literal_eq_K,0.000000000000,False,False

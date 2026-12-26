@@ -48,6 +48,7 @@ class Mutant:
     description: str
     old: str
     new: str
+    counterexample: str
 
 
 MUTANTS: list[Mutant] = [
@@ -63,6 +64,7 @@ MUTANTS: list[Mutant] = [
         "    (Rel : Nat → History → Rat) (hadm : AdmissibleRelaxation n target Rel)\n"
         "    (ys : List Bool) (hys : ys.length = n) :\n"
         "    Rel 0 [] ≤ cumLoss Rel 0 [] ys + target ys := by",
+        "n=1, target=0, Rel(t,_)=2-t (admissible), ys=[false]: Rel(0,[])=2 > 1/2 = cumLoss+target",
     ),
     Mutant(
         "M02", "Pillar1", "drop_hyp",
@@ -73,24 +75,28 @@ MUTANTS: list[Mutant] = [
         "theorem admissible_certifies_bound (n : Nat) (target : History → Rat)\n"
         "    (Rel : Nat → History → Rat)\n"
         "    (ys : List Bool) (hys : ys.length = n) :",
+        "n=1, target=0, Rel=0, ys=[false]: cumLoss+target = 1/2 > 0 = Rel(0,[])",
     ),
     Mutant(
         "M03", "Pillar1", "strengthen_const",
         "Tighten Rel 0 [] to Rel 0 [] - 1 in admissible_certifies_bound",
         "    cumLoss Rel 0 [] ys + target ys ≤ Rel 0 [] := by",
         "    cumLoss Rel 0 [] ys + target ys ≤ Rel 0 [] - 1 := by",
+        "n=1, target=0, Rel(t,_)=(1-t)/2 (admissible), ys=[false]: cumLoss=1/2 > -1/2 = Rel(0,[])-1",
     ),
     Mutant(
         "M04", "Pillar1", "drop_hyp",
         "Drop 0 <= q hypothesis in oneStepMinimax_le_any_q",
         "theorem oneStepMinimax_le_any_q (a b q : Rat) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :",
         "theorem oneStepMinimax_le_any_q (a b q : Rat) (hq1 : q ≤ 1) :",
+        "a=0, b=-4, q=-1 (q<=1): oneStepMinimaxVal=0 > -1 = max(-1+0, 2-4)",
     ),
     Mutant(
         "M05", "Pillar1", "flip_ineq",
         "Flip upper bound 1 to 1/2 in optQ_mem",
         "theorem optQ_mem (a b : Rat) : 0 ≤ optQ a b ∧ optQ a b ≤ 1 :=",
         "theorem optQ_mem (a b : Rat) : 0 ≤ optQ a b ∧ optQ a b ≤ 1 / 2 :=",
+        "a=0, b=1: optQ(0,1) = 1 > 1/2",
     ),
 
     # --- Pillar 2: Backward-Induction Minimax Optimality (5 mutants) ---
@@ -105,6 +111,7 @@ MUTANTS: list[Mutant] = [
         "    (Rel : Nat → History → Rat) (hadm : AdmissibleRelaxation n target Rel)\n"
         "    (t : Nat) (hle : t ≤ n) (h : History) (hh : h.length = t) :\n"
         "    Rel t h ≤ minimaxVal n target t h :=",
+        "n=1, target=0, Rel(t,_)=2-t (admissible), t=0, h=[]: Rel=2 > 1/2 = minimaxVal",
     ),
     Mutant(
         "M07", "Pillar2", "drop_hyp",
@@ -115,6 +122,7 @@ MUTANTS: list[Mutant] = [
         "theorem minimaxVal_le_of_admissible (n : Nat) (target : History → Rat)\n"
         "    (Rel : Nat → History → Rat)\n"
         "    (t : Nat) (hle : t ≤ n) (h : History) (hh : h.length = t) :",
+        "n=1, target=0, Rel=0, t=0, h=[]: minimaxVal=1/2 > 0 = Rel(0,[])",
     ),
     Mutant(
         "M08", "Pillar2", "drop_hyp",
@@ -122,12 +130,14 @@ MUTANTS: list[Mutant] = [
         "theorem minimaxVal_le_any_strategy (n : Nat) (target : History → Rat) (strat : Strategy)\n"
         "    (hvalid : ValidStrategy strat) :",
         "theorem minimaxVal_le_any_strategy (n : Nat) (target : History → Rat) (strat : Strategy) :",
+        "n=1, target([false])=0, target([true])=-4, strat=-1: minimaxVal=0 > max(-1, -2) for all ys",
     ),
     Mutant(
         "M09", "Pillar2", "strengthen_const",
         "Strengthen minimaxVal 0 [] to minimaxVal 0 [] + 1 in minimaxVal_le_any_strategy",
         "      minimaxVal n target 0 [] ≤ stratCumLoss strat 0 [] ys + target ys := by",
         "      minimaxVal n target 0 [] + 1 ≤ stratCumLoss strat 0 [] ys + target ys := by",
+        "n=1, target=0, strat=1/2 (valid): minimaxVal+1 = 3/2 > 1/2 = stratCumLoss+target for all ys",
     ),
     Mutant(
         "M10", "Pillar2", "change_const",
@@ -136,6 +146,7 @@ MUTANTS: list[Mutant] = [
         "    minimaxVal 2 (fun _ => 0) 0 [] = 1 ∧",
         "theorem witness_minimax_optimality :\n"
         "    minimaxVal 2 (fun _ => 0) 0 [] = 2 ∧",
+        "Exact value is minimaxVal 2 (fun _ => 0) 0 [] = 1 != 2",
     ),
 
     # --- Pillar 3: Sequential Rademacher Potential Admissibility (5 mutants) ---
@@ -146,16 +157,18 @@ MUTANTS: list[Mutant] = [
         "    AdmissibleRelaxation n (expertTarget experts) (seqRadRel experts n) := by",
         "theorem seqRadRel_admissible (experts : List Expert) (n : Nat) :\n"
         "    AdmissibleRelaxation n (expertTarget experts) (seqRadRel experts n) := by",
+        "experts=[], n=1, t=0, h=[]: oneStepMinimaxVal(0,0)=1/2 > 0 = seqRadRel [] 1 0 []",
     ),
     Mutant(
-        "M12", "Pillar3", "flip_ineq",
-        "Flip minimaxVal <= seqRadRel in minimaxVal_le_seqRadRel",
+        "M12", "Pillar3", "strengthen_const",
+        "Strengthen minimaxVal <= seqRadRel to minimaxVal + 1 <= seqRadRel in minimaxVal_le_seqRadRel",
         "theorem minimaxVal_le_seqRadRel (experts : List Expert) (hne : experts ≠ [])\n"
         "    (n t : Nat) (hle : t ≤ n) (h : History) (hh : h.length = t) :\n"
         "    minimaxVal n (expertTarget experts) t h ≤ seqRadRel experts n t h :=",
         "theorem minimaxVal_le_seqRadRel (experts : List Expert) (hne : experts ≠ [])\n"
         "    (n t : Nat) (hle : t ≤ n) (h : History) (hh : h.length = t) :\n"
-        "    seqRadRel experts n t h ≤ minimaxVal n (expertTarget experts) t h :=",
+        "    minimaxVal n (expertTarget experts) t h + 1 ≤ seqRadRel experts n t h :=",
+        "experts=[constFalse,constTrue], n=4, t=0, h=[]: minimaxVal+1 = 3/4+1 = 7/4 > 3/4 = seqRadRel",
     ),
     Mutant(
         "M13", "Pillar3", "flip_ineq",
@@ -166,6 +179,7 @@ MUTANTS: list[Mutant] = [
         "theorem seqRadRel_le_seqRadUpperRel (experts : List Expert) (hne : experts ≠ [])\n"
         "    (n t : Nat) (h : History) :\n"
         "    seqRadUpperRel experts n t h ≤ seqRadRel experts n t h := by",
+        "experts=[constFalse,constTrue], n=2, t=1, h=[false]: seqRadUpperRel=1/2 > 0 = seqRadRel",
     ),
     Mutant(
         "M14", "Pillar3", "strengthen_const",
@@ -174,6 +188,7 @@ MUTANTS: list[Mutant] = [
         "    seqRadRel experts n (t + 1) (h ++ [true]) - seqRadRel experts n (t + 1) (h ++ [false]) ≤ 1 := by",
         "    seqRadRel experts n (t + 1) (h ++ [false]) - seqRadRel experts n (t + 1) (h ++ [true]) ≤ 1 / 2 ∧\n"
         "    seqRadRel experts n (t + 1) (h ++ [true]) - seqRadRel experts n (t + 1) (h ++ [false]) ≤ 1 / 2 := by",
+        "experts=[constFalse], n=1, t=0, h=[]: seqRadRel(1,[false]) - seqRadRel(1,[true]) = 0 - (-1) = 1 > 1/2",
     ),
     Mutant(
         "M15", "Pillar3", "change_const",
@@ -182,6 +197,7 @@ MUTANTS: list[Mutant] = [
         "    seqRadRel [constFalse, constTrue] 4 0 [] = 3 / 4 := by",
         "theorem seqRadRel_two_const_n4 :\n"
         "    seqRadRel [constFalse, constTrue] 4 0 [] = 1 / 2 := by",
+        "Exact value is seqRadRel [constFalse, constTrue] 4 0 [] = 3/4 != 1/2",
     ),
 
     # --- Pillar 4: Finite-Horizon Potential Telescoping & 2-Expert Cert (5 mutants) ---
@@ -190,12 +206,14 @@ MUTANTS: list[Mutant] = [
         "Flip <= to >= in potential_telescoping_bound",
         "    stratCumLoss strat 0 [] ys + Φ n ys - Φ 0 [] ≤ sumRangeFrom δ 0 n := by",
         "    sumRangeFrom δ 0 n ≤ stratCumLoss strat 0 [] ys + Φ n ys - Φ 0 [] := by",
+        "n=1, Phi=0, strat=1/2, delta=1, ys=[false]: sumRangeFrom=1 > 1/2 = stratCumLoss+Phi(1)-Phi(0)",
     ),
     Mutant(
         "M17", "Pillar4", "flip_sign",
         "Flip - Φ 0 [] to + Φ 0 [] in potential_telescoping_bound",
         "    stratCumLoss strat 0 [] ys + Φ n ys - Φ 0 [] ≤ sumRangeFrom δ 0 n := by",
         "    stratCumLoss strat 0 [] ys + Φ n ys + Φ 0 [] ≤ sumRangeFrom δ 0 n := by",
+        "n=0, Phi=1, strat=0, delta=0, ys=[]: stratCumLoss+Phi(0)+Phi(0) = 2 > 0 = sumRangeFrom",
     ),
     Mutant(
         "M18", "Pillar4", "strengthen_const",
@@ -204,26 +222,123 @@ MUTANTS: list[Mutant] = [
         "      min (pastLossRat e1 ys) (pastLossRat e2 ys) + seqRadRel [e1, e2] n 0 [] := by",
         "    cumLoss (seqRadRel [e1, e2] n) 0 [] ys ≤\n"
         "      min (pastLossRat e1 ys) (pastLossRat e2 ys) := by",
+        "e1=constFalse, e2=constTrue, n=1, ys=[false]: cumLoss=1/2 > 0 = min(0,1)",
     ),
     Mutant(
-        "M19", "Pillar4", "flip_ineq",
-        "Flip <= to >= in two_expert_regret_cert",
+        "M19", "Pillar4", "strengthen_const",
+        "Strengthen cumLoss <= min + seqRadRel to cumLoss + 1 <= min + seqRadRel in two_expert_regret_cert",
         "    cumLoss (seqRadRel [e1, e2] n) 0 [] ys ≤\n"
         "      min (pastLossRat e1 ys) (pastLossRat e2 ys) + seqRadRel [e1, e2] n 0 [] := by",
-        "    min (pastLossRat e1 ys) (pastLossRat e2 ys) + seqRadRel [e1, e2] n 0 [] ≤\n"
-        "      cumLoss (seqRadRel [e1, e2] n) 0 [] ys := by",
+        "    cumLoss (seqRadRel [e1, e2] n) 0 [] ys + 1 ≤\n"
+        "      min (pastLossRat e1 ys) (pastLossRat e2 ys) + seqRadRel [e1, e2] n 0 [] := by",
+        "e1=constFalse, e2=constTrue, n=4, ys=[true,false,true,false]: cumLoss+1 = 15/4 > 11/4 = min(2,2)+3/4",
     ),
     Mutant(
         "M20", "Pillar4", "change_const",
         "Corrupt zero-drift sumRangeFrom = 0 to = 1 in witness_telescoping_and_two_expert",
         "    sumRangeFrom (fun _ => (0 : Rat)) 0 4 = 0 := by",
         "    sumRangeFrom (fun _ => (0 : Rat)) 0 4 = 1 := by",
+        "Exact value is sumRangeFrom (fun _ => 0) 0 4 = 0 != 1",
     ),
 ]
 
 
+def verify_all_counterexamples() -> dict[str, bool]:
+    """Programmatically certify that every mutant M01..M20 is semantically FALSE
+    by checking its finite counterexample in exact Fraction arithmetic."""
+    checks: dict[str, bool] = {}
+
+    # M01: n=1, target=0, Rel(t,_)=2-t (admissible), ys=(0,)
+    rel01_0, rel01_1 = Fraction(2), Fraction(1)
+    q01 = opt_q(rel01_1, rel01_1)
+    checks["M01"] = (one_step_minimax_val(rel01_1, rel01_1) <= rel01_0) and not (
+        rel01_0 <= bin_loss(q01, 0) + Fraction(0)
+    )
+    # M02: n=1, target=0, Rel=0, ys=(0,)
+    checks["M02"] = not (bin_loss(opt_q(Fraction(0), Fraction(0)), 0) <= Fraction(0))
+    # M03: n=1, target=0, Rel(t,_)=(1-t)/2, ys=(0,)
+    checks["M03"] = (one_step_minimax_val(Fraction(0), Fraction(0)) <= Fraction(1, 2)) and not (
+        bin_loss(opt_q(Fraction(0), Fraction(0)), 0) <= Fraction(1, 2) - 1
+    )
+    # M04: a=0, b=-4, q=-1 (q <= 1)
+    checks["M04"] = (-1 <= 1) and not (
+        one_step_minimax_val(Fraction(0), Fraction(-4))
+        <= max(bin_loss(Fraction(-1), 0) + 0, bin_loss(Fraction(-1), 1) - 4)
+    )
+    # M05: a=0, b=1
+    checks["M05"] = not (opt_q(Fraction(0), Fraction(1)) <= Fraction(1, 2))
+
+    # M06: n=1, target=0, Rel(t,_)=2-t, t=0, h=()
+    mm06 = one_step_minimax_val(Fraction(0), Fraction(0))
+    checks["M06"] = (one_step_minimax_val(Fraction(1), Fraction(1)) <= Fraction(2)) and not (
+        Fraction(2) <= mm06
+    )
+    # M07: n=1, target=0, Rel=0, t=0, h=()
+    checks["M07"] = not (mm06 <= Fraction(0))
+    # M08: n=1, target((0,))=0, target((1,))=-4, strat=-1
+    mm08 = one_step_minimax_val(Fraction(0), Fraction(-4))
+    checks["M08"] = not (
+        mm08 <= bin_loss(Fraction(-1), 0) + 0 or mm08 <= bin_loss(Fraction(-1), 1) - 4
+    )
+    # M09: n=1, target=0, strat=1/2 (valid)
+    checks["M09"] = not (
+        mm06 + 1 <= bin_loss(Fraction(1, 2), 0) or mm06 + 1 <= bin_loss(Fraction(1, 2), 1)
+    )
+    # M10: minimaxVal 2 (fun _ => 0) 0 [] = 1 != 2
+    mm10_1 = one_step_minimax_val(Fraction(0), Fraction(0))
+    mm10_0 = one_step_minimax_val(mm10_1, mm10_1)
+    checks["M10"] = mm10_0 == Fraction(1) and mm10_0 != Fraction(2)
+
+    # M11: experts=[], n=1, t=0, h=(): seqRadRel [] = 0 everywhere, step fails
+    checks["M11"] = not (one_step_minimax_val(Fraction(0), Fraction(0)) <= Fraction(0))
+    # M12: experts=[constFalse, constTrue], n=4, t=0, h=()
+    two_const_4 = [[0, 0, 0, 0], [1, 1, 1, 1]]
+    mm12 = exact_minimax_table(two_const_4, 4)[()]
+    sr12 = seq_rad_rel(two_const_4, 4, ())
+    checks["M12"] = (mm12 == Fraction(3, 4) and sr12 == Fraction(3, 4)) and not (mm12 + 1 <= sr12)
+    # M13: experts=[constFalse, constTrue], n=2, t=1, h=(0,)
+    two_const_2 = [[0, 0], [1, 1]]
+    sr13 = seq_rad_rel(two_const_2, 2, (0,))
+    up13 = seq_rad_upper_rel(two_const_2, 2, (0,))
+    checks["M13"] = not (up13 <= sr13)
+    # M14: experts=[constFalse], n=1, t=0, h=()
+    one_const_1 = [[0]]
+    diff14 = seq_rad_rel(one_const_1, 1, (0,)) - seq_rad_rel(one_const_1, 1, (1,))
+    checks["M14"] = not (diff14 <= Fraction(1, 2))
+    # M15: seqRadRel [constFalse, constTrue] 4 0 [] = 3/4 != 1/2
+    checks["M15"] = sr12 == Fraction(3, 4) and sr12 != Fraction(1, 2)
+
+    # M16: n=1, Phi=0, strat=1/2, delta=1, ys=(0,)
+    checks["M16"] = (bin_loss(Fraction(1, 2), 0) <= Fraction(1)) and not (
+        Fraction(1) <= bin_loss(Fraction(1, 2), 0)
+    )
+    # M17: n=0, Phi=1, strat=0, delta=0, ys=()
+    checks["M17"] = not (Fraction(0) + Fraction(1) + Fraction(1) <= Fraction(0))
+    # M18: e1=constFalse, e2=constTrue, n=1, ys=(0,)
+    two_const_1 = [[0], [1]]
+    q18 = opt_q(seq_rad_rel(two_const_1, 1, (0,)), seq_rad_rel(two_const_1, 1, (1,)))
+    checks["M18"] = not (bin_loss(q18, 0) <= min(expert_losses_on_seq(two_const_1, (0,))))
+    # M19: e1=constFalse, e2=constTrue, n=4, ys=(1,0,1,0)
+    ys19 = (1, 0, 1, 0)
+    cum19 = Fraction(0)
+    for t in range(4):
+        h = ys19[:t]
+        q = opt_q(seq_rad_rel(two_const_4, 4, h + (0,)), seq_rad_rel(two_const_4, 4, h + (1,)))
+        cum19 += bin_loss(q, ys19[t])
+    best19 = Fraction(min(expert_losses_on_seq(two_const_4, ys19)))
+    checks["M19"] = (cum19 == Fraction(11, 4)) and not (cum19 + 1 <= best19 + sr12)
+    # M20: sumRangeFrom (fun _ => 0) 0 4 = 0 != 1
+    checks["M20"] = Fraction(0) != Fraction(1)
+
+    assert len(checks) == len(MUTANTS), f"Expected {len(MUTANTS)} counterexample checks, got {len(checks)}"
+    for mid, ok in checks.items():
+        assert ok, f"Counterexample verification failed for {mid}"
+    return checks
+
+
 def run_mutations() -> dict:
     assert len(MUTANTS) == 20, f"Expected 20 mutants, got {len(MUTANTS)}"
+    ce_checks = verify_all_counterexamples()
     src_text = SRC_FILE.read_text()
     env = os.environ.copy()
     env["PATH"] = "/Users/brandomiranda/.elan/bin:" + env.get("PATH", "")
@@ -262,6 +377,8 @@ def run_mutations() -> dict:
                 "pillar": m.pillar,
                 "category": m.category,
                 "description": m.description,
+                "counterexample": m.counterexample,
+                "counterexample_verified": ce_checks[m.id],
                 "killed": is_killed,
                 "exit_code": proc.returncode,
                 "elapsed_sec": round(elapsed, 3),
@@ -278,6 +395,7 @@ def run_mutations() -> dict:
         "killed": killed,
         "survivors": len(MUTANTS) - killed,
         "kill_rate": killed / len(MUTANTS),
+        "all_semantically_false_counterexample_backed": all(ce_checks.values()),
         "elapsed_sec": round(total_sec, 3),
         "per_pillar": {
             p: {

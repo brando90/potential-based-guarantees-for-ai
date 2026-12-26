@@ -1,6 +1,6 @@
 # Experiment 07 Results: Judges as Experts — Regret Curves vs. $2\ln N$ and Label-Free Ambiguity Audit of Mixing Gain
 
-**As of:** 12-14-2026 (PT)
+**As of:** 12-26-2026 (PT; updated for QA finding `M12`: strict calibration/held-out separation preserved inside every task-cluster bootstrap draw)
 **Experiment folder:** `experiments/07_moj_regret_and_ambiguity_start_14Dec2026/`
 **Protocol:** [PROTOCOL.md](PROTOCOL.md) (locked 12-14-2026 10:19 PST)
 **Compute & seed:** Local Mac CPU (`$0.00` API spend), Python 3.11.6, deterministic `SEED=20261214`, `100` random permutations (E1), `3,000` random subsets/Dirichlet weightings per panel (E2), `2,000` task-clustered bootstrap draws (`n_tasks = 25` clusters per panel), Holm-Bonferroni correction across panels, smallest effect size of interest (`SESOI`) = `0.005` normalized Ranked Probability Score (`nRPS`).
@@ -15,10 +15,10 @@
   - **Sub-gate E1b (Per-item gap at $T \le 250 \ge 10^{-2}$):** **SUPPORTED (6/6)** for the **worst-case theoretical bound** $2\ln N / T$ (`0.0344` to `0.0766`), but **NOT_SUPPORTED (1/6)** for **observed** EWA ($\eta=0.5$) per-item regret $\mathrm{Reg}_T^J / T$ (only `CJ96_openweight_72x249` reaches `0.0151 >= 0.01`; `CJ84_llm_46x100` peaks at `0.0082`, and the small panels are negative). Hindsight optimal convex mixture gain $G_T / T$ on all 4 primary panels is `0.0033` to `0.0056` nRPS — right at `SESOI = 0.005` — and held-out 5-fold task-cross-validated (`5-fold CV`) online-to-batch EWA $\bar{w}$ does not reliably beat the best single judge on any primary panel.
 - **E2 (Label-free diversity minus few-label spread $D(w) - \hat{S}_m(w)$ predicting realized mixing gain):** **CONDITIONALLY SUPPORTED** (numerically checked).
   - **Ambiguity identity (T5):** **EXACTLY VERIFIED** ($\max |\bar{L}(p(w)) - (\sum_i w_i \bar{L}(i) - D(w))| \le 1.53 \times 10^{-15}$ across all 6 panels; `100.0%` sign-rule accuracy with oracle $S$).
-  - **Few-label gate at $m = 25$ labels (Spearman $\rho \ge 0.7$ with 95% task-clustered bootstrap CI excluding `0.3` and sign-rule accuracy $\ge 80\%$):**
-    - **SUPPORTED** on large heterogeneous pools: `CJ84_llm_46x100` ($\rho = 0.943$ `[0.905, 0.988]`, Holm $p = 0.0030$, sign accuracy `99.0%` `[97.7%, 99.7%]`) and `CJ96_openweight_72x249` ($\rho = 0.868$ `[0.639, 0.974]`, Holm $p = 0.0030$, sign accuracy `98.7%` `[97.1%, 99.6%]`).
-    - **BORDERLINE / SUPPORTED at $m=50$** on `TTJ28_new_7x100` ($m=25$: $\rho = 0.814$ `[0.466, 0.984]`, accuracy `78.2%`; $m=50$: $\rho = 0.869$ `[0.792, 0.992]`, accuracy `80.8%`).
-    - **NOT_SUPPORTED** on the tightly clustered frontier-only panel `CJ86_frontier_6x100` ($m=25$: $\rho = 0.629$ `[0.387, 0.969]`, accuracy `63.2%`; $m=50$: $\rho = 0.707$, accuracy `67.2%`) and on the two `DIAGNOSTIC ONLY` `R_v1` panels (`TTJ28_Rv1_old_11x75`: `68.2%`; `CINT10_Rv1_3x60`: $\rho = 0.498$, `77.5%`).
+  - **Few-label gate at $m = 25$ labels (Spearman $\rho \ge 0.7$ with 95% task-clustered bootstrap CI excluding `0.3` and sign-rule accuracy $\ge 80\%$; only diversity $D$ is label-free and calibration/held-out separation is preserved inside every bootstrap draw):**
+    - **SUPPORTED** on large heterogeneous pools: `CJ84_llm_46x100` ($\rho = 0.943$ `[0.867, 0.980]`, Holm $p = 0.0030$, sign accuracy `99.0%` `[97.4%, 99.6%]`) and `CJ96_openweight_72x249` ($\rho = 0.868$ `[0.621, 0.966]`, Holm $p = 0.0030$, sign accuracy `98.7%` `[96.9%, 99.5%]`).
+    - **BORDERLINE / SUPPORTED at $m=50$** on `TTJ28_new_7x100` ($m=25$: $\rho = 0.814$ `[0.363, 0.968]`, Holm $p = 0.0600$, accuracy `78.2%` `[43.7%, 93.5%]`; $m=50$: $\rho = 0.869$ `[0.604, 0.978]`, Holm $p = 0.0100$, accuracy `80.8%` `[54.4%, 94.6%]`).
+    - **NOT_SUPPORTED** on the tightly clustered frontier-only panel `CJ86_frontier_6x100` ($m=25$: $\rho = 0.629$ `[0.233, 0.955]`, Holm $p = 0.0890$, accuracy `63.2%` `[39.8%, 92.7%]`; $m=50$: $\rho = 0.707$ `[0.340, 0.962]`, accuracy `67.2%`) and on the two `DIAGNOSTIC ONLY` `R_v1` panels (`TTJ28_Rv1_old_11x75`: $\rho = 0.764$ `[0.416, 0.936]`, accuracy `68.2%` `[45.9%, 91.6%]`; `CINT10_Rv1_3x60`: $\rho = 0.498$ `[-0.083, 0.967]`, Holm $p = 0.2104$, accuracy `77.5%` `[24.2%, 97.2%]`).
   - **Why the split happens (labels needed for $\pm 0.002$ spread precision):** Estimating $S(w)$ to $\pm 0.002$ at 95% confidence requires a median of `511` (`CJ86`) to `7,854` (`CJ96`) labels (50% error: `61` to `931` labels). On heterogeneous pools, $|D - S| \gg 0.01$, so noisy $\hat{S}_{25}$ still gets the sign right `99%` of the time and prevents `-0.05` nRPS mixing damage; on homogeneous frontier pools, $|D - S| \sim 0.002$, so $\pm 0.003$ estimation noise flips the sign.
 
 ---
@@ -89,14 +89,16 @@ Full table across $m \in \{10, 25, 50\}$: [logs/e2_table.csv](logs/e2_table.csv)
 
 ### 4.1 Few-Label Prediction ($m = 25$ Labeled Items for $\hat{S}_{25}$, Label-Free $D$ Across All $T$ Items)
 
+> **Bootstrap separation note (QA `M12`):** Only forecast diversity $D(w)$ is label-free (computed over all items in each bootstrap replicate). Calibration spread $\hat{S}_m(w)$ is estimated strictly on $m$ calibration items, and realized mixing gain is evaluated strictly on the disjoint remaining held-out items inside every one of the `2,000` task-clustered bootstrap draws—matching the held-out $T - m$ point-estimate target.
+
 | Panel | Max Identity Err | % Subsets w/ Gain > 0 | Held-Out $\rho$ (`m=25`) | Task-Boot 95% CI ($\rho$) | Holm $p$ ($\rho \le 0.3$) | Held-Out Sign Acc (`m=25`) | Task-Boot 95% CI (Acc) | Rule Gain vs. Always-Mix Gain (nRPS) | Labels $m$ for $\pm 0.002$ (50% / 95% CI) | E2 Gate (`m=25`) |
 |---|---:|---:|---:|---|---:|---:|---|---|---:|---|
-| `CJ84_llm_46x100` | `3.1e-16` | 1.1% | **0.943** | `[0.905, 0.988]` | 0.0030 | **99.0%** | `[97.7%, 99.7%]` | `-0.00002` vs. `-0.05187` | 406 / 3,425 | **SUPPORTED** |
-| `CJ86_frontier_6x100` | `4.2e-17` | 54.2% | 0.629 | `[0.387, 0.969]` | 0.0285 | 63.2% | `[48.4%, 94.0%]` | `+0.00030` vs. `-0.00095` | 61 / 511 | **NOT_SUPPORTED** |
-| `TTJ28_new_7x100` | `4.2e-17` | 22.2% | **0.814** | `[0.466, 0.984]` | 0.0285 | 78.2% | `[49.8%, 95.0%]` | `-0.00029` vs. `-0.01131` | 200 / 1,683 | **BORDERLINE** (`SUPPORTED` at `m=50`) |
-| `CJ96_openweight_72x249` | `1.5e-15` | 0.6% | **0.868** | `[0.639, 0.974]` | 0.0030 | **98.7%** | `[97.1%, 99.6%]` | `-0.00009` vs. `-0.04991` | 931 / 7,854 | **SUPPORTED** |
-| `TTJ28_Rv1_old_11x75` [DIAG] | `2.2e-16` | 52.0% | **0.765** | `[0.605, 0.968]` | 0.0060 | 68.2% | `[57.3%, 94.6%]` | `+0.00535` vs. `-0.00021` | 619 / 5,225 | **NOT_SUPPORTED** (Acc < 80%) |
-| `CINT10_Rv1_3x60` [DIAG] | `2.8e-17` | 91.4% | 0.498 | `[0.376, 0.987]` | 0.0285 | 77.5% | `[37.1%, 98.6%]` | `+0.00870` vs. `+0.00979` | 558 / 4,705 | **NOT_SUPPORTED** |
+| `CJ84_llm_46x100` | `3.1e-16` | 1.1% | **0.943** | `[0.867, 0.980]` | 0.0030 | **99.0%** | `[97.4%, 99.6%]` | `-0.00002` vs. `-0.05187` | 406 / 3,425 | **SUPPORTED** |
+| `CJ86_frontier_6x100` | `4.2e-17` | 54.2% | 0.629 | `[0.233, 0.955]` | 0.0890 | 63.2% | `[39.8%, 92.7%]` | `+0.00030` vs. `-0.00095` | 61 / 511 | **NOT_SUPPORTED** |
+| `TTJ28_new_7x100` | `4.2e-17` | 22.2% | **0.814** | `[0.363, 0.968]` | 0.0600 | 78.2% | `[43.7%, 93.5%]` | `-0.00029` vs. `-0.01131` | 200 / 1,683 | **BORDERLINE** (`SUPPORTED` at `m=50`) |
+| `CJ96_openweight_72x249` | `1.5e-15` | 0.6% | **0.868** | `[0.621, 0.966]` | 0.0030 | **98.7%** | `[96.9%, 99.5%]` | `-0.00009` vs. `-0.04991` | 931 / 7,854 | **SUPPORTED** |
+| `TTJ28_Rv1_old_11x75` [DIAG] | `2.2e-16` | 52.0% | **0.764** | `[0.416, 0.936]` | 0.0360 | 68.2% | `[45.9%, 91.6%]` | `+0.00535` vs. `-0.00021` | 619 / 5,225 | **NOT_SUPPORTED** (Acc < 80%) |
+| `CINT10_Rv1_3x60` [DIAG] | `2.8e-17` | 91.4% | 0.498 | `[-0.083, 0.967]` | 0.2104 | 77.5% | `[24.2%, 97.2%]` | `+0.00870` vs. `+0.00979` | 558 / 4,705 | **NOT_SUPPORTED** |
 
 ### 4.2 Sensitivity Across Label Budgets $m \in \{10, 25, 50\}$ (Held-Out Spearman $\rho$ / Sign-Rule Accuracy / $\text{MAE}(\hat{S}_m)$)
 

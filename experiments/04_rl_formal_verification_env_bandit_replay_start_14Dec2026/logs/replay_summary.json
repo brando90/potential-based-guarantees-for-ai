@@ -131,8 +131,8 @@
       "signal_repo_budget_share": 0.5035,
       "signal_share_ci95_lo": 0.4925,
       "signal_share_ci95_hi": 0.5145,
-      "mixed_groups_per_mtok": 3.638232946709667,
-      "mixed_groups_per_100turns": 23.785191938023612
+      "mixed_groups_per_mtok": 1.8191164733548335,
+      "mixed_groups_per_100turns": 11.892595969011806
     },
     {
       "replay_mode": "pairwise",
@@ -152,8 +152,8 @@
       "signal_repo_budget_share": 1.0,
       "signal_share_ci95_lo": 1.0,
       "signal_share_ci95_hi": 1.0,
-      "mixed_groups_per_mtok": 9.01168852554147,
-      "mixed_groups_per_100turns": 65.373625
+      "mixed_groups_per_mtok": 4.505844262770735,
+      "mixed_groups_per_100turns": 32.6868125
     },
     {
       "replay_mode": "pairwise",
@@ -173,8 +173,8 @@
       "signal_repo_budget_share": 0.5125,
       "signal_share_ci95_lo": 0.50125,
       "signal_share_ci95_hi": 0.52375,
-      "mixed_groups_per_mtok": 3.7954295979227943,
-      "mixed_groups_per_100turns": 24.8795791330866
+      "mixed_groups_per_mtok": 1.8977147989613972,
+      "mixed_groups_per_100turns": 12.4397895665433
     },
     {
       "replay_mode": "pairwise",
@@ -194,8 +194,8 @@
       "signal_repo_budget_share": 0.49925,
       "signal_share_ci95_lo": 0.490875,
       "signal_share_ci95_hi": 0.50775,
-      "mixed_groups_per_mtok": 3.6780440513804216,
-      "mixed_groups_per_100turns": 23.964880979499696
+      "mixed_groups_per_mtok": 1.8390220256902108,
+      "mixed_groups_per_100turns": 11.982440489749848
     },
     {
       "replay_mode": "pairwise",
@@ -215,8 +215,8 @@
       "signal_repo_budget_share": 0.547375,
       "signal_share_ci95_lo": 0.535996875,
       "signal_share_ci95_hi": 0.559,
-      "mixed_groups_per_mtok": 4.116763046109128,
-      "mixed_groups_per_100turns": 27.289093609667855
+      "mixed_groups_per_mtok": 2.058381523054564,
+      "mixed_groups_per_100turns": 13.644546804833928
     },
     {
       "replay_mode": "pairwise",
@@ -236,8 +236,8 @@
       "signal_repo_budget_share": 0.5079375,
       "signal_share_ci95_lo": 0.5001875,
       "signal_share_ci95_hi": 0.5155015624999999,
-      "mixed_groups_per_mtok": 3.704565430629826,
-      "mixed_groups_per_100turns": 24.26441574409886
+      "mixed_groups_per_mtok": 1.852282715314913,
+      "mixed_groups_per_100turns": 12.13220787204943
     },
     {
       "replay_mode": "pairwise",
@@ -257,8 +257,8 @@
       "signal_repo_budget_share": 1.0,
       "signal_share_ci95_lo": 1.0,
       "signal_share_ci95_hi": 1.0,
-      "mixed_groups_per_mtok": 9.069001249787668,
-      "mixed_groups_per_100turns": 65.7866875
+      "mixed_groups_per_mtok": 4.534500624893834,
+      "mixed_groups_per_100turns": 32.89334375
     },
     {
       "replay_mode": "pairwise",
@@ -278,8 +278,8 @@
       "signal_repo_budget_share": 0.52625,
       "signal_share_ci95_lo": 0.518496875,
       "signal_share_ci95_hi": 0.53369375,
-      "mixed_groups_per_mtok": 3.966545549121102,
-      "mixed_groups_per_100turns": 26.08499961764374
+      "mixed_groups_per_mtok": 1.983272774560551,
+      "mixed_groups_per_100turns": 13.04249980882187
     },
     {
       "replay_mode": "pairwise",
@@ -299,8 +299,8 @@
       "signal_repo_budget_share": 0.5,
       "signal_share_ci95_lo": 0.5,
       "signal_share_ci95_hi": 0.5,
-      "mixed_groups_per_mtok": 3.6637245772853952,
-      "mixed_groups_per_100turns": 23.918330982364612
+      "mixed_groups_per_mtok": 1.8318622886426976,
+      "mixed_groups_per_100turns": 11.959165491182306
     },
     {
       "replay_mode": "pairwise",
@@ -320,8 +320,8 @@
       "signal_repo_budget_share": 0.5926875,
       "signal_share_ci95_lo": 0.584625,
       "signal_share_ci95_hi": 0.6010015624999999,
-      "mixed_groups_per_mtok": 4.628795342940808,
-      "mixed_groups_per_100turns": 30.976068145810483
+      "mixed_groups_per_mtok": 2.314397671470404,
+      "mixed_groups_per_100turns": 15.488034072905242
     },
     {
       "replay_mode": "pairwise",
@@ -341,8 +341,8 @@
       "signal_repo_budget_share": 0.49778125,
       "signal_share_ci95_lo": 0.4922484375,
       "signal_share_ci95_hi": 0.5031875,
-      "mixed_groups_per_mtok": 3.6654220399643336,
-      "mixed_groups_per_100turns": 23.899373149147436
+      "mixed_groups_per_mtok": 1.8327110199821668,
+      "mixed_groups_per_100turns": 11.949686574573718
     },
     {
       "replay_mode": "pairwise",
@@ -362,8 +362,8 @@
       "signal_repo_budget_share": 1.0,
       "signal_share_ci95_lo": 1.0,
       "signal_share_ci95_hi": 1.0,
-      "mixed_groups_per_mtok": 9.065506993114639,
-      "mixed_groups_per_100turns": 65.76353125
+      "mixed_groups_per_mtok": 4.532753496557319,
+      "mixed_groups_per_100turns": 32.881765625
     },
     {
       "replay_mode": "pairwise",
@@ -383,8 +383,8 @@
       "signal_repo_budget_share": 0.5469375,
       "signal_share_ci95_lo": 0.54090546875,
       "signal_share_ci95_hi": 0.55284453125,
-      "mixed_groups_per_mtok": 4.085508558856829,
-      "mixed_groups_per_100turns": 27.067473864052246
+      "mixed_groups_per_mtok": 2.0427542794284146,
+      "mixed_groups_per_100turns": 13.533736932026123
     },
     {
       "replay_mode": "pairwise",
@@ -404,8 +404,8 @@
       "signal_repo_budget_share": 0.54384375,
       "signal_share_ci95_lo": 0.54231171875,
       "signal_share_ci95_hi": 0.5454375,
-      "mixed_groups_per_mtok": 4.104206936102242,
-      "mixed_groups_per_100turns": 27.148816444469357
+      "mixed_groups_per_mtok": 2.052103468051121,
+      "mixed_groups_per_100turns": 13.574408222234679
     },
     {
       "replay_mode": "pairwise",
@@ -425,8 +425,8 @@
       "signal_repo_budget_share": 0.65746875,
       "signal_share_ci95_lo": 0.65140625,
       "signal_share_ci95_hi": 0.66350078125,
-      "mixed_groups_per_mtok": 5.156223850089379,
-      "mixed_groups_per_100turns": 35.13673397860446
+      "mixed_groups_per_mtok": 2.5781119250446896,
+      "mixed_groups_per_100turns": 17.56836698930223
     },
     {
       "replay_mode": "pairwise",
@@ -446,8 +446,8 @@
       "signal_repo_budget_share": 0.495609375,
       "signal_share_ci95_lo": 0.4919375,
       "signal_share_ci95_hi": 0.49948554687499996,
-      "mixed_groups_per_mtok": 3.650093950486789,
-      "mixed_groups_per_100turns": 23.802336865976333
+      "mixed_groups_per_mtok": 1.8250469752433944,
+      "mixed_groups_per_100turns": 11.901168432988166
     },
     {
       "replay_mode": "pairwise",
@@ -467,8 +467,8 @@
       "signal_repo_budget_share": 1.0,
       "signal_share_ci95_lo": 1.0,
       "signal_share_ci95_hi": 1.0,
-      "mixed_groups_per_mtok": 9.026182908532872,
-      "mixed_groups_per_100turns": 65.478640625
+      "mixed_groups_per_mtok": 4.513091454266436,
+      "mixed_groups_per_100turns": 32.7393203125
     },
     {
       "replay_mode": "pairwise",
@@ -488,8 +488,8 @@
       "signal_repo_budget_share": 0.57059375,
       "signal_share_ci95_lo": 0.566405859375,
       "signal_share_ci95_hi": 0.57479765625,
-      "mixed_groups_per_mtok": 4.263202514948642,
-      "mixed_groups_per_100turns": 28.4616034490899
+      "mixed_groups_per_mtok": 2.131601257474321,
+      "mixed_groups_per_100turns": 14.23080172454495
     },
     {
       "replay_mode": "pairwise",
@@ -509,8 +509,8 @@
       "signal_repo_budget_share": 0.582171875,
       "signal_share_ci95_lo": 0.5811875,
       "signal_share_ci95_hi": 0.583171875,
-      "mixed_groups_per_mtok": 4.3950407227841595,
-      "mixed_groups_per_100turns": 29.41447656106616
+      "mixed_groups_per_mtok": 2.1975203613920797,
+      "mixed_groups_per_100turns": 14.70723828053308
     },
     {
       "replay_mode": "pairwise",
@@ -530,8 +530,8 @@
       "signal_repo_budget_share": 0.723171875,
       "signal_share_ci95_lo": 0.719390625,
       "signal_share_ci95_hi": 0.727046875,
-      "mixed_groups_per_mtok": 5.742904967937691,
-      "mixed_groups_per_100turns": 39.76308124629889
+      "mixed_groups_per_mtok": 2.8714524839688456,
+      "mixed_groups_per_100turns": 19.881540623149444
     }
   ],
   "secondary_replay": [
@@ -1677,8 +1677,8 @@
       "signal_repo_budget_share": 0.65746875,
       "signal_share_ci95_lo": 0.65140625,
       "signal_share_ci95_hi": 0.66350078125,
-      "mixed_groups_per_mtok": 5.156223850089379,
-      "mixed_groups_per_100turns": 35.13673397860446
+      "mixed_groups_per_mtok": 2.5781119250446896,
+      "mixed_groups_per_100turns": 17.56836698930223
     },
     "h3_stability_pass": false,
     "h3_exact_mixed_count_stability": 0.7777777777777778,

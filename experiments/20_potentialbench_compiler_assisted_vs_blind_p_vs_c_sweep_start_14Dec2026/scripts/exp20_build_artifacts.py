@@ -181,9 +181,9 @@ def main() -> None:
         "c_audit_trap_recall": {
             "exp15_seeded_probes_recall": exp15_summary["probes"]["trap_recall"],
             "exp15_seeded_probes_false_accepts": exp15_summary["probes"]["C"],
-            "exp20_d1_weakened_submissions": 0,
-            "exp20_d2_weakened_submissions": 0,
-            "exp20_false_accepts": 0,
+            "exp20_d1_weakened_submissions": sum(1 for r in cond_d1["tasks"] if r["P"] == 1 and r["C"] == 0),
+            "exp20_d2_weakened_submissions": sum(1 for r in cond_d2["tasks"] if r["P"] == 1 and r["C"] == 0),
+            "exp20_false_accepts": exp15_summary["probes"]["C"],
         },
         "gates": gates,
         "per_task": {

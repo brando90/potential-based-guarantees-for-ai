@@ -16,8 +16,8 @@ Pre-registered decision criterion (`PROTOCOL.md` §5):
 Observed outcome:
 - **6 assumption structures formalized and kernel-verified** (4 new beyond Rungs L0/L1: `Rung2_TwoSided`, `Rung4_Correlated`, `Rung7_MinimaxAdversary`, `CoverStructure`, plus `Rung0_Ideal` and `Rung1_OneSided`).
 - **28 / 28 declarations** (main theorems, 3 specialization lemmas, and 7 concrete named satisfiability witnesses) passed `lake build` (0 errors, 0 warnings) and `lean_check.py` (`outcome: "passed"`, `problems: []`, axioms strictly within `{propext, Classical.choice, Quot.sound}`, zero `sorry`, zero `admit`, zero `native_decide`, zero unnamed `example`).
-- **30 / 30 statement mutants killed (100.0% kill rate, 0 survivors)** across 6 rungs (5 mutants per rung, seed `20261214`).
-- **5 / 5 `pytest` checks passed** (source hygiene, build log, axiom audit JSON, mutation summary, and 200 exact-rational `Fraction` numerical cross-checks).
+- **30 / 30 semantically false, counterexample-certified statement mutants killed (100.0% kill rate, 0 survivors)** across 6 rungs (5 mutants per rung, seed `20261214`, `all_semantically_false_counterexample_backed = true`).
+- **6 / 6 `pytest` checks passed** (source hygiene, build log, axiom audit JSON, mutation summary, programmatic counterexample verification for all 30/30 mutants, and 200 exact-rational `Fraction` numerical cross-checks).
 - **5-statement natural-language-vs-formal fidelity table** recorded in §4 below.
 - **Compute / budget:** Local Mac CPU (`$0.00` billed API spend).
 
@@ -27,8 +27,8 @@ Observed outcome:
 |---|---|---|---|---|
 | Kernel build (`lake build`) | `cd lean && lake build` (Lean `v4.36.0`, zero Mathlib) | 8/8 jobs succeeded, 0 errors, 0 warnings | 1.3s (`OversightLadder`) | [`logs/lake_build.txt`](logs/lake_build.txt) |
 | Axiom & hygiene audit | `lean_check.py` on all 28 declarations | `outcome: "passed"`, 28/28 within `{propext, Classical.choice, Quot.sound}` | ~2.0s | [`logs/lean_check.txt`](logs/lean_check.txt) |
-| Statement mutation suite | `scripts/run_mutations.py` (`seed=20261214`) | **30 / 30 KILLED (100.0%)**, 0 survivors | 41.31s | [`logs/mutations.txt`](logs/mutations.txt), [`logs/mutations.json`](logs/mutations.json) |
-| Python verification suite | `pytest -v tests/test_exp09.py` | **5 / 5 PASSED** (200 exact `Fraction` cross-checks) | 0.09s | [`logs/tests.txt`](logs/tests.txt) |
+| Statement mutation suite | `scripts/run_mutations.py` (`seed=20261214`) | **30 / 30 KILLED (100.0%)**, 0 survivors, 30/30 counterexamples verified | 265.31s | [`logs/mutations.txt`](logs/mutations.txt), [`logs/mutations.json`](logs/mutations.json) |
+| Python verification suite | `pytest -v tests/test_exp09.py` | **6 / 6 PASSED** (30 counterexample checks + 200 exact `Fraction` cross-checks) | <1s | [`logs/tests.txt`](logs/tests.txt) |
 
 ## 3. Rung-by-Rung Inventory, Attempts, and Specialization Chain
 
@@ -58,4 +58,11 @@ All 6 structures live in [`OversightLadder.lean`](../../lean/PotentialBasedGuara
 - **Rung L2 exponential tail (Hoeffding):** Formalized via exact finite-sample integer Chebyshev (`O(1 / (q * gap^2))`) to remain 100% pure core Lean 4.36.0 with zero Mathlib (`exp`/`Real` not in core Lean).
 - **Unformalized intermediate rungs:** Rung L3 (non-stationary / drifting judge sensitivity across steps), Rung L5 (multi-round adaptive hierarchical auditing), and Rung L6 (partial/bandit feedback) were outside the pre-registered core set and remain open for future experiments.
 
-**TLDR-end:** [potential-based-guarantees-for-ai: 09_so_lean_ladder_rungs_start_14Dec2026] SUPPORTED: 6 assumption structures (L0/L1/L2/L4/L7 + Cover), 3 specialization lemmas, and 7 witnesses (28/28 declarations) kernel-verified in pure core Lean 4.36.0 (zero Mathlib, axioms strictly core), 30/30 statement mutants killed (0 survivors), 5/5 pytest passed, and 5-theorem fidelity table recorded at `$0.00` API spend.
+## 6. QA Resolution (`M9`, 12-14-2026)
+
+- **Semantically FALSE, counterexample-certified mutation suite (`M9`):** Replaced the two previously provable mutants (`M04`: weakening `1 ≤ m` to `0 ≤ m` in `rung0_miss_bound`, which remained implied by `0 < N ≤ m * B`; `M13`: dropping `0 < q` in `rung2_chebyshev_uniform_bound`, which reduced to `0 ≤ 0` at `q = 0`) with genuinely semantically FALSE tightened statements:
+  - New `M04`: tighten `r.missProb (t * m) ≤ 1 / (2 ^ t : Rat)` to `1 / (2 ^ (t + 1) : Rat)` in `rung0_miss_bound_rat` (counterexample: `N=3, B=1, m=3, t=1`, where `missProb(3) = (2/3)^3 = 8/27 > 1/4`).
+  - New `M13`: tighten `(q : Int) * (r.a1 - r.a0)^2 * binomSumInt ...` to `8 * (q : Int) * ...` in `rung2_chebyshev_uniform_bound` (counterexample: `N=1, B=1, D=3, s=3, alpha=1, q=1`, where `8 * 1 * 2^2 * 1 = 32 > 27 = 3^2 * 3^1`).
+- Audited all 30/30 mutants with explicit finite counterexamples programmatically verified in exact `int`/`Fraction` arithmetic (`verify_all_counterexamples()` in `scripts/run_mutations.py`): **30 / 30 semantically false mutants killed, 0 survivors**.
+
+**TLDR-end:** [potential-based-guarantees-for-ai: 09_so_lean_ladder_rungs_start_14Dec2026] SUPPORTED: 6 assumption structures (L0/L1/L2/L4/L7 + Cover), 3 specialization lemmas, and 7 witnesses (28/28 declarations) kernel-verified in pure core Lean 4.36.0 (zero Mathlib, axioms strictly core), 30/30 semantically false counterexample-certified statement mutants killed (0 survivors), 6/6 pytest passed, and 5-theorem fidelity table recorded at `$0.00` API spend.

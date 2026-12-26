@@ -5,14 +5,14 @@
 %% headline: H1 SUPPORTED (0/600 Hedge \& 0/600 mixable viol.); H2 PARTIALLY\_SUPPORTED (trust-region U wins; unconstrained rho->0 fails).
 
 \subsection*{Bottom line}
-On $n=9{,}278$ VeriBench v1 cells ($K=5$ verifiers), Hedge incurs $0/600$ linear and $0/600$ mixable violations across random, system-clustered, and adaptive best-of-5 streams. On the 14B OpenR1-Math utility surface ($16$M tokens), trust-region $U(\rho,H)$ ($-0.797$ pp $[-0.813, -0.766]$) beats uniform ($+0.880$ pp) and top-64 ($+14.197$ pp), while unconstrained optimization exploits $\beta_\rho < 0$ by driving $\rho \to 0$ (spurious $+114.26$ pp).
+On $n=9{,}278$ VeriBench v1 cells ($K=5$ verifiers), Hedge incurs $0/600$ linear and $0/600$ mixable violations across random, system-clustered, and adaptive best-of-5 streams. On the 14B OpenR1-Math utility surface ($16$M tokens), trust-region $U(\rho,H)$ ($-0.824$ pp $[-1.122, -0.541]$, strict $\rho=11.9896\ge 11.9863$) beats uniform ($+0.853$ pp $[+0.691,+1.006]$) and extrapolated top-64 ($+14.170$ pp $[+13.790,+14.576]$), while unconstrained optimization exploits $\beta_\rho < 0$ by driving $\rho \to 0$ (spurious $+114.26$ pp).
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}
 \toprule
 Part / Condition & Metric & Estimate (95\% CI) & Gate \\ \midrule
 H1: Verifier Hedge ($n=9{,}278$) & Bound violations & $0/600$ lin., $0/600$ mix. & SUPPORTED \\
-H2b: Trust-region $U(\rho,H)$ ($16$M) & Utility vs. unif. & $+0.880$ pp ($-0.797$ vs $-1.677$) & SUPPORTED \\
+H2b: Trust-region $U(\rho,H)$ ($16$M) & Utility vs. unif. & $+0.853$ pp $[+0.691,+1.006]$ (strict $\rho\ge 11.9863$) & SUPPORTED \\
 H2b caveat: Unconstrained $U$ & Extrapolation & $\rho \to 9.5\times 10^{-12}$ ($+114$ pp) & Trust region req. \\
 \bottomrule
 \end{tabular}}
@@ -24,5 +24,5 @@ H2b caveat: Unconstrained $U$ & Extrapolation & $\rho \to 9.5\times 10^{-12}$ ($
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Python 3.11.6 local CPU, 9/9 pytest, commit \texttt{20eec46}, \texttt{experiments/16\_rl\_verifier\_hedge\_and\_forecast\_guided\_sampler\_start\_14Dec2026/results.md}.
+  \item Python 3.11.6 local CPU, 10/10 pytest, commit \texttt{20eec46}, \texttt{experiments/16\_rl\_verifier\_hedge\_and\_forecast\_guided\_sampler\_start\_14Dec2026/results.md}.
 \end{itemize}

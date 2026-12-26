@@ -93,6 +93,30 @@ def test_saved_summary_verdict_and_zero_cover_violations() -> None:
     assert dec["verdict"] == "NOT_SUPPORTED"
 
 
+def test_pairwise_cost_charges_both_replicates() -> None:
+    """M10 regression test: observing a replicate pair consumes both r1 and r2 tokens and turns."""
+    arms = rbr.load_vero_arms()
+    for arm in arms:
+        for idx, (r1, r2) in enumerate(rbr.REPLICATE_PAIRS):
+            assert math.isclose(
+                arm.pair_total_tokens[idx],
+                arm.tokens[r1 - 1] + arm.tokens[r2 - 1],
+                rel_tol=1e-12,
+                abs_tol=1e-12,
+            )
+            assert math.isclose(
+                arm.pair_total_turns[idx],
+                arm.turns[r1 - 1] + arm.turns[r2 - 1],
+                rel_tol=1e-12,
+                abs_tol=1e-12,
+            )
+    summary = json.loads((EXP_DIR / "logs" / "replay_summary.json").read_text())
+    igw_b16 = next(
+        r for r in summary["primary_replay"] if r["budget"] == 16 and r["policy"] == "IGW"
+    )
+    assert math.isclose(igw_b16["mixed_groups_per_mtok"], 2.578, rel_tol=5e-3)
+
+
 def test_figures_exist_and_nonempty() -> None:
     fig_dir = EXP_DIR / "figures"
     expected = [

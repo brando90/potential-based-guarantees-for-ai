@@ -1,7 +1,7 @@
 # Experiment 04 Results: Bandit Replay over Formal-Verification Environments from Anarres' Vero Repeated Measurement
 
 **Experiment folder:** `experiments/04_rl_formal_verification_env_bandit_replay_start_14Dec2026/`
-**Date:** 12-14-2026 (As of 12-14-2026, local Mac CPU, `\$0.00` billed API spend)
+**Date:** 12-14-2026 (As of 12-26-2026, local Mac CPU, `\$0.00` billed API spend; updated for QA finding `M10`: full 2-replicate pairwise token/turn cost accounting)
 **Pre-registered protocol:** [PROTOCOL.md](PROTOCOL.md)
 **Final Pre-Registered Verdict:** **`NOT_SUPPORTED`** — **H1 PASS** (exact regression reproduction), **H2 PASS** (contextual Inverse Gap Weighting reaches **1.55x** uniform yield at budget 16, 95% bootstrap confidence interval `[1.52x, 1.58x]`), **H3 FAIL** (50/50 split-half best-arm stability is **77.78%** exact independent and **66.67%** synchronized on mixed-group count, below the 80% gate, exposing severe concentration fragility).
 
@@ -55,32 +55,32 @@ The release includes full **per-attempt, per-specification** binary strict outco
 ## 3. Step B & C: Offline Bandit Replay Results
 
 Full logs: [logs/replay.txt](logs/replay.txt), [logs/replay_summary.json](logs/replay_summary.json), [logs/replay_summary.csv](logs/replay_summary.csv).
-Metric definitions: **Yield/Attempt** = mean mixed-outcome specification groups found per attempt (higher is better); **Ratio vs. Uniform** = Policy Yield / Uniform Yield (higher is better, 95% paired bootstrap CI over `n = 2,000` replays); **Cum. Regret** = $T \cdot \mu^\star - \sum_{t=1}^T M_t$ vs. oracle best fixed arm `arithmetic-v2:proof` (`65.33` mixed groups/attempt; lower is better); **Signal Share** = fraction of attempts on `{arithmetic-v2, verified-bitmasks}` (range `[0, 1]`).
+Metric definitions: **Yield/Attempt** = mean mixed-outcome specification groups found per attempt (higher is better); **Ratio vs. Uniform** = Policy Yield / Uniform Yield (higher is better, 95% paired bootstrap CI over `n = 2,000` replays); **Cum. Regret** = $T \cdot \mu^\star - \sum_{t=1}^T M_t$ vs. oracle best fixed arm `arithmetic-v2:proof` (`65.33` mixed groups/attempt; lower is better); **Signal Share** = fraction of attempts on `{arithmetic-v2, verified-bitmasks}` (range `[0, 1]`); **Mixed / Mtok** and **Mixed / 100 Turns** charge the full 2-replicate pair cost (`tokens[r1] + tokens[r2]` and `turns[r1] + turns[r2]`, since observing a pairwise disagreement requires running both replicates; QA `M10` fix correcting an earlier `0.5*(r1+r2)` 2x undercharge).
 
 ### Primary Replay Table (Pairwise-Replicate Mixed Groups per Attempt, `n = 2,000` replays, `seed = 20261214`)
 
 | Budget ($T$) | Policy | Yield / Attempt [95% CI] | Ratio vs. Uniform [95% CI] | Cum. Regret (mixed grps) | Signal-Repo Share | Mixed / Mtok | Mixed / 100 Turns |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 4 | `uniform` | 20.27 `[19.65, 20.92]` | 1.00x `[1.00, 1.00]` | 180.3 | 0.5035 | 3.64 | 23.79 |
-| 4 | `Exp3.S` | 21.29 `[20.57, 21.98]` | 1.05x `[1.01, 1.10]` | 176.2 | 0.5125 | 3.80 | 24.88 |
-| 4 | `discounted_UCB` | 20.38 `[19.87, 20.93]` | 1.01x `[0.97, 1.05]` | 179.8 | 0.4993 | 3.68 | 23.96 |
-| 4 | `IGW` | 23.61 `[22.83, 24.31]` | 1.16x `[1.11, 1.22]` | 166.9 | 0.5474 | 4.12 | 27.29 |
-| 4 | `oracle_best_arm` | 65.37 `[64.72, 66.01]` | 3.23x `[3.12, 3.34]` | -0.2 | 1.0000 | 9.01 | 65.37 |
-| 8 | `uniform` | 20.70 `[20.26, 21.13]` | 1.00x `[1.00, 1.00]` | 357.1 | 0.5079 | 3.70 | 24.26 |
-| 8 | `Exp3.S` | 22.39 `[21.87, 22.89]` | 1.08x `[1.05, 1.11]` | 343.6 | 0.5262 | 3.97 | 26.08 |
-| 8 | `discounted_UCB` | 20.35 `[20.12, 20.59]` | 0.98x `[0.96, 1.01]` | 359.8 | 0.5000 | 3.66 | 23.92 |
-| 8 | `IGW` | 27.16 `[26.55, 27.77]` | 1.31x `[1.27, 1.36]` | 305.4 | 0.5927 | 4.63 | 30.98 |
-| 8 | `oracle_best_arm` | 65.79 `[65.35, 66.21]` | 3.18x `[3.11, 3.25]` | -3.6 | 1.0000 | 9.07 | 65.79 |
-| **16** | `uniform` | 20.32 `[20.03, 20.62]` | 1.00x `[1.00, 1.00]` | 720.1 | 0.4978 | 3.67 | 23.90 |
-| **16** | `Exp3.S` | 23.41 `[23.00, 23.82]` | 1.15x `[1.13, 1.18]` | 670.7 | 0.5469 | 4.09 | 27.07 |
-| **16** | `discounted_UCB` | 23.46 `[23.21, 23.68]` | 1.15x `[1.13, 1.18]` | 670.0 | 0.5438 | 4.10 | 27.15 |
-| **16** | **`IGW`** | **31.52 `[31.05, 31.98]`** | **1.55x `[1.52, 1.58]`** | **541.1** | **0.6575** | **5.16** | **35.14** |
-| **16** | `oracle_best_arm` | 65.76 `[65.44, 66.09]` | 3.24x `[3.18, 3.29]` | -6.9 | 1.0000 | 9.07 | 65.76 |
-| 32 | `uniform` | 20.21 `[19.99, 20.43]` | 1.00x `[1.00, 1.00]` | 1443.9 | 0.4956 | 3.65 | 23.80 |
-| 32 | `Exp3.S` | 24.82 `[24.53, 25.10]` | 1.23x `[1.21, 1.25]` | 1296.5 | 0.5706 | 4.26 | 28.46 |
-| 32 | `discounted_UCB` | 25.76 `[25.59, 25.93]` | 1.27x `[1.26, 1.29]` | 1266.5 | 0.5822 | 4.40 | 29.41 |
-| 32 | `IGW` | 36.44 `[36.11, 36.80]` | 1.80x `[1.78, 1.83]` | 924.5 | 0.7232 | 5.74 | 39.76 |
-| 32 | `oracle_best_arm` | 65.48 `[65.27, 65.70]` | 3.24x `[3.20, 3.28]` | -4.6 | 1.0000 | 9.03 | 65.48 |
+| 4 | `uniform` | 20.27 `[19.65, 20.92]` | 1.00x `[1.00, 1.00]` | 180.3 | 0.5035 | 1.82 | 11.89 |
+| 4 | `Exp3.S` | 21.29 `[20.57, 21.98]` | 1.05x `[1.01, 1.10]` | 176.2 | 0.5125 | 1.90 | 12.44 |
+| 4 | `discounted_UCB` | 20.38 `[19.87, 20.93]` | 1.01x `[0.97, 1.05]` | 179.8 | 0.4993 | 1.84 | 11.98 |
+| 4 | `IGW` | 23.61 `[22.83, 24.31]` | 1.16x `[1.11, 1.22]` | 166.9 | 0.5474 | 2.06 | 13.64 |
+| 4 | `oracle_best_arm` | 65.37 `[64.72, 66.01]` | 3.23x `[3.12, 3.34]` | -0.2 | 1.0000 | 4.51 | 32.69 |
+| 8 | `uniform` | 20.70 `[20.26, 21.13]` | 1.00x `[1.00, 1.00]` | 357.1 | 0.5079 | 1.85 | 12.13 |
+| 8 | `Exp3.S` | 22.39 `[21.87, 22.89]` | 1.08x `[1.05, 1.11]` | 343.6 | 0.5262 | 1.98 | 13.04 |
+| 8 | `discounted_UCB` | 20.35 `[20.12, 20.59]` | 0.98x `[0.96, 1.01]` | 359.8 | 0.5000 | 1.83 | 11.96 |
+| 8 | `IGW` | 27.16 `[26.55, 27.77]` | 1.31x `[1.27, 1.36]` | 305.4 | 0.5927 | 2.31 | 15.49 |
+| 8 | `oracle_best_arm` | 65.79 `[65.35, 66.21]` | 3.18x `[3.11, 3.25]` | -3.6 | 1.0000 | 4.53 | 32.89 |
+| **16** | `uniform` | 20.32 `[20.03, 20.62]` | 1.00x `[1.00, 1.00]` | 720.1 | 0.4978 | 1.83 | 11.95 |
+| **16** | `Exp3.S` | 23.41 `[23.00, 23.82]` | 1.15x `[1.13, 1.18]` | 670.7 | 0.5469 | 2.04 | 13.53 |
+| **16** | `discounted_UCB` | 23.46 `[23.21, 23.68]` | 1.15x `[1.13, 1.18]` | 670.0 | 0.5438 | 2.05 | 13.57 |
+| **16** | **`IGW`** | **31.52 `[31.05, 31.98]`** | **1.55x `[1.52, 1.58]`** | **541.1** | **0.6575** | **2.58** | **17.57** |
+| **16** | `oracle_best_arm` | 65.76 `[65.44, 66.09]` | 3.24x `[3.18, 3.29]` | -6.9 | 1.0000 | 4.53 | 32.88 |
+| 32 | `uniform` | 20.21 `[19.99, 20.43]` | 1.00x `[1.00, 1.00]` | 1443.9 | 0.4956 | 1.83 | 11.90 |
+| 32 | `Exp3.S` | 24.82 `[24.53, 25.10]` | 1.23x `[1.21, 1.25]` | 1296.5 | 0.5706 | 2.13 | 14.23 |
+| 32 | `discounted_UCB` | 25.76 `[25.59, 25.93]` | 1.27x `[1.26, 1.29]` | 1266.5 | 0.5822 | 2.20 | 14.71 |
+| 32 | `IGW` | 36.44 `[36.11, 36.80]` | 1.80x `[1.78, 1.83]` | 924.5 | 0.7232 | 2.87 | 19.88 |
+| 32 | `oracle_best_arm` | 65.48 `[65.27, 65.70]` | 3.24x `[3.20, 3.28]` | -4.6 | 1.0000 | 4.51 | 32.74 |
 
 ![Bandit Yield and Ratio](figures/fig1_bandit_yield_and_regret.png)
 
@@ -134,7 +134,7 @@ Every single sequence across all 40,000 primary replays and 40,000 secondary rep
 
 ## 6. Verification & Artifacts
 
-- **Deterministic unit tests:** `7 / 7` passed in `0.16s` ([tests/test_exp04.py](tests/test_exp04.py), output in [logs/tests.txt](logs/tests.txt)).
+- **Deterministic unit tests:** `8 / 8` passed ([tests/test_exp04.py](tests/test_exp04.py), output in [logs/tests.txt](logs/tests.txt)).
 - **Scripts:** [scripts/run_regression.py](scripts/run_regression.py), [scripts/run_bandit_replay.py](scripts/run_bandit_replay.py), [scripts/generate_figures.py](scripts/generate_figures.py).
 - **Logs & aggregates:** [logs/regression.txt](logs/regression.txt), [logs/replay.txt](logs/replay.txt), [logs/replay_summary.json](logs/replay_summary.json), [logs/replay_summary.csv](logs/replay_summary.csv), [logs/cover_summary.csv](logs/cover_summary.csv), [logs/tests.txt](logs/tests.txt).
 

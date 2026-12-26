@@ -16,4 +16,4 @@ experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::tes
 experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_holm_bonferroni_and_simplex_projection PASSED [ 88%]
 experiments/07_moj_regret_and_ambiguity_start_14Dec2026/tests/test_exp07.py::test_deterministic_reproducibility PASSED [100%]
 
-============================== 9 passed in 0.79s ===============================
+============================== 9 passed in 7.30s ===============================

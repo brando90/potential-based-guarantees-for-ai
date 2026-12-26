@@ -23,6 +23,17 @@ from .cover import (
     run_cover_symmetric,
 )
 from .ewa import DiscountedHedge, Hedge, MixableEWA
+from .potentialbench_eval import (
+    ALLOWED_AXIOMS,
+    FORBIDDEN_SUBMISSION_TOKENS,
+    POTENTIALBENCH_TASKS,
+    SPECS_ONLY_HEADER,
+    evaluate_potentialbench_task,
+    kernel_axiom_check_snippet,
+    run_lean_snippet,
+    strip_lean_comments,
+    wilson_ci,
+)
 
 __all__ = [
     "BettingCSResult",

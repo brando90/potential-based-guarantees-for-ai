@@ -93,6 +93,24 @@ def bootstrap_ci(
     }
 
 
+def percentile_ci(
+    values: np.ndarray,
+    alpha: float = 0.05,
+) -> dict[str, float]:
+    """Direct percentile CI over prompt-level bootstrap draws (no double-bootstrapping)."""
+    arr = np.asarray(values, dtype=float)
+    n = len(arr)
+    if n == 0:
+        return {"mean": float("nan"), "ci_low": float("nan"), "ci_high": float("nan"), "n": 0}
+    lo, hi = np.percentile(arr, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return {
+        "mean": float(arr.mean()),
+        "ci_low": float(lo),
+        "ci_high": float(hi),
+        "n": int(n),
+    }
+
+
 def run_hedge(losses: np.ndarray, eta: float) -> dict[str, Any]:
     """Single-stream Full-Information Hedge on a (T, K) loss matrix in [0, 1]."""
     T, K = losses.shape
@@ -617,7 +635,8 @@ def optimize_forecast_guided_q(
     best feasible iterate (preventing unconstrained Eq. 7 extrapolation to rho -> 0).
     """
     M = len(masses)
-    q = np.full(M, 1.0 / M, dtype=float)
+    q_unif = np.full(M, 1.0 / M, dtype=float)
+    q = q_unif.copy()
     s_c = budget / (budget + EQ7_C0)
     c_rho = 100.0 * EQ7_BETA[3] * s_c / EQ7_LOGRHO_SD
     c_H = 100.0 * EQ7_BETA[4] * s_c / EQ7_H_SD
@@ -626,6 +645,28 @@ def optimize_forecast_guided_q(
     rho0, H0 = eval_distribution_rho_h(q, masses, tokens)
     best_u = eq7_predict_pp(rho0, H0, budget=budget)
     penalty_weight = 40.0
+
+    def _bisect_to_feasible(q_cand: np.ndarray) -> np.ndarray | None:
+        if rho_min is None:
+            return q_cand
+        rho_c, _ = eval_distribution_rho_h(q_cand, masses, tokens)
+        if rho_c >= rho_min:
+            return q_cand
+        if rho0 < rho_min:
+            return None
+        lo_a, hi_a = 0.0, 1.0
+        for _ in range(60):
+            mid_a = 0.5 * (lo_a + hi_a)
+            q_mix = (1.0 - mid_a) * q_cand + mid_a * q_unif
+            r_mix, _ = eval_distribution_rho_h(q_mix, masses, tokens)
+            if r_mix >= rho_min:
+                hi_a = mid_a
+            else:
+                lo_a = mid_a
+        q_proj = (1.0 - hi_a) * q_cand + hi_a * q_unif
+        q_proj /= q_proj.sum()
+        r_proj, _ = eval_distribution_rho_h(q_proj, masses, tokens)
+        return q_proj if r_proj >= rho_min else None
 
     for step in range(n_steps):
         w = q * masses
@@ -649,11 +690,28 @@ def optimize_forecast_guided_q(
         q = np.exp(log_q)
         q /= q.sum()
         rho_new, H_new = eval_distribution_rho_h(q, masses, tokens)
-        if rho_min is None or rho_new >= rho_min * 0.995:
+        if rho_min is None or rho_new >= rho_min:
             u_new = eq7_predict_pp(rho_new, H_new, budget=budget)
             if u_new > best_u:
                 best_u = u_new
                 best_q = q.copy()
+        elif step % 10 == 0 or step == n_steps - 1:
+            q_proj = _bisect_to_feasible(q)
+            if q_proj is not None:
+                r_p, h_p = eval_distribution_rho_h(q_proj, masses, tokens)
+                u_p = eq7_predict_pp(r_p, h_p, budget=budget)
+                if r_p >= rho_min and u_p > best_u:
+                    best_u = u_p
+                    best_q = q_proj.copy()
+
+    if rho_min is not None:
+        q_proj_final = _bisect_to_feasible(q)
+        if q_proj_final is not None:
+            r_p, h_p = eval_distribution_rho_h(q_proj_final, masses, tokens)
+            u_p = eq7_predict_pp(r_p, h_p, budget=budget)
+            if r_p >= rho_min and u_p > best_u:
+                best_u = u_p
+                best_q = q_proj_final.copy()
     return best_q
 
 
@@ -739,7 +797,18 @@ def compute_part_b(rng: np.random.Generator) -> dict[str, Any]:
         q_igw_sig[b_arr] = w_bins_sig[b_idx] / len(b_arr)
 
     policy_results: dict[str, dict[str, Any]] = {}
+    paired_diffs: dict[str, dict[str, Any]] = {}
     unconstrained_audit: dict[str, dict[str, float]] = {}
+
+    x_n_14b = math.log(14.0 / EQ7_REF_SCALES[0]) / math.log(EQ7_REF_SCALES[1] / EQ7_REF_SCALES[0])
+    paired_pairs = [
+        ("forecast_guided_U", "uniform"),
+        ("forecast_guided_U", "pure_signal_top64"),
+        ("forecast_guided_U", "floored_IGW_U"),
+        ("floored_IGW_U", "uniform"),
+        ("floored_IGW_U", "pure_signal_top64"),
+        ("pure_signal_top64", "uniform"),
+    ]
 
     for budget in panel_budgets:
         # Quadrant-bucketed Floored IGW on frozen Eq. 7 utility (gamma=50, floor=0.1)
@@ -753,7 +822,7 @@ def compute_part_b(rng: np.random.Generator) -> dict[str, Any]:
             mask = quad_ids == q_idx
             q_igw_u[mask] = w_quad_u[q_idx] / float(mask.sum())
 
-        # Forecast-guided U(rho(q), H(q)) with trust-region rho(q) >= rho_unif
+        # Forecast-guided U(rho(q), H(q)) with strict trust-region rho(q) >= rho_unif
         q_fg_tr = optimize_forecast_guided_q(masses, tokens, budget=budget, rho_min=rho_unif)
 
         # Unconstrained Eq. 7 audit (documents the rho -> 0 extrapolation failure mode!)
@@ -777,35 +846,48 @@ def compute_part_b(rng: np.random.Generator) -> dict[str, Any]:
         b_key = f"{int(budget)}M"
         policy_results[b_key] = {}
 
-        boot_indices = rng.integers(0, M, size=(N_STREAMS, M))
+        # Direct prompt-level bootstrap (n_boot = BOOTSTRAP_DRAWS = 1,000 resamples of M=1,024 prompts)
+        boot_indices = rng.integers(0, M, size=(BOOTSTRAP_DRAWS, M))
+        m_boot = masses[boot_indices]
+        t_boot = tokens[boot_indices]
+        s_c = budget / (budget + EQ7_C0)
         raw_utils_by_policy: dict[str, np.ndarray] = {}
 
         for pname, q in policies.items():
             rho_exact, H_exact = eval_distribution_rho_h(q, masses, tokens)
             u_exact = eq7_predict_pp(rho_exact, H_exact, budget=budget)
 
-            b_rhos, b_Hs, b_us = [], [], []
-            for s_i in range(N_STREAMS):
-                idx = boot_indices[s_i]
-                q_b = q[idx]
-                q_b_sum = q_b.sum()
-                if q_b_sum <= 0:
-                    q_b = np.full(M, 1.0 / M)
-                else:
-                    q_b = q_b / q_b_sum
-                r_b, h_b = eval_distribution_rho_h(q_b, masses[idx], tokens[idx])
-                u_b = eq7_predict_pp(r_b, h_b, budget=budget)
-                b_rhos.append(r_b)
-                b_Hs.append(h_b)
-                b_us.append(u_b)
-            raw_utils_by_policy[pname] = np.array(b_us, dtype=float)
+            q_b = q[boot_indices]
+            q_b_sums = q_b.sum(axis=1, keepdims=True)
+            q_b = np.where(q_b_sums > 0.0, q_b / np.where(q_b_sums > 0.0, q_b_sums, 1.0), 1.0 / M)
+            w_b = q_b * m_boot
+            sum_w = w_b.sum(axis=1)
+            sum_t = (q_b * t_boot).sum(axis=1)
+            valid = (sum_w > 0.0) & (sum_t > 0.0)
+            b_rhos = np.where(valid, (sum_w / np.where(valid, sum_t, 1.0)) * 1e6, 1e-6)
+            sum_w2 = (w_b ** 2).sum(axis=1)
+            b_Hs = np.where(valid & (sum_w2 > 0.0), (sum_w ** 2) / (M * np.where(sum_w2 > 0.0, sum_w2, 1.0)), 0.0)
+            z_lr_b = (np.log(b_rhos) - EQ7_LOGRHO_MEAN) / EQ7_LOGRHO_SD
+            z_h_b = (b_Hs - EQ7_H_MEAN) / EQ7_H_SD
+            b_us = 100.0 * (
+                EQ7_BETA[0]
+                + EQ7_BETA[1] * x_n_14b
+                + EQ7_BETA[2] * s_c
+                + EQ7_BETA[3] * s_c * z_lr_b
+                + EQ7_BETA[4] * s_c * z_h_b
+            )
+
+            raw_utils_by_policy[pname] = b_us
+            in_domain = bool(2.94 <= rho_exact <= 29.13)
             policy_results[b_key][pname] = {
                 "rho_exact": float(rho_exact),
                 "H_exact": float(H_exact),
                 "utility_pp_exact": float(u_exact),
-                "rho_boot": bootstrap_ci(np.array(b_rhos), rng),
-                "H_boot": bootstrap_ci(np.array(b_Hs), rng),
-                "utility_pp_boot": bootstrap_ci(np.array(b_us), rng),
+                "in_training_domain": in_domain,
+                "extrapolated_outside_domain": not in_domain,
+                "rho_boot": percentile_ci(b_rhos),
+                "H_boot": percentile_ci(b_Hs),
+                "utility_pp_boot": percentile_ci(b_us),
             }
 
         best_per_draw = np.max(np.vstack(list(raw_utils_by_policy.values())), axis=0)
@@ -813,26 +895,39 @@ def compute_part_b(rng: np.random.Generator) -> dict[str, Any]:
         for pname in policies:
             reg_draws = best_per_draw - raw_utils_by_policy[pname]
             policy_results[b_key][pname]["regret_pp_exact"] = float(best_exact - policy_results[b_key][pname]["utility_pp_exact"])
-            policy_results[b_key][pname]["regret_pp_boot"] = bootstrap_ci(reg_draws, rng)
+            policy_results[b_key][pname]["regret_pp_boot"] = percentile_ci(reg_draws)
 
-    # Gate H2 evaluation
+        paired_diffs[b_key] = {}
+        for pa, pb in paired_pairs:
+            diff_exact = policy_results[b_key][pa]["utility_pp_exact"] - policy_results[b_key][pb]["utility_pp_exact"]
+            diff_draws = raw_utils_by_policy[pa] - raw_utils_by_policy[pb]
+            diff_ci = percentile_ci(diff_draws)
+            paired_diffs[b_key][f"{pa}_minus_{pb}"] = {
+                "policy_a": pa,
+                "policy_b": pb,
+                "diff_pp_exact": float(diff_exact),
+                "diff_pp_boot": diff_ci,
+                "paired_ci_low_gt_0": bool(diff_ci["ci_low"] > 0.0),
+            }
+
+    # Gate H2 evaluation (using paired prompt-level percentile CIs and strict trust-region check)
     h_collapse_all = all(
         policy_results[f"{int(b)}M"]["pure_signal_top64"]["H_exact"]
         < 0.25 * policy_results[f"{int(b)}M"]["uniform"]["H_exact"]
         for b in panel_budgets
     )
-    fg_beats_all = all(
-        policy_results[f"{int(b)}M"]["forecast_guided_U"]["utility_pp_boot"]["ci_low"]
-        > policy_results[f"{int(b)}M"]["uniform"]["utility_pp_boot"]["ci_high"]
-        and policy_results[f"{int(b)}M"]["forecast_guided_U"]["utility_pp_boot"]["ci_low"]
-        > policy_results[f"{int(b)}M"]["pure_signal_top64"]["utility_pp_boot"]["ci_high"]
+    strict_tr_all = all(
+        policy_results[f"{int(b)}M"]["forecast_guided_U"]["rho_exact"] >= rho_unif
+        for b in panel_budgets
+    )
+    fg_beats_all = strict_tr_all and all(
+        paired_diffs[f"{int(b)}M"]["forecast_guided_U_minus_uniform"]["paired_ci_low_gt_0"]
+        and paired_diffs[f"{int(b)}M"]["forecast_guided_U_minus_pure_signal_top64"]["paired_ci_low_gt_0"]
         for b in panel_budgets
     )
     igw_u_beats_all = all(
-        policy_results[f"{int(b)}M"]["floored_IGW_U"]["utility_pp_boot"]["ci_low"]
-        > policy_results[f"{int(b)}M"]["pure_signal_top64"]["utility_pp_boot"]["ci_high"]
-        and policy_results[f"{int(b)}M"]["floored_IGW_U"]["utility_pp_boot"]["ci_low"]
-        > policy_results[f"{int(b)}M"]["uniform"]["utility_pp_boot"]["ci_high"]
+        paired_diffs[f"{int(b)}M"]["floored_IGW_U_minus_pure_signal_top64"]["paired_ci_low_gt_0"]
+        and paired_diffs[f"{int(b)}M"]["floored_IGW_U_minus_uniform"]["paired_ci_low_gt_0"]
         for b in panel_budgets
     )
     igw_u_beats_panel_unif = (
@@ -868,13 +963,18 @@ def compute_part_b(rng: np.random.Generator) -> dict[str, Any]:
         "calibrated_pool_14b": {
             "n_prompts": int(M),
             "n_per_quadrant": 256,
+            "n_boot_prompt_resamples": int(BOOTSTRAP_DRAWS),
+            "ci_method": "direct_prompt_level_percentile_ci",
             "rho_trust_region_min": float(rho_unif),
+            "training_domain_rho": [2.94, 29.13],
             "quadrant_calibration": quad_check,
             "unconstrained_eq7_audit": unconstrained_audit,
             "by_budget": policy_results,
+            "paired_diffs_by_budget": paired_diffs,
         },
         "checks": {
             "pure_signal_collapses_H_below_25pct_uniform": bool(h_collapse_all),
+            "strict_trust_region_satisfied_all_budgets": bool(strict_tr_all),
             "forecast_guided_U_beats_uniform_and_topk_all_budgets": bool(fg_beats_all),
             "floored_IGW_U_beats_uniform_and_topk_all_budgets": bool(igw_u_beats_all),
             "floored_IGW_U_beats_uniform_and_max_rho_14b_panel": bool(igw_u_beats_panel_unif),
@@ -963,7 +1063,7 @@ def write_csvs(part_a: dict[str, Any], part_b: dict[str, Any]) -> None:
     with (RESULTS_DIR / "exp16_part_b_sampler_comparison.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow([
-            "budget", "policy", "rho_exact", "H_exact", "utility_pp_exact",
+            "budget", "policy", "rho_exact", "in_training_domain", "H_exact", "utility_pp_exact",
             "utility_pp_ci_low", "utility_pp_ci_high",
             "regret_pp_exact", "regret_pp_ci_low", "regret_pp_ci_high",
         ])
@@ -971,7 +1071,7 @@ def write_csvs(part_a: dict[str, Any], part_b: dict[str, Any]) -> None:
             for pname, d in pdict.items():
                 w.writerow([
                     b_key, pname,
-                    f"{d['rho_exact']:.4f}", f"{d['H_exact']:.4f}",
+                    f"{d['rho_exact']:.4f}", d["in_training_domain"], f"{d['H_exact']:.4f}",
                     f"{d['utility_pp_exact']:.4f}",
                     f"{d['utility_pp_boot']['ci_low']:.4f}",
                     f"{d['utility_pp_boot']['ci_high']:.4f}",
@@ -1044,7 +1144,7 @@ def make_figure(part_a: dict[str, Any], part_b: dict[str, Any]) -> Path:
     ax.set_yticklabels(sys_labels, fontsize=8)
     ax.set_xlabel("Hidden-Test Violation Rate (lower better)")
     ax.set_xlim(-0.02, 1.05)
-    ax.set_title("(c) Part A: Sanmi Violation Bracket (11 Primary Systems, n=896)")
+    ax.set_title("(c) Part A: Verifier Violation Bracket (11 Primary Systems, n=896)")
     ax.legend(fontsize=7.5, loc="lower right")
     ax.grid(True)
 
@@ -1052,27 +1152,27 @@ def make_figure(part_a: dict[str, Any], part_b: dict[str, Any]) -> Path:
     ax = axes[1, 1]
     b16 = part_b["calibrated_pool_14b"]["by_budget"]["16M"]
     pol_order = [
-        ("pure_signal_top64", "Pure p(1-p) Top-64", "#e53e3e", "X"),
-        ("pure_signal_top128", "Pure p(1-p) Top-128", "#dd6b20", "s"),
+        ("pure_signal_top64", "Pure p(1-p) Top-64 (extrap.)", "#e53e3e", "X"),
+        ("pure_signal_top128", "Pure p(1-p) Top-128 (extrap.)", "#dd6b20", "s"),
         ("floored_IGW_signal", "Floored IGW (10-bin signal)", "#d69e2e", "D"),
         ("uniform", "Uniform", "#718096", "o"),
         ("floored_IGW_U", "Floored IGW (4-quad U)", "#3182ce", "^"),
-        ("forecast_guided_U", "Forecast-Guided U (trust-reg.)", "#2f855a", "*"),
+        ("forecast_guided_U", "Forecast-Guided U (strict TR)", "#2f855a", "*"),
     ]
     for pkey, plabel, pcol, pmk in pol_order:
         d = b16[pkey]
-        H_m = d["H_boot"]["mean"]
-        U_m = d["utility_pp_boot"]["mean"]
-        H_err = [[H_m - d["H_boot"]["ci_low"]], [d["H_boot"]["ci_high"] - H_m]]
-        U_err = [[U_m - d["utility_pp_boot"]["ci_low"]], [d["utility_pp_boot"]["ci_high"] - U_m]]
+        H_m = d["H_exact"]
+        U_m = d["utility_pp_exact"]
+        H_err = [[max(0.0, H_m - d["H_boot"]["ci_low"])], [max(0.0, d["H_boot"]["ci_high"] - H_m)]]
+        U_err = [[max(0.0, U_m - d["utility_pp_boot"]["ci_low"])], [max(0.0, d["utility_pp_boot"]["ci_high"] - U_m)]]
         sz = 160 if pkey == "forecast_guided_U" else 75
         ax.scatter([H_m], [U_m], color=pcol, marker=pmk, s=sz, zorder=5, label=plabel)
         ax.errorbar([H_m], [U_m], xerr=H_err, yerr=U_err, fmt="none", ecolor=pcol, capsize=3, alpha=0.8)
     ax.axhline(0.0, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
     ax.set_xlabel("Effective Coverage H(q) (higher = broader coverage)")
     ax.set_ylabel("Predicted 14B Held-Out pass@1 Gain (pp, higher better)")
-    ax.set_title("(d) Part B: 14B Utility Surface (16M Budget, 95% Bootstrap CIs)")
-    ax.legend(fontsize=7.5, loc="lower right")
+    ax.set_title("(d) Part B: 14B Utility Surface (16M, Prompt-Level 95% CIs)")
+    ax.legend(fontsize=7.2, loc="lower right")
     ax.grid(True)
 
     fig.tight_layout()

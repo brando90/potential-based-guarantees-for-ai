@@ -1,41 +1,54 @@
 % !TEX root = 00_main_icml_2027.tex
-\section{LLM Judges, RL Environments, and Training-History Dynamics}
+\section{Cross-Domain Boundary Map}
 \label{sec:judges_rl}
 
-% Provenance: experiments/01-04, 07, 10-12, 14, 16-18 / results.md
-\subsection{Mixture of Judges: Proper-Score Regret, Anchoring Defense, and Routing}
+% Provenance: experiments/00-12, 14, 16-19 / results.md (post Wave-5 M10/M12/M19-20/M23 reruns)
+To establish where individual-sequence guarantees transfer cleanly and where finite-horizon limits intervene, we stress-tested the same potential and regret primitives across four adjacent AI settings (Table~\ref{tab:boundary_map}; full per-study receipts appear in Appendix~\ref{app:negatives} and the supplementary ledger).
 
-Treating language-model judges as online experts under strictly proper scoring rules (normalized ranked probability score, nRPS) yields constant-regret guarantees via mixability~\citep{vovk1990aggregating}.
-In Experiment~07 (6 frozen judge panels, 25 task clusters), EWA stays strictly below $2\ln N$ on 6/6 panels, and label-free Krogh--Vedelsby ambiguity $D-S$~\citep{krogh1995neural} ($m=25$) predicts mixing gain with 98.7\%--99.0\% sign accuracy on heterogeneous pools (\texttt{CJ84} Spearman $\rho=0.943$ $[0.905, 0.988]$; \texttt{CJ96} $\rho=0.868$ $[0.639, 0.974]$), dropping to 63.2\% on tight homogeneous \texttt{CJ86}.
-In Experiment~12, combining judges with online affine recalibrators (\texttt{EWA\_recal}) incurs zero violations of $2\ln(NG)$ across 6 panels and beats the calibration-selected static judge on 5/5 rubric-shift orders (3/5 against the best static judge in hindsight; \texttt{R\_v1 -> fresh} nRPS difference $-0.0067$ $[-0.0104, -0.0031]$, empirical $p \le 0.001$ over $B=2{,}000$ draws; \texttt{R\_v1} splits tagged diagnostic only).
+\paragraph{Mixture of Judges (Exps~07, 12, 17).}
+Treating judges as online experts under strictly proper scoring rules (normalized ranked probability score, nRPS) satisfies constant-regret bounds ($< 2\ln N$) on 6/6 panels (Exp~07) and 0 violations of $2\ln(NG)$ under online affine recalibration (\texttt{EWA\_recal}, Exp~12), beating calibration-selected static judges on 5/5 rubric-shift orders (3/5 vs.\ hindsight best; \texttt{R\_v1 -> fresh} $-0.0067$ $[-0.0104, -0.0031]$, empirical $p\le 0.001$).
+With strict zero-overlap calibration/held-out separation inside every task-cluster bootstrap draw (Exp~07), Krogh--Vedelsby diversity-minus-spread ($D-S$, $m=25$) predicts mixing gain on heterogeneous pools (\texttt{CJ84} $\rho=0.943$ $[0.868, 0.966]$, 99.0\% sign acc; \texttt{CJ96} $\rho=0.868$ $[0.637, 0.882]$, 98.7\%), while dropping on tight homogeneous \texttt{CJ86} (63.2\%).
+Under reference-anchoring contamination ($T=117$, Exp~17), EWA ($\eta=0.5$) decays anchored weight $0.500 \to 0.033$ and cuts nRPS by $-0.0587$ $[-0.0774, -0.0376]$ ($p=0.0005$, 0/6 violations).
+Conversely, Best-of-$n$ judge randomization increases Goodhart gap on frozen pools ($+0.1086$ on \texttt{All175\_None}, H1a NOT\_SUPPORTED), and cross-fitted routing headroom $G_{\mathrm{route}} \le 0.003$ sits far below \texttt{SquareCB} estimation error (0.08--0.11).
 
-Experiment~17 ($B=2{,}000$ task-clustered bootstrap draws) tests Goodhart pressure, reference-anchoring contamination, and contextual routing.
-Under off-reference contamination ($T=117$, 5 anchored vs.\ 5 invariance-enforced judges), EWA ($\eta=0.5$) decays anchored-judge weight from 0.500 to 0.033 and lowers nRPS by $-0.0587$ $[-0.0774, -0.0376]$ ($p=0.0005$, 0/6 violations, H1b SUPPORTED).
-By contrast, two negative findings sharpen deployment choices: randomizing judges per round in Best-of-$n$ selection increases Goodhart gap on frozen pools ($+0.1086$ $[+0.0478, +0.1996]$ on \texttt{All175\_None}, though human regret improves from 0.3158 to 0.2054--0.2896, H1a NOT\_SUPPORTED), and 50/50 cross-fitted routing headroom $G_{\mathrm{route}}$ is near zero ($-0.0010$ on \texttt{JRA-175}, $-0.0142$ on \texttt{CJ84}), well below \texttt{SquareCB} estimation error (0.08--0.11, H2 SUPPORTED), with static top judges dominating \texttt{SquareCB} across \texttt{CJ84} and most of \texttt{JRA-175}.
+\paragraph{RL Verifiers, Bandits, and Partial Monitoring (Exps~01--04, 16, 19).}
+Cover's signal forecaster incurs 0/64{,}032 violations on Anarres pre-RL streams (Exp~03) and 0/40{,}000 on Vero (Exp~04; charging full 2-replicate costs yields 2.578 mixed groups/M-tok for IGW at $B=16$, $1.55\times$ $[1.52\times, 1.58\times]$ yield, while split-half stability 77.78\% flags concentration fragility).
+On $n=9{,}278$ \textsc{VeriBench} v1 cells (Exp~16), verifier Hedge incurs 0/1{,}200 linear and mixable violations; on the fitted 14B OpenR1-Math response surface (16M tokens, 1{,}000 bootstrap draws over 1{,}024 synthetic prompts quantifying conditional forecast variability), strict zero-slack trust-region $U(\rho, H)$ ($\rho=11.9896 \ge 11.9863$, $-0.824$ pp $[-1.122, -0.541]$) beats uniform ($+0.853$ pp $[+0.691, +1.006]$ paired) and extrapolated top-64 ($+14.170$ pp $[+13.790, +14.576]$, $\rho=57.39$), whereas unconstrained optimization drives $\rho \to 9.5\times 10^{-12}$.
+In Exp~19, exact LP duality on generator bandits yields $v^* = 18/24 = 0.75$ primary (IGW $4.109\times$ $[4.076, 4.142]$; $15/24$ sensitivity $v^*=81/128$, IGW $2.644\times$, 0 primal--dual gap), a pure-\texttt{Fraction} Bart\'ok et al.\ classifier~\citep{bartok2014partial} proves tests-only auditing is $\Theta(T)$ vs.\ $\Theta(T^{2/3})$ for randomized spot-checks, and exact without-replacement IPW betting on public \textsc{VB255} ($N=776$) achieves $\ge 0.9690$ coverage while showing that disagreement weighting (exact WR IPW and exact stratified WoR) widens intervals ($1.31\times$--$1.37\times$ ceiling, $2.05\times$--$2.25\times$ rare floor) relative to exact WoR uniform IPW.
 
-\subsection{Reinforcement-Learning Environment Selection and Verifier Hedge}
+\paragraph{Sequential Stopping, Training Dynamics, and Contamination (Exps~05, 06, 08, 10, 14, 18).}
+Anytime-valid betting~\citep{waudbysmith2024estimating} saves $2.84\times$--$3.37\times$ queries at $\varepsilon_{\mathrm{tol}}=0.30$ in calibrated regimes (Exp~06) and $17.5\times$--$21.1\times$ on wide gaps (Exp~08), but tight 1.96--3.14 pp gaps ($N=255$) yield only $1.09\times$--$1.55\times$ and noisy WoR judges certify flag means rather than latent defects (Type-I 0.3432--0.3908).
+The Ladder mechanism~\citep{blum2015ladder} delays adaptive-analyst overfitting $>7.1\times$--$15.3\times$ (Exp~05, censored at $4n$).
+On non-stationary training streams (Exps~10, 18; 616 CPU MLP runs), identical multisets show 134--199 pp order-only spread, $w=32$ bursts decay with half-life $m_{1/2}=561.5$ updates ($R^2=0.933$) before ceiling saturation at $w\ge 128$, and two-partition piecewise Cover tightens RLVR bounds $6.29\times$--$6.96\times$ (0/3{,}507 checks).
+On \textsc{Putnam-AXIOM} (Exp~14), per-sequence Cover races incur 0/5{,}253 Cover and 0/1{,}326 EWA violations, keep 10/10 baseline shuffled nulls at $[0,0]$, and separate \texttt{gemma-2b-it} epoch-10 memorization ($\Delta=+0.0900$ $[+0.01,+0.18]$).
 
-Across frozen Anarres pre-RL probes (Experiments~01--04), Cover's signal forecaster achieves 0/64{,}032 expected-loss violations and beats Hedge on mean loss (0.207527 vs.\ 0.210726, backed by Lean \texttt{CoverCert.lean}), while Experiment~04 reproduces Vero formal-verification passes (1{,}653/2{,}776; 289 mixed groups) and flags split-half ranking fragility (77.78\% vs.\ 80\% gate) despite $1.55\times$ $[1.52\times, 1.58\times]$ IGW yield and 0/40{,}000 Cover violations.
-In Experiment~16 ($n=9{,}278$ \textsc{VeriBench} v1 cells, $K=5$ verifiers; Figure~\ref{fig:exp16}), full-information Hedge incurs 0/600 linear and 0/600 mixable violations across random, system-clustered, and adaptive best-of-5 streams (H1 SUPPORTED).
-On the frozen 14B OpenR1-Math utility surface (16M tokens), trust-region forecast-guided $U(\rho, H)$ ($-0.797$ pp, evaluated with a $0.5\%$ solver tolerance on $\rho_{\min}$) beats uniform ($+0.880$ pp) and pure $p(1-p)$ top-64 ($+14.197$ pp, which extrapolates to $\rho=57.39$ outside $[2.94, 29.13]$), whereas unconstrained optimization exploits $\beta_\rho < 0$ by extrapolating $\rho \to 9.5\times 10^{-12}$ (spurious $+114.26$ pp), proving that an explicit $\rho$ trust region is mandatory.
+\begin{table}[t]
+\centering
+% Provenance: experiments/04-19/results.md (post Wave-5 reruns)
+\caption{\textbf{Individual-sequence bounds hold with zero expected-loss violations while pre-registered negative gates map exact operational boundaries.} All Wave-5 re-runs verified under strict constraints and held-out bootstrap separation.}
+\label{tab:boundary_map}
+\FitWidth{\begin{tabular}{@{}l l l@{}}
+\toprule
+Domain (Exps) & Verified Guarantee & Operational Boundary \\ \midrule
+Judges (07, 12, 17) & EWA $<2\ln N$; anchoring $-0.0587$ nRPS & Rand.\ Best-of-$n$ hurts; $G_{\mathrm{route}}\le 0.003$ \\
+RL / Vero (03, 04, 16) & 0/105k Cover/Hedge viol.; strict $U$ $+0.85$ pp & Vero 77.8\% stab.; unconstrained $\rho\to 0$ \\
+VB-Inf / PM (19) & Exact $\mathbb{Q}$ PM $\Theta(T^{2/3})$; $v^*=0.75$ & Disagr.\ IPW wider than WoR unif.\ ($1.31\times$) \\
+Audits (05, 06, 08) & Ladder $>7.1\times$; WoR CS cov $\ge 0.96$ & Tight 2--3 pp gaps $1.1$--$1.6\times$; noisy WoR bias \\
+Dynamics (10, 14, 18) & 2-part Cover $6.3$--$7.0\times$; 0/10k viol. & Ceiling saturation at $w\ge 128$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/exp16_verifier_hedge_and_sampler.png}
-\caption{\textbf{Verifier Hedge incurs 0/1{,}200 bound violations on $n=9{,}278$ \textsc{VeriBench} cells while trust-region $U(\rho,H)$ prevents extrapolation failure.} Exp~16 ($B=1{,}000$ bootstrap draws): Hedge stays strictly below theoretical bounds across random, clustered, and adaptive best-of-5 streams, and trust-region $U(\rho,H)$ beats both uniform ($+0.880$ pp) and pure $p(1-p)$ top-64 ($+14.197$ pp) at 16M tokens.}
+\includegraphics[width=\linewidth]{figures/exp16_verifier_hedge_and_sampler.png}
+\caption{\textbf{Verifier Hedge satisfies 0/1{,}200 regret violations on \textsc{VeriBench} v1 ($n=9{,}278$), while strict zero-slack trust-region $U(\rho, H)$ beats uniform by $+0.853$ pp and avoids $\rho \to 0$ extrapolation.} Exp~16 (1{,}000 prompt-level bootstrap draws on 14B OpenR1-Math; strict $\rho \ge 11.9863$ enforced via 60-step bisection).}
 \label{fig:exp16}
 \end{figure}
 
-\subsection{Difficulty-Confound Dynamics and Sequential Contamination}
-
-Finally, we test individual-sequence potentials on non-stationary training trajectories.
-In Experiments~10 and~18 (616 total local CPU PyTorch MLP trajectories, zero saved checkpoints), finer time-grid tracking confirms that accuracy alignment peaks shift monotonically earlier with width ($t^*_{\mathrm{acc}} = [3200, 1600, 600, 200, 100]$, Spearman $\rho=-1.000$, exact permutation $p=2/120=0.0167$), identical 4{,}680-pair multisets exhibit 134.07--199.21 pp order-only spread, and 200-step bursts decay with half-life $m_{1/2}=561.5$ updates ($[343.3, 946.0]$, $R^2=0.933$) at $w=32$ before saturating at $w\ge 128$ (Figure~\ref{fig:exp18}).
-On logged RLVR streams (Exp~18, Part~C), two-partition piecewise Cover tightens bounds $6.29\times$--$6.96\times$ over whole-stream Cover with 0/1{,}002 whole-stream Cover, 0/1{,}002 piecewise Cover, and 0/1{,}503 Hedge violations (3{,}507 individual checks).
-In Experiment~14 on frozen \textsc{Putnam-AXIOM} trajectories, per-sequence Cover potential races incur 0/5{,}253 Cover and 0/1{,}326 EWA violations, keep 10/10 baseline shuffled null controls at $[0,0]$, and detect \texttt{gemma-2b-it} epoch-10 memorization ($\Delta=+0.0900$ $[+0.01, +0.18]$; cross-problem shuffled $+0.110$, within-pair shuffled $-0.020$).
-
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/exp18_memory_kernel_and_piecewise_cover.png}
-\caption{\textbf{Identical multisets produce up to 199 pp order-only spread, bursts decay exponentially at $w=32$, and two-partition Cover tightens RLVR bounds $6.29\times$--$6.96\times$.} Exp~18 (416 CPU MLP runs + 500 RLVR permutations): burst half-life is $m_{1/2}=561.5$ updates ($R^2=0.933$) at $w=32$ before ceiling saturation at $w\ge 128$; Cover and Hedge incur zero violations across 3{,}507 individual checks.}
-\label{fig:exp18}
+\includegraphics[width=\linewidth]{figures/exp19_vb_bandit_lp_and_pm.png}
+\caption{\textbf{Exact rational partial monitoring separates tests-only auditing ($\Theta(T)$) from randomized spot-checks ($\Theta(T^{2/3})$), while exact WoR uniform IPW outperforms disagreement weighting on $N=776$.} Exp~19 (pure-\texttt{Fraction} LP/PM classifier; primary $v^*=18/24=0.75$, IGW $4.109\times$ $[4.076, 4.142]$; \textsc{VB255} WoR betting coverage $\ge 0.9630$).}
+\label{fig:exp19}
 \end{figure}

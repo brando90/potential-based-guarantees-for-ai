@@ -55,10 +55,10 @@ class ArmData:
     tokens: np.ndarray
     turns: np.ndarray
     wall_seconds: np.ndarray
-    # Shape (6,) pairwise mixed-group counts for each of the 6 replicate pairs
+    # Shape (6,) pairwise mixed-group counts and full 2-replicate costs (sum of r1 + r2)
     pair_mixed_counts: np.ndarray
-    pair_mean_tokens: np.ndarray
-    pair_mean_turns: np.ndarray
+    pair_total_tokens: np.ndarray
+    pair_total_turns: np.ndarray
     # Shape (n_specs,) binary indicator of whether spec is mixed across all 4 reps
     spec_is_mixed: np.ndarray
     full_mixed_count: int
@@ -107,8 +107,9 @@ def load_vero_arms() -> list[ArmData]:
         pair_turns = np.zeros(len(REPLICATE_PAIRS), dtype=np.float64)
         for idx, (r1, r2) in enumerate(REPLICATE_PAIRS):
             pair_counts[idx] = float(np.sum(mat[r1 - 1] != mat[r2 - 1]))
-            pair_toks[idx] = 0.5 * (tokens[r1 - 1] + tokens[r2 - 1])
-            pair_turns[idx] = 0.5 * (turns[r1 - 1] + turns[r2 - 1])
+            # Observing a replicate pair (r1, r2) consumes BOTH replicates' tokens and turns.
+            pair_toks[idx] = tokens[r1 - 1] + tokens[r2 - 1]
+            pair_turns[idx] = turns[r1 - 1] + turns[r2 - 1]
 
         col_sums = np.sum(mat, axis=0)
         spec_is_mixed = ((col_sums > 0) & (col_sums < 4)).astype(np.float64)
@@ -124,8 +125,8 @@ def load_vero_arms() -> list[ArmData]:
                 turns=turns,
                 wall_seconds=wall,
                 pair_mixed_counts=pair_counts,
-                pair_mean_tokens=pair_toks,
-                pair_mean_turns=pair_turns,
+                pair_total_tokens=pair_toks,
+                pair_total_turns=pair_turns,
                 spec_is_mixed=spec_is_mixed,
                 full_mixed_count=int(np.sum(spec_is_mixed)),
             )
@@ -303,8 +304,8 @@ def run_policy_replay(
             p_idx = int(rng.integers(0, len(REPLICATE_PAIRS)))
             raw_y = float(arm.pair_mixed_counts[p_idx])
             r_t = raw_y / float(max_specs)
-            tok_t = float(arm.pair_mean_tokens[p_idx])
-            trn_t = float(arm.pair_mean_turns[p_idx])
+            tok_t = float(arm.pair_total_tokens[p_idx])
+            trn_t = float(arm.pair_total_turns[p_idx])
         elif mode == "per_spec":
             s_idx = int(rng.integers(0, arm.n_specs))
             raw_y = float(arm.spec_is_mixed[s_idx])
@@ -391,8 +392,8 @@ def compute_split_half_stability(arms: list[ArmData], rng: np.random.Generator, 
         if criterion == "mixed_rate":
             return float(m / arm.n_specs)
         if criterion == "rho_per_mtok":
-            # For G=2, advantage_mass per mixed spec is 2*1*1/(2-1) = 2; total tokens = 2 * pair_mean_tokens
-            total_tok = 2.0 * arm.pair_mean_tokens[pair_idx]
+            # For G=2, advantage_mass per mixed spec is 2*1*1/(2-1) = 2; pair_total_tokens is already r1 + r2.
+            total_tok = arm.pair_total_tokens[pair_idx]
             return float(1e6 * (2.0 * m) / total_tok)
         raise ValueError(criterion)
 

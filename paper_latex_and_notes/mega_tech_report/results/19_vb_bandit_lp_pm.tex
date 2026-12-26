@@ -2,18 +2,19 @@
 %% result-date: 12-14-2026
 %% result-time: 11:32
 %% experiment: 19_vb_generator_bandit_lp_duality_and_partial_monitoring_start_14Dec2026
-%% headline: H1 SUPPORTED (exact LP v*=81/128, IGW 2.644x); H2 NOT\_ESTABLISHED (ceiling cov 0.9865, floor 1.352x 1/pi\_min penalty).
+%% headline: H1 SUPPORTED (primary LP v*=18/24=0.75, IGW 4.109x; 15/24 sens. v*=81/128, 2.644x); H2 NOT\_SUPPORTED (exact WoR unif. IPW cov >= 0.9690, narrower than disagreement 1.31x--1.37x).
 
 \subsection*{Bottom line}
-Calibrated to \texttt{veribench.md} generator yields ($2{,}000$ runs, $T=200$), exact LP duality yields $v^* = 81/128 = 0.6328125$ (primal--dual gap $0.0$, $3/8$ dead arms flagged), with IGW achieving $2.644\times$ $[2.626, 2.661]$ yield ($0/2{,}000$ bound viol.) and Exp3 $2.265\times$ (H1 SUPPORTED). Exact rational Bart\'ok et al.\ classification separates tests-only ($\Theta(T)$) from randomized spot-checks ($\Theta(T^{2/3})$); on public \texttt{VB255} ($N=776$), disagreement IPW WSR tightens the hack-gap ceiling ($0.9865$ cov, $2.56\%$ query savings), while the near-zero certified violation floor ($8/776$) incurs a $1.352\times$ $1/\pi_{\min}$ range penalty (H2 NOT\_ESTABLISHED).
+Calibrated to \texttt{veribench.md} generator yields ($2{,}000$ runs, $T=200$), exact LP duality yields $v^* = 18/24 = 0.75$ primary ($v^*=81/128$ under $15/24$ sensitivity; primal--dual gap $0.0$, $3/8$ dead arms), with IGW achieving $4.109\times$ $[4.076, 4.142]$ yield ($2.644\times$ sens.) and Exp3 $3.238\times$ (H1 SUPPORTED). Pure-\texttt{Fraction} Bart\'ok et al.\ classification separates tests-only ($\Theta(T)$) from randomized spot-checks ($\Theta(T^{2/3})$); on public \texttt{VB255} ($N=776$), exact WoR uniform IPW achieves $\ge 0.9690$ coverage and is strictly narrower than disagreement-weighted WR IPW ($1.31\times$ ceiling, $2.05\times$ rare floor) and stratified WoR ($1.37\times$ ceiling, $2.25\times$ rare floor), confirming H2 NOT\_SUPPORTED on finite-$N$ width reduction.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}
 \toprule
 Component & Metric & Estimate (95\% CI) & Gate \\ \midrule
-LP Duality \& IGW ($2{,}000$) & $v^*$ / IGW ratio & $81/128$ (gap $0$) / $2.644\times$ $[2.626, 2.661]$ & H1 SUPPORTED \\
-PM Classifier (exact $\mathbb{Q}$) & Tests-only vs. spot & $\Theta(T)$ vs. $\Theta(T^{2/3})$ & SUPPORTED \\
-VB255 IPW WSR ($N=776$) & Ceiling vs. floor width & $0.985\times$ ($-2.56\%$ q) vs. $1.352\times$ & H2 NOT\_ESTABLISHED \\
+LP Duality \& IGW ($2{,}000$) & Primary $v^*$ / IGW ratio & $18/24=0.75$ (gap $0$) / $4.109\times$ $[4.076, 4.142]$ & H1 SUPPORTED \\
+LP Sensitivity ($15/24$) & Sens.\ $v^*$ / IGW ratio & $81/128$ (gap $0$) / $2.644\times$ $[2.626, 2.661]$ & SUPPORTED \\
+PM Classifier (pure $\mathbb{Q}$) & Tests-only vs. spot & $\Theta(T)$ vs. $\Theta(T^{2/3})$ & SUPPORTED \\
+VB255 Exact WoR/WR ($N=776$) & Disagr.\ vs.\ Unif.\ width & $1.31\times$--$1.37\times$ (ceil) / $2.05\times$--$2.25\times$ (floor) & H2 NOT\_SUPPORTED \\
 \bottomrule
 \end{tabular}}
 
@@ -24,5 +25,5 @@ VB255 IPW WSR ($N=776$) & Ceiling vs. floor width & $0.985\times$ ($-2.56\%$ q) 
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Python 3.11.6 local CPU, 8/8 pytest, commit \texttt{20eec46}, \texttt{experiments/19\_vb\_generator\_bandit\_lp\_duality\_and\_partial\_monitoring\_start\_14Dec2026/results.md}.
+  \item Python 3.11.6 local CPU, 9/9 pytest, commit \texttt{20eec46}, \texttt{experiments/19\_vb\_generator\_bandit\_lp\_duality\_and\_partial\_monitoring\_start\_14Dec2026/results.md}.
 \end{itemize}

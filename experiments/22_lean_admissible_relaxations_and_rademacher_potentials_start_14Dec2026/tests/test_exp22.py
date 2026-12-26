@@ -72,7 +72,7 @@ def test_lean_check_audit_receipt() -> None:
 
 
 def test_mutation_audit_receipt() -> None:
-    """20/20 (100%) statement mutants killed with 0 survivors across all 4 pillars."""
+    """20/20 (100%) semantically false, counterexample-backed mutants killed with 0 survivors."""
     mut_path = RESULTS_DIR / "mutation_audit.json"
     assert mut_path.exists()
     data = json.loads(mut_path.read_text())
@@ -80,9 +80,25 @@ def test_mutation_audit_receipt() -> None:
     assert data["killed"] == 20
     assert data["survivors"] == 0
     assert data["kill_rate"] == pytest.approx(1.0)
+    assert data["all_semantically_false_counterexample_backed"] is True
     for pillar in ["Pillar1", "Pillar2", "Pillar3", "Pillar4"]:
         assert data["per_pillar"][pillar]["total"] == 5
         assert data["per_pillar"][pillar]["killed"] == 5
+    for row in data["mutants"]:
+        assert row["killed"] is True
+        assert isinstance(row.get("counterexample"), str) and len(row["counterexample"]) > 0
+        assert row.get("counterexample_verified") is True
+
+
+def test_mutation_counterexamples_semantically_false() -> None:
+    """Programmatically verify exact finite counterexamples for all 20/20 mutants."""
+    import sys
+    sys.path.insert(0, str(EXP_DIR / "scripts"))
+    import exp22_verify_and_mutate as mod
+
+    checks = mod.verify_all_counterexamples()
+    assert len(checks) == 20
+    assert all(checks.values())
 
 
 def test_python_tree_crosscheck_receipt_and_plot() -> None:

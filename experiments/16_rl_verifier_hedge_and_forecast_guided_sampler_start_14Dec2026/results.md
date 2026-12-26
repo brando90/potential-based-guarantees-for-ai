@@ -4,16 +4,16 @@
 
 **Status:** COMPLETE (numerically checked, Lean pending; completed 12-14-2026 PST on local Mac arm64 CPU, Python 3.11.6, `seed = 20261214`, `$0.00` billed API spend).
 
-**Receipts:** [exp16_summary.json](results/exp16_summary.json) · [exp16_part_a_hedge_streams.csv](results/exp16_part_a_hedge_streams.csv) · [exp16_part_a_sanmi_bracket.csv](results/exp16_part_a_sanmi_bracket.csv) · [exp16_part_a_exploit_transfer.csv](results/exp16_part_a_exploit_transfer.csv) · [exp16_part_b_panel_14b.csv](results/exp16_part_b_panel_14b.csv) · [exp16_part_b_sampler_comparison.csv](results/exp16_part_b_sampler_comparison.csv) · [Figure](results/exp16_verifier_hedge_and_sampler.png) · [Script](scripts/exp16_run.py) · [Tests](tests/test_exp16.py) (`9/9` passed in `0.37s`).
+**Receipts:** [exp16_summary.json](results/exp16_summary.json) · [exp16_part_a_hedge_streams.csv](results/exp16_part_a_hedge_streams.csv) · [exp16_part_a_sanmi_bracket.csv](results/exp16_part_a_sanmi_bracket.csv) · [exp16_part_a_exploit_transfer.csv](results/exp16_part_a_exploit_transfer.csv) · [exp16_part_b_panel_14b.csv](results/exp16_part_b_panel_14b.csv) · [exp16_part_b_sampler_comparison.csv](results/exp16_part_b_sampler_comparison.csv) · [Figure](results/exp16_verifier_hedge_and_sampler.png) · [Script](scripts/exp16_run.py) · [Tests](tests/test_exp16.py) (`10/10` passed).
 
 ## Gate Verdicts
 
 | Gate | Verdict | Exact Quantitative Evidence (`seed = 20261214`, `1,000` bootstrap draws) |
 |---|---|---|
 | **H1 (Verifier Hedge)** | **SUPPORTED** | `0 / 600` violations of Hedge's linear average regret bound $\sqrt{\ln K / (2T)}$ (`K = 5` verifiers) and `0 / 600` violations of the mixable squared-loss bound $2 \ln K = 3.2189$ across `200` random permutations (`T = 9,278`), `200` system-clustered streams (`T = 9,278`), and `200` adaptive best-of-5 attacker streams (`T = 896`). |
-| **H2a (Pure `p(1-p)` Top-`k` Coverage Collapse)** | **SUPPORTED** | On the calibrated 14B `1,024`-prompt pool, `pure_signal_top64` collapses effective coverage $H(q)$ by `87.3%` relative to `uniform` (`0.0589` vs `0.4624`, difference `top64 - uniform = -0.4035`), dropping predicted 14B held-out pass@1 gain by `-13.317 pp` at `16M` tokens (`-14.994 pp` vs `-1.677 pp`). |
-| **H2b (Trust-Region Forecast-Guided `U(rho, H)` Sampler)** | **SUPPORTED** | With trust-region constraint $\rho(q) \ge \rho_{\text{unif}} = 11.99$, `forecast_guided_U` beats both `uniform` (`+0.880 pp` at `16M`, non-overlapping 95% CIs `[-0.813, -0.766]` vs `[-1.694, -1.655]`) and `pure_signal_top64` (`+14.197 pp`) at all three budgets (`8M, 16M, 24M`). **Caveat:** unconstrained Eq. 7 optimization exploits $\beta_\rho < 0$ by driving $\rho \to 0^+$ (`9.5e-12`, extrapolated `+114.26 pp`, outside training domain `[2.94, 29.13]`). |
-| **H2c (Floored IGW on `U` vs `uniform` on Pooled `1,024`-Prompt $H$)** | **NOT_SUPPORTED** | On the pooled `1,024`-prompt pool, 4-quadrant `floored_IGW_U` beats `pure_signal_top64` (`+11.714 pp` at `16M`) and `floored_IGW_signal` (`+5.023 pp`), but loses to `uniform` (`-3.280 pp` vs `-1.677 pp`, difference `-1.603 pp`) because concentrating mass on one quadrant shrinks cross-quadrant $H(q)$ (`0.4081` vs `0.4624`) relative to `M = 1,024`. |
+| **H2a (Pure `p(1-p)` Top-`k` Coverage Collapse)** | **SUPPORTED** | On the calibrated 14B `1,024`-prompt pool, `pure_signal_top64` collapses effective coverage $H(q)$ by `87.3%` relative to `uniform` (`0.0589` vs `0.4624`, difference `top64 - uniform = -0.4035`), dropping predicted 14B held-out pass@1 gain by `-13.317 pp` at `16M` tokens (`-14.994 pp` vs `-1.677 pp`, paired 95% CI `[-13.750, -12.949]`). **Domain note:** `pure_signal_top64` ($\rho = 57.39$) and `pure_signal_top128` ($\rho = 47.77$) are extrapolated outside the Eq. 7 training domain `[2.94, 29.13]`. |
+| **H2b (Strict Trust-Region Forecast-Guided `U(rho, H)` Sampler)** | **SUPPORTED** | With strict zero-slack trust-region constraint $\rho(q) \ge \rho_{\text{unif}} = 11.9863$ (`12.0052` at `8M`, `11.9896` at `16M`, `12.3246` at `24M`), `forecast_guided_U` beats both `uniform` (`+0.853 pp` at `16M`, paired prompt-level 95% percentile CI `[+0.691, +1.006]`, `ci_low > 0`) and `pure_signal_top64` (`+14.170 pp` at `16M`, paired 95% CI `[+13.790, +14.576]`) at all three budgets (`8M, 16M, 24M`). **Caveat:** unconstrained Eq. 7 optimization exploits $\beta_\rho < 0$ by driving $\rho \to 0^+$ (`9.5e-12`, extrapolated `+114.26 pp`, outside training domain `[2.94, 29.13]`). |
+| **H2c (Floored IGW on `U` vs `uniform` on Pooled `1,024`-Prompt $H$)** | **NOT_SUPPORTED** | On the pooled `1,024`-prompt pool, 4-quadrant `floored_IGW_U` beats `pure_signal_top64` (`+11.713 pp` at `16M`, paired 95% CI `[+11.341, +12.154]`) and `floored_IGW_signal` (`+5.023 pp`), but loses to `uniform` (`-3.280 pp` vs `-1.677 pp`, paired difference `-1.604 pp`, 95% CI `[-1.790, -1.406]`) because concentrating mass on one quadrant shrinks cross-quadrant $H(q)$ (`0.4081` vs `0.4624`) relative to `M = 1,024`. |
 | **H2d (Floored IGW on `U` vs `uniform` & `max_rho` on Exact 14B 4-Env Panel)** | **SUPPORTED** | On the exact published 14B 4-environment panel (`n = 12` points), `floored_IGW_U` achieves `+1.213 pp` mean observed utility (`regret = 2.093 pp`), beating `uniform` (`+0.590 pp`, difference `+0.623 pp`) and `max_rho` (`-1.117 pp`, difference `+2.330 pp`). |
 | **Overall H2** | **PARTIALLY_SUPPORTED** | `H2a`, `H2b` (with trust region), and `H2d` are `SUPPORTED`; `H2c` is `NOT_SUPPORTED` on the pooled prompt metric, and unconstrained Eq. 7 optimization is unsafe without a $\rho$ trust region. |
 
@@ -79,21 +79,26 @@ Source: read-only `/Users/brandomiranda/rl-4-code-verification/experiments/16_he
 
 ### B2. Calibrated 14B `1,024`-Prompt Pool Sampler Comparison (Frozen Eq. 7 Utility Surface)
 - **Setup:** Deterministic `M = 1,024` prompt pool (`256` per quadrant `HH, HL, LH, LL`, calibrated to exact published 14B `TABLE5_14B` LOO $\rho$, $H$, and empty rates). Effective coverage $H(q) = (\sum_i q_i m_i)^2 / (M \sum_i (q_i m_i)^2) \in [0, 1]$ (reduces identically to the paper's uniform $H$ when $q_i = 1/M$). Utility is predicted 14B held-out pass@1 gain in percentage points (pp, higher better) via frozen Eq. 7. Note: this evaluates the frozen Eq. 7 surface (no new RL post-training was run).
-- **Uncertainty:** 95% percentile bootstrap CIs (`1,000` bootstrap draws over `200` resampled pools of `M = 1,024` prompts, `seed = 20261214`).
+- **Uncertainty:** Direct prompt-level 95% percentile bootstrap CIs (`n_boot = 1,000` prompt resamples of size `M = 1,024`, `seed = 20261214`, no double-bootstrapping), plus paired policy-difference CIs computed on identical prompt resamples.
 
 #### `16M` Token Budget (representative; `8M` and `24M` show identical policy ordering in [exp16_part_b_sampler_comparison.csv](results/exp16_part_b_sampler_comparison.csv))
 
-| Policy | Exact $\rho(q)$ | Exact $H(q)$ [95% CI] | Predicted 14B Utility (pp) [95% CI] | Regret vs Best (pp) |
-|---|---:|---:|---:|---:|
-| `forecast_guided_U` (trust-region $\rho \ge \rho_{\text{unif}}$) | `11.93` | `0.5132` [`0.5116`, `0.5159`] | **`-0.797`** [`-0.813`, `-0.766`] | `0.000` |
-| `uniform` | `11.99` | `0.4624` [`0.4609`, `0.4651`] | `-1.677` [`-1.694`, `-1.655`] | `0.880` |
-| `floored_IGW_U` (4-quadrant, $\gamma=50, \epsilon=0.1$) | `14.14` | `0.4081` [`0.4064`, `0.4103`] | `-3.280` [`-3.306`, `-3.261`] | `2.483` |
-| `floored_IGW_signal` (10-bin, $\gamma=10, \epsilon=0.2$) | `22.69` | `0.2271` [`0.2262`, `0.2288`] | `-8.303` [`-8.316`, `-8.276`] | `7.506` |
-| `pure_signal_top128` | `47.77` | `0.1169` [`0.1160`, `0.1186`] | `-13.253` [`-13.275`, `-13.221`] | `12.456` |
-| `pure_signal_top64` | `57.39` | `0.0589` [`0.0582`, `0.0603`] | `-14.994` [`-15.012`, `-14.973`] | `14.197` |
+| Policy | Exact $\rho(q)$ | In Domain `[2.94, 29.13]`? | Exact $H(q)$ [95% CI] | Predicted 14B Utility (pp) [95% CI] | Regret vs Best (pp) |
+|---|---:|:---:|---:|---:|---:|
+| `forecast_guided_U` (strict $\rho \ge \rho_{\text{unif}}$) | `11.9896` | Yes | `0.5129` [`0.4826`, `0.5410`] | **`-0.824`** [`-1.122`, `-0.541`] | `0.000` |
+| `uniform` | `11.9863` | Yes | `0.4624` [`0.4345`, `0.4885`] | `-1.677` [`-1.940`, `-1.422`] | `0.853` |
+| `floored_IGW_U` (4-quadrant, $\gamma=50, \epsilon=0.1$) | `14.1382` | Yes | `0.4081` [`0.3834`, `0.4342`] | `-3.280` [`-3.589`, `-2.951`] | `2.457` |
+| `floored_IGW_signal` (10-bin, $\gamma=10, \epsilon=0.2$) | `22.6854` | Yes | `0.2271` [`0.2109`, `0.2445`] | `-8.303` [`-8.544`, `-8.001`] | `7.479` |
+| `pure_signal_top128` (extrapolated) | `47.7718` | **No (extrap.)** | `0.1169` [`0.0975`, `0.1353`] | `-13.253` [`-13.605`, `-12.921`] | `12.429` |
+| `pure_signal_top64` (extrapolated) | `57.3925` | **No (extrap.)** | `0.0589` [`0.0452`, `0.0727`] | `-14.994` [`-15.297`, `-14.725`] | `14.170` |
+
+**Paired prompt-level differences (`forecast_guided_U` minus baseline, 1,000 shared prompt resamples):**
+- `8M`: vs `uniform` `+0.580 pp` (`[+0.446, +0.710]`), vs `pure_signal_top64` `+9.620 pp` (`[+9.321, +9.922]`), vs `floored_IGW_U` `+1.211 pp` (`[+1.060, +1.368]`).
+- `16M`: vs `uniform` `+0.853 pp` (`[+0.691, +1.006]`), vs `pure_signal_top64` `+14.170 pp` (`[+13.790, +14.576]`), vs `floored_IGW_U` `+2.457 pp` (`[+2.213, +2.681]`).
+- `24M`: vs `uniform` `+0.836 pp` (`[+0.647, +1.026]`), vs `pure_signal_top64` `+16.646 pp` (`[+16.165, +17.140]`), vs `floored_IGW_U` `+3.205 pp` (`[+2.908, +3.503]`).
 
 **Unconstrained Eq. 7 Optimization Audit (Critical Counterevidence):** Optimizing Eq. 7 *without* a lower trust-region bound on $\rho(q)$ exploits the negative slope $\beta_\rho = -0.076673$ by placing nearly all mass on zero-signal (`m_i = 0`) prompts, collapsing $\rho(q)$ to `9.47e-12` (far outside the training domain `[2.94, 29.13]`) and producing a spurious extrapolated utility of `+114.26 pp`. Forecast-guided optimization of Eq. 7 therefore **requires** a domain trust-region constraint ($\rho(q) \ge \rho_{\text{unif}}$).
 
 ![Experiment 16 Verifier Hedge and Forecast-Guided Sampler](results/exp16_verifier_hedge_and_sampler.png)
 
-**TLDR-end:** [potential-based-guarantees-for-ai: 16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026] H1 SUPPORTED (`0/600` linear & mixable Hedge bound violations on `9,278` real VeriBench v1 cells; `IC_tests`<->`IC_proofs` exploit transfer `64–71%` vs `0.4–1.3%` for `FSC`); H2 PARTIALLY_SUPPORTED (`pure_signal_top64` collapses $H$ by `87.3%`, trust-region `forecast_guided_U` beats `uniform` by `+0.88 pp` and `top64` by `+14.20 pp` at `16M`, while unconstrained Eq. 7 exploits $\rho \to 0$ and 4-quadrant `floored_IGW_U` trails `uniform` on pooled prompt $H$).
+**TLDR-end:** [potential-based-guarantees-for-ai: 16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026] H1 SUPPORTED (`0/600` linear & mixable Hedge bound violations on `9,278` real VeriBench v1 cells; `IC_tests`<->`IC_proofs` exploit transfer `64–71%` vs `0.4–1.3%` for `FSC`); H2 PARTIALLY_SUPPORTED (`pure_signal_top64` collapses $H$ by `87.3%` and is extrapolated at $\rho=57.39$, strict zero-slack trust-region `forecast_guided_U` beats `uniform` by `+0.853 pp` [paired 95% CI `+0.691, +1.006`] and `top64` by `+14.170 pp` at `16M`, while unconstrained Eq. 7 exploits $\rho \to 0$ and 4-quadrant `floored_IGW_U` trails `uniform` on pooled prompt $H$).

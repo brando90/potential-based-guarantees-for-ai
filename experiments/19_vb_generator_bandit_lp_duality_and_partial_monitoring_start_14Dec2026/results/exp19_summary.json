@@ -8,14 +8,14 @@
     "exp24": "veribench.md \u00a71.2: plain testing finds 17/23 real agent bugs; 6/23 = 26.1% slip past every test"
   },
   "part_a_lp_duality": {
-    "v_primal": 0.6328125,
-    "v_dual": 0.6328125,
-    "v_star": 0.6328125,
+    "v_primal": 0.75,
+    "v_dual": 0.75,
+    "v_star": 0.75,
     "primal_dual_gap": 0.0,
     "duality_certified_lt_1e12": true,
     "p_star": {
-      "exp20_rare_trigger_2e64": 0.8125,
-      "exp18_onept_modulo": 0.1875,
+      "exp20_rare_trigger_2e64": 1.0,
+      "exp18_onept_modulo": 0.0,
       "exp24_organic_agent_bug": 0.0,
       "exp22_ioi_single_site": 0.0,
       "exp20_literal_eq_K": 0.0,
@@ -26,12 +26,12 @@
     "q_star": {
       "DT_1e3": 0.0,
       "Fuzz_Hyp_Ath": 0.0,
-      "DT_1e4": 0.062499999999999944,
-      "Agent_Eval_Mix": 0.9375
+      "DT_1e4": 1.0,
+      "Agent_Eval_Mix": 0.0
     },
     "p_star_vec": [
-      0.8125,
-      0.1875,
+      1.0,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -42,11 +42,11 @@
     "q_star_vec": [
       0.0,
       0.0,
-      0.062499999999999944,
-      0.9375
+      1.0,
+      0.0
     ],
-    "min_defender_payoff_at_p_star": 0.6328125,
-    "max_arm_payoff_at_q_star": 0.6328125,
+    "min_defender_payoff_at_p_star": 0.75,
+    "max_arm_payoff_at_q_star": 0.75,
     "dead_zero_yield_arms": [
       "dead_vacuous_spec",
       "dead_noncompiling_mutant",
@@ -55,6 +55,7 @@
     "dead_zero_yield_count": 3,
     "dead_zero_yield_fraction": 0.375,
     "zero_support_arms": [
+      "exp18_onept_modulo",
       "exp24_organic_agent_bug",
       "exp22_ioi_single_site",
       "exp20_literal_eq_K",
@@ -63,8 +64,7 @@
       "dead_trivial_dt_killed"
     ],
     "active_support_arms": [
-      "exp20_rare_trigger_2e64",
-      "exp18_onept_modulo"
+      "exp20_rare_trigger_2e64"
     ],
     "n_arms": 8,
     "n_defenders": 4
@@ -72,44 +72,46 @@
   "part_a_bandit": {
     "n_runs": 2000,
     "T": 200,
+    "D": 5,
     "seed": 20261214,
-    "v_star": 0.6328125,
-    "expected_minimax_yield_T": 126.5625,
+    "v_star": 0.75,
+    "expected_minimax_yield_T": 150.0,
     "theoretical_bounds": {
       "exp3_regret_bound_sqrt_2ATlnA": 81.57335921350472,
-      "igw_squarecb_regret_bound_2sqrt_ATlnT": 184.23124439567272
+      "igw_squarecb_regret_bound_2sqrt_ATDlnT": 411.95358604810133,
+      "bound_type": "expectation_bound_E_R_T"
     },
     "algorithms": {
       "uniform": {
         "cum_yield": {
-          "mean": 38.6225,
-          "sd": 5.559626648817087,
-          "se": 0.12431703116274356,
-          "ci95_low": 38.37883861892102,
-          "ci95_high": 38.86616138107898,
-          "p05": 30.0,
-          "p50": 39.0,
-          "p95": 47.049999999999955
+          "mean": 28.8795,
+          "sd": 4.999147476094686,
+          "se": 0.11178433586094222,
+          "ci95_low": 28.660402701712552,
+          "ci95_high": 29.098597298287448,
+          "p05": 21.0,
+          "p50": 29.0,
+          "p95": 37.0
         },
         "avg_yield_per_round": {
-          "mean": 0.19311250000000002,
-          "sd": 0.02779813324408544,
-          "se": 0.000621585155813718,
-          "ci95_low": 0.19189419309460512,
-          "ci95_high": 0.19433080690539492,
-          "p05": 0.15,
-          "p50": 0.195,
-          "p95": 0.23524999999999976
+          "mean": 0.14439749999999998,
+          "sd": 0.02499573738047343,
+          "se": 0.0005589216793047111,
+          "ci95_low": 0.14330201350856275,
+          "ci95_high": 0.14549298649143722,
+          "p05": 0.105,
+          "p50": 0.145,
+          "p95": 0.185
         },
         "cum_regret": {
-          "mean": 91.874,
-          "sd": 6.98996092813747,
-          "se": 0.15630027795382903,
-          "ci95_low": 91.5676514552105,
-          "ci95_high": 92.1803485447895,
-          "p05": 81.0,
-          "p50": 92.0,
-          "p95": 104.0
+          "mean": 121.4295,
+          "sd": 7.388391158564629,
+          "se": 0.16520944874908938,
+          "ci95_low": 121.10568948045179,
+          "ci95_high": 121.75331051954822,
+          "p05": 109.0,
+          "p50": 121.0,
+          "p95": 134.0
         },
         "yield_ratio_vs_uniform": {
           "ratio_of_means": 1.0,
@@ -119,108 +121,110 @@
       },
       "exp3": {
         "cum_yield": {
-          "mean": 87.496,
-          "sd": 9.9358615465563,
-          "se": 0.22217261833126076,
-          "ci95_low": 87.06054166807073,
-          "ci95_high": 87.93145833192926,
-          "p05": 70.0,
-          "p50": 88.0,
-          "p95": 103.0
+          "mean": 93.507,
+          "sd": 10.93305615363011,
+          "se": 0.24447056761339309,
+          "ci95_low": 93.02783768747776,
+          "ci95_high": 93.98616231252225,
+          "p05": 74.0,
+          "p50": 94.0,
+          "p95": 110.0
         },
         "avg_yield_per_round": {
-          "mean": 0.43748000000000004,
-          "sd": 0.0496793077327815,
-          "se": 0.001110863091656304,
-          "ci95_low": 0.4353027083403537,
-          "ci95_high": 0.4396572916596464,
-          "p05": 0.35,
-          "p50": 0.44,
-          "p95": 0.515
+          "mean": 0.46753500000000003,
+          "sd": 0.054665280768150554,
+          "se": 0.0012223528380669656,
+          "ci95_low": 0.4651391884373888,
+          "ci95_high": 0.4699308115626113,
+          "p05": 0.37,
+          "p50": 0.47,
+          "p95": 0.55
         },
         "cum_regret": {
-          "mean": 43.0005,
-          "sd": 9.015827323166775,
-          "se": 0.20160002768000873,
-          "ci95_low": 42.605363945747186,
-          "ci95_high": 43.39563605425282,
-          "p05": 30.0,
-          "p50": 42.0,
-          "p95": 59.0
+          "mean": 56.802,
+          "sd": 8.879708362908387,
+          "se": 0.19855631519836525,
+          "ci95_low": 56.412829622211206,
+          "ci95_high": 57.191170377788794,
+          "p05": 45.0,
+          "p50": 56.0,
+          "p95": 73.0
         },
         "yield_ratio_vs_uniform": {
-          "ratio_of_means": 2.265415237232183,
-          "ci95_low": 2.2488370369950124,
-          "ci95_high": 2.282283480158649,
-          "paired_per_run_mean": 2.31003361581812
+          "ratio_of_means": 3.2378330649768867,
+          "ci95_low": 3.2093045007259473,
+          "ci95_high": 3.2647149954059125,
+          "paired_per_run_mean": 3.333663577048574
         },
-        "bound_violation_count": 2,
-        "bound_violation_rate": 0.001,
+        "bound_violation_count": 22,
+        "bound_violation_rate": 0.011,
         "mean_regret_within_theory_bound": true,
-        "mean_avg_yield_plus_regret_over_T": 0.6524825
+        "mean_regret_ci95_high_within_theory_bound": true,
+        "mean_avg_yield_plus_regret_over_T": 0.751545
       },
       "igw_squarecb": {
         "cum_yield": {
-          "mean": 102.104,
-          "sd": 8.567373222987953,
-          "se": 0.19157228915212526,
-          "ci95_low": 101.72851831326183,
-          "ci95_high": 102.47948168673817,
-          "p05": 88.0,
-          "p50": 102.0,
-          "p95": 116.0
+          "mean": 118.654,
+          "sd": 9.404919470953889,
+          "se": 0.21030039259964253,
+          "ci95_low": 118.2418112305047,
+          "ci95_high": 119.0661887694953,
+          "p05": 102.0,
+          "p50": 119.0,
+          "p95": 133.0
         },
         "avg_yield_per_round": {
-          "mean": 0.51052,
-          "sd": 0.04283686611493977,
-          "se": 0.0009578614457606264,
-          "ci95_low": 0.5086425915663092,
-          "ci95_high": 0.5123974084336907,
-          "p05": 0.44,
-          "p50": 0.51,
-          "p95": 0.58
+          "mean": 0.59327,
+          "sd": 0.04702459735476944,
+          "se": 0.0010515019629982125,
+          "ci95_low": 0.5912090561525235,
+          "ci95_high": 0.5953309438474764,
+          "p05": 0.51,
+          "p50": 0.595,
+          "p95": 0.665
         },
         "cum_regret": {
-          "mean": 28.3925,
-          "sd": 7.849028435015817,
-          "se": 0.17550961138024157,
-          "ci95_low": 28.048501161694723,
-          "ci95_high": 28.736498838305273,
-          "p05": 17.0,
-          "p50": 27.0,
-          "p95": 43.0
+          "mean": 31.655,
+          "sd": 7.408199221663381,
+          "se": 0.1656523705050035,
+          "ci95_low": 31.330321353810195,
+          "ci95_high": 31.979678646189807,
+          "p05": 22.0,
+          "p50": 31.0,
+          "p95": 44.049999999999955
         },
         "yield_ratio_vs_uniform": {
-          "ratio_of_means": 2.643640365072173,
-          "ci95_low": 2.6261563238771326,
-          "ci95_high": 2.66110812923555,
-          "paired_per_run_mean": 2.696647311200907
+          "ratio_of_means": 4.108589137623573,
+          "ci95_low": 4.075891795546891,
+          "ci95_high": 4.141750609078703,
+          "paired_per_run_mean": 4.23445340361406
         },
         "bound_violation_count": 0,
         "bound_violation_rate": 0.0,
         "mean_regret_within_theory_bound": true,
-        "mean_avg_yield_plus_regret_over_T": 0.6524825
+        "mean_regret_ci95_high_within_theory_bound": true,
+        "mean_avg_yield_plus_regret_over_T": 0.751545
       },
       "oracle": {
         "cum_yield": {
-          "mean": 130.4965,
-          "sd": 5.503556333513639,
-          "se": 0.12306326079735999,
-          "ci95_low": 130.25529600883718,
-          "ci95_high": 130.73770399116282,
-          "p05": 122.0,
-          "p50": 130.0,
-          "p95": 140.0
+          "mean": 150.309,
+          "sd": 6.154141347731943,
+          "se": 0.13761078396670795,
+          "ci95_low": 150.03928286342526,
+          "ci95_high": 150.57871713657474,
+          "p05": 141.0,
+          "p50": 150.0,
+          "p95": 160.0
         },
         "avg_yield_per_round": {
-          "mean": 0.6524825,
-          "sd": 0.027517781667568193,
-          "se": 0.0006153163039868,
-          "ci95_low": 0.6512764800441858,
-          "ci95_high": 0.6536885199558141,
-          "p05": 0.61,
-          "p50": 0.65,
-          "p95": 0.7
+          "mean": 0.751545,
+          "sd": 0.030770706738659725,
+          "se": 0.00068805391983354,
+          "ci95_low": 0.7501964143171262,
+          "ci95_high": 0.7528935856828738,
+          "p05": 0.705,
+          "p50": 0.75,
+          "p95": 0.8
         },
         "cum_regret": {
           "mean": 0.0,
@@ -233,10 +237,10 @@
           "p95": 0.0
         },
         "yield_ratio_vs_uniform": {
-          "ratio_of_means": 3.378768852352903,
-          "ci95_low": 3.3579723327077704,
-          "ci95_high": 3.3995448998624442,
-          "paired_per_run_mean": 3.4481964988427816
+          "ratio_of_means": 5.204695372149795,
+          "ci95_low": 5.1654856512302745,
+          "ci95_high": 5.243662941289677,
+          "paired_per_run_mean": 5.366296221119954
         }
       }
     },
@@ -244,6 +248,252 @@
       "yield_ge_1_5x_and_ci_gt_1": true,
       "lp_duality_and_dead_arms_certified": true,
       "verdict": "SUPPORTED"
+    }
+  },
+  "part_a_sensitivity_15_24": {
+    "description": "Symbolic-literal-solver sensitivity (Agent_Eval_Mix = 15/24 on exp20_rare_trigger_2e64)",
+    "lp_duality": {
+      "v_primal": 0.6328125,
+      "v_dual": 0.6328125,
+      "v_star": 0.6328125,
+      "primal_dual_gap": 0.0,
+      "duality_certified_lt_1e12": true,
+      "p_star": {
+        "exp20_rare_trigger_2e64": 0.8125,
+        "exp18_onept_modulo": 0.1875,
+        "exp24_organic_agent_bug": 0.0,
+        "exp22_ioi_single_site": 0.0,
+        "exp20_literal_eq_K": 0.0,
+        "dead_vacuous_spec": 0.0,
+        "dead_noncompiling_mutant": 0.0,
+        "dead_trivial_dt_killed": 0.0
+      },
+      "q_star": {
+        "DT_1e3": 0.0,
+        "Fuzz_Hyp_Ath": 0.0,
+        "DT_1e4": 0.062499999999999944,
+        "Agent_Eval_Mix": 0.9375
+      },
+      "p_star_vec": [
+        0.8125,
+        0.1875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_star_vec": [
+        0.0,
+        0.0,
+        0.062499999999999944,
+        0.9375
+      ],
+      "min_defender_payoff_at_p_star": 0.6328125,
+      "max_arm_payoff_at_q_star": 0.6328125,
+      "dead_zero_yield_arms": [
+        "dead_vacuous_spec",
+        "dead_noncompiling_mutant",
+        "dead_trivial_dt_killed"
+      ],
+      "dead_zero_yield_count": 3,
+      "dead_zero_yield_fraction": 0.375,
+      "zero_support_arms": [
+        "exp24_organic_agent_bug",
+        "exp22_ioi_single_site",
+        "exp20_literal_eq_K",
+        "dead_vacuous_spec",
+        "dead_noncompiling_mutant",
+        "dead_trivial_dt_killed"
+      ],
+      "active_support_arms": [
+        "exp20_rare_trigger_2e64",
+        "exp18_onept_modulo"
+      ],
+      "n_arms": 8,
+      "n_defenders": 4
+    },
+    "bandit": {
+      "n_runs": 2000,
+      "T": 200,
+      "D": 5,
+      "seed": 20261214,
+      "v_star": 0.6328125,
+      "expected_minimax_yield_T": 126.5625,
+      "theoretical_bounds": {
+        "exp3_regret_bound_sqrt_2ATlnA": 81.57335921350472,
+        "igw_squarecb_regret_bound_2sqrt_ATDlnT": 411.95358604810133,
+        "bound_type": "expectation_bound_E_R_T"
+      },
+      "algorithms": {
+        "uniform": {
+          "cum_yield": {
+            "mean": 38.6225,
+            "sd": 5.559626648817087,
+            "se": 0.12431703116274356,
+            "ci95_low": 38.37883861892102,
+            "ci95_high": 38.86616138107898,
+            "p05": 30.0,
+            "p50": 39.0,
+            "p95": 47.049999999999955
+          },
+          "avg_yield_per_round": {
+            "mean": 0.19311250000000002,
+            "sd": 0.02779813324408544,
+            "se": 0.000621585155813718,
+            "ci95_low": 0.19189419309460512,
+            "ci95_high": 0.19433080690539492,
+            "p05": 0.15,
+            "p50": 0.195,
+            "p95": 0.23524999999999976
+          },
+          "cum_regret": {
+            "mean": 91.874,
+            "sd": 6.98996092813747,
+            "se": 0.15630027795382903,
+            "ci95_low": 91.5676514552105,
+            "ci95_high": 92.1803485447895,
+            "p05": 81.0,
+            "p50": 92.0,
+            "p95": 104.0
+          },
+          "yield_ratio_vs_uniform": {
+            "ratio_of_means": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          }
+        },
+        "exp3": {
+          "cum_yield": {
+            "mean": 87.496,
+            "sd": 9.9358615465563,
+            "se": 0.22217261833126076,
+            "ci95_low": 87.06054166807073,
+            "ci95_high": 87.93145833192926,
+            "p05": 70.0,
+            "p50": 88.0,
+            "p95": 103.0
+          },
+          "avg_yield_per_round": {
+            "mean": 0.43748000000000004,
+            "sd": 0.0496793077327815,
+            "se": 0.001110863091656304,
+            "ci95_low": 0.4353027083403537,
+            "ci95_high": 0.4396572916596464,
+            "p05": 0.35,
+            "p50": 0.44,
+            "p95": 0.515
+          },
+          "cum_regret": {
+            "mean": 43.0005,
+            "sd": 9.015827323166775,
+            "se": 0.20160002768000873,
+            "ci95_low": 42.605363945747186,
+            "ci95_high": 43.39563605425282,
+            "p05": 30.0,
+            "p50": 42.0,
+            "p95": 59.0
+          },
+          "yield_ratio_vs_uniform": {
+            "ratio_of_means": 2.265415237232183,
+            "ci95_low": 2.2488370369950124,
+            "ci95_high": 2.282283480158649,
+            "paired_per_run_mean": 2.31003361581812
+          },
+          "bound_violation_count": 2,
+          "bound_violation_rate": 0.001,
+          "mean_regret_within_theory_bound": true,
+          "mean_regret_ci95_high_within_theory_bound": true,
+          "mean_avg_yield_plus_regret_over_T": 0.6524825
+        },
+        "igw_squarecb": {
+          "cum_yield": {
+            "mean": 102.104,
+            "sd": 8.567373222987953,
+            "se": 0.19157228915212526,
+            "ci95_low": 101.72851831326183,
+            "ci95_high": 102.47948168673817,
+            "p05": 88.0,
+            "p50": 102.0,
+            "p95": 116.0
+          },
+          "avg_yield_per_round": {
+            "mean": 0.51052,
+            "sd": 0.04283686611493977,
+            "se": 0.0009578614457606264,
+            "ci95_low": 0.5086425915663092,
+            "ci95_high": 0.5123974084336907,
+            "p05": 0.44,
+            "p50": 0.51,
+            "p95": 0.58
+          },
+          "cum_regret": {
+            "mean": 28.3925,
+            "sd": 7.849028435015817,
+            "se": 0.17550961138024157,
+            "ci95_low": 28.048501161694723,
+            "ci95_high": 28.736498838305273,
+            "p05": 17.0,
+            "p50": 27.0,
+            "p95": 43.0
+          },
+          "yield_ratio_vs_uniform": {
+            "ratio_of_means": 2.643640365072173,
+            "ci95_low": 2.6261563238771326,
+            "ci95_high": 2.66110812923555,
+            "paired_per_run_mean": 2.696647311200907
+          },
+          "bound_violation_count": 0,
+          "bound_violation_rate": 0.0,
+          "mean_regret_within_theory_bound": true,
+          "mean_regret_ci95_high_within_theory_bound": true,
+          "mean_avg_yield_plus_regret_over_T": 0.6524825
+        },
+        "oracle": {
+          "cum_yield": {
+            "mean": 130.4965,
+            "sd": 5.503556333513639,
+            "se": 0.12306326079735999,
+            "ci95_low": 130.25529600883718,
+            "ci95_high": 130.73770399116282,
+            "p05": 122.0,
+            "p50": 130.0,
+            "p95": 140.0
+          },
+          "avg_yield_per_round": {
+            "mean": 0.6524825,
+            "sd": 0.027517781667568193,
+            "se": 0.0006153163039868,
+            "ci95_low": 0.6512764800441858,
+            "ci95_high": 0.6536885199558141,
+            "p05": 0.61,
+            "p50": 0.65,
+            "p95": 0.7
+          },
+          "cum_regret": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "se": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "yield_ratio_vs_uniform": {
+            "ratio_of_means": 3.378768852352903,
+            "ci95_low": 3.3579723327077704,
+            "ci95_high": 3.3995448998624442,
+            "paired_per_run_mean": 3.4481964988427816
+          }
+        }
+      },
+      "h1_gate": {
+        "yield_ge_1_5x_and_ci_gt_1": true,
+        "lp_duality_and_dead_arms_certified": true,
+        "verdict": "SUPPORTED"
+      }
     }
   },
   "part_b_pm_audit": [
@@ -622,69 +872,69 @@
         "true_value": 0.4175257731958763,
         "uniform_ipw_wsr": {
           "coverage": {
-            "mean": 0.9845,
-            "sd": 0.12356125481657237,
-            "se": 0.0027629136515502912,
-            "ci95_low": 0.9790846892429614,
-            "ci95_high": 0.9899153107570386,
+            "mean": 0.969,
+            "sd": 0.17336097315574447,
+            "se": 0.0038764692062176085,
+            "ci95_low": 0.9614021203558134,
+            "ci95_high": 0.9765978796441865,
             "p05": 1.0,
             "p50": 1.0,
             "p95": 1.0
           },
           "width": {
-            "mean": 0.13805963882103042,
-            "sd": 0.01314788059931347,
-            "se": 0.0002939955478011559,
-            "ci95_low": 0.13748340754734015,
-            "ci95_high": 0.1386358700947207,
-            "p05": 0.11335911975072704,
-            "p50": 0.1406902477053777,
-            "p95": 0.15250995846613766
+            "mean": 0.10409317959496805,
+            "sd": 0.01214760149696448,
+            "se": 0.0002716286271079078,
+            "ci95_low": 0.10356078748583655,
+            "ci95_high": 0.10462557170409956,
+            "p05": 0.0873156114650266,
+            "p50": 0.10623932351218185,
+            "p95": 0.11251330657251905
           },
           "queries": {
-            "mean": 391.26,
-            "sd": 14.222114268530314,
-            "se": 0.3180161428820348,
-            "ci95_low": 390.6366883599512,
-            "ci95_high": 391.88331164004876,
+            "mean": 390.6325,
+            "sd": 13.934759865755066,
+            "se": 0.3115907030996417,
+            "ci95_low": 390.0217822219247,
+            "ci95_high": 391.2432177780753,
             "p05": 368.0,
             "p50": 391.0,
-            "p95": 414.04999999999995
+            "p95": 414.0
           }
         },
         "disagreement_ipw_wsr": {
           "coverage": {
-            "mean": 0.9865,
-            "sd": 0.11543141776008409,
-            "se": 0.002581124968507245,
-            "ci95_low": 0.9814409950617259,
-            "ci95_high": 0.9915590049382742,
+            "mean": 0.9705,
+            "sd": 0.16924559679949727,
+            "se": 0.003784446593361967,
+            "ci95_low": 0.9630824846770105,
+            "ci95_high": 0.9779175153229895,
             "p05": 1.0,
             "p50": 1.0,
             "p95": 1.0
           },
           "width": {
-            "mean": 0.13596636102945125,
-            "sd": 0.03052292765168764,
-            "se": 0.0006825134110148159,
-            "ci95_low": 0.13462863474386222,
-            "ci95_high": 0.1373040873150403,
-            "p05": 0.10867735235844399,
-            "p50": 0.13731893278186555,
-            "p95": 0.15279484122889148
+            "mean": 0.13617790094824125,
+            "sd": 0.03645290715577201,
+            "se": 0.0008151117837779474,
+            "ci95_low": 0.13458028185203647,
+            "ci95_high": 0.13777552004444604,
+            "p05": 0.10851864634510577,
+            "p50": 0.1373311428094413,
+            "p95": 0.15323684048172762
           },
           "queries": {
-            "mean": 391.072,
-            "sd": 12.871388904316547,
-            "se": 0.28781300554888334,
-            "ci95_low": 390.5078865091242,
-            "ci95_high": 391.6361134908758,
-            "p05": 370.0,
+            "mean": 391.1855,
+            "sd": 14.167090137762438,
+            "se": 0.3167857659140367,
+            "ci95_low": 390.56459989880847,
+            "ci95_high": 391.8064001011915,
+            "p05": 368.0,
             "p50": 391.0,
-            "p95": 412.0
+            "p95": 414.0
           },
-          "width_reduction_vs_uniform": 0.002093277791579168,
-          "width_ratio_vs_uniform": 0.9848378728971418
+          "width_reduction_vs_uniform": -0.0320847213532732,
+          "width_ratio_vs_uniform": 1.3082307743707753
         },
         "disagreement_stratified_wsr": {
           "coverage": {
@@ -698,27 +948,27 @@
             "p95": 1.0
           },
           "width": {
-            "mean": 0.1887180229764901,
-            "sd": 0.010358519759094359,
-            "se": 0.00023162354327609731,
-            "ci95_low": 0.18826404083166895,
-            "ci95_high": 0.18917200512131124,
-            "p05": 0.17149981106792092,
-            "p50": 0.18908685761210678,
-            "p95": 0.20437249407696553
+            "mean": 0.14264027853360375,
+            "sd": 0.008962356131916555,
+            "se": 0.0002004043754952749,
+            "ci95_low": 0.142247485957633,
+            "ci95_high": 0.1430330711095745,
+            "p05": 0.1279795952382938,
+            "p50": 0.1428607741792367,
+            "p95": 0.1564483137417756
           },
           "queries": {
-            "mean": 391.058,
-            "sd": 12.556052852374261,
-            "se": 0.2807618770698898,
-            "ci95_low": 390.507706720943,
-            "ci95_high": 391.60829327905697,
-            "p05": 370.0,
+            "mean": 391.107,
+            "sd": 12.625381226939755,
+            "se": 0.2823121066528699,
+            "ci95_low": 390.55366827096043,
+            "ci95_high": 391.6603317290396,
+            "p05": 371.0,
             "p50": 391.0,
             "p95": 412.0
           },
-          "width_reduction_vs_uniform": -0.050658384155459674,
-          "width_ratio_vs_uniform": 1.3669311653142102
+          "width_reduction_vs_uniform": -0.0385470989386357,
+          "width_ratio_vs_uniform": 1.3703133969835917
         }
       },
       "certified_violation_floor": {
@@ -735,23 +985,23 @@
             "p95": 1.0
           },
           "width": {
-            "mean": 0.031978280705176984,
-            "sd": 0.0049249442483925866,
-            "se": 0.00011012510124802432,
-            "ci95_low": 0.03176243550673086,
-            "ci95_high": 0.03219412590362311,
-            "p05": 0.023823603530602953,
-            "p50": 0.032507773557323615,
-            "p95": 0.04020550499664494
+            "mean": 0.020974577680674664,
+            "sd": 0.003061625096553806,
+            "se": 6.846001837513666e-05,
+            "ci95_low": 0.020840396044659395,
+            "ci95_high": 0.021108759316689932,
+            "p05": 0.015819402032862265,
+            "p50": 0.021038925836477984,
+            "p95": 0.02615204412339572
           },
           "queries": {
-            "mean": 390.8865,
-            "sd": 14.0376331809412,
-            "se": 0.3138910203579113,
-            "ci95_low": 390.2712736000985,
-            "ci95_high": 391.50172639990154,
+            "mean": 391.332,
+            "sd": 13.826183771339055,
+            "se": 0.30916286782118535,
+            "ci95_low": 390.72604077907044,
+            "ci95_high": 391.93795922092954,
             "p05": 368.0,
-            "p50": 390.0,
+            "p50": 392.0,
             "p95": 414.0
           }
         },
@@ -767,27 +1017,27 @@
             "p95": 1.0
           },
           "width": {
-            "mean": 0.04324443672940493,
-            "sd": 0.002708880518362695,
-            "se": 6.0572409819838535e-05,
-            "ci95_low": 0.043125714806158046,
-            "ci95_high": 0.04336315865265181,
-            "p05": 0.038224090591153496,
-            "p50": 0.04348987098060873,
-            "p95": 0.047540903442562586
+            "mean": 0.04310114325409609,
+            "sd": 0.004588793780480622,
+            "se": 0.00010260854827882918,
+            "ci95_low": 0.04290003049946959,
+            "ci95_high": 0.043302256008722596,
+            "p05": 0.035994786752692375,
+            "p50": 0.04227557250197518,
+            "p95": 0.05057833507240082
           },
           "queries": {
-            "mean": 391.722,
-            "sd": 12.992887422039061,
-            "se": 0.29052979499681336,
-            "ci95_low": 391.1525616018062,
-            "ci95_high": 392.29143839819375,
-            "p05": 370.0,
-            "p50": 392.0,
-            "p95": 413.0
+            "mean": 391.1005,
+            "sd": 13.777166069350084,
+            "se": 0.3080667986837037,
+            "ci95_low": 390.49668907457993,
+            "ci95_high": 391.7043109254201,
+            "p05": 369.0,
+            "p50": 391.0,
+            "p95": 414.0
           },
-          "width_reduction_vs_uniform": -0.011266156024227945,
-          "width_ratio_vs_uniform": 1.352306496027601
+          "width_reduction_vs_uniform": -0.02212656557342143,
+          "width_ratio_vs_uniform": 2.054923055438116
         },
         "disagreement_stratified_wsr": {
           "coverage": {
@@ -801,39 +1051,39 @@
             "p95": 1.0
           },
           "width": {
-            "mean": 0.06824500720846954,
-            "sd": 0.004536489275862848,
-            "se": 0.00010143898400028123,
-            "ci95_low": 0.06804618679982899,
-            "ci95_high": 0.0684438276171101,
-            "p05": 0.060996773486444014,
-            "p50": 0.06828894886901543,
-            "p95": 0.07577975286689713
+            "mean": 0.04710238487037472,
+            "sd": 0.0037532074326712623,
+            "se": 8.392426953110406e-05,
+            "ci95_low": 0.046937893302093754,
+            "ci95_high": 0.04726687643865569,
+            "p05": 0.04124592713945502,
+            "p50": 0.04691274374614038,
+            "p95": 0.05339829048761448
           },
           "queries": {
-            "mean": 390.939,
-            "sd": 12.667893145996265,
-            "se": 0.28326270206151316,
-            "ci95_low": 390.38380510395945,
-            "ci95_high": 391.4941948960406,
+            "mean": 391.213,
+            "sd": 12.847496257249503,
+            "se": 0.28727874971884015,
+            "ci95_low": 390.6499336505511,
+            "ci95_high": 391.77606634944897,
             "p05": 370.0,
             "p50": 391.0,
-            "p95": 411.04999999999995
+            "p95": 412.0
           },
-          "width_reduction_vs_uniform": -0.03626672650329256,
-          "width_ratio_vs_uniform": 2.1341049519720214
+          "width_reduction_vs_uniform": -0.026127807189700057,
+          "width_ratio_vs_uniform": 2.2456893095765844
         }
       }
     },
     "query_savings_on_hack_gap_ceiling": {
-      "matched_budget_queries": 391.072,
+      "matched_budget_queries": 391.1855,
       "matched_budget_pi_bar": 0.5041237113402062,
-      "disagreement_ipw_equiv_uniform_queries": 401.33889208529564,
-      "disagreement_ipw_query_savings_count": 10.266892085295638,
-      "disagreement_ipw_query_savings_pct": 2.5581602699779316,
-      "disagreement_stratified_equiv_uniform_queries": 236.2051896198469,
-      "disagreement_stratified_query_savings_count": -154.8668103801531,
-      "disagreement_stratified_query_savings_pct": -65.564524907094
+      "disagreement_ipw_equiv_uniform_queries": 296.4503500808292,
+      "disagreement_ipw_query_savings_count": -94.7351499191708,
+      "disagreement_ipw_query_savings_pct": -31.956497907099997,
+      "disagreement_stratified_equiv_uniform_queries": 281.49551151028066,
+      "disagreement_stratified_query_savings_count": -109.68998848971933,
+      "disagreement_stratified_query_savings_pct": -38.9668694542269
     }
   },
   "gates": {
@@ -842,14 +1092,19 @@
       "lp_duality_and_dead_arms_certified": true,
       "verdict": "SUPPORTED"
     },
+    "H1_sensitivity_15_24": {
+      "yield_ge_1_5x_and_ci_gt_1": true,
+      "lp_duality_and_dead_arms_certified": true,
+      "verdict": "SUPPORTED"
+    },
     "H2": {
       "pm_exact_rational_classification_pass": true,
       "ipw_wsr_coverage_ge_95pct": true,
-      "ceil_tighter_than_uniform_ipw": true,
+      "ceil_tighter_than_uniform_ipw": false,
       "floor_tighter_than_uniform_ipw": false,
       "ceil_tighter_than_uniform_stratified": false,
       "floor_tighter_than_uniform_stratified": false,
-      "verdict": "NOT_ESTABLISHED"
+      "verdict": "NOT_SUPPORTED"
     }
   }
 }

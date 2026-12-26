@@ -5,7 +5,8 @@
   "killed": 20,
   "survivors": 0,
   "kill_rate": 1.0,
-  "elapsed_sec": 37.638,
+  "all_semantically_false_counterexample_backed": true,
+  "elapsed_sec": 171.573,
   "per_pillar": {
     "Pillar1": {
       "total": 5,
@@ -30,79 +31,95 @@
       "pillar": "Pillar1",
       "category": "flip_ineq",
       "description": "Flip <= to >= in admissible_certifies_bound",
+      "counterexample": "n=1, target=0, Rel(t,_)=2-t (admissible), ys=[false]: Rel(0,[])=2 > 1/2 = cumLoss+target",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 3.099,
-      "first_error": ".mutant_M01_33702.lean:153:2: error: `grind` failed"
+      "elapsed_sec": 10.208,
+      "first_error": ".mutant_M01_35926.lean:153:2: error: `grind` failed"
     },
     {
       "id": "M02",
       "pillar": "Pillar1",
       "category": "drop_hyp",
       "description": "Drop admissibility hypothesis hadm in admissible_certifies_bound",
+      "counterexample": "n=1, target=0, Rel=0, ys=[false]: cumLoss+target = 1/2 > 0 = Rel(0,[])",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.769,
-      "first_error": ".mutant_M02_33702.lean:173:43: error: Application type mismatch: The argument"
+      "elapsed_sec": 8.314,
+      "first_error": ".mutant_M02_35926.lean:173:43: error: Application type mismatch: The argument"
     },
     {
       "id": "M03",
       "pillar": "Pillar1",
       "category": "strengthen_const",
       "description": "Tighten Rel 0 [] to Rel 0 [] - 1 in admissible_certifies_bound",
+      "counterexample": "n=1, target=0, Rel(t,_)=(1-t)/2 (admissible), ys=[false]: cumLoss=1/2 > -1/2 = Rel(0,[])-1",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.526,
-      "first_error": ".mutant_M03_33702.lean:153:2: error: `grind` failed"
+      "elapsed_sec": 15.732,
+      "first_error": ".mutant_M03_35926.lean:153:2: error: `grind` failed"
     },
     {
       "id": "M04",
       "pillar": "Pillar1",
       "category": "drop_hyp",
       "description": "Drop 0 <= q hypothesis in oneStepMinimax_le_any_q",
+      "counterexample": "a=0, b=-4, q=-1 (q<=1): oneStepMinimaxVal=0 > -1 = max(-1+0, 2-4)",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.412,
-      "first_error": ".mutant_M04_33702.lean:109:2: error: `grind` failed"
+      "elapsed_sec": 12.835,
+      "first_error": ".mutant_M04_35926.lean:109:2: error: `grind` failed"
     },
     {
       "id": "M05",
       "pillar": "Pillar1",
       "category": "flip_ineq",
       "description": "Flip upper bound 1 to 1/2 in optQ_mem",
+      "counterexample": "a=0, b=1: optQ(0,1) = 1 > 1/2",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.479,
-      "first_error": ".mutant_M05_33702.lean:89:2: error: Type mismatch"
+      "elapsed_sec": 13.441,
+      "first_error": ".mutant_M05_35926.lean:89:2: error: Type mismatch"
     },
     {
       "id": "M06",
       "pillar": "Pillar2",
       "category": "flip_ineq",
       "description": "Flip minimaxVal <= Rel to Rel <= minimaxVal in minimaxVal_le_of_admissible",
+      "counterexample": "n=1, target=0, Rel(t,_)=2-t (admissible), t=0, h=[]: Rel=2 > 1/2 = minimaxVal",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.697,
-      "first_error": ".mutant_M06_33702.lean:235:2: error: Type mismatch"
+      "elapsed_sec": 17.115,
+      "first_error": ".mutant_M06_35926.lean:235:2: error: Type mismatch"
     },
     {
       "id": "M07",
       "pillar": "Pillar2",
       "category": "drop_hyp",
       "description": "Drop admissibility hypothesis hadm in minimaxVal_le_of_admissible",
+      "counterexample": "n=1, target=0, Rel=0, t=0, h=[]: minimaxVal=1/2 > 0 = Rel(0,[])",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.579,
-      "first_error": ".mutant_M07_33702.lean:713:4: error: Application type mismatch: The argument"
+      "elapsed_sec": 9.191,
+      "first_error": ".mutant_M07_35926.lean:713:4: error: Application type mismatch: The argument"
     },
     {
       "id": "M08",
       "pillar": "Pillar2",
       "category": "drop_hyp",
       "description": "Drop ValidStrategy hypothesis in minimaxVal_le_any_strategy",
+      "counterexample": "n=1, target([false])=0, target([true])=-4, strat=-1: minimaxVal=0 > max(-1, -2) for all ys",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 2.259,
+      "elapsed_sec": 12.285,
       "first_error": ""
     },
     {
@@ -110,120 +127,144 @@
       "pillar": "Pillar2",
       "category": "strengthen_const",
       "description": "Strengthen minimaxVal 0 [] to minimaxVal 0 [] + 1 in minimaxVal_le_any_strategy",
+      "counterexample": "n=1, target=0, strat=1/2 (valid): minimaxVal+1 = 3/2 > 1/2 = stratCumLoss+target for all ys",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.675,
-      "first_error": ".mutant_M09_33702.lean:277:2: error: Type mismatch: After simplification, term"
+      "elapsed_sec": 3.381,
+      "first_error": ".mutant_M09_35926.lean:277:2: error: Type mismatch: After simplification, term"
     },
     {
       "id": "M10",
       "pillar": "Pillar2",
       "category": "change_const",
       "description": "Corrupt witness value 1 to 2 in witness_minimax_optimality",
+      "counterexample": "Exact value is minimaxVal 2 (fun _ => 0) 0 [] = 1 != 2",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.87,
-      "first_error": ".mutant_M10_33702.lean:293:10: error: Application type mismatch: The argument"
+      "elapsed_sec": 6.035,
+      "first_error": ".mutant_M10_35926.lean:293:10: error: Application type mismatch: The argument"
     },
     {
       "id": "M11",
       "pillar": "Pillar3",
       "category": "drop_hyp",
       "description": "Drop nonempty experts hypothesis in seqRadRel_admissible",
+      "counterexample": "experts=[], n=1, t=0, h=[]: oneStepMinimaxVal(0,0)=1/2 > 0 = seqRadRel [] 1 0 []",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 3.372,
-      "first_error": ".mutant_M11_33702.lean:713:34: error: Application type mismatch: The argument"
+      "elapsed_sec": 5.498,
+      "first_error": ".mutant_M11_35926.lean:713:34: error: Application type mismatch: The argument"
     },
     {
       "id": "M12",
       "pillar": "Pillar3",
-      "category": "flip_ineq",
-      "description": "Flip minimaxVal <= seqRadRel in minimaxVal_le_seqRadRel",
+      "category": "strengthen_const",
+      "description": "Strengthen minimaxVal <= seqRadRel to minimaxVal + 1 <= seqRadRel in minimaxVal_le_seqRadRel",
+      "counterexample": "experts=[constFalse,constTrue], n=4, t=0, h=[]: minimaxVal+1 = 3/4+1 = 7/4 > 3/4 = seqRadRel",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 2.317,
-      "first_error": ".mutant_M12_33702.lean:712:2: error: Type mismatch"
+      "elapsed_sec": 3.082,
+      "first_error": ".mutant_M12_35926.lean:712:2: error: Type mismatch"
     },
     {
       "id": "M13",
       "pillar": "Pillar3",
       "category": "flip_ineq",
       "description": "Flip seqRadRel <= seqRadUpperRel in seqRadRel_le_seqRadUpperRel",
+      "counterexample": "experts=[constFalse,constTrue], n=2, t=1, h=[false]: seqRadUpperRel=1/2 > 0 = seqRadRel",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.543,
-      "first_error": ".mutant_M13_33702.lean:756:2: error: Type mismatch"
+      "elapsed_sec": 5.021,
+      "first_error": ".mutant_M13_35926.lean:756:2: error: Type mismatch"
     },
     {
       "id": "M14",
       "pillar": "Pillar3",
       "category": "strengthen_const",
       "description": "Tighten 1-Lipschitz constant 1 to 1/2 in seqRadRel_step_lipschitz",
+      "counterexample": "experts=[constFalse], n=1, t=0, h=[]: seqRadRel(1,[false]) - seqRadRel(1,[true]) = 0 - (-1) = 1 > 1/2",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.575,
-      "first_error": ".mutant_M14_33702.lean:665:18: error: `grind` failed"
+      "elapsed_sec": 3.825,
+      "first_error": ".mutant_M14_35926.lean:665:18: error: `grind` failed"
     },
     {
       "id": "M15",
       "pillar": "Pillar3",
       "category": "change_const",
       "description": "Corrupt exact 2-constant-expert n=4 value 3/4 to 1/2 in seqRadRel_two_const_n4",
+      "counterexample": "Exact value is seqRadRel [constFalse, constTrue] 4 0 [] = 3/4 != 1/2",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.76,
-      "first_error": ".mutant_M15_33702.lean:786:2: error: `grind` failed"
+      "elapsed_sec": 5.888,
+      "first_error": ".mutant_M15_35926.lean:786:2: error: `grind` failed"
     },
     {
       "id": "M16",
       "pillar": "Pillar4",
       "category": "flip_ineq",
       "description": "Flip <= to >= in potential_telescoping_bound",
+      "counterexample": "n=1, Phi=0, strat=1/2, delta=1, ys=[false]: sumRangeFrom=1 > 1/2 = stratCumLoss+Phi(1)-Phi(0)",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.952,
-      "first_error": ".mutant_M16_33702.lean:840:2: error: Type mismatch: After simplification, term"
+      "elapsed_sec": 6.372,
+      "first_error": ".mutant_M16_35926.lean:840:2: error: Type mismatch: After simplification, term"
     },
     {
       "id": "M17",
       "pillar": "Pillar4",
       "category": "flip_sign",
       "description": "Flip - \u03a6 0 [] to + \u03a6 0 [] in potential_telescoping_bound",
+      "counterexample": "n=0, Phi=1, strat=0, delta=0, ys=[]: stratCumLoss+Phi(0)+Phi(0) = 2 > 0 = sumRangeFrom",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.523,
-      "first_error": ".mutant_M17_33702.lean:840:2: error: Type mismatch: After simplification, term"
+      "elapsed_sec": 5.949,
+      "first_error": ".mutant_M17_35926.lean:840:2: error: Type mismatch: After simplification, term"
     },
     {
       "id": "M18",
       "pillar": "Pillar4",
       "category": "strengthen_const",
       "description": "Drop + seqRadRel [e1, e2] n 0 [] regret term in two_expert_regret_cert",
+      "counterexample": "e1=constFalse, e2=constTrue, n=1, ys=[false]: cumLoss=1/2 > 0 = min(0,1)",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.677,
-      "first_error": ".mutant_M18_33702.lean:850:2: error: `grind` failed"
+      "elapsed_sec": 8.453,
+      "first_error": ".mutant_M18_35926.lean:850:2: error: `grind` failed"
     },
     {
       "id": "M19",
       "pillar": "Pillar4",
-      "category": "flip_ineq",
-      "description": "Flip <= to >= in two_expert_regret_cert",
+      "category": "strengthen_const",
+      "description": "Strengthen cumLoss <= min + seqRadRel to cumLoss + 1 <= min + seqRadRel in two_expert_regret_cert",
+      "counterexample": "e1=constFalse, e2=constTrue, n=4, ys=[true,false,true,false]: cumLoss+1 = 15/4 > 11/4 = min(2,2)+3/4",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 1.546,
-      "first_error": ".mutant_M19_33702.lean:850:2: error: `grind` failed"
+      "elapsed_sec": 7.827,
+      "first_error": ".mutant_M19_35926.lean:850:2: error: `grind` failed"
     },
     {
       "id": "M20",
       "pillar": "Pillar4",
       "category": "change_const",
       "description": "Corrupt zero-drift sumRangeFrom = 0 to = 1 in witness_telescoping_and_two_expert",
+      "counterexample": "Exact value is sumRangeFrom (fun _ => 0) 0 4 = 0 != 1",
+      "counterexample_verified": true,
       "killed": true,
       "exit_code": 1,
-      "elapsed_sec": 2.003,
-      "first_error": ".mutant_M20_33702.lean:864:25: error: `grind` failed"
+      "elapsed_sec": 10.568,
+      "first_error": ".mutant_M20_35926.lean:864:25: error: `grind` failed"
     }
   ]
 }

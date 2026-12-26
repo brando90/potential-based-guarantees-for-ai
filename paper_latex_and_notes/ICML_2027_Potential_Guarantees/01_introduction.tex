@@ -2,28 +2,29 @@
 \section{Introduction}
 \label{sec:intro}
 
-Deployed language models and coding agents operate in feedback loops rather than static test sets.
-Users adapt prompts after observing model errors, benchmark leaderboards leak into subsequent training runs, and automated verifiers face agents that search for specification blind spots.
-When an evaluation stream responds to earlier decisions, classical concentration inequalities no longer guarantee that test scores reflect true reliability.
+Deployed language models and coding agents act inside closed feedback loops rather than static test sets.
+Red-teamers adapt defect placement after observing audit patterns, iterative theorem provers optimize against verifier exit codes, and judge pipelines face shifting rubrics.
+Once an evaluation stream responds to earlier decisions, classical i.i.d.\ concentration bounds stop guaranteeing that observed test scores reflect true reliability.
 
-Prior evaluation and oversight methods largely assume that inputs arrive independently from a fixed distribution.
-Fixed-budget random audits assume defects are planted independently of the auditor's policy.
-Judge ensembles select top raters using correlation on a static validation set, and reinforcement-learning curricula rank environments using fixed pre-training probes.
-Each assumption fails as soon as an adversary, rubric shift, or adaptive training schedule changes the sequence in response to prior outputs.
+Prior oversight and verification methods largely assume inputs arrive independently from a fixed distribution.
+Fixed-budget top-$q$ audits assume defects are planted independently of the auditor's risk score.
+Automated proof evaluators frequently reward compilation ($P=1$) without kernel-checking that the compiled theorem actually proves the requested specification ($C=1$).
+Each assumption breaks when an adversary or reward optimizer targets verifier blind spots.
 
-Individual-sequence online learning flips this premise by certifying bounds that hold on every sequence, regardless of how it was generated~\citep{cover1965behavior,cesabianchi2006prediction}.
-Cover's potential-function lemma shows that any stable mistake bound whose fair-coin expectation is at least $1/2$ yields an explicit randomized predictor that meets the bound on every binary sequence~\citep{cover1965behavior}.
-Admissible relaxations and sequential Rademacher complexity generalize this constructive principle from binary mistake bounds to minimax regret over arbitrary comparator classes~\citep{rakhlin2010online,rakhlin2012relax}.
+Individual-sequence online learning replaces distributional assumptions with constructive guarantees that hold on every sequence~\citep{cover1965behavior,cesabianchi2006prediction}.
+Cover's potential-function lemma shows that any $1/n$-stable mistake bound with fair-coin expectation at least $1/2$ induces an explicit randomized predictor meeting that bound on every binary sequence~\citep{cover1965behavior}.
+Admissible relaxations and sequential Rademacher complexity generalize this principle from binary mistake bounds to minimax regret over arbitrary comparator classes~\citep{rakhlin2010online,rakhlin2012relax}.
 
-We instantiate this framework across both formal verification and empirical AI systems.
-On the formal side, we build ten machine-checked Lean~4.36.0 modules containing zero \texttt{sorry} statements and zero non-standard axioms, including 135 new pure core-Lean declarations (zero Mathlib) spanning Cover's deterministic converse and derandomization theorems, five formalized oversight-ladder rungs (\texttt{L0, L1, L2, L4, L7}) plus \texttt{CoverStructure}, backward-induction minimax optimality, integer-scaled sequential Rademacher potentials, and a 12-task specification-gaming benchmark (\textsc{PotentialBench}).
-On the empirical side, we release a shared Python library (\texttt{src/potential\_guarantees/}) and execute 23 studies (21 pre-registered plus preliminary Exp~00 and exploratory Exp~11) across six application domains: scalable oversight, formal code verification (\textsc{VeriBench}), mixture-of-judges aggregation, reinforcement-learning environment selection, training-history difficulty confounds, and \textsc{Putnam-AXIOM} contamination detection.
+We instantiate this theory across three tightly linked contributions:
+\begin{enumerate}
+\item \textbf{Pure core-Lean~4.36.0 formalization (Section~\ref{sec:framework}).} We verify ten Lean~4.36.0 modules (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), including 135 new zero-Mathlib declarations formalizing Cover's deterministic converse and derandomization, five oversight-ladder rungs (\texttt{L0, L1, L2, L4, L7}) plus \texttt{CoverStructure}, exact backward-induction minimax optimality, and integer-scaled sequential Rademacher potentials, backed by 50/50 semantically false, counterexample-certified mutants killed.
+\item \textbf{\textsc{PotentialBench} and kernel-level $P$ vs.\ $C$ verification (Section~\ref{sec:oversight}).} We introduce a 12-task Lean benchmark separating compilation ($P$) from exact specification entailment ($C$), hardened against notation shadowing and namespace-local axiom spoofing via isolated elaboration and kernel-level \texttt{Lean.collectAxioms} checks.
+Three rounds of Lean stderr feedback lift genuine $C$ pass rate by $+41.7$ pp (4/12 to 9/12 and 7/12 to 12/12), while compilation-only reward search selects 12/12 weakened statements ($C=0/12$) compared to 12/12 exact proofs under $C$-gating (98/98 compiling weakenings rejected).
+\item \textbf{Live adaptive LLM red-team oversight and boundary map (Sections~\ref{sec:oversight}--\ref{sec:judges_rl}).} Across 740 high-horizon live rounds on public \textsc{VB255} tasks ($N=255$, $q=25$, $B=10$), stateful language-model attackers evade deterministic top-$q$ auditing on 200/200 primary rounds, whereas uniform equalizers hold at their exact hypergeometric floor (77/200 = 0.3850, $p=0.2995$; pooled 96/270 = 0.3556, $p=0.8482$) and online partial-feedback Cover incurs 0/16 bound violations.
+Across 25 total studies, pre-registered negative gates also pinpoint exact finite-sample limits (tight-gap stopping floors, $\rho$ trust regions, $1/\pi_{\min}$ rare-event width penalties, and routing estimation floors).
+\end{enumerate}
 
-Our evaluation establishes both where individual-sequence guarantees protect adaptive pipelines and where finite-horizon reality limits them.
-Across all checked Cover, Hedge, and exponentially weighted average (\textsc{EWA}) trajectories, expected-loss bounds hold with zero violations.
-In live adaptive red-teaming on public \textsc{VeriBench} tasks ($N=255$, $q=25$), stateful language-model attackers achieve a 100.0\% miss rate (60/60 rounds) against deterministic risk-score auditing, whereas randomized equalizers and Cover's potential maintain their guarantees (0/31 Cover violations).
-On \textsc{PotentialBench}, three rounds of Lean compiler stderr feedback lift verified proof completion by $+41.7$ percentage points for both evaluated models (4/12 to 9/12 and 7/12 to 12/12).
-Equally important, our pre-registered negative gates document sharp practical limits: tight 1.96--3.14 percentage-point gaps on $N=255$ tasks cannot be separated with $2\times$ fewer queries, without-replacement betting on noisy judges certifies realized flag means rather than latent defects, unconstrained utility optimization extrapolates to $\rho \to 0$ without a trust region, and near-zero defect floors incur a $1/\pi_{\min}$ importance-weighting width penalty.
-
-These findings establish an evidence-backed template for trustworthy AI evaluation.
-Rather than treating worst-case online-learning theory as either vacuous or universally sufficient, we pair kernel-checked proofs with pre-registered empirical boundary tests so practitioners know which assumptions yield measurable guarantees and where finite-sample limits intervene.
+\subsection{Related Work}
+Our theoretical primitives build on Cover's binary potential lemma~\citep{cover1965behavior}, Vovk's aggregating algorithm~\citep{vovk1990aggregating}, adversarial bandits (\texttt{Exp3}) and contextual Inverse Gap Weighting (\texttt{SquareCB})~\citep{auer2002nonstochastic,foster2020beyond}, partial-monitoring classification~\citep{bartok2014partial}, admissible relaxations and sequential Rademacher complexity~\citep{rakhlin2010online,rakhlin2012relax}, anytime-valid betting confidence sequences~\citep{waudbysmith2024estimating}, adaptive leaderboard defense~\citep{blum2015ladder}, and ensemble ambiguity decomposition~\citep{krogh1995neural}.
+We connect these individual-sequence tools to modern Lean~4 theorem proving~\citep{moura2021lean4}, reinforcement learning with verifiable rewards and GRPO~\citep{shao2024deepseekmath}, adversarial AI control and oversight~\citep{greenblatt2024aicontrol}, and LLM-as-a-judge evaluation~\citep{zheng2023judging}.
+Unlike prior empirical evaluations that rely on i.i.d.\ confidence intervals or unverified compilation metrics, we pair machine-checked Lean~4.36.0 potential theorems with pre-registered adaptive red-team and reward-gaming stress tests.

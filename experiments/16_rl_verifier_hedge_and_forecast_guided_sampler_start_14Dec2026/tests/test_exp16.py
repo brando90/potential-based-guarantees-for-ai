@@ -137,10 +137,28 @@ def test_saved_receipts_and_gate_integrity():
     for row in summary["part_a"]["sanmi_bracket_kernel_val"]:
         assert 0.0 <= row["certified_counterexample_floor"] <= row["one_minus_conforming_ceiling"] <= 1.0
 
-    # Part B: coverage collapse & trust-region forecast-guided dominance
+    # Part B: coverage collapse & strict trust-region forecast-guided dominance
     assert summary["part_b"]["checks"]["pure_signal_collapses_H_below_25pct_uniform"] is True
+    assert summary["part_b"]["checks"]["strict_trust_region_satisfied_all_budgets"] is True
     assert summary["part_b"]["checks"]["forecast_guided_U_beats_uniform_and_topk_all_budgets"] is True
     assert summary["part_b"]["checks"]["floored_IGW_U_beats_uniform_and_max_rho_14b_panel"] is True
+
+    # Strict trust-region constraint (zero slack) & prompt-level paired CIs across all budgets
+    cal = summary["part_b"]["calibrated_pool_14b"]
+    rho_min = cal["rho_trust_region_min"]
+    assert cal["n_boot_prompt_resamples"] == 1000
+    assert cal["ci_method"] == "direct_prompt_level_percentile_ci"
+    for b_key in ("8M", "16M", "24M"):
+        fg = cal["by_budget"][b_key]["forecast_guided_U"]
+        assert fg["rho_exact"] >= rho_min, f"{b_key}: rho_exact {fg['rho_exact']} < rho_min {rho_min}"
+        assert fg["in_training_domain"] is True
+        assert cal["by_budget"][b_key]["pure_signal_top64"]["in_training_domain"] is False
+        assert cal["by_budget"][b_key]["pure_signal_top64"]["extrapolated_outside_domain"] is True
+        assert cal["by_budget"][b_key]["pure_signal_top128"]["in_training_domain"] is False
+        pdiffs = cal["paired_diffs_by_budget"][b_key]
+        assert pdiffs["forecast_guided_U_minus_uniform"]["paired_ci_low_gt_0"] is True
+        assert pdiffs["forecast_guided_U_minus_pure_signal_top64"]["paired_ci_low_gt_0"] is True
+        assert pdiffs["forecast_guided_U_minus_uniform"]["diff_pp_boot"]["n"] == 1000
 
     # All required CSVs and figure exist
     for fname in [
@@ -153,6 +171,18 @@ def test_saved_receipts_and_gate_integrity():
     ]:
         p = RESULTS_DIR / fname
         assert p.exists() and p.stat().st_size > 0, f"Missing or empty {fname}"
+
+
+def test_strict_trust_region_optimizer_zero_slack():
+    rng = np.random.default_rng(e16.SEED)
+    pool = e16.build_calibrated_14b_pool(rng, n_per_quad=256)
+    masses, tokens = pool["masses"], pool["tokens"]
+    q_unif = np.full(len(masses), 1.0 / len(masses), dtype=float)
+    rho_min, _ = e16.eval_distribution_rho_h(q_unif, masses, tokens)
+    for budget in (8.0, 16.0, 24.0):
+        q_opt = e16.optimize_forecast_guided_q(masses, tokens, budget=budget, rho_min=rho_min)
+        rho_exact, _ = e16.eval_distribution_rho_h(q_opt, masses, tokens)
+        assert rho_exact >= rho_min, f"Strict trust region violated at {budget}M: {rho_exact} < {rho_min}"
 
 
 def test_plot_has_grid_on_all_subplots_and_no_private_references():

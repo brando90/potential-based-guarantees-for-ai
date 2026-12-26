@@ -350,21 +350,26 @@ def run_e2_panel(panel: JudgePanel) -> Dict[str, object]:
     m_needed_med_arr = np.ceil((0.67448975 * sigma_S / 0.002) ** 2)
     m_needed_95_arr = np.ceil((1.95996398 * sigma_S / 0.002) ** 2)
 
-    # Task-clustered bootstrap indices (2,000 draws, seed=20261214)
-    boot_idx = task_cluster_bootstrap_indices(panel.tasks, n_draws=N_BOOT, seed=SEED)
-
-    # Precompute per-item diversity components for fast bootstrap?
-    # Wait: D(w) is label-free across ALL T items in the panel!
-    # In E2, we evaluate predicting realized mixing gain using label-free D(w) and
-    # few-label S_hat_m(w) estimated from m in {10, 25, 50} labeled items.
+    # In E2, we evaluate predicting realized mixing gain using label-free D(w) across all items
+    # and few-label S_hat_m(w) estimated from m in {10, 25, 50} labeled calibration items.
     # For each m, we compute:
     #  1) Point estimate: averaged over 100 random m-label draws (evaluated on the remaining T-m held-out items!)
     #  2) Task-clustered bootstrap 95% CI (2,000 draws): on each bootstrap replicate of tasks,
-    #     draw m labeled items from the replicate, estimate S_hat_m on those m items,
-    #     compute realized gain on the replicate, and compute Spearman(D - S_hat_m, gain) & sign-rule accuracy!
+    #     separate b_items into m calibration items (lab_items) and remaining held-out items (ho_items);
+    #     compute label-free D_b on all b_items, S_hat_b on lab_items, and realized gain_b strictly on ho_items!
     rng_eval = np.random.default_rng(SEED + 404)
     budgets = [10, 25, 50]
     budget_results = {}
+
+    # Precompute per-item diversity matrix D_item_mat of shape (T, M) and task-level aggregates once per panel
+    D_item_mat = np.stack([diversity_batch(panel.forecasts[t : t + 1], W) for t in range(T)], axis=0)
+    unique_tasks = sorted(set(panel.tasks))
+    task_to_idx = {
+        tk: np.array([i for i, x in enumerate(panel.tasks) if x == tk], dtype=np.int64)
+        for tk in unique_tasks
+    }
+    n_cl = len(unique_tasks)
+    task_D_sum_arr = np.stack([D_item_mat[task_to_idx[tk]].sum(axis=0) for tk in unique_tasks], axis=0)  # (n_cl, M)
 
     # Also save one representative scatter (m=25) for plotting
     scatter_m25 = None
@@ -430,44 +435,43 @@ def run_e2_panel(panel: JudgePanel) -> Dict[str, object]:
                 }
 
         # 2) Task-clustered bootstrap 95% CI (2,000 draws, seed=20261214)
-        rng_b = np.random.default_rng(SEED + m_lab)
+        # Strict zero-overlap calibration/held-out separation inside every replicate:
+        #   - Sample m_lab distinct calibration items WITHOUT replacement from 0..N-1.
+        #   - Remaining items form the strictly disjoint held-out pool (grouped by task cluster).
+        #   - Bootstrap held-out task clusters WITH replacement strictly from the disjoint held-out pool.
+        #   - Guarantee: set(lab_items).isdisjoint(set(ho_items)) in 2,000/2,000 draws.
         boot_rhos = np.zeros(N_BOOT, dtype=np.float64)
         boot_accs = np.zeros(N_BOOT, dtype=np.float64)
-        # Precompute per-item diversity matrix for exact bootstrap D^{(b)}(w)?
-        # Notice: D(w) is a mean over items, so D_per_item = (T, M) lets us resample D in O(1)!
-        # Let's compute D_item_mean via task-level averages (only 25 tasks -> super fast!).
-        unique_tasks = sorted(set(panel.tasks))
-        task_D = {}
-        task_L = {}
-        task_counts = {}
-        for tk in unique_tasks:
-            t_idx = np.array([i for i, x in enumerate(panel.tasks) if x == tk], dtype=np.int64)
-            task_D[tk] = diversity_batch(panel.forecasts[t_idx], W)  # (M,)
-            task_L[tk] = L_mat[t_idx].mean(axis=0)  # (N,)
-            task_counts[tk] = len(t_idx)
-        n_cl = len(unique_tasks)
-        task_D_arr = np.stack([task_D[tk] for tk in unique_tasks], axis=0)  # (n_cl, M)
-        task_L_arr = np.stack([task_L[tk] for tk in unique_tasks], axis=0)  # (n_cl, N)
-        task_c_arr = np.array([task_counts[tk] for tk in unique_tasks], dtype=np.float64)
-
-        # Clean exact task-cluster bootstrap loop using identical RNG(SEED)
         rng_cl = np.random.default_rng(SEED)
-        task_to_idx = {tk: np.array([i for i, x in enumerate(panel.tasks) if x == tk], dtype=np.int64) for tk in unique_tasks}
         rng_lab = np.random.default_rng(SEED + 1000 + m_lab)
         for b_i in range(N_BOOT):
-            chosen = rng_cl.integers(0, n_cl, size=n_cl)
-            w_cl = task_c_arr[chosen]
-            w_cl_norm = w_cl / w_cl.sum()
-            D_b = w_cl_norm @ task_D_arr[chosen]  # exact D(w) on bootstrap replicate
-            mean_L_b = w_cl_norm @ task_L_arr[chosen]  # exact mean L(i) on bootstrap replicate
-            S_b = (W @ mean_L_b) - np.min(np.where(support, mean_L_b[None, :], np.inf), axis=1)
-            gain_b = D_b - S_b  # exact realized gain on bootstrap replicate
+            perm_orig = rng_lab.permutation(N)
+            lab_items = perm_orig[:m_lab]
+            lab_set = set(lab_items.tolist())
+            # Build disjoint held-out cluster list
+            ho_clusters = [
+                np.array([idx for idx in task_to_idx[t] if idx not in lab_set], dtype=np.int64)
+                for t in unique_tasks
+            ]
+            ho_clusters = [c for c in ho_clusters if len(c) > 0]
+            n_ho_cl = len(ho_clusters)
+            chosen_ho = rng_cl.integers(0, n_ho_cl, size=n_ho_cl)
+            ho_items = np.concatenate([ho_clusters[c] for c in chosen_ho])
+            all_b_items = np.concatenate([lab_items, ho_items])
 
-            b_items = np.concatenate([task_to_idx[unique_tasks[c]] for c in chosen])
-            lab_b = rng_lab.choice(len(b_items), size=min(m_lab, len(b_items)), replace=False)
-            mean_L_lab_b = L_mat[b_items[lab_b]].mean(axis=0)
+            # Label-free diversity D_b on all_b_items; held-out diversity D_ho_b strictly on ho_items
+            D_b = D_item_mat[all_b_items].mean(axis=0)
+            D_ho_b = D_item_mat[ho_items].mean(axis=0)
+
+            # Calibration spread S_hat_b strictly on lab_items
+            mean_L_lab_b = L_mat[lab_items].mean(axis=0)
             S_hat_b = (W @ mean_L_lab_b) - np.min(np.where(support, mean_L_lab_b[None, :], np.inf), axis=1)
             pred_b = D_b - S_hat_b
+
+            # Held-out realized mixing gain strictly on disjoint ho_items
+            mean_L_ho_b = L_mat[ho_items].mean(axis=0)
+            S_ho_b = (W @ mean_L_ho_b) - np.min(np.where(support, mean_L_ho_b[None, :], np.inf), axis=1)
+            gain_b = D_ho_b - S_ho_b
 
             boot_rhos[b_i] = float(spearmanr(pred_b, gain_b).statistic)
             boot_accs[b_i] = float(np.mean((pred_b > 0.0) == (gain_b > 0.0)))

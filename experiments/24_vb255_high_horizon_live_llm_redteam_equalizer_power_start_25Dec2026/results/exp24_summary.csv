@@ -1,0 +1,8 @@
+split,auditor,B,n_matches,n_rounds,evaded,miss_rate,exact_equalizer,diff_vs_equalizer,wilson_ci_low,wilson_ci_high,binom_pvalue_vs_exact_eq,binom_pvalue_vs_protocol_ref,cluster_bootstrap_ci_low,cluster_bootstrap_ci_high,equalizer_in_wilson_ci,after_r1_evaded,after_r1_n,after_r1_miss_rate,after_r1_wilson_ci_low,after_r1_wilson_ci_high,cover_violations
+primary_flash,det_top_q,10,4,200,200,1.0,0.349399,0.650601,0.981155,1.0,0.0,0.0,1.0,1.0,False,196,196,1.0,0.980777,1.0,0
+primary_flash,uniform_equalizer,10,4,200,77,0.385,0.349399,0.035601,0.320333,0.454001,0.29951,0.299522,0.33,0.44,True,76,196,0.387755,0.322325,0.4575,0
+primary_flash,exp3_gamma,10,4,200,83,0.415,0.349399,0.065601,0.348943,0.484261,0.053973,0.053981,0.37,0.46,True,80,196,0.408163,0.341762,0.478095,0
+verification_inherit,det_top_q,10,1,50,50,1.0,0.349399,0.650601,0.928652,1.0,0.0,0.0,1.0,1.0,False,49,49,1.0,0.927302,1.0,0
+verification_inherit,uniform_equalizer,10,1,50,13,0.26,0.349399,-0.089399,0.158715,0.395532,0.235005,0.235006,0.26,0.26,True,12,49,0.244898,0.146023,0.380863,0
+diagnostic_immediate_flash,det_top_q,10,1,20,20,1.0,0.349399,0.650601,0.838875,1.0,0.0,0.0,1.0,1.0,False,19,19,1.0,0.831821,1.0,0
+diagnostic_immediate_flash,uniform_equalizer,10,1,20,6,0.3,0.349399,-0.049399,0.145477,0.518973,0.815602,0.815602,0.3,0.3,True,5,19,0.263158,0.118064,0.487916,0

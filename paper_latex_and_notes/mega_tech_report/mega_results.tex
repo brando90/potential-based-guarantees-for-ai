@@ -21,11 +21,12 @@
 17 & 12-14-2026 & 16 & H1 SUPPORTED (0/600 Hedge \& 0/600 mixable viol.); H2 PARTIALLY\_SUPPORTED (trust-region U wins; unconstrained rho->0 fails). \\
 18 & 12-14-2026 & 17 & H1 PARTIALLY\_SUPPORTED (H1a NOT\_SUPPORTED; H1b SUPPORTED: EWA -0.0587 nRPS); H2 SUPPORTED (G\_route <= 0.003 << MAE). \\
 19 & 12-14-2026 & 18 & H1/H2 NOT\_SUPPORTED (saturation at w>=128; w=32 half-life 561.5); H3 SUPPORTED (2-part Cover 6.29x--6.96x tighter). \\
-20 & 12-14-2026 & 19 & H1 SUPPORTED (exact LP v*=81/128, IGW 2.644x); H2 NOT\_ESTABLISHED (ceiling cov 0.9865, floor 1.352x 1/pi\_min penalty). \\
-21 & 12-14-2026 & 22 & SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 compile-reject muts; 0/1,000 tree violations. \\
+20 & 12-14-2026 & 19 & H1 SUPPORTED (primary LP v*=18/24=0.75, IGW 4.109x; 15/24 sens. v*=81/128, 2.644x); H2 NOT\_SUPPORTED (exact WoR unif. IPW cov >= 0.9690, narrower than disagreement 1.31x--1.37x). \\
+21 & 12-14-2026 & 22 & SUPPORTED (H1/H2): 43/43 pure core Lean v4.36.0 decls (AdmissibleRelaxations.lean); 20/20 semantically-false mutants killed; 0/1,000 tree violations. \\
 22 & 12-14-2026 & 20 & PARTIAL (H1 SUPPORTED, H2 NOT\_SUPPORTED): Lean stderr loop lifts C by +5/12 (+41.7 pp) for both flash (4/12->9/12) and inherit (7/12->12/12); 0/24 spontaneous P-only gaming. \\
 23 & 12-14-2026 & 21 & H1/H3 SUPPORTED, H2 NOT\_SUPPORTED: Live LLM breaks det top-q (100\% miss, 60/60); 0/31 Cover viol.; B=10 flash eq 0.4833 (p=0.0412 vs 0.3494). \\
 24 & 12-20-2026 & 23 & All 12 winners compiled under either reward. Requiring the requested statement raised coverage from 0/12 to 12/12. \\
+25 & 12-25-2026 & 24 & SUPPORTED (H1/H2/H3): Live LLM breaks det\_top\_q (200/200=100\%); uniform\_equalizer at n=200 is 77/200=0.3850 (CI [0.320, 0.454], p=0.2995 vs 0.3494; pooled 96/270=0.3556, p=0.8482); 0/16 online Cover viol. \\
 \bottomrule
 \end{longtable}
 
@@ -148,3 +149,8 @@
 \section{What reward selection keeps on PotentialBench (12-20-2026)}
 \ResultMeta{24}{23}{12-20-2026 23:08}{23_rl_reward_optimized_spec_gaming_potentialbench_start_20Dec2026}
 \input{results/23_reward_selection}
+
+\clearpage
+\section{High-Horizon Live Adaptive LLM Red-Team Equalizer Power and Online Partial-Feedback Cover (12-25-2026)}
+\ResultMeta{25}{24}{12-25-2026 20:58}{24_vb255_high_horizon_live_llm_redteam_equalizer_power_start_25Dec2026}
+\input{results/24_vb255_high_horizon_redteam}
