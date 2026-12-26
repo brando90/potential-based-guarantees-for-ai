@@ -1,6 +1,6 @@
 # Results: 16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026
 
-**Doc link:** <https://github.com/brandomiranda/potential-based-guarantees-for-ai/blob/main/experiments/16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/potential-based-guarantees-for-ai/blob/main/experiments/16_rl_verifier_hedge_and_forecast_guided_sampler_start_14Dec2026/results.md>
 
 **Status:** COMPLETE (numerically checked, Lean pending; completed 12-14-2026 PST on local Mac arm64 CPU, Python 3.11.6, `seed = 20261214`, `$0.00` billed API spend).
 
