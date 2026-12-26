@@ -24,6 +24,11 @@
 \usepackage{natbib}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
+\ifarxiv
+\else
+  \usepackage{lineno}
+  \linenumbers
+\fi
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}

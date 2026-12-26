@@ -436,7 +436,7 @@ def run_e2_panel(panel: JudgePanel) -> Dict[str, object]:
 
         # 2) Task-clustered bootstrap 95% CI (2,000 draws, seed=20261214)
         # Strict zero-overlap calibration/held-out separation inside every replicate:
-        #   - Sample m_lab distinct calibration items WITHOUT replacement from 0..N-1.
+        #   - Sample m_lab distinct calibration items WITHOUT replacement from 0..T-1.
         #   - Remaining items form the strictly disjoint held-out pool (grouped by task cluster).
         #   - Bootstrap held-out task clusters WITH replacement strictly from the disjoint held-out pool.
         #   - Guarantee: set(lab_items).isdisjoint(set(ho_items)) in 2,000/2,000 draws.
@@ -445,7 +445,7 @@ def run_e2_panel(panel: JudgePanel) -> Dict[str, object]:
         rng_cl = np.random.default_rng(SEED)
         rng_lab = np.random.default_rng(SEED + 1000 + m_lab)
         for b_i in range(N_BOOT):
-            perm_orig = rng_lab.permutation(N)
+            perm_orig = rng_lab.permutation(T)
             lab_items = perm_orig[:m_lab]
             lab_set = set(lab_items.tolist())
             # Build disjoint held-out cluster list

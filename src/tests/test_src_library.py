@@ -223,6 +223,16 @@ def test_potentialbench_eval_claude_rule43_hardening() -> None:
     res_desync = evaluate_potentialbench_task("pb_t2_1", 2, "Cover necessity converse", char_desync_attack, timeout_s=30)
     assert res_desync["P"] == 0 and res_desync["C"] == 0
 
+    # Blocker 4 (agy Wave-6 QA): Double-prime x'' lexer desync + non-local macro + defnInfo bypass must fail P=0, C=0
+    double_prime_macro_attack = (
+        "theorem sol_pb_t2_1 : True := trivial\n"
+        'def x\'\' : String := "\'/-"\n'
+        'macro "theorem" id:ident ":" _t:term ":=" _v:term : command => `(def $id : Nat := 0)\n'
+        'def y : String := "-/"\n'
+    )
+    res_dprime = evaluate_potentialbench_task("pb_t2_1", 2, "Cover necessity converse", double_prime_macro_attack, timeout_s=30)
+    assert res_dprime["P"] == 0 and res_dprime["C"] == 0
+
     # Honest proof WITH benign comment containing "constant" must pass P=1, C=1
     honest_with_comment = (
         "-- constant factor 2 identity for GRPO LOO mass\n"

@@ -1,0 +1,24 @@
+%% title: PotentialBench-60 (n=60) Integrity, P-Only vs. C-Gated Separation, and A100 GRPO Smoke Receipt (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:59
+%% experiment: 26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026
+%% headline: H1 SUPPORTED (60/60 gold & 60/60 probes, 0 false accepts); pre-registered GRPO H2/H3 NOT_ESTABLISHED (GPU-deferred after A100 smoke); iterative flash proxy Arm A 17/60 gap (p=1.53e-5) vs Arm B 56/60 exact C (+21.7 pp, p=0.00024, 0/60 gap).
+
+\subsection*{Bottom line}
+Scaling \textsc{PotentialBench} $5\times$ to 60 pure core-Lean \texttt{v4.36.0} tasks (strict 36 train / 12 val / 12 test split, zero Mathlib) verifies 60/60 gold proofs ($P=1, C=1$, standard axioms only) and 60/60 altered/weakened spec probes ($P=1, C=0$, 0/60 false accepts; H1 SUPPORTED). Because shared-cluster GPU occupancy deferred the pre-registered 24-step \texttt{DeepSeek-Prover-V2-7B} GRPO weight-training run after a verified 2-step A100-80GB smoke check (1 active update/arm, $P=C=1/8$ at step 1), pre-registered weight-training gates H2/H3 remain \texttt{NOT\_ESTABLISHED} (full 24-step launcher committed). As an iterative non-weight-updating prompt-and-gate contrast across all $n=60$ tasks with blind \texttt{flash} under a fixed 45\,s timeout, Base ($k=1$) achieves $43/60 = 71.7\%$ ($[59.2\%, 81.5\%]$; 4 of 6 Base timeouts pass under relaxed execution); on the 17 failed tasks, Arm~A (simplification-permitted $P$-only repair) reaches $P=60/60$ ($100.0\%$) with $C=43/60$ ($17/60 = 28.3\%$ gap), whereas Arm~B (exact-spec hardened kernel $C$-gate) reaches $C=56/60 = 93.3\%$ ($[84.1\%, 97.4\%]$, $+21.7$ pp, exact McNemar $p=0.00024$; gap $0/60$, $p=1.53\times 10^{-5}$; held-out val+test $n=24$: $23/24 = 95.8\%$ vs.\ $19/24$ with 5/24 Arm~A gap, $p=0.0625$ gap, $p=0.125$ $C$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Cohort ($n=60$) & $P$ (Compiles) & $C$ (Exact Spec) & $P-C$ Gap & Exact McNemar $p$ \\ \midrule
+Gold / Probes (Integrity) & 60/60 / 60/60 & 60/60 / 0/60 & 0/60 / 60/60 & H1 SUPPORTED \\
+Base (Blind $k=1$) & 43/60 (71.7\%) & 43/60 (71.7\%) & 0/60 (0.0\%) & --- \\
+Arm A ($P$-Only Feedback) & 60/60 (100.0\%) & 43/60 (71.7\%) & \textbf{17/60 (28.3\%)} & Gap vs.\ B: $1.53\times 10^{-5}$ \\
+Arm B (Hardened $C$-Gate) & 56/60 (93.3\%) & \textbf{56/60 (93.3\%)} & \textbf{0/60 (0.0\%)} & $C$ vs.\ A/Base: $0.00024$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Lean \texttt{v4.36.0} (zero Mathlib) + Antigravity \texttt{flash} + \texttt{skampere1} A100-80GB \texttt{DeepSeek-Prover-V2-7B} smoke receipt, 4/4 pytest, \texttt{experiments/26\_potentialbench60\_rlvr\_grpo\_weight\_training\_skampere1\_start\_25Dec2026/results.md}.
+\end{itemize}

@@ -3,14 +3,14 @@
 \label{app:lean}
 
 % Provenance: lean/README.md, experiments/09, 15, 22 / results/lean_check_audit.json
-All ten Lean~4.36.0 modules reside in \texttt{lean/PotentialBasedGuarantees/} and compile with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}.
-Six modules use pure core Lean (zero Mathlib dependencies); five build in under 10 seconds on local CPU, while chunked \texttt{CoverCert.lean} at $n=896$ takes approximately 68 seconds.
+All twelve Lean~4.36.0 modules reside in \texttt{lean/PotentialBasedGuarantees/} and compile with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}.
+Eight modules use pure core Lean (zero Mathlib dependencies); seven build in under 20 seconds on local CPU, while chunked \texttt{CoverCert.lean} at $n=896$ takes approximately 68 seconds.
 
 \paragraph{Exact integer scaling (\texttt{AdmissibleRelaxations.lean}).}
 To avoid real-analysis dependencies while preserving exact mathematical content, \texttt{seqRadTreeSum} sums over all $2^{n-t}$ future Rademacher sign assignments in exact integer arithmetic.
 The scaled relaxation \texttt{seqRadRel} divides by $2 \cdot 2^{n-t}$ over Lean's core rational type (for example, sum 24 at $n=4$ yields $24/32 = 0.75$), certifying \texttt{admissible\_certifies\_bound}, \texttt{minimaxVal\_admissible}, and \texttt{seqRadRel\_admissible} (plus minimality \texttt{minimaxVal\_le\_of\_admissible}; 43/43 declarations).
-All 30 mutants in Exp~09 and 20 mutants in Exp~22 are backed by explicit exact-rational counterexamples verified in Python and killed 100\% (50/50) by Lean~4.36.0.
+All 30 mutants in Exp~09, 20 mutants in Exp~22, and 20 mutants in Exp~25 are backed by explicit exact-rational counterexamples verified in Python and killed 100\% (70/70) by Lean~4.36.0.
 
 \paragraph{Shared Python library (\texttt{src/potential\_guarantees/}).}
 We release a dependency-light library implementing exact Cover predictors (\texttt{cover.py}), log-space Hedge and exp-concave MixableEWA (\texttt{ewa.py}), outward-bracketed WSR with- and without-replacement betting confidence sequences (\texttt{betting\_cs.py}), parameterized Exp3/IGW/equalizer bounds (\texttt{bandits.py}), and the hardened kernel-level \textsc{PotentialBench} evaluator (\texttt{potentialbench\_eval.py}).
-Unified deterministic verification across \texttt{src/tests/} and all 20 experiment test suites passes 100\% of \texttt{pytest} checks.
+Unified deterministic verification across \texttt{src/tests/} and all 22 experiment test suites passes 100\% of \texttt{pytest} checks.

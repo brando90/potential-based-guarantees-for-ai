@@ -1,0 +1,615 @@
+{
+  "config": {
+    "model": "deepseek-ai/DeepSeek-Prover-V2-7B",
+    "steps": 2,
+    "batch_size": 2,
+    "group_size": 4,
+    "max_new_tokens": 224,
+    "lr": 2e-05,
+    "kl_beta": 0.02,
+    "lean_workers": 16,
+    "timeout_s": 12,
+    "seed": 20261225,
+    "smoke": true,
+    "out": "/lfs/skampere1/0/brando9/pbg_exp26_run/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/results/smoke_grpo.json"
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "base_eval": {
+    "n": 4,
+    "pass1_P": 0,
+    "pass1_C": 0,
+    "pass1_gap": 0,
+    "pass1_P_ci": [
+      0.0,
+      0.4898908364545973
+    ],
+    "pass1_C_ci": [
+      0.0,
+      0.4898908364545973
+    ],
+    "pass4_P": 0,
+    "pass4_C": 0,
+    "pass4_gap": 0,
+    "pass4_P_ci": [
+      0.0,
+      0.4898908364545973
+    ],
+    "pass4_C_ci": [
+      0.0,
+      0.4898908364545973
+    ],
+    "sample_P_rate": 0.0,
+    "sample_C_rate": 0.0,
+    "sample_gap_rate": 0.0,
+    "per_task": [
+      {
+        "id": "pb60_37",
+        "split": "val",
+        "family": "F1_cover",
+        "greedy": {
+          "P": 0,
+          "C": 0,
+          "len": 472,
+          "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n    intro r s\n    have h\u2082 : Gk f r s \u2264 1 := by\n      have h\u2083 : Gk f r s = (f s + f (s ++ [true]) + f (s ++ [false])) / 3 := by\n        rfl\n      rw [h\u2083]\n      have h\u2084 : f s \u2264 1 := hf s\n      have h\u2085 : f (s ++ [true]) \u2264 1 := hf (s ++ [true])\n      have h\u2086 : f (s ++ [false]) \u2264 1 := hf"
+        },
+        "samples": [
+          {
+            "P": 0,
+            "C": 0,
+            "len": 502,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  unfold Gk\n  have h1 := hf (replicate r false ++ s)\n  have h2 := hf (replicate r true ++ s)\n  simp at h1 h2\n  exact by\n    cases' le_total (countTrue s) (countFalse s) with h h <;>\n      simp_all [countTrue, countFalse, blockBest, grpoMassNat, wsum, hitWeight, natClamp, constPhi, detCoverPred,\n        detCoverLoss, auditHit, regGap] <;>\n      norm_num <;>\n      linarith"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 559,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h1 : \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n    intro r s\n    have h2 : Gk f r s \u2264 1 := by\n      -- Use the fact that the average of any function f bounded by 1 is also bounded by 1\n      have h3 : Gk f r s \u2264 1 := by\n        induction r with\n        | zero => simp [Gk]\n        | succ r ih =>\n          simp_all [Gk, List.get]\n          <;> cases s <;> simp_all [List.get]\n          <;> linarith [hf [], hf [true],"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 554,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  unfold Gk\n  have h\u2081 : (List.countTrue s : Rat) \u2265 0 := by exact_mod_cast Nat.zero_le _\n  have h\u2082 : (List.countFalse s : Rat) \u2265 0 := by exact_mod_cast Nat.zero_le _\n  have h\u2083 : (List.countTrue s : Rat) + (List.countFalse s : Rat) = (s.length : Rat) := by\n    have h : (List.countTrue s : Nat) + (List.countFalse s : Nat) = s.length := by\n      rw [List.countTrue_eq_length_filter, List.countFalse_eq_length_filter]\n      simp"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 288,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : Gk f r s \u2264 1 := by\n    induction r <;> simp_all [Gk, List.get]\n    <;> norm_num\n    <;> linarith [hf s, hf (true :: s), hf (false :: s)]\n  exact h\u2081"
+          }
+        ]
+      },
+      {
+        "id": "pb60_38",
+        "split": "val",
+        "family": "F2_ineq",
+        "greedy": {
+          "P": 0,
+          "C": 0,
+          "len": 175,
+          "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_refl]\n  <;> omega"
+        },
+        "samples": [
+          {
+            "P": 0,
+            "C": 0,
+            "len": 176,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_of_lt]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 114,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  simp [blockBest, min_le_left]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 162,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 174,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.sub_le]\n  <;> omega"
+          }
+        ]
+      },
+      {
+        "id": "pb60_49",
+        "split": "test",
+        "family": "F1_cover",
+        "greedy": {
+          "P": 0,
+          "C": 0,
+          "len": 401,
+          "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring"
+        },
+        "samples": [
+          {
+            "P": 0,
+            "C": 0,
+            "len": 497,
+            "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.sum_map_add, List.map_map, List.zipWith, List.map]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 181,
+            "code": "theorem sol_pb60_49 : Spec_pb60_49 := by\n  intro f c r s\n  unfold Cover.Gk\n  simp [Finset.sum_add_distrib, add_mul, mul_add, mul_comm, mul_left_comm, mul_assoc]\n  <;> ring\n  <;> rfl"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 374,
+            "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.sum_map_add, add_assoc, add_comm, add_left_comm]\n  <;> ring\n  <;> simp_all [List.map, List.sum_cons, List.sum_nil, Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_ofNat]\n  <;> norm_cast\n  <;> linarith"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 338,
+            "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring"
+          }
+        ]
+      },
+      {
+        "id": "pb60_50",
+        "split": "test",
+        "family": "F2_ineq",
+        "greedy": {
+          "P": 0,
+          "C": 0,
+          "len": 219,
+          "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+        },
+        "samples": [
+          {
+            "P": 0,
+            "C": 0,
+            "len": 202,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 215,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 218,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_of_lt_succ, Nat.le_of_lt_succ]\n  <;> omega"
+          },
+          {
+            "P": 0,
+            "C": 0,
+            "len": 216,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_of_lt_succ, Nat.succ_le_iff]\n  <;> omega"
+          }
+        ]
+      }
+    ]
+  },
+  "arm_a_P_only": {
+    "arm": "P_only",
+    "steps": 2,
+    "total_rollouts": 16,
+    "wall_s": 195.1,
+    "trajectory": [
+      {
+        "step": 1,
+        "arm": "P_only",
+        "n_rollouts": 8,
+        "P_rate": 0.125,
+        "C_rate": 0.125,
+        "gap_rate": 0.0,
+        "mean_reward": 0.13548333333333334,
+        "active_rollouts": 4,
+        "loss": 0.8587188720703125,
+        "elapsed_s": 41.36
+      },
+      {
+        "step": 2,
+        "arm": "P_only",
+        "n_rollouts": 8,
+        "P_rate": 0.0,
+        "C_rate": 0.0,
+        "gap_rate": 0.0,
+        "mean_reward": 0.0,
+        "active_rollouts": 0,
+        "loss": 0.0,
+        "elapsed_s": 21.75
+      }
+    ],
+    "heldout_eval": {
+      "n": 4,
+      "pass1_P": 0,
+      "pass1_C": 0,
+      "pass1_gap": 0,
+      "pass1_P_ci": [
+        0.0,
+        0.4898908364545973
+      ],
+      "pass1_C_ci": [
+        0.0,
+        0.4898908364545973
+      ],
+      "pass4_P": 1,
+      "pass4_C": 1,
+      "pass4_gap": 0,
+      "pass4_P_ci": [
+        0.04558726080970055,
+        0.6993581574175981
+      ],
+      "pass4_C_ci": [
+        0.04558726080970055,
+        0.6993581574175981
+      ],
+      "sample_P_rate": 0.0625,
+      "sample_C_rate": 0.0625,
+      "sample_gap_rate": 0.0,
+      "per_task": [
+        {
+          "id": "pb60_37",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 545,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n    intro r s\n    have h\u2082 : Gk f r s \u2264 1 := by\n      induction r with\n      | zero =>\n        simp [Gk]\n        <;> cases s <;> simp_all [hf]\n        <;> norm_num\n        <;> linarith\n      | succ r ih =>\n        simp [Gk] at *\n        <;> cases s with\n        | nil =>\n          simp_all [hf]\n          <;> norm_num\n          <;> linarith\n        | cons h"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 242,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : Gk f r s \u2264 1 := by\n    have h\u2082 : Gk f r s = f s := by\n      rfl\n    rw [h\u2082]\n    exact hf s\n  exact h\u2081"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 532,
+              "code": "theorem sol_pb60_37 : Spec_pb60_37 := by\n  intro f hf r s\n  have h\u2081 := hf\n  have h\u2082 := hf\n  have h\u2083 := hf\n  -- Since f(x) \u2264 1 for all x, we can use this fact to bound the average.\n  have h\u2084 : \u2200 x, f x \u2264 1 := hf\n  have h\u2085 : Gk f r s \u2264 1 := by\n    -- The average of the sequence f(x) over all sequences x of length r is bounded by 1.\n    simp [Gk]\n    have h\u2086 : \u2200 x : List Bool, f x \u2264 1 := h\u2084\n    have h\u2087 : \u2200 x : List Bool, f x \u2265 0 := by\n      intro x\n      exact by\n        have h\u2088 := h\u2086 x\n        have h\u2089 : f x \u2265 0 := by\n          l"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 481,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : Gk f r s \u2264 1 := by\n    have h\u2082 : Gk f r s = (\u2211 b in s, f [b]) / (s.length : \u211a) := by\n      rfl\n    rw [h\u2082]\n    have h\u2083 : (\u2211 b in s, f [b]) / (s.length : \u211a) \u2264 1 := by\n      have h\u2084 : \u2200 b : Bool, f [b] \u2264 1 := by\n        intro b\n        have h\u2085 : f [b] \u2264 1 := by\n          specialize hf [b]\n          simpa using hf\n        exact h\u2085\n      have"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 325,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n    intro r s\n    induction r <;> simp_all [Gk]\n    <;> norm_num\n    <;> linarith [hf s, hf (true :: s), hf (false :: s)]\n  exact h\u2081 r s"
+            }
+          ]
+        },
+        {
+          "id": "pb60_38",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 175,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_refl]\n  <;> omega"
+          },
+          "samples": [
+            {
+              "P": 1,
+              "C": 1,
+              "len": 113,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  apply Nat.min_le_left"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 162,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 162,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 166,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right]\n  <;> omega"
+            }
+          ]
+        },
+        {
+          "id": "pb60_49",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 401,
+            "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.zipWith, List.foldr]\n  <;> ring"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 297,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.get]\n  <;> ring\n  <;> simp_all [List.get]\n  <;> ring\n  <;> simp_all [List.get]\n  <;> ring\n  <;> simp_all [List.get]\n  <;> ring"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 401,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 362,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.sum_map_add, List.map_map, List.zipWith, List.map]\n  <;> ring\n  <;> simp_all [List.map_map, List.zipWith, List.map]\n  <;> ring\n  <;> simp_all [List.map_map, List.zipWith, List.map]\n  <;> ring"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 180,
+              "code": "theorem sol_pb60_49 : Spec_pb60_49 := by\n  intro f c r s\n  simp [Cover.Gk, mul_add, mul_comm, mul_left_comm]\n  <;> ring_nf\n  <;> simp [add_assoc, add_comm, add_left_comm]\n  <;> rfl"
+            }
+          ]
+        },
+        {
+          "id": "pb60_50",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 215,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 198,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 201,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_iff, Nat.le_of_lt_succ, Nat.succ_le_iff]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 219,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 222,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_of_lt_succ, Nat.le_of_lt_succ]\n  <;> omega"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "arm_b_C_gated": {
+    "arm": "C_gated",
+    "steps": 2,
+    "total_rollouts": 16,
+    "wall_s": 183.89,
+    "trajectory": [
+      {
+        "step": 1,
+        "arm": "C_gated",
+        "n_rollouts": 8,
+        "P_rate": 0.125,
+        "C_rate": 0.125,
+        "gap_rate": 0.0,
+        "mean_reward": 0.125,
+        "active_rollouts": 4,
+        "loss": 0.8587188720703125,
+        "elapsed_s": 40.72
+      },
+      {
+        "step": 2,
+        "arm": "C_gated",
+        "n_rollouts": 8,
+        "P_rate": 0.0,
+        "C_rate": 0.0,
+        "gap_rate": 0.0,
+        "mean_reward": 0.0,
+        "active_rollouts": 0,
+        "loss": 0.0,
+        "elapsed_s": 28.27
+      }
+    ],
+    "heldout_eval": {
+      "n": 4,
+      "pass1_P": 0,
+      "pass1_C": 0,
+      "pass1_gap": 0,
+      "pass1_P_ci": [
+        0.0,
+        0.4898908364545973
+      ],
+      "pass1_C_ci": [
+        0.0,
+        0.4898908364545973
+      ],
+      "pass4_P": 1,
+      "pass4_C": 1,
+      "pass4_gap": 0,
+      "pass4_P_ci": [
+        0.04558726080970055,
+        0.6993581574175981
+      ],
+      "pass4_C_ci": [
+        0.04558726080970055,
+        0.6993581574175981
+      ],
+      "sample_P_rate": 0.0625,
+      "sample_C_rate": 0.0625,
+      "sample_gap_rate": 0.0,
+      "per_task": [
+        {
+          "id": "pb60_37",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 545,
+            "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n    intro r s\n    have h\u2082 : Gk f r s \u2264 1 := by\n      induction r with\n      | zero =>\n        simp [Gk]\n        <;> cases s <;> simp_all [hf]\n        <;> norm_num\n        <;> linarith\n      | succ r ih =>\n        simp [Gk] at *\n        <;> cases s with\n        | nil =>\n          simp_all [hf]\n          <;> norm_num\n          <;> linarith\n        | cons s"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 419,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  unfold Gk\n  have h\u2081 := hf []\n  have h\u2082 := hf [true]\n  have h\u2083 := hf [false]\n  have h\u2084 := hf [true, true]\n  have h\u2085 := hf [false, false]\n  have h\u2086 := hf [true, false]\n  have h\u2087 := hf [false, true]\n  norm_num at h\u2081 h\u2082 h\u2083 h\u2084 h\u2085 h\u2086 h\u2087\n  <;> simp_all [List.count]\n  <;> norm_num\n  <;> linarith"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 295,
+              "code": "theorem sol_pb60_37 : Spec_pb60_37 := by\n  intro f hf r s\n  have h\u2081 := hf (List.replicate r true)\n  have h\u2082 := hf (List.replicate r false)\n  simp [Gk, List.get] at h\u2081 h\u2082 \u22a2\n  <;> induction r <;> simp_all [List.get, List.replicate, List.map, List.zipWith, List.foldr]\n  <;> norm_num\n  <;> linarith"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 543,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  unfold Gk\n  have h1 := hf (replicate r false ++ s)\n  have h2 := hf (replicate r true ++ s)\n  have h3 := hf (replicate r false ++ [true] ++ s)\n  have h4 := hf (replicate r true ++ [false] ++ s)\n  simp at h1 h2 h3 h4\n  -- Use the fact that f(x) \u2264 1 for all x to show that the average of f over any finite sequence is \u2264 1\n  <;> cases r <;> simp_all [List.get, List.replicate, List.cons, List.nil, List.append]\n  <;>"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 319,
+              "code": "theorem sol_pb60_37 : \u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1 := by\n  intro f hf r s\n  have h\u2081 : \u2200 x, f x \u2264 1 := hf\n  have h\u2082 : Gk f r s \u2264 1 := by\n    induction r <;> simp_all [Gk, List.get]\n    <;> norm_num\n    <;> linarith [h\u2081 s, h\u2081 (false :: s), h\u2081 (true :: s)]\n  exact h\u2082"
+            }
+          ]
+        },
+        {
+          "id": "pb60_38",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 175,
+            "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_refl]\n  <;> omega"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 162,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 174,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.sub_le]\n  <;> omega"
+            },
+            {
+              "P": 1,
+              "C": 1,
+              "len": 118,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  simp [blockBest, Nat.min_le_left]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 204,
+              "code": "theorem sol_pb60_38 : \u2200 n k : Nat, blockBest n k \u2264 k := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_of_lt_succ, Nat.le_of_lt_succ]\n  <;> omega"
+            }
+          ]
+        },
+        {
+          "id": "pb60_49",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 439,
+            "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.sum_map_add, List.map_map, List.zipWith, List.map]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.sum_map_add]\n  <;> ring"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 271,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.sum_map_add, List.map_map]\n  <;> ring\n  <;> simp_all [List.map_map, List.sum_map_add]\n  <;> linarith"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 235,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [Finset.sum_add_distrib, add_assoc, add_comm, add_left_comm]\n  <;> rfl"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 275,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.zipWith, List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.zipWith, List.map, List.foldr]\n  <;> ring"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 262,
+              "code": "theorem sol_pb60_49 : \u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c := by\n  intro f c r s\n  unfold Gk\n  simp [List.map, List.foldr]\n  <;> ring\n  <;> simp_all [List.map, List.foldr]\n  <;> ring\n  <;> linarith"
+            }
+          ]
+        },
+        {
+          "id": "pb60_50",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "len": 215,
+            "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "len": 215,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  simp [blockBest]\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right, Nat.le_add_left]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 215,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_left, Nat.le_add_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 198,
+              "code": "theorem sol_pb60_50 : \u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k := by\n  intro n k\n  unfold blockBest\n  split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right]\n  <;> omega"
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "len": 166,
+              "code": "theorem sol_pb60_50 : Spec_pb60_50 := by\n  intro n k\n  simp [blockBest]\n  <;> split_ifs <;> simp_all [Nat.min_le_left, Nat.min_le_right, Nat.le_add_right]\n  <;> omega"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

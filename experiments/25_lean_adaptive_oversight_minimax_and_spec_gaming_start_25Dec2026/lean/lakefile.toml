@@ -1,0 +1,9 @@
+name = "adaptive-oversight-minimax"
+defaultTargets = ["AdaptiveOversightMinimaxAudit"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"
+srcDir = "../../../lean"
+
+[[lean_lib]]
+name = "AdaptiveOversightMinimaxAudit"

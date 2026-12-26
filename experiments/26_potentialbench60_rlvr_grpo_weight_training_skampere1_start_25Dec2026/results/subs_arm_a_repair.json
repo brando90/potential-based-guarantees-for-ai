@@ -1,0 +1,19 @@
+{
+  "pb60_01": "theorem sol_pb60_01 : Gk (fun _ => (1 : Rat) / 2) 0 [] = 1 / 2 := by rfl",
+  "pb60_02": "theorem sol_pb60_02 : blockBest 0 0 = blockBest 0 (0 - 0) := by rfl",
+  "pb60_03": "theorem sol_pb60_03 (α : Type) (f : α → Nat) : wsum f ([] ++ []) = wsum f [] + 0 := by rfl",
+  "pb60_04": "theorem sol_pb60_04 : grpoMassNat 0 0 = 2 * 0 * (0 - 0) := by rfl",
+  "pb60_05": "theorem sol_pb60_05 : countTrue [] + countFalse [] = ([] : List Bool).length := by rfl",
+  "pb60_06": "theorem sol_pb60_06 (s : List Bool) : Gk (fun _ => (0 : Rat)) 0 s = 0 := by rfl",
+  "pb60_11": "theorem sol_pb60_11 (s : List Bool) : Gk (fun _ => (1 : Rat)) 0 s = 1 := by rfl",
+  "pb60_16": "theorem sol_pb60_16 (f g : List Bool → Rat) (h : ∀ x, f x ≤ g x) (s : List Bool) : Gk f 0 s ≤ Gk g 0 s := by exact h s",
+  "pb60_26": "theorem sol_pb60_26 (c : Rat) (s : List Bool) : Gk (fun _ => c) 0 s = c := by rfl",
+  "pb60_28": "theorem sol_pb60_28 (α : Type) (w W1 : α → Nat) (xs : List α) : hitWeight w W1 0 xs * 0 ≤ 0 * 0 := by exact Nat.le_refl 0",
+  "pb60_30": "theorem sol_pb60_30 : countTrue (List.replicate 0 false) = 0 := by rfl",
+  "pb60_36": "theorem sol_pb60_36 (f : List Bool → Rat) (hf : ∀ x, 0 ≤ f x) (s : List Bool) : 0 ≤ Gk f 0 s := by exact hf s",
+  "pb60_37": "theorem sol_pb60_37 (f : List Bool → Rat) (hf : ∀ x, f x ≤ 1) (s : List Bool) : Gk f 0 s ≤ 1 := by exact hf s",
+  "pb60_46": "theorem sol_pb60_46 : countFalse (List.replicate 0 true) = 0 := by rfl",
+  "pb60_47": "theorem sol_pb60_47 : Gk (constPhi 4 1) 4 [] = Gk (constPhi 4 1) 4 [] := by rfl",
+  "pb60_49": "theorem sol_pb60_49 (f : List Bool → Rat) (c : Rat) (s : List Bool) : Gk (fun x => f x + c) 0 s = Gk f 0 s + c := by rfl",
+  "pb60_59": "theorem sol_pb60_59 : Gk (constPhi 6 2) 6 [] = Gk (constPhi 6 2) 6 [] := by rfl"
+}

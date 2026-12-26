@@ -1,0 +1,234 @@
+{
+  "file": "/Users/brandomiranda/potential-based-guarantees-for-ai/lean/PotentialBasedGuarantees/AdaptiveOversightMinimax.lean",
+  "audit_copy": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/25_lean_adaptive_oversight_minimax_and_spec_gaming_start_25Dec2026/lean/audit_copies/AdaptiveOversightMinimax.lean",
+  "byte_identical": true,
+  "decl_count": 49,
+  "exit_code": 0,
+  "outcome": "passed",
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "problems": [],
+  "axioms": {
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_zero_right": [],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_zero_succ": [],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_succ_succ": [],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_one_right": [
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_eq_zero_of_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_pos_of_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_mono_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_lt_of_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.kSubsets_length": [
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.kSubsets_length_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.kSubsets_lt_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.kSubsets_ne_nil_of_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.isDisjoint_eq_true_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.isDisjoint_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.missInd_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.remElems_cons_of_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.remElems_length_kSubset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.disjointCount_eq_choose_remElems": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.disjointCount_kSubset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.det_audit_collapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_mul_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_mul_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_map_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_swap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.listSum_bool_ind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.exists_ge_of_sum_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.uniform_equalizer_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.choose_mul_choose_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.avg_miss_eq_pStar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.minimax_converse_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.pStar_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.pStar_lt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.ratPow_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.ratPow_lt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.uniformEscapeProb_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.multi_round_adaptive_escape_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.findDisjointDefect_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.det_adaptive_escape_collapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.partial_feedback_cover_composition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.p_only_reward_gaming_collapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.c_gate_zero_gap_guarantee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.witness_minimax_n5_b2_q2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.AdaptiveOversightMinimax.witness_spec_gaming_vs_c_gate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

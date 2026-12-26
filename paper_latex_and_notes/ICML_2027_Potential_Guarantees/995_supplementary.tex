@@ -1,14 +1,14 @@
 % !TEX root = 00_main_icml_2027.tex
-\section{Supplementary Material: Complete 25-Experiment Ledger}
+\section{Supplementary Material: Complete 27-Experiment Ledger}
 \label{supp:ledger}
 
-% Provenance: experiments/00-24 / results.md
+% Provenance: experiments/00-26 / results.md
 This supplementary section is compiled in the full arXiv build (\texttt{00\_main\_arxiv.pdf}) and omitted from the double-blind venue build (\texttt{00\_main\_icml\_2027.pdf}).
-Table~\ref{tab:supp_master} lists all 25 experiments (Exps~00--24) with their domain, primary verdict, and headline verified evidence.
+Table~\ref{tab:supp_master} lists all 27 experiments (Exps~00--26) with their domain, primary verdict, and headline verified evidence.
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Master ledger of all 25 experiments (00--24).} Every entry traces directly to its committed \texttt{results.md} receipt.}
+\caption{\textbf{Master ledger of all 27 experiments (00--26).} Every entry traces directly to its committed \texttt{results.md} receipt.}
 \label{tab:supp_master}
 \FitWidth{\begin{tabular}{@{}l l l l@{}}
 \toprule
@@ -20,7 +20,7 @@ Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
 04 & RL / Anarres Vero & \texttt{NOT\_SUPPORTED} & IGW $1.55\times$ ($2.578$/Mtok); split-half 77.78\%; 0/40k viol. \\
 05 & VeriBench (synth.) & \texttt{MIXED} & Boosting 4/4; Ladder delays $>7.1\times$--$15.3\times$ (censored $4n$) \\
 06 & Scalable Oversight & \texttt{NOT\_SUPP} (0.05) / \texttt{SUPP} (0.30) & $2.84\times$--$3.37\times$ savings at $\varepsilon=0.30$ (calibrated) \\
-07 & Mixture of Judges & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Reg $< 2\ln N$ 6/6; held-out $D-S$ $\rho=0.943$ $[0.867,0.980]$ \\
+07 & Mixture of Judges & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Reg $< 2\ln N$ 6/6; held-out $D-S$ $\rho=0.943$ $[0.846,0.967]$ \\
 08 & VeriBench (public) & \texttt{NOT\_SUPP} (Rank) / \texttt{SUPP} (Cover) & Tight $1.09\times$--$1.55\times$; wide $17.5\times$--$21.1\times$; 0/416 viol. \\
 09 & Oversight (Lean) & \texttt{SUPPORTED} & 28/28 core Lean decls (5 rungs); 30/30 false mutants killed \\
 10 & Difficulty Confound & \texttt{NOT\_SUPPORTED} (2/4) & 200 runs; $t^*_{\mathrm{acc}}$ $\rho=-1.000$ (exact perm $p=0.0167$) \\
@@ -38,6 +38,8 @@ Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
 22 & Core Lean Relax. & \texttt{SUPPORTED} & 43/43 Lean decls; 20/20 false mutants killed; 0/1k tree viol. \\
 23 & PBench Reward Search & \texttt{H1/H3 SUPP}; \texttt{H2 NOT\_EST} & $P$-only selects 12/12 weakenings vs.\ 0/12 $C$-gated; 98/98 caught \\
 24 & High-Horiz.\ Red-Team & \texttt{SUPPORTED} (H1/H2/H3) & 740 rounds: det 200/200; eq.\ 77/200 ($p=0.2995$); 0/16 online Cover \\
+25 & Core Lean Minimax & \texttt{SUPPORTED} (H1/H2) & 49/49 theorems (Yao/Sion converse); 20/20 false muts; 0/1{,}190 $\mathbb{Q}$ viol. \\
+26 & \textsc{PotentialBench-60} & \texttt{H1 SUPP}; GRPO \texttt{NOT\_EST} & 60/60 gold \& probes; proxy Arm~A 17/60 gap vs.\ Arm~B 56/60 ($p=0.00024$) \\
 \bottomrule
 \end{tabular}}
 \end{table*}

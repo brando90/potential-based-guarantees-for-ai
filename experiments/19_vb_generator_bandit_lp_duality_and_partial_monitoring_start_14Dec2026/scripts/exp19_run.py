@@ -1687,10 +1687,11 @@ def generate_plots(
         f"Exact WoR Uniform tighter (w={unif_w:.3f})\n"
         f"Disagree IPW: {ipw_pt['width']/unif_w:.2f}x | Strat. WoR: {strat_pt['width']/unif_w:.2f}x",
         xy=(ipw_pt["queries"], ipw_pt["width"]),
-        xytext=(ipw_pt["queries"] + 25, ipw_pt["width"] + 0.025),
-        arrowprops={"arrowstyle": "->", "color": "#333333"},
-        fontsize=8.0,
-        bbox={"boxstyle": "round,pad=0.3", "facecolor": "#f7f7f7", "edgecolor": "#cccccc"},
+        xytext=(0.03, 0.06),
+        textcoords="axes fraction",
+        arrowprops={"arrowstyle": "->", "color": "#333333", "lw": 1.0},
+        fontsize=7.8,
+        bbox={"boxstyle": "round,pad=0.3", "facecolor": "#f7f7f7", "edgecolor": "#cccccc", "alpha": 0.92},
     )
     ax.set_title("Part B: VB255 Hack-Gap Ceiling 95% WSR CS Width vs. Audit Queries")
     ax.set_xlabel("Expected formal audit queries (out of $N=776$ test-passers)")

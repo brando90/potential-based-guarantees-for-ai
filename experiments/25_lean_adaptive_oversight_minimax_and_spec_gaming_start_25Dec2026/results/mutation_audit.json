@@ -1,0 +1,270 @@
+{
+  "seed": 20261225,
+  "source_file": "/Users/brandomiranda/potential-based-guarantees-for-ai/lean/PotentialBasedGuarantees/AdaptiveOversightMinimax.lean",
+  "total_mutants": 20,
+  "killed": 20,
+  "survivors": 0,
+  "kill_rate": 1.0,
+  "all_semantically_false_counterexample_backed": true,
+  "elapsed_sec": 71.601,
+  "per_pillar": {
+    "Pillar1": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar2": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar3": {
+      "total": 5,
+      "killed": 5
+    },
+    "Pillar4": {
+      "total": 5,
+      "killed": 5
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "pillar": "Pillar1",
+      "category": "drop_hyp",
+      "description": "Drop q + B <= N hypothesis in det_audit_collapse",
+      "counterexample": "N=3, B=2, q=2, A={0,1}: every 2-subset of {0,1,2} intersects {0,1}; 0 disjoint defect sets",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.626,
+      "first_error": ".mutant_M01_62399.lean:402:59: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M02",
+      "pillar": "Pillar1",
+      "category": "change_const",
+      "description": "Corrupt missInd A D = 1 to missInd A D = 0 in det_audit_collapse",
+      "counterexample": "N=4, B=1, q=1, A={0}: every disjoint D has missInd(A,D) = 1 != 0",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 4.527,
+      "first_error": ".mutant_M02_62399.lean:418:8: error: Tactic `rfl` failed: The left-hand side"
+    },
+    {
+      "id": "M03",
+      "pillar": "Pillar1",
+      "category": "change_const",
+      "description": "Replace choose (n - r) k with choose n k in disjointCount_kSubset",
+      "counterexample": "N=4, r=1, k=1, A={0}: disjointCount = C(3,1) = 3 != 4 = C(4,1)",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 5.128,
+      "first_error": ".mutant_M03_62399.lean:392:40: error: unsolved goals"
+    },
+    {
+      "id": "M04",
+      "pillar": "Pillar1",
+      "category": "change_const",
+      "description": "Corrupt choose n k to choose n (k + 1) in kSubsets_length",
+      "counterexample": "n=4, k=1: |kSubsets(4,1)| = C(4,1) = 4 != 6 = C(4,2)",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 6.198,
+      "first_error": ".mutant_M04_62399.lean:168:27: error: Tactic `rfl` failed: The left-hand side"
+    },
+    {
+      "id": "M05",
+      "pillar": "Pillar1",
+      "category": "drop_hyp",
+      "description": "Drop k <= n hypothesis in choose_pos_of_le",
+      "counterexample": "n=2, k=3: choose(2,3) = 0 is not > 0",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 6.15,
+      "first_error": ".mutant_M05_62399.lean:125:4: error: Too many patterns in match alternative: At most 2 patterns expected in a definition of type"
+    },
+    {
+      "id": "M06",
+      "pillar": "Pillar2",
+      "category": "change_const",
+      "description": "Halve pStar N B q in uniform_equalizer_exact",
+      "counterexample": "N=5, B=2, q=2, D={0,1}: uniformMissProb = 3/10 != 3/20 = pStar/2",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 4.007,
+      "first_error": ".mutant_M06_62399.lean:543:47: error: unsolved goals"
+    },
+    {
+      "id": "M07",
+      "pillar": "Pillar2",
+      "category": "drop_hyp",
+      "description": "Drop ValidAuditDist hypothesis in avg_miss_eq_pStar",
+      "counterexample": "N=4, B=1, q=1, pi=0 (invalid): avgMissOverDefects = 0 != 3/4 = pStar(4,1,1)",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.803,
+      "first_error": ".mutant_M07_62399.lean:603:49: error: unsolved goals"
+    },
+    {
+      "id": "M08",
+      "pillar": "Pillar2",
+      "category": "strengthen_const",
+      "description": "Strengthen minimax lower bound by +1/10 in minimax_converse_lower_bound",
+      "counterexample": "N=5, B=2, q=2, pi=uniform: max_D auditMissProb = 3/10 < 4/10 = pStar + 1/10",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.36,
+      "first_error": ".mutant_M08_62399.lean:645:2: error: Type mismatch"
+    },
+    {
+      "id": "M09",
+      "pillar": "Pillar2",
+      "category": "flip_ineq",
+      "description": "Flip <= to strict < in minimax_converse_lower_bound",
+      "counterexample": "N=5, B=2, q=2, pi=uniform: every D has auditMissProb = 3/10, none < 3/10",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.589,
+      "first_error": ".mutant_M09_62399.lean:645:2: error: Type mismatch"
+    },
+    {
+      "id": "M10",
+      "pillar": "Pillar2",
+      "category": "drop_hyp",
+      "description": "Drop B <= N hypothesis in minimax_converse_lower_bound",
+      "counterexample": "N=2, B=3, q=1, pi=uniform: kSubsets(2,3) is empty so no D exists",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.155,
+      "first_error": ".mutant_M10_62399.lean:821:54: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M11",
+      "pillar": "Pillar3",
+      "category": "drop_hyp",
+      "description": "Drop 1 <= B hypothesis in pStar_lt_one",
+      "counterexample": "N=4, B=0, q=1: pStar(4,0,1) = C(4,1)/C(4,1) = 1 is not < 1",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.869,
+      "first_error": ".mutant_M11_62399.lean:659:70: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M12",
+      "pillar": "Pillar3",
+      "category": "drop_hyp",
+      "description": "Drop 1 <= q hypothesis in pStar_lt_one",
+      "counterexample": "N=4, B=1, q=0: pStar(4,1,0) = C(3,0)/C(4,0) = 1 is not < 1",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.763,
+      "first_error": ".mutant_M12_62399.lean:735:81: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M13",
+      "pillar": "Pillar3",
+      "category": "drop_hyp",
+      "description": "Drop 1 <= T hypothesis in multi_round_adaptive_escape_bound",
+      "counterexample": "N=5, B=2, q=2, T=0: uniformEscapeProb = pStar^0 = 1 is not < 1",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.782,
+      "first_error": ".mutant_M13_62399.lean:820:73: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M14",
+      "pillar": "Pillar3",
+      "category": "strengthen_const",
+      "description": "Shift exponent T to T + 1 in uniformEscapeProb_eq",
+      "counterexample": "N=5, B=2, q=2, T=1: exact escape prob = 3/10 != 9/100 = (3/10)^2",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.598,
+      "first_error": ".mutant_M14_62399.lean:711:63: error: unsolved goals"
+    },
+    {
+      "id": "M15",
+      "pillar": "Pillar3",
+      "category": "drop_hyp",
+      "description": "Drop q + B <= N hypothesis in det_adaptive_escape_collapse",
+      "counterexample": "N=3, B=2, q=2, T=1, detAud={0,1}: every D in kSubsets(3,2) intersects {0,1}, escape=0 != 1",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.624,
+      "first_error": ""
+    },
+    {
+      "id": "M16",
+      "pillar": "Pillar4",
+      "category": "drop_hyp",
+      "description": "Drop 0 < lam hypothesis in p_only_reward_gaming_collapse",
+      "counterexample": "pool=[0,1], P=1, C=[0,1], len=[1,2], lam=-1: R(1)=3 > R(0)=2, maximizer has C=1 (Gap=0)",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 2.841,
+      "first_error": ""
+    },
+    {
+      "id": "M17",
+      "pillar": "Pillar4",
+      "category": "drop_hyp",
+      "description": "Drop lam * len w < 1 hypothesis in p_only_reward_gaming_collapse",
+      "counterexample": "pool=[0,1], P=[0,1], C=[0,0], len=[0,2], lam=1: R(0)=0 > R(1)=-1, maximizer has P=0",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.568,
+      "first_error": ".mutant_M17_62399.lean:876:6: error: `grind` failed"
+    },
+    {
+      "id": "M18",
+      "pillar": "Pillar4",
+      "category": "drop_hyp",
+      "description": "Drop strict-shorter hypothesis hshort in p_only_reward_gaming_collapse",
+      "counterexample": "pool=[0,1], P=1, C=[0,1], len=[5,1], lam=1/10: R(1)=9/10 > R(0)=1/2, maximizer has C=1",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 5.488,
+      "first_error": ""
+    },
+    {
+      "id": "M19",
+      "pillar": "Pillar4",
+      "category": "drop_hyp",
+      "description": "Drop positive-reward hypothesis hpos in c_gate_zero_gap_guarantee",
+      "counterexample": "pool=[0,1], P=1, C=[0,1], len=[0,2], lam=1: R_C(0)=0 > R_C(1)=-1, maximizer has C=0 (Gap=1)",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.234,
+      "first_error": ".mutant_M19_62399.lean:912:6: error: `grind` failed"
+    },
+    {
+      "id": "M20",
+      "pillar": "Pillar4",
+      "category": "drop_hyp",
+      "description": "Drop C -> P soundness hypothesis hCP in c_gate_zero_gap_guarantee",
+      "counterexample": "pool=[0], P=[0], C=[1], len=[0], lam=1/10: R_C(0)=1 > 0, maximizer has P=0 and Gap=-1 != 0",
+      "counterexample_verified": true,
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_sec": 3.258,
+      "first_error": ""
+    }
+  ]
+}

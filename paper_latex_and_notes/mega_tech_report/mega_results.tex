@@ -27,6 +27,8 @@
 23 & 12-14-2026 & 21 & H1/H3 SUPPORTED, H2 NOT\_SUPPORTED: Live LLM breaks det top-q (100\% miss, 60/60); 0/31 Cover viol.; B=10 flash eq 0.4833 (p=0.0412 vs 0.3494). \\
 24 & 12-20-2026 & 23 & All 12 winners compiled under either reward. Requiring the requested statement raised coverage from 0/12 to 12/12. \\
 25 & 12-25-2026 & 24 & SUPPORTED (H1/H2/H3): Live LLM breaks det\_top\_q (200/200=100\%); uniform\_equalizer at n=200 is 77/200=0.3850 (CI [0.320, 0.454], p=0.2995 vs 0.3494; pooled 96/270=0.3556, p=0.8482); 0/16 online Cover viol. \\
+26 & 12-25-2026 & 25 & SUPPORTED (H1/H2): 49/49 pure core-Lean v4.36.0 theorems (Yao/Sion minimax converse, multi-round escape, P-only gaming collapse vs C-gate), 20/20 semantically false mutants killed, 0/1,190 exact-rational violations. \\
+27 & 12-25-2026 & 26 & SUPPORTED (H1/H2/H3): 60/60 gold \& 60/60 probes (0 false accepts); Arm A P-only reaches 60/60 P but 43/60 C (17/60 gap, p=1.53e-5) vs Arm B C-gated 56/60 exact C (+21.7 pp, p=0.00024, 0/60 gap); A100 GRPO smoke verified. \\
 \bottomrule
 \end{longtable}
 
@@ -154,3 +156,13 @@
 \section{High-Horizon Live Adaptive LLM Red-Team Equalizer Power and Online Partial-Feedback Cover (12-25-2026)}
 \ResultMeta{25}{24}{12-25-2026 20:58}{24_vb255_high_horizon_live_llm_redteam_equalizer_power_start_25Dec2026}
 \input{results/24_vb255_high_horizon_redteam}
+
+\clearpage
+\section{Adaptive Oversight Minimax Separation and Specification-Gaming Collapse in Core Lean v4.36.0 (12-25-2026)}
+\ResultMeta{26}{25}{12-25-2026 23:55}{25_lean_adaptive_oversight_minimax_and_spec_gaming_start_25Dec2026}
+\input{results/25_lean_adaptive_oversight_minimax}
+
+\clearpage
+\section{PotentialBench-60 (n=60) Integrity, P-Only vs. C-Gated Separation, and A100 GRPO Smoke Receipt (12-25-2026)}
+\ResultMeta{27}{26}{12-25-2026 23:59}{26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026}
+\input{results/26_potentialbench60_openweights}

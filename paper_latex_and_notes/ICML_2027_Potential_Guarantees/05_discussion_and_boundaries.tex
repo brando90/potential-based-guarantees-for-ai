@@ -2,15 +2,15 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-Our 25 empirical studies and ten Lean~4.36.0 modules separate where distribution-free guarantees deliver immediate operational value from where finite-sample geometry limits them.
-Whenever an evaluation pipeline faces an adaptive adversary, compilation-only reward optimization, or non-stationary streams, constructive potentials and randomized equalizers provide zero-violation guarantees: $C$-gated kernel verification blocks 98/98 compiling weakenings that $P$-only search selects 12/12 times (Exp~23), randomized equalizers hold against live language-model red-teamers where deterministic auditing fails 200/200 times (Exp~24), and online proper-score aggregation reduces reference-anchoring contamination by $-0.0587$ nRPS (Exp~17).
+Our 27 empirical studies and twelve Lean~4.36.0 modules separate where distribution-free guarantees deliver immediate operational value from where finite-sample geometry limits them.
+Whenever an evaluation pipeline faces an adaptive adversary, compilation-only reward optimization, or non-stationary streams, constructive potentials and randomized equalizers provide zero-violation guarantees: $C$-gated kernel verification blocks 98/98 compiling weakenings in Exp~23 and lifts \textsc{PotentialBench-60} exact proving to 56/60 ($+21.7$ pp, $p=0.00024$, 0/60 gap vs.\ 17/60 $P$-only weakenings, $p=1.53\times 10^{-5}$; Exp~26), randomized equalizers hold against live language-model red-teamers where deterministic auditing fails 200/200 times (Exp~24, matching Theorem~\ref{thm:minimax_sep}), and online proper-score aggregation reduces reference-anchoring contamination by $-0.0587$ nRPS (Exp~17).
 
 Equally important, pre-registered negative gates prevent over-claiming.
 Anytime-valid stopping cannot bypass finite-$N$ resolution limits on 2--3 pp gaps (Exps~02, 06, 08), without-replacement betting certifies realized judge flags rather than latent defects under nonzero false-negative rates (Exp~06), empirical utility surfaces require explicit trust regions to prevent $\rho \to 0$ extrapolation (Exp~16), static top judges beat contextual routing when cross-fitted headroom is below oracle MAE (Exp~17), and exact WoR uniform IPW outperforms disagreement weighting on finite $N=776$ (Exp~19).
 
 \paragraph{Limitations.}
-All 25 experiments ran on local CPU, frozen public datasets, and pure core Lean~4.36.0 with zero private benchmark access.
-In Exp~23, weakenings were supplied from a structured candidate pool rather than weight-updated RL policies; fine-tuning open-weights provers under $P$-only vs.\ $C$-gated RL rewards on larger Lean corpora remains important future work.
+All 27 experiments ran on local CPU, frozen public datasets, pure core Lean~4.36.0, and one verified 2-step A100-80GB GRPO smoke check with zero private benchmark access.
+In Exps~23 and~26, full-scale gradient-updated RLVR weight training (beyond our verified 2-step \texttt{DeepSeek-Prover-V2-7B} A100-80GB GRPO smoke run) was deferred due to shared-cluster GPU occupancy; running multi-seed weight-updated RLVR on \textsc{PotentialBench-60} and larger Mathlib corpora remains immediate future work.
 In Exp~01, offline candidate-level replay awaits public release of the missing pre-RL probe table.
 
 \section*{Impact Statement}

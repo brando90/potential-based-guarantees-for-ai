@@ -1,0 +1,23 @@
+%% title: Adaptive Oversight Minimax Separation and Specification-Gaming Collapse in Core Lean v4.36.0 (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:55
+%% experiment: 25_lean_adaptive_oversight_minimax_and_spec_gaming_start_25Dec2026
+%% headline: SUPPORTED (H1/H2): 49/49 pure core-Lean v4.36.0 theorems (Yao/Sion minimax converse, multi-round escape, P-only gaming collapse vs C-gate), 20/20 semantically false mutants killed, 0/1,190 exact-rational violations.
+
+\subsection*{Bottom line}
+All 49 public theorem declarations in \texttt{lean/PotentialBasedGuarantees/AdaptiveOversightMinimax.lean} compile in pure core Lean \texttt{v4.36.0} (zero Mathlib, 0 \texttt{sorry}, axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}), proving deterministic collapse, exact finite-population Yao/Sion minimax equality at $p^*(N,B,q)=\binom{N-B}{q}/\binom{N}{q}$, multi-round adaptive escape composition with partial-feedback Cover, and formal $P$-only specification-gaming collapse vs.\ $C$-gate zero-gap optimality. Lean kills 20/20 counterexample-certified semantically false mutants (100\%) and exact Python \texttt{Fraction} cross-checks incur 0/1{,}190 violations across 190 $(N,B,q)$ grids and 1{,}000 random audit distributions (H1/H2 SUPPORTED).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Component & Metric & Verified Outcome & Gate \\ \midrule
+Lean Formalization & Public theorems / axioms & 49/49 std.\ axioms, 0 \texttt{sorry} & H1 SUPPORTED \\
+Semantic Mutation Audit & Counterexample-certified mutants & 20/20 killed (100\%, 0 stray) & H2 SUPPORTED \\
+Exact $\mathbb{Q}$ Cross-Check & Grid + random distributions & 0/190 + 0/1{,}000 violations & H2 SUPPORTED \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Pure core Lean \texttt{v4.36.0} (zero Mathlib) + Python 3.11.6 local CPU, 7/7 pytest, seed 20261225, \texttt{experiments/25\_lean\_adaptive\_oversight\_minimax\_and\_spec\_gaming\_start\_25Dec2026/results.md}.
+\end{itemize}

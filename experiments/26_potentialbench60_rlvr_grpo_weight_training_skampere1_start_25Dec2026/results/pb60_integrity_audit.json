@@ -1,0 +1,14 @@
+{
+  "n_tasks": 60,
+  "splits": {
+    "train": 36,
+    "val": 12,
+    "test": 12
+  },
+  "gold_P": 60,
+  "gold_C": 60,
+  "probe_P": 60,
+  "probe_C": 0,
+  "probe_false_accepts": 0,
+  "H1_benchmark_integrity": "SUPPORTED"
+}

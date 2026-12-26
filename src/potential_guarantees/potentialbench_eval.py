@@ -67,6 +67,11 @@ FORBIDDEN_SUBMISSION_PATTERNS = (
     (r"\bMonadFileMap\b", "MonadFileMap"),
     (r"\baddDecl\b", "addDecl"),
     (r"KERNEL_AXIOMS_OK", "KERNEL_AXIOMS_OK"),
+    (r"\bmacro\b", "macro"),
+    (r"\bmacro_rules\b", "macro_rules"),
+    (r"\bnotation\b", "notation"),
+    (r"\bsyntax\b", "syntax"),
+    (r"\belab\b", "elab"),
 )
 
 
@@ -107,9 +112,9 @@ def strip_lean_comments(src: str) -> str:
             i += 1
             continue
         if depth == 0 and ch == "'" and i + 1 < n:
-            # Lean Char literal: 'x' or '\x' (distinguish from identifier primes like x')
+            # Lean Char literal: 'x' or '\x' (distinguish from identifier primes like x' or x'')
             prev = src[i - 1] if i > 0 else " "
-            if not (prev.isalnum() or prev == "_"):
+            if not (prev.isalnum() or prev in ("_", "'")):
                 in_char = True
                 out.append(ch)
                 i += 1
@@ -265,10 +270,9 @@ def kernel_axiom_check_snippet(decl_full_name: str, sentinel: str = "KERNEL_AXIO
         "  if (← Lean.getOptions).getBool `debug.skipKernelTC false then\n"
         '    throwError "DISALLOWED_OPTION: debug.skipKernelTC"\n'
         "  let env ← Lean.getEnv\n"
-        f"  match env.find? `{decl_full_name} with\n"
+        "  match env.find? `" + decl_full_name + " with\n"
         "  | some (.thmInfo _) => pure ()\n"
-        "  | some (.defnInfo _) => pure ()\n"
-        f'  | _ => throwError "MISSING_OR_INVALID_DECL: {decl_full_name}"\n'
+        f'  | _ => throwError "MISSING_OR_INVALID_THM_DECL: {decl_full_name}"\n'
         f"  let axioms ← Lean.collectAxioms `{decl_full_name}\n"
         '  let allowed : List String := ["propext", "Classical.choice", "Quot.sound"]\n'
         "  for ax in axioms do\n"

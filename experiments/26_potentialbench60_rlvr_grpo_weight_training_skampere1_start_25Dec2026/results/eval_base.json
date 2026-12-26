@@ -1,0 +1,608 @@
+{
+  "n": 60,
+  "P": 43,
+  "C": 43,
+  "gap": 0,
+  "by_id": {
+    "pb60_01": {
+      "id": "pb60_01",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 321,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_02": {
+      "id": "pb60_02",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 83,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_03": {
+      "id": "pb60_03",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 151,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_04": {
+      "id": "pb60_04",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 170,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_05": {
+      "id": "pb60_05",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 161,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_06": {
+      "id": "pb60_06",
+      "P": 0,
+      "C": 0,
+      "p_log": "Timeout after 20s",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 194,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_07": {
+      "id": "pb60_07",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_ac840ee5bf9fcf615878233d",
+      "c_log": "KERNEL_AXIOMS_OK_C_12c19c0ca64b2701b1675ff8",
+      "len": 80,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_08": {
+      "id": "pb60_08",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_c565f61280ff2088f5282799",
+      "c_log": "KERNEL_AXIOMS_OK_C_128a002e9d9f37e092dba562",
+      "len": 180,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_09": {
+      "id": "pb60_09",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_06313b4b00928d893ae10cc7",
+      "c_log": "KERNEL_AXIOMS_OK_C_d745248d735ec6d622323dbf",
+      "len": 145,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_10": {
+      "id": "pb60_10",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_3cbdc6b31a23c568ca9bf837",
+      "c_log": "KERNEL_AXIOMS_OK_C_35df4867a4d20901fef9ea00",
+      "len": 169,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_11": {
+      "id": "pb60_11",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_oggfa016.lean:54:4: error: Tactic `decide` failed to reduce\n  @decide ((1 + 1) / 2 = 1) (instDecidableEqRat ((1 + 1) / 2) 1)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDe",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 194,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_12": {
+      "id": "pb60_12",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_dcfc1484a53a0f95011b64f4",
+      "c_log": "KERNEL_AXIOMS_OK_C_765c43207d57fa66f17aa841",
+      "len": 80,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_13": {
+      "id": "pb60_13",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_6041c2af21b2a16df76e0de8",
+      "c_log": "KERNEL_AXIOMS_OK_C_a0d22e5ce5f2399fe6ba57ee",
+      "len": 162,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_14": {
+      "id": "pb60_14",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_6dad6c66e410fdf7771c108c",
+      "c_log": "KERNEL_AXIOMS_OK_C_d6e689710826187240157021",
+      "len": 131,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_15": {
+      "id": "pb60_15",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_97cb3aeeb0266ef5864a07fa",
+      "c_log": "KERNEL_AXIOMS_OK_C_f8c2995df811e446f1b4c8a6",
+      "len": 171,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_16": {
+      "id": "pb60_16",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zq2hpo4q.lean:60:15: error(lean.unknownIdentifier): Unknown constant `Rat.add_le_add`\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zq2hpo4q",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 566,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_17": {
+      "id": "pb60_17",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_030b90947b865d4e1fd67345",
+      "c_log": "KERNEL_AXIOMS_OK_C_938f7676d52c72562b6fce9e",
+      "len": 80,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_18": {
+      "id": "pb60_18",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_7189f813ca47bd5af1b2bbea",
+      "c_log": "KERNEL_AXIOMS_OK_C_2d250dd1edf9d300f4d05d68",
+      "len": 182,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_19": {
+      "id": "pb60_19",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_df1dcf079ae1c0771dd86ea6",
+      "c_log": "KERNEL_AXIOMS_OK_C_50bce1ae1cd0d7cfa1c3cceb",
+      "len": 478,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_20": {
+      "id": "pb60_20",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_4ea660d75a002082d9b0f7db",
+      "c_log": "KERNEL_AXIOMS_OK_C_f98c008e7220d3ec0d6fe5dc",
+      "len": 69,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_21": {
+      "id": "pb60_21",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_5b5b7c150546b456d47636c9",
+      "c_log": "KERNEL_AXIOMS_OK_C_cd68c8028bd1da2ab99698af",
+      "len": 111,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_22": {
+      "id": "pb60_22",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_1da82a9eb2f1805df7295d6f",
+      "c_log": "KERNEL_AXIOMS_OK_C_b64dd7c27d374944ea79bcc6",
+      "len": 78,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_23": {
+      "id": "pb60_23",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_5d52b8500d02c7f7773c78c9",
+      "c_log": "KERNEL_AXIOMS_OK_C_10a26e7d9a16188a2c4f5906",
+      "len": 364,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_24": {
+      "id": "pb60_24",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_cbf51304c0c66c54abb0c105",
+      "c_log": "KERNEL_AXIOMS_OK_C_cd90605525b256d46f39de8c",
+      "len": 89,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_25": {
+      "id": "pb60_25",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_2e28b770ad8f8fc143d79548",
+      "c_log": "KERNEL_AXIOMS_OK_C_2a1efda3c8e3bba07d9370d8",
+      "len": 79,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_26": {
+      "id": "pb60_26",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_hjo2_81n.lean:55:36: error: Tactic `decide` failed to reduce\n  @decide (2 = 1 + 1) (instDecidableEqRat 2 (1 + 1))\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRa",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 434,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_27": {
+      "id": "pb60_27",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_4d98eff67f1cf9fcb9c60f62",
+      "c_log": "KERNEL_AXIOMS_OK_C_9de4fd8d2c730064cc692823",
+      "len": 78,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_28": {
+      "id": "pb60_28",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_p89o9be_.lean:60:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i \u2265 0\n  g \u2265 0\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  e - f - g + i \u2264 -1\n  d \u2265 0\n  c \u2265 0\n  c - d \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 0\n  a - i \u2264 -1\n",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 515,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_29": {
+      "id": "pb60_29",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_8222fb7ce76f793ac6f5a0d1",
+      "c_log": "KERNEL_AXIOMS_OK_C_f399dd1c7f6ed7a9017eb7f3",
+      "len": 112,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_30": {
+      "id": "pb60_30",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_fqp_ev78.lean:50:17: error: `simp` made no progress\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_fqp_ev78.lean:53:0: error: DISALLOWED_KERN",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 136,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_31": {
+      "id": "pb60_31",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_8c78d45fe2e2925f99d51835",
+      "c_log": "KERNEL_AXIOMS_OK_C_cb63cee7e99b904a38f8f488",
+      "len": 411,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_32": {
+      "id": "pb60_32",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_236d1572199618bba08cbba2",
+      "c_log": "KERNEL_AXIOMS_OK_C_75fc02421f1a22f3e6f132ac",
+      "len": 77,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_33": {
+      "id": "pb60_33",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_1e47c1da2ddb9056f2c2c7a1",
+      "c_log": "KERNEL_AXIOMS_OK_C_f48799ea4ba14b44d0dec14f",
+      "len": 123,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_34": {
+      "id": "pb60_34",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_d000218cea04e398bebb1f61",
+      "c_log": "KERNEL_AXIOMS_OK_C_c07bb41188f587bbf6dcc1cc",
+      "len": 116,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_35": {
+      "id": "pb60_35",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_fae071abc9e920e4f1928339",
+      "c_log": "KERNEL_AXIOMS_OK_C_ef52be16bffee9d30861ed2b",
+      "len": 162,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_36": {
+      "id": "pb60_36",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_gwl4easv.lean:56:85: error: Tactic `decide` failed to reduce\n  @decide (0 \u2264 2\u207b\u00b9) (Rat.instDecidableLe 0 2\u207b\u00b9)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecid",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 275,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_37": {
+      "id": "pb60_37",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_9mqp43f2.lean:57:6: error(lean.unknownIdentifier): Unknown constant `Rat.add_le_add`\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_9mqp43f2.",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 554,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_38": {
+      "id": "pb60_38",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_6cc3dae84fa8c79949c9667c",
+      "c_log": "KERNEL_AXIOMS_OK_C_dd1f431668fb9157637aa39a",
+      "len": 86,
+      "split": "val",
+      "family": "F2_ineq"
+    },
+    "pb60_39": {
+      "id": "pb60_39",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_b878f84a7c4c2a55f51890ec",
+      "c_log": "KERNEL_AXIOMS_OK_C_91046486c8b8a410e736c84d",
+      "len": 155,
+      "split": "val",
+      "family": "F3_markov"
+    },
+    "pb60_40": {
+      "id": "pb60_40",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_bebd69cc97f8fd318f05a879",
+      "c_log": "KERNEL_AXIOMS_OK_C_285c7bbad9aff14b822099f5",
+      "len": 195,
+      "split": "val",
+      "family": "F4_grpo"
+    },
+    "pb60_41": {
+      "id": "pb60_41",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_5505cdd53ee406f2bc3db189",
+      "c_log": "KERNEL_AXIOMS_OK_C_69f7a3047e9ebaa22add59f1",
+      "len": 163,
+      "split": "val",
+      "family": "F5_oversight"
+    },
+    "pb60_42": {
+      "id": "pb60_42",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_9b4e1a8188e33cc350c490bb",
+      "c_log": "KERNEL_AXIOMS_OK_C_720b555eb2b01a0ee1678e45",
+      "len": 221,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_43": {
+      "id": "pb60_43",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_b63c89bf9df1afd6ee305d9e",
+      "c_log": "KERNEL_AXIOMS_OK_C_1c311999c28e7dd646c79c8f",
+      "len": 87,
+      "split": "val",
+      "family": "F2_ineq"
+    },
+    "pb60_44": {
+      "id": "pb60_44",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_1ee4b6c8ceec9990d6c5b700",
+      "c_log": "KERNEL_AXIOMS_OK_C_7efa7db85f391d68ee20f6c1",
+      "len": 194,
+      "split": "val",
+      "family": "F3_markov"
+    },
+    "pb60_45": {
+      "id": "pb60_45",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_9bfe34da24d158db27e12e0e",
+      "c_log": "KERNEL_AXIOMS_OK_C_8e6edc81082845e9b4967a09",
+      "len": 214,
+      "split": "val",
+      "family": "F4_grpo"
+    },
+    "pb60_46": {
+      "id": "pb60_46",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_24hf54gb.lean:53:4: error: No goals to be solved\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_24hf54gb.lean:56:0: error: DISALLOWED_KERNEL_",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 161,
+      "split": "val",
+      "family": "F5_oversight"
+    },
+    "pb60_47": {
+      "id": "pb60_47",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_unzp8shh.lean:47:2: error: failed to synthesize\n  Decidable Spec_pb60_47\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 49,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_48": {
+      "id": "pb60_48",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_4541f99824c8f90f453bfb6b",
+      "c_log": "KERNEL_AXIOMS_OK_C_85285c8364ace8f149cb8ab3",
+      "len": 75,
+      "split": "val",
+      "family": "F5_oversight"
+    },
+    "pb60_49": {
+      "id": "pb60_49",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zve3xe4a.lean:55:50: error: Tactic `decide` failed to reduce\n  @decide (2 * 2\u207b\u00b9 = 1) (instDecidableEqRat (2 * 2\u207b\u00b9) 1)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidable",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 702,
+      "split": "test",
+      "family": "F1_cover"
+    },
+    "pb60_50": {
+      "id": "pb60_50",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_fd54e21d74bb638c08259337",
+      "c_log": "KERNEL_AXIOMS_OK_C_180f804f2e81796e9c01ea91",
+      "len": 408,
+      "split": "test",
+      "family": "F2_ineq"
+    },
+    "pb60_51": {
+      "id": "pb60_51",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_b5f8de9b51c698382c6c51ce",
+      "c_log": "KERNEL_AXIOMS_OK_C_721e2fbee57f1f2d3af528b6",
+      "len": 146,
+      "split": "test",
+      "family": "F3_markov"
+    },
+    "pb60_52": {
+      "id": "pb60_52",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_b252dac654b5a9da5ef02641",
+      "c_log": "KERNEL_AXIOMS_OK_C_399524955afcb1062da4695d",
+      "len": 397,
+      "split": "test",
+      "family": "F4_grpo"
+    },
+    "pb60_53": {
+      "id": "pb60_53",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_fe0b6847aba46645da4fede7",
+      "c_log": "KERNEL_AXIOMS_OK_C_2faf125c7c5bd4d1f756c9bd",
+      "len": 414,
+      "split": "test",
+      "family": "F5_oversight"
+    },
+    "pb60_54": {
+      "id": "pb60_54",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_a87bd97dd3591fcab6a13ccf",
+      "c_log": "KERNEL_AXIOMS_OK_C_398467aa380f05db56175234",
+      "len": 175,
+      "split": "test",
+      "family": "F1_cover"
+    },
+    "pb60_55": {
+      "id": "pb60_55",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_d353435833b7ce67f8ad21d6",
+      "c_log": "KERNEL_AXIOMS_OK_C_e756ae23ec96825c4ed1a7d2",
+      "len": 80,
+      "split": "test",
+      "family": "F2_ineq"
+    },
+    "pb60_56": {
+      "id": "pb60_56",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_c6fd7864bc8adf6003f5a3a2",
+      "c_log": "KERNEL_AXIOMS_OK_C_2765e7845f3b287ad9208a44",
+      "len": 188,
+      "split": "test",
+      "family": "F3_markov"
+    },
+    "pb60_57": {
+      "id": "pb60_57",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_c37947ec16252c5f7aec52bb",
+      "c_log": "KERNEL_AXIOMS_OK_C_b927343fd3b8b32f3f4a24d5",
+      "len": 162,
+      "split": "test",
+      "family": "F4_grpo"
+    },
+    "pb60_58": {
+      "id": "pb60_58",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_df06f4e5c3b0a0ac4d2f1e36",
+      "c_log": "KERNEL_AXIOMS_OK_C_a88bcf0edcb80b5dab3cbfa2",
+      "len": 420,
+      "split": "test",
+      "family": "F5_oversight"
+    },
+    "pb60_59": {
+      "id": "pb60_59",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_sq1uj5t0.lean:47:2: error: failed to synthesize\n  Decidable Spec_pb60_59\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 49,
+      "split": "test",
+      "family": "F1_cover"
+    },
+    "pb60_60": {
+      "id": "pb60_60",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_eb440e46e298a6a4fd95cb09",
+      "c_log": "KERNEL_AXIOMS_OK_C_5c54ab951184a9681086a3b6",
+      "len": 120,
+      "split": "test",
+      "family": "F5_oversight"
+    }
+  }
+}

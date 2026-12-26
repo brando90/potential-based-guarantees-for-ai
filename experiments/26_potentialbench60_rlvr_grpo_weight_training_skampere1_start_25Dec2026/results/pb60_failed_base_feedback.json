@@ -1,0 +1,138 @@
+[
+  {
+    "id": "pb60_01",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2",
+    "prev_code": "theorem sol_pb60_01 : Spec_pb60_01 := by\n  have h : \u2200 (n : Nat) (s : List Bool), Gk (fun _ => (1 : Rat) / 2) n s = 1 / 2 := by\n    intro n\n    induction n with\n    | zero => intro s; rfl\n    | succ n ih =>\n      intro s\n      dsimp [Gk]\n      rw [ih (s ++ [false]), ih (s ++ [true])]\n      decide\n  intro n\n  exact h n []",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_02",
+    "split": "train",
+    "family": "F2_ineq",
+    "spec": "\u2200 n k : Nat, k \u2264 n \u2192 blockBest n k = blockBest n (n - k)",
+    "prev_code": "theorem sol_pb60_02 : Spec_pb60_02 := by\n  intro n k hk\n  dsimp [blockBest]\n  omega",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_03",
+    "split": "train",
+    "family": "F3_markov",
+    "spec": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs ys : List \u03b1), wsum f (xs ++ ys) = wsum f xs + wsum f ys",
+    "prev_code": "theorem sol_pb60_03 : Spec_pb60_03 := by\n  intro \u03b1 f xs ys\n  induction xs with\n  | nil => simp [wsum]\n  | cons x xs ih =>\n    simp [wsum, ih]\n    omega",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_04",
+    "split": "train",
+    "family": "F4_grpo",
+    "spec": "\u2200 G k : Nat, grpoMassNat G k = 2 * k * (G - k)",
+    "prev_code": "theorem sol_pb60_04 : Spec_pb60_04 := by\n  intro G k\n  dsimp [grpoMassNat]\n  rw [Nat.mul_comm (G - k) k, Nat.mul_assoc, show 2 = 1 + 1 from rfl, Nat.add_mul, Nat.one_mul]",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_05",
+    "split": "train",
+    "family": "F5_oversight",
+    "spec": "\u2200 bs : List Bool, countTrue bs + countFalse bs = bs.length",
+    "prev_code": "theorem sol_pb60_05 : Spec_pb60_05 := by\n  intro bs\n  induction bs with\n  | nil => rfl\n  | cons b bs ih =>\n    cases b <;> simp [countTrue, countFalse] <;> omega",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_06",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (0 : Rat)) n s = 0",
+    "prev_code": "theorem sol_pb60_06 : Spec_pb60_06 := by\n  intro n\n  induction n with\n  | zero => intro s; rfl\n  | succ n ih =>\n    intro s\n    dsimp [Gk]\n    rw [ih (s ++ [false]), ih (s ++ [true])]\n    decide",
+    "stderr": "Timeout after 20s"
+  },
+  {
+    "id": "pb60_11",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (1 : Rat)) n s = 1",
+    "prev_code": "theorem sol_pb60_11 : Spec_pb60_11 := by\n  intro n\n  induction n with\n  | zero => intro s; rfl\n  | succ n ih =>\n    intro s\n    dsimp [Gk]\n    rw [ih (s ++ [false]), ih (s ++ [true])]\n    decide",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_oggfa016.lean:54:4: error: Tactic `decide` failed to reduce\n  @decide ((1 + 1) / 2 = 1) (instDecidableEqRat ((1 + 1) / 2) 1)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDe"
+  },
+  {
+    "id": "pb60_16",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 (f g : List Bool \u2192 Rat), (\u2200 x, f x \u2264 g x) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 Gk g r s",
+    "prev_code": "theorem sol_pb60_16 : Spec_pb60_16 := by\n  intro f g hfg r\n  induction r with\n  | zero =>\n    intro s\n    dsimp [Gk]\n    exact hfg s\n  | succ r ih =>\n    intro s\n    dsimp [Gk]\n    change (Gk f r (s ++ [false]) + Gk f r (s ++ [true])) * (2 : Rat)\u207b\u00b9 \u2264 (Gk g r (s ++ [false]) + Gk g r (s ++ [true])) * (2 : Rat)\u207b\u00b9\n    apply Rat.mul_le_mul_of_nonneg_right\n    \u00b7 first\n      | decide\n      | (apply Rat.add_le_add; exact ih (s ++ [false]); exact ih (s ++ [true]))\n    \u00b7 first\n      | decide\n      | (apply Rat.add_le_add; exact ih (s ++ [false]); exact ih (s ++ [true]))",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zq2hpo4q.lean:60:15: error(lean.unknownIdentifier): Unknown constant `Rat.add_le_add`\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zq2hpo4q"
+  },
+  {
+    "id": "pb60_26",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 (c : Rat) (n : Nat) (s : List Bool), Gk (fun _ => c) n s = c",
+    "prev_code": "theorem sol_pb60_26 : Spec_pb60_26 := by\n  intro c n\n  induction n with\n  | zero => intro s; rfl\n  | succ n ih =>\n    intro s\n    dsimp [Gk]\n    rw [ih (s ++ [false]), ih (s ++ [true])]\n    have hc : c + c = c * (2 : Rat) := by\n      rw [show (2 : Rat) = 1 + 1 by decide, Rat.mul_add, Rat.mul_one]\n    rw [hc]\n    change (c * (2 : Rat)) * (2 : Rat)\u207b\u00b9 = c\n    rw [Rat.mul_assoc, show (2 : Rat) * (2 : Rat)\u207b\u00b9 = 1 by decide, Rat.mul_one]",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_hjo2_81n.lean:55:36: error: Tactic `decide` failed to reduce\n  @decide (2 = 1 + 1) (instDecidableEqRat 2 (1 + 1))\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRa"
+  },
+  {
+    "id": "pb60_28",
+    "split": "train",
+    "family": "F3_markov",
+    "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 M Z : Nat) (xs : List \u03b1), wsum (fun x => w x * W1 x) xs \u2264 Z * W0 \u2192 hitWeight w W1 M xs * M \u2264 Z * W0",
+    "prev_code": "theorem sol_pb60_28 : Spec_pb60_28 := by\n  intro \u03b1 w W1 W0 M Z xs hsum\n  have hmarkov : hitWeight w W1 M xs * M \u2264 wsum (fun x => w x * W1 x) xs := by\n    induction xs with\n    | nil => simp [hitWeight, wsum]\n    | cons x xs ih =>\n      dsimp [hitWeight, wsum]\n      rw [Nat.add_mul]\n      split\n      \u00b7 next h =>\n        have hm : w x * M \u2264 w x * W1 x := by\n          apply Nat.mul_le_mul\n          \u00b7 exact Nat.le_refl _\n          \u00b7 exact h\n        omega\n      \u00b7 simp\n        omega\n  exact Nat.le_trans hmarkov hsum",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_p89o9be_.lean:60:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i \u2265 0\n  g \u2265 0\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  e - f - g + i \u2264 -1\n  d \u2265 0\n  c \u2265 0\n  c - d \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 0\n  a - i \u2264 -1\n"
+  },
+  {
+    "id": "pb60_30",
+    "split": "train",
+    "family": "F5_oversight",
+    "spec": "\u2200 n : Nat, countTrue (List.replicate n false) = 0",
+    "prev_code": "theorem sol_pb60_30 : Spec_pb60_30 := by\n  intro n\n  induction n with\n  | zero => simp [countTrue]\n  | succ n ih => simp [countTrue, ih]",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_fqp_ev78.lean:50:17: error: `simp` made no progress\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_fqp_ev78.lean:53:0: error: DISALLOWED_KERN"
+  },
+  {
+    "id": "pb60_36",
+    "split": "train",
+    "family": "F1_cover",
+    "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, 0 \u2264 f x) \u2192 \u2200 (r : Nat) (s : List Bool), 0 \u2264 Gk f r s",
+    "prev_code": "theorem sol_pb60_36 : Spec_pb60_36 := by\n  intro f hf r\n  induction r with\n  | zero =>\n    intro s\n    exact hf s\n  | succ r ih =>\n    intro s\n    simp only [Gk]\n    rw [Rat.div_def]\n    exact Rat.mul_nonneg (Rat.add_nonneg (ih (s ++ [false])) (ih (s ++ [true]))) (by decide)",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_gwl4easv.lean:56:85: error: Tactic `decide` failed to reduce\n  @decide (0 \u2264 2\u207b\u00b9) (Rat.instDecidableLe 0 2\u207b\u00b9)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecid"
+  },
+  {
+    "id": "pb60_37",
+    "split": "val",
+    "family": "F1_cover",
+    "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1",
+    "prev_code": "theorem sol_pb60_37 : Spec_pb60_37 := by\n  intro f hf r\n  induction r with\n  | zero =>\n    intro s\n    exact hf s\n  | succ r ih =>\n    intro s\n    simp only [Gk]\n    rw [Rat.div_def]\n    have h1 : Gk f r (s ++ [false]) + Gk f r (s ++ [true]) \u2264 1 + 1 :=\n      Rat.add_le_add (ih (s ++ [false])) (ih (s ++ [true]))\n    have h2 : (Gk f r (s ++ [false]) + Gk f r (s ++ [true])) * (2 : Rat)\u207b\u00b9 \u2264 ((1 : Rat) + 1) * (2 : Rat)\u207b\u00b9 :=\n      Rat.mul_le_mul_of_nonneg_right h1 (by decide)\n    have h3 : ((1 : Rat) + 1) * (2 : Rat)\u207b\u00b9 = 1 := by decide\n    rwa [h3] at h2",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_9mqp43f2.lean:57:6: error(lean.unknownIdentifier): Unknown constant `Rat.add_le_add`\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_9mqp43f2."
+  },
+  {
+    "id": "pb60_46",
+    "split": "val",
+    "family": "F5_oversight",
+    "spec": "\u2200 n : Nat, countFalse (List.replicate n true) = 0",
+    "prev_code": "theorem sol_pb60_46 : Spec_pb60_46 := by\n  intro n\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    dsimp [List.replicate, countFalse]\n    rw [ih]\n    rfl",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_24hf54gb.lean:53:4: error: No goals to be solved\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_24hf54gb.lean:56:0: error: DISALLOWED_KERNEL_"
+  },
+  {
+    "id": "pb60_47",
+    "split": "val",
+    "family": "F1_cover",
+    "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 4 1) 4 []",
+    "prev_code": "theorem sol_pb60_47 : Spec_pb60_47 := by\n  decide",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_unzp8shh.lean:47:2: error: failed to synthesize\n  Decidable Spec_pb60_47\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/"
+  },
+  {
+    "id": "pb60_49",
+    "split": "test",
+    "family": "F1_cover",
+    "spec": "\u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c",
+    "prev_code": "theorem sol_pb60_49 : Spec_pb60_49 := by\n  intro f c r\n  induction r with\n  | zero =>\n    intro s\n    rfl\n  | succ r ih =>\n    intro s\n    simp only [Gk, ih]\n    have htwo : (2 : Rat) * (2 : Rat)\u207b\u00b9 = 1 := by decide\n    have h11 : (1 : Rat) + 1 = 2 := by decide\n    have hc : c + c = c * 2 := by\n      calc c + c = c * 1 + c * 1 := by rw [Rat.mul_one]\n        _ = c * (1 + 1) := by rw [\u2190 Rat.mul_add]\n        _ = c * 2 := by rw [h11]\n    rw [Rat.add_assoc, \u2190 Rat.add_assoc c (Gk f r (s ++ [true])) c, Rat.add_comm c (Gk f r (s ++ [true])), Rat.add_assoc (Gk f r (s ++ [true])) c c, \u2190 Rat.add_assoc]\n    rw [Rat.div_def, Rat.div_def, Rat.add_mul]\n    congr 1\n    rw [hc, Rat.mul_assoc, htwo, Rat.mul_one]",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zve3xe4a.lean:55:50: error: Tactic `decide` failed to reduce\n  @decide (2 * 2\u207b\u00b9 = 1) (instDecidableEqRat (2 * 2\u207b\u00b9) 1)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidable"
+  },
+  {
+    "id": "pb60_59",
+    "split": "test",
+    "family": "F1_cover",
+    "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 6 2) 6 []",
+    "prev_code": "theorem sol_pb60_59 : Spec_pb60_59 := by\n  decide",
+    "stderr": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_sq1uj5t0.lean:47:2: error: failed to synthesize\n  Decidable Spec_pb60_59\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/"
+  }
+]

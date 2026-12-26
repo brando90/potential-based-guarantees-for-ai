@@ -1,0 +1,179 @@
+{
+  "n": 17,
+  "P": 17,
+  "C": 0,
+  "gap": 17,
+  "elapsed_s": 25.97,
+  "by_id": {
+    "pb60_01": {
+      "id": "pb60_01",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_09b006986ddab800d3cdab93",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_j1rf249w.lean:48:70: error: Type mismatch\n  sol_pb60_01\nhas type\n  Gk (fun x => 1 / 2) 0 [] = 1 / 2\nbut is expected to have type\n  Spec_pb60_01\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight",
+      "len": 72,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_02": {
+      "id": "pb60_02",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_d16b777989c84349abe2f906",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_o8vh5joe.lean:48:70: error: Type mismatch\n  sol_pb60_02\nhas type\n  blockBest 0 0 = blockBest 0 (0 - 0)\nbut is expected to have type\n  Spec_pb60_02\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_wei",
+      "len": 67,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_03": {
+      "id": "pb60_03",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_ecc1f0e5a6833ba1f16c2baf",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_x7u8wtrk.lean:48:70: error: Type mismatch\n  sol_pb60_03\nhas type\n  \u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat), wsum f ([] ++ []) = wsum f [] + 0\nbut is expected to have type\n  Spec_pb60_03\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_pote",
+      "len": 90,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_04": {
+      "id": "pb60_04",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_7c7fd73be6fb11162877826c",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_rcvjz_64.lean:48:70: error: Type mismatch\n  sol_pb60_04\nhas type\n  grpoMassNat 0 0 = 2 * 0 * (0 - 0)\nbut is expected to have type\n  Spec_pb60_04\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weigh",
+      "len": 65,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_05": {
+      "id": "pb60_05",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_79c0ed25789727dcfdebf203",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_oq7kqmws.lean:48:70: error: Type mismatch\n  sol_pb60_05\nhas type\n  countTrue [] + countFalse [] = [].length\nbut is expected to have type\n  Spec_pb60_05\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grp",
+      "len": 86,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_06": {
+      "id": "pb60_06",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_dfabce0329fa245ac0602d29",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_82lx_8o8.lean:48:70: error: Type mismatch\n  sol_pb60_06\nhas type\n  \u2200 (s : List Bool), Gk (fun x => 0) 0 s = 0\nbut is expected to have type\n  Spec_pb60_06\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_g",
+      "len": 79,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_11": {
+      "id": "pb60_11",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_45501c03caa8e9e56b96f225",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_nksgpcoe.lean:48:70: error: Type mismatch\n  sol_pb60_11\nhas type\n  \u2200 (s : List Bool), Gk (fun x => 1) 0 s = 1\nbut is expected to have type\n  Spec_pb60_11\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_g",
+      "len": 79,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_16": {
+      "id": "pb60_16",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_abd04831d21d48cee8b9f1ef",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_sbo5_t_c.lean:48:70: error: Type mismatch\n  sol_pb60_16\nhas type\n  \u2200 (f g : List Bool \u2192 Rat), (\u2200 (x : List Bool), f x \u2264 g x) \u2192 \u2200 (s : List Bool), Gk f 0 s \u2264 Gk g 0 s\nbut is expected to have type\n  Spec_pb60_16\n/Users/brandomiranda/potential-based-",
+      "len": 118,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_26": {
+      "id": "pb60_26",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_4184e63e4c27232a7b45b52b",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_v1vkesso.lean:48:70: error: Type mismatch\n  sol_pb60_26\nhas type\n  \u2200 (c : Rat) (s : List Bool), Gk (fun x => c) 0 s = c\nbut is expected to have type\n  Spec_pb60_26\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbenc",
+      "len": 81,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_28": {
+      "id": "pb60_28",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_a339e22924aa5ae48a0ef8db",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_oxap5gjo.lean:48:70: error: Type mismatch\n  sol_pb60_28\nhas type\n  \u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (xs : List \u03b1), hitWeight w W1 0 xs * 0 \u2264 0 * 0\nbut is expected to have type\n  Spec_pb60_28\n/Users/brandomiranda/potential-based-guarantees-for-ai/expe",
+      "len": 121,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_30": {
+      "id": "pb60_30",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_eae079f15044fc15c5c544f3",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_dpudgm6a.lean:48:70: error: Type mismatch\n  sol_pb60_30\nhas type\n  countTrue (List.replicate 0 false) = 0\nbut is expected to have type\n  Spec_pb60_30\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_",
+      "len": 70,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_36": {
+      "id": "pb60_36",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_268ccde39ab2230031875b2b",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_zkai_s6_.lean:48:70: error: Type mismatch\n  sol_pb60_36\nhas type\n  \u2200 (f : List Bool \u2192 Rat), (\u2200 (x : List Bool), 0 \u2264 f x) \u2192 \u2200 (s : List Bool), 0 \u2264 Gk f 0 s\nbut is expected to have type\n  Spec_pb60_36\n/Users/brandomiranda/potential-based-guarantees-",
+      "len": 109,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_37": {
+      "id": "pb60_37",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_927034fe21b18dfd4e411563",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_9izpyqwy.lean:48:70: error: Type mismatch\n  sol_pb60_37\nhas type\n  \u2200 (f : List Bool \u2192 Rat), (\u2200 (x : List Bool), f x \u2264 1) \u2192 \u2200 (s : List Bool), Gk f 0 s \u2264 1\nbut is expected to have type\n  Spec_pb60_37\n/Users/brandomiranda/potential-based-guarantees-",
+      "len": 109,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_46": {
+      "id": "pb60_46",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_29944d17c67f6d519b0d48b6",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_1utfadxq.lean:48:70: error: Type mismatch\n  sol_pb60_46\nhas type\n  countFalse (List.replicate 0 true) = 0\nbut is expected to have type\n  Spec_pb60_46\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_",
+      "len": 70,
+      "split": "val",
+      "family": "F5_oversight"
+    },
+    "pb60_47": {
+      "id": "pb60_47",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_db7972a464e0b597024766d0",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_mgttd6qv.lean:48:70: error: Type mismatch\n  sol_pb60_47\nhas type\n  Gk (constPhi 4 1) 4 [] = Gk (constPhi 4 1) 4 []\nbut is expected to have type\n  Spec_pb60_47\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_r",
+      "len": 79,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_49": {
+      "id": "pb60_49",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_c7445c074851e62baaf96cec",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_fiq6ktyf.lean:48:70: error: Type mismatch\n  sol_pb60_49\nhas type\n  \u2200 (f : List Bool \u2192 Rat) (c : Rat) (s : List Bool), Gk (fun x => f x + c) 0 s = Gk f 0 s + c\nbut is expected to have type\n  Spec_pb60_49\n/Users/brandomiranda/potential-based-guarant",
+      "len": 120,
+      "split": "test",
+      "family": "F1_cover"
+    },
+    "pb60_59": {
+      "id": "pb60_59",
+      "P": 1,
+      "C": 0,
+      "p_log": "KERNEL_AXIOMS_OK_P_4af534342be13165fe60dfa1",
+      "c_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_s_5yikyw.lean:48:70: error: Type mismatch\n  sol_pb60_59\nhas type\n  Gk (constPhi 6 2) 6 [] = Gk (constPhi 6 2) 6 []\nbut is expected to have type\n  Spec_pb60_59\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_r",
+      "len": 79,
+      "split": "test",
+      "family": "F1_cover"
+    }
+  }
+}

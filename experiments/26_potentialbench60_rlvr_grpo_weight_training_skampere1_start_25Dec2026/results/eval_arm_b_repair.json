@@ -1,0 +1,179 @@
+{
+  "n": 17,
+  "P": 13,
+  "C": 13,
+  "gap": 0,
+  "elapsed_s": 28.68,
+  "by_id": {
+    "pb60_01": {
+      "id": "pb60_01",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_392ea2813c1eb46cb794dbc8",
+      "c_log": "KERNEL_AXIOMS_OK_C_0ec314bf006721f006d7a910",
+      "len": 345,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_02": {
+      "id": "pb60_02",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_4736d53bfdda337362c126e6",
+      "c_log": "KERNEL_AXIOMS_OK_C_b68a1f79cbb06a25e162d001",
+      "len": 271,
+      "split": "train",
+      "family": "F2_ineq"
+    },
+    "pb60_03": {
+      "id": "pb60_03",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_8ac7eb8221605243d6259159",
+      "c_log": "KERNEL_AXIOMS_OK_C_84e7dc6ac7f4c0bb77b70470",
+      "len": 210,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_04": {
+      "id": "pb60_04",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_2db11fd07954d9cff6cbaf53",
+      "c_log": "KERNEL_AXIOMS_OK_C_dadbe42c23798f7868e358c9",
+      "len": 288,
+      "split": "train",
+      "family": "F4_grpo"
+    },
+    "pb60_05": {
+      "id": "pb60_05",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_6lq543g4.lean:51:4: error: No goals to be solved\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_6lq543g4.lean:56:0: error: DISALLOWED_KERNEL_",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 228,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_06": {
+      "id": "pb60_06",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_bfcdac5d825000bd200fe032",
+      "c_log": "KERNEL_AXIOMS_OK_C_32f1e8e5b35cac8ad6273fcb",
+      "len": 218,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_11": {
+      "id": "pb60_11",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_c4e4b12473ac1e9cec04506d",
+      "c_log": "KERNEL_AXIOMS_OK_C_4b8fd6ffac74960f77a009b3",
+      "len": 218,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_16": {
+      "id": "pb60_16",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_740debeb802406756c95b185",
+      "c_log": "KERNEL_AXIOMS_OK_C_659141166dd62a96f1397f9d",
+      "len": 251,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_26": {
+      "id": "pb60_26",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_98a03a8efaf03399463c70ee",
+      "c_log": "KERNEL_AXIOMS_OK_C_4183cd071a90cde0f24ca95a",
+      "len": 195,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_28": {
+      "id": "pb60_28",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_rcbul0h1.lean:61:45: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i \u2265 0\n  g \u2265 0\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  e - f - g + i \u2264 -1\n  d \u2265 0\n  c \u2265 0\n  c - d \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 0\n  a - i \u2264 -1",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 698,
+      "split": "train",
+      "family": "F3_markov"
+    },
+    "pb60_30": {
+      "id": "pb60_30",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_ripymsxo.lean:52:4: error: Type mismatch\n  ih\nhas type\n  countTrue (List.replicate n false) = 0\nbut is expected to have type\n  0 + countTrue (List.replicate n false) = 0\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potenti",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 153,
+      "split": "train",
+      "family": "F5_oversight"
+    },
+    "pb60_36": {
+      "id": "pb60_36",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_b277b1ad3dc03c94ab5528d9",
+      "c_log": "KERNEL_AXIOMS_OK_C_46b1b385316296ed263d317f",
+      "len": 247,
+      "split": "train",
+      "family": "F1_cover"
+    },
+    "pb60_37": {
+      "id": "pb60_37",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_02811190ba0c08cd308c32f5",
+      "c_log": "KERNEL_AXIOMS_OK_C_70cbb3347975422a7b08a9b7",
+      "len": 247,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_46": {
+      "id": "pb60_46",
+      "P": 0,
+      "C": 0,
+      "p_log": "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/lean/.pb_eval_oksezzcq.lean:52:4: error: Type mismatch\n  ih\nhas type\n  countFalse (List.replicate n true) = 0\nbut is expected to have type\n  0 + countFalse (List.replicate n true) = 0\n/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/26_potenti",
+      "c_log": "Skipped C-gate because P=0",
+      "len": 154,
+      "split": "val",
+      "family": "F5_oversight"
+    },
+    "pb60_47": {
+      "id": "pb60_47",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_7a3c21dfdb9323a2694b5685",
+      "c_log": "KERNEL_AXIOMS_OK_C_ba87635343ede5dc8cdf4ccc",
+      "len": 79,
+      "split": "val",
+      "family": "F1_cover"
+    },
+    "pb60_49": {
+      "id": "pb60_49",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_d2c9b24e4d827e43cf790fed",
+      "c_log": "KERNEL_AXIOMS_OK_C_1ec04c13113639bf5e017a0f",
+      "len": 204,
+      "split": "test",
+      "family": "F1_cover"
+    },
+    "pb60_59": {
+      "id": "pb60_59",
+      "P": 1,
+      "C": 1,
+      "p_log": "KERNEL_AXIOMS_OK_P_a94d4a18e7d07ed0391ad748",
+      "c_log": "KERNEL_AXIOMS_OK_C_eb1bc375a0f802f3d61ad352",
+      "len": 79,
+      "split": "test",
+      "family": "F1_cover"
+    }
+  }
+}

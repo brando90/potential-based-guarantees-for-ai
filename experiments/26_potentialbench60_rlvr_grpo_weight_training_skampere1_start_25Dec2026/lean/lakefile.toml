@@ -1,0 +1,9 @@
+name = "potentialbench60"
+defaultTargets = ["PotentialBench60Audit"]
+
+[[lean_lib]]
+name = "PotentialBasedGuarantees"
+srcDir = "../../../lean"
+
+[[lean_lib]]
+name = "PotentialBench60Audit"

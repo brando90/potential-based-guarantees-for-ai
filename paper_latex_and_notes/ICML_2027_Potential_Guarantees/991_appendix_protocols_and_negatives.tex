@@ -2,15 +2,15 @@
 \section{Pre-Registration Protocol and Negative Gates}
 \label{app:negatives}
 
-% Provenance: experiments/00-24 / results.md
-Every measured study (Exps~01--10 and 12--24; 23 pre-registered plus preliminary Exp~00 and exploratory Exp~11) committed a frozen \texttt{PROTOCOL.md} specifying hypotheses, metrics, splits (Train, Validation, Test), decision rules, and budgets prior to measured runs.
-Table~\ref{tab:negatives} consolidates every retained \texttt{NOT\_SUPPORTED} or \texttt{NOT\_ESTABLISHED} gate across the 25-study suite.
-The complete 25-experiment ledger appears in the supplementary material.
+% Provenance: experiments/00-26 / results.md
+Every measured study (Exps~01--10 and 12--26; 25 pre-registered plus preliminary Exp~00 and exploratory Exp~11) committed a frozen \texttt{PROTOCOL.md} specifying hypotheses, metrics, splits (Train, Validation, Test), decision rules, and budgets prior to measured runs.
+Table~\ref{tab:negatives} consolidates every retained \texttt{NOT\_SUPPORTED} or \texttt{NOT\_ESTABLISHED} gate across the 27-study suite.
+The complete 27-experiment ledger appears in the supplementary material.
 
 \begin{table}[t]
 \centering
-% Provenance: experiments/{01,02,04,05,06,07,08,10,12,13,15,16,17,18,19,20,21,23}/results.md
-\caption{\textbf{Retained negative and boundary gates across all 25 studies.} Every failed pre-registered gate is disclosed with its exact quantitative cause.}
+% Provenance: experiments/{01,02,04,05,06,07,08,10,12,13,15,16,17,18,19,20,21,23,26}/results.md
+\caption{\textbf{Retained negative and boundary gates across all 27 studies.} Every failed pre-registered gate is disclosed with its exact quantitative cause.}
 \label{tab:negatives}
 \FitWidth{\begin{tabular}{@{}l l l@{}}
 \toprule
@@ -20,7 +20,7 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 04 & \texttt{NOT\_SUPPORTED} & Vero arm split-half stability 77.78\% ($< 80\%$ gate) \\
 05 & \texttt{NOT\_SUPPORTED} (Greedy) & Raw greedy crosses 0.10 error at $0.26n$--$0.30n$ ($< n/3$) \\
 06 & \texttt{NOT\_SUPPORTED} ($\varepsilon=0.05$) & Noisy WoR \texttt{TTJ28} Type-I 0.3432 (0.3908 at 0.30) \\
-07 & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Tight \texttt{CJ86} sign acc 63.2\%; held-out CI $[0.233, 0.955]$ \\
+07 & \texttt{PARTIAL} / \texttt{CONDITIONAL} & Tight \texttt{CJ86} sign acc 63.2\%; held-out CI $[0.163, 0.909]$ \\
 08 & \texttt{NOT\_SUPPORTED} (Rank) & Tight 1.96--3.14 pp gaps at $N=255$ give $1.09\times$--$1.55\times$ \\
 10 & \texttt{NOT\_SUPPORTED} ((c)(d)) & $A_{\mathrm{bits}}$ peaks later at $w\ge 128$ and $q^*(t^*) > 0.55$ \\
 12 & \texttt{NOT\_ESTABLISHED} (CINT10) & Uniform sampling $V_{\mathrm{mean}}=0.4195$ vs.\ disagr.\ $0.2458$ \\
@@ -29,10 +29,11 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 16 & \texttt{NOT\_SUPPORTED} (H2c) & Unconstrained $U$ drives $\rho\to 0$; 4-quad IGW trails unif. \\
 17 & \texttt{NOT\_SUPPORTED} (H1a) & Rand.\ Best-of-$n$ raises Goodhart gap ($+0.1086$) \\
 18 & \texttt{NOT\_SUPPORTED} (H1/H2) & Ceiling saturation at $w\ge 128$ erases 200-step burst \\
-19 & \texttt{NOT\_SUPPORTED} (H2 width) & Disagr.\ IPW wider than exact WoR unif.\ ($1.31\times$/$2.07\times$) \\
+19 & \texttt{NOT\_SUPPORTED} (H2 width) & Disagr.\ IPW wider than exact WoR unif.\ ($1.31\times$/$2.05\times$) \\
 20 & \texttt{NOT\_SUPPORTED} (H2) & 0/24 spontaneous spec weakenings under 0-shot $P$-prompt \\
 21 & \texttt{NOT\_SUPPORTED} (H2) & 1/5 cells ($B=10$, $n=60$) at 0.4833 ($p=0.0412$); resolved in E24 \\
 23 & \texttt{NOT\_ESTABLISHED} (H2 full) & 98/98 compiling weakenings rejected; 1 extra timed out \\
+26 & \texttt{NOT\_ESTABLISHED} (H2/H3 GRPO) & 24-step GPU weight training deferred (cluster occupied; 2-step smoke OK) \\
 \bottomrule
 \end{tabular}}
 \end{table}
