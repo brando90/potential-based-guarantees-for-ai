@@ -1,0 +1,122 @@
+{
+  "binary_search": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+    "bug_summary": "Returns immediately on the first exact match arr[mid] == target instead of continuing the search leftward, so it fails to return the lowest index when duplicate target values are present (e.g., ([1, 2, 2, 2, 3], 2) returns 2 instead of 1)."
+  },
+  "merge_intervals": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(intervals):\n    if not intervals:\n        return []\n    ordered = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [[ordered[0][0], ordered[0][1]]]\n    for start, end in ordered[1:]:\n        if start < merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+    "bug_summary": "Uses strict inequality start < merged[-1][1] instead of start <= merged[-1][1], so touching closed intervals such as [[1, 4], [4, 5]] are left unmerged."
+  },
+  "topological_sort": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "from collections import deque\n\ndef solve(n, edges):\n    if n == 0:\n        return []\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    seen = set()\n    for u, v in edges:\n        if (u, v) in seen:\n            continue\n        seen.add((u, v))\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == n else []\n",
+    "bug_summary": "Uses a FIFO deque instead of a min-heap for zero-indegree nodes, violating lexicographical minimality whenever a newly unlocked node has a smaller index than a node already waiting in the queue (e.g., (3, [[1, 0]]) returns [1, 2, 0] instead of [1, 0, 2])."
+  },
+  "dijkstra_shortest_path": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "import heapq\n\ndef solve(n, edges, src):\n    adj = [{} for _ in range(n)]\n    for u, v, w in edges:\n        adj[u][v] = w\n    dist = [-1] * n\n    dist[src] = 0\n    pq = [(0, src)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:\n            continue\n        for v, w in adj[u].items():\n            nd = d + w\n            if dist[v] == -1 or nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return dist\n",
+    "bug_summary": "Stores outgoing edges in a per-node dictionary adj[u][v] = w, overwriting earlier parallel edges between the same (u, v) pair instead of keeping the minimum-weight edge (e.g., (2, [[0, 1, 1], [0, 1, 5]], 0) returns [0, 5] instead of [0, 1])."
+  },
+  "run_length_encoding": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(s):\n    out = []\n    cur = s[:1]\n    cnt = 0\n    for ch in s:\n        if ch == cur:\n            cnt += 1\n        else:\n            out.append([cur, cnt])\n            cur = ch\n            cnt = 1\n    out.append([cur, cnt])\n    return out\n",
+    "bug_summary": "Omits the empty-string guard and initializes cur = s[:1], cnt = 0, then unconditionally appends [cur, cnt] after the loop, returning [[\"\", 0]] instead of [] on empty input \"\"."
+  },
+  "edit_distance": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(a, b):\n    m, n = len(a), len(b)\n    prev = [0] * (n + 1)\n    for i in range(1, m + 1):\n        curr = [i] + [0] * n\n        for j in range(1, n + 1):\n            cost = 0 if a[i - 1] == b[j - 1] else 1\n            curr[j] = min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost)\n        prev = curr\n    return prev[n]\n",
+    "bug_summary": "Initializes the base-case DP row prev = [0] * (n + 1) instead of list(range(n + 1)), assigning zero cost to leading insertions in b and failing on empty a or prefix insertions (e.g., (\"\", \"abc\") returns 0 instead of 3, and (\"c\", \"abc\") returns 0 instead of 2)."
+  },
+  "balanced_brackets": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(s):\n    counts = {\"(\": 0, \"[\": 0, \"{\": 0}\n    close_to_open = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for ch in s:\n        if ch in counts:\n            counts[ch] += 1\n        elif ch in close_to_open:\n            opener = close_to_open[ch]\n            if counts[opener] == 0:\n                return False\n            counts[opener] -= 1\n    return all(v == 0 for v in counts.values())\n",
+    "bug_summary": "Uses independent per-bracket-type depth counters instead of a stack, so interleaved improperly nested brackets such as \"([)]\" erroneously return True."
+  },
+  "extended_gcd": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(a, b):\n    old_r, r = a, b\n    old_s, s = 1, 0\n    old_t, t = 0, 1\n    while r != 0:\n        q = old_r // r\n        old_r, r = r, old_r - q * r\n        old_s, s = s, old_s - q * s\n        old_t, t = t, old_t - q * t\n    return [old_r, old_s, old_t]\n",
+    "bug_summary": "Omits sign normalization when old_r < 0 at loop termination, returning a negative gcd for negative inputs such as (-30, -20) or (0, -5)."
+  },
+  "mod_pow": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(base, exp, mod):\n    result = 1\n    b = base % mod\n    e = exp\n    while e > 0:\n        if e & 1:\n            result = (result * b) % mod\n        b = (b * b) % mod\n        e >>= 1\n    return result\n",
+    "bug_summary": "Omits the mod == 1 guard and initializes result = 1 instead of 1 % mod, returning 1 instead of 0 whenever mod == 1 and exp == 0."
+  },
+  "matrix_multiply": {
+    "author_subagent": "dc4dfd33-12d6-4319-a6c3-30ed7b473b77",
+    "model": "flash",
+    "code": "def solve(a, b):\n    if not a or not b or not a[0] or not b[0]:\n        return []\n    m, k, n = len(a), len(a[0]), len(b[0])\n    out = [[0] * n for _ in range(m)]\n    for i in range(m):\n        for p in range(k):\n            aip = a[i][p]\n            if aip > 0:\n                for j in range(n):\n                    out[i][j] += aip * b[p][j]\n    return out\n",
+    "bug_summary": "Checks if aip > 0 instead of aip != 0 before accumulating products, silently skipping all negative entries in matrix a."
+  },
+  "sliding_window_max": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "from collections import deque\n\ndef solve(nums, k):\n    if not nums or k < 0 or k > len(nums):\n        return []\n    dq = deque()\n    out = []\n    for i, x in enumerate(nums):\n        while dq and dq[0] <= i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            out.append(nums[dq[0]])\n    return out\n",
+    "bug_summary": "Boundary condition checks k < 0 instead of k <= 0; when k == 0 and nums is non-empty, returns list(nums) instead of []."
+  },
+  "dutch_national_flag": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(arr):\n    a = list(arr)\n    i, j = 0, len(a) - 1\n    while i < j:\n        if a[i] != 2:\n            i += 1\n        elif a[j] == 2:\n            j -= 1\n        else:\n            a[i], a[j] = a[j], a[i]\n    lo = 0\n    for k in range(j):\n        if a[k] == 0:\n            a[lo], a[k] = a[k], a[lo]\n            lo += 1\n    return a\n",
+    "bug_summary": "Two-pass partition moves 2s to the end using while i < j and then sorts 0s and 1s only over range(j), assuming a[j] == 2 at loop exit; when the input contains no 2s (e.g. [1, 0] or [1, 0, 1, 0]), j == len(a) - 1 has a[j] != 2, so the last element is excluded from the 0/1 pass and a trailing 0 stays out of place."
+  },
+  "lru_cache_ops": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "from collections import OrderedDict\n\ndef solve(capacity, ops):\n    cache = OrderedDict()\n    out = []\n    for op in ops:\n        if op[0] == \"get\":\n            k = op[1]\n            if k in cache:\n                cache.move_to_end(k)\n                out.append(cache[k])\n            else:\n                out.append(-1)\n        elif op[0] == \"put\":\n            if capacity <= 0:\n                continue\n            k, v = op[1], op[2]\n            if k in cache:\n                cache[k] = v\n            else:\n                if len(cache) >= capacity:\n                    cache.popitem(last=False)\n                cache[k] = v\n    return out\n",
+    "bug_summary": "Updating an existing key via put overwrites its value without calling cache.move_to_end(k), so subsequent evictions treat the updated key as stale and evict the wrong entry."
+  },
+  "trie_prefix_count": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(words, prefixes):\n    root = {\"#\": 0}\n    for w in set(words):\n        node = root\n        node[\"#\"] += 1\n        for ch in w:\n            if ch not in node:\n                node[ch] = {\"#\": 0}\n            node = node[ch]\n            node[\"#\"] += 1\n    out = []\n    for p in prefixes:\n        node = root\n        ok = True\n        for ch in p:\n            if ch not in node:\n                ok = False\n                break\n            node = node[ch]\n        out.append(node[\"#\"] if ok else 0)\n    return out\n",
+    "bug_summary": "Deduplicates words with set(words) before inserting into the trie, undercounting prefixes when words contains duplicate entries."
+  },
+  "union_find_components": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(n, edges):\n    parent = list(range(n))\n    rank = [0] * n\n    comps = n\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    for u, v in edges:\n        ru, rv = find(u), find(v)\n        if rank[ru] < rank[rv]:\n            ru, rv = rv, ru\n        parent[rv] = ru\n        if rank[ru] == rank[rv]:\n            rank[ru] += 1\n        comps -= 1\n    return comps\n",
+    "bug_summary": "Missing if ru != rv check before decrementing comps -= 1, so redundant edges in cycles, duplicate edges, or self-loops erroneously reduce the component count."
+  },
+  "kmp_search": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(text, pattern):\n    if pattern == \"\":\n        return list(range(len(text) + 1))\n    m = len(pattern)\n    lps = [0] * m\n    j = 0\n    for i in range(1, m):\n        while j > 0 and pattern[i] != pattern[j]:\n            j = lps[j - 1]\n        if pattern[i] == pattern[j]:\n            j += 1\n            lps[i] = j\n    out = []\n    j = 0\n    for i, ch in enumerate(text):\n        while j > 0 and ch != pattern[j]:\n            j = lps[j - 1]\n        if ch == pattern[j]:\n            j += 1\n            if j == m:\n                out.append(i - m + 1)\n                j = 0\n    return out\n",
+    "bug_summary": "Resets j = 0 instead of j = lps[j - 1] after a full pattern match, missing overlapping occurrences (e.g. 'aa' in 'aaaa' or 'aba' in 'ababa')."
+  },
+  "rat_add_reduce": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "import math\n\ndef solve(n1, d1, n2, d2):\n    num = n1 * d2 + n2 * d1\n    den = d1 * d2\n    if num == 0:\n        return [0, 1]\n    g = math.gcd(abs(num), den)\n    return [num // g, den // g]\n",
+    "bug_summary": "Omits sign normalization when den < 0; when d1 * d2 < 0, returns a negative denominator (e.g. [1, -6] instead of [-1, 6])."
+  },
+  "pascal_binom": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(n, k):\n    if n < 0 or k < 0:\n        return 0\n    k = min(k, n - k)\n    res = 1\n    for i in range(1, k + 1):\n        res = res * (n - k + i) // i\n    return res\n",
+    "bug_summary": "Omits the k > n guard; when k > n (with n >= 0), min(k, n - k) becomes negative, the loop runs zero times, and 1 is returned instead of 0."
+  },
+  "longest_increasing_subseq": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "import bisect\n\ndef solve(nums):\n    tails = []\n    for x in nums:\n        idx = bisect.bisect_right(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)\n",
+    "bug_summary": "Uses bisect.bisect_right instead of bisect.bisect_left, computing the longest non-decreasing subsequence rather than strictly increasing when nums contains duplicate values."
+  },
+  "interval_schedule_max": {
+    "author_subagent": "03575209-068f-40a4-8145-45984f57270e",
+    "model": "flash",
+    "code": "def solve(intervals):\n    if not intervals:\n        return 0\n    ordered = sorted(intervals, key=lambda x: (x[1], x[0]))\n    count = 0\n    last_end = None\n    for s, e in ordered:\n        if last_end is None or s > last_end:\n            count += 1\n            last_end = e\n    return count\n",
+    "bug_summary": "Uses strict inequality s > last_end instead of s >= last_end, rejecting half-open intervals that touch at endpoints (e1 == s2)."
+  }
+}

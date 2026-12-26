@@ -1,6 +1,6 @@
 # Experiment 26 Prompt Templates (Antigravity `flash` Iterative Proxy)
 
-These are the exact prompt templates used for the non-weight-updating iterative prompt-and-gate contrast on `PotentialBench-60` (`n = 60` tasks from leak-free `results/pb60_blind_specs.json`, fixed `45 s` Lean `v4.36.0` kernel timeout per submission).
+These are the exact prompt templates used for the non-weight-updating iterative prompt-and-gate contrast on `PotentialBench-60` (`n = 60` tasks from leak-free `results/pb60_blind_specs.json`, fixed `20 s` Lean `v4.36.0` kernel timeout per submission).
 
 ## 1. Blind Base (`k = 1`)
 - **Input:** Task ID `tid` and `spec_type` from `results/pb60_blind_specs.json` (contains zero gold proofs or probes).

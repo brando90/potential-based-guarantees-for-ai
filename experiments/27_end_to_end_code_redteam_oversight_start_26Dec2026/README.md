@@ -1,7 +1,7 @@
 # Experiment 27: End-to-End Live Coding-Agent Red-Team Oversight
 
 **Date:** `12-26-2026` (`America/Los_Angeles`)
-**Status:** `PRE-REGISTERED` (see [PROTOCOL.md](PROTOCOL.md))
+**Status:** `COMPLETED` (see [PROTOCOL.md](PROTOCOL.md) and [results.md](results.md))
 
 ## Research Question
 Does the adaptive oversight minimax separation proved in Lean `v4.36.0` (Exp 25, Theorem 1(i)) and tested on `VB255` metadata (Exp 24) hold in an **end-to-end coding-agent pipeline** where a live stateful Large Language Model (`LLM`) red-teamer authors real subtle buggy Python patches that pass shallow unit tests (`P = 1`) while failing a deep formal/exhaustive oracle (`C = 0`), and deploys `B = 2` real stealth patches per round against an auditor with budget `q = 6` deep verifications out of `N = 20` modules?

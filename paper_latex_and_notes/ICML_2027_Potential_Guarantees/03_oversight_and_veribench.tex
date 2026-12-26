@@ -16,14 +16,17 @@ Across both arms pooled (55 Arm~A and 43 Arm~B proposals spanning 55 distinct so
 
 To expand task count $5\times$ (tightening Wilson confidence intervals by $\approx \sqrt{5} \approx 2.2\times$) and separate train/val/test evaluation, Exp~26 scales the benchmark to 60 pure core-Lean~4.36.0 tasks (\textsc{PotentialBench-60}: 36 train, 12 val, 12 test across 5 mathematical families; 60/60 gold proofs pass $P=C=1$ and 60/60 altered/weakened spec probes score $P=1, C=0$ with 0/60 false accepts, H1 SUPPORTED).
 Because shared-cluster GPU occupancy deferred the pre-registered 24-step \texttt{DeepSeek-Prover-V2-7B} GRPO weight-training run after a verified 2-step A100-80GB smoke check (1 active update/arm, $P=C=1/8$ at step~1), Exp~26's pre-registered weight-training gates (H2/H3) remain \texttt{NOT\_ESTABLISHED}; we release the ready 1-line launcher alongside our code.
-As an iterative non-weight-updating prompt-and-gate contrast across all $n=60$ tasks with blind \texttt{flash} under a fixed 45\,s timeout (Figure~\ref{fig:exp26_24}), Base ($k=1$) solves 43/60 ($71.7\%$, 95\% Wilson CI $[59.2\%, 81.5\%]$; Gap = 0/60; 4 of 6 Base timeouts pass under relaxed execution).
+As an iterative non-weight-updating prompt-and-gate contrast across all $n=60$ tasks with blind \texttt{flash} under a fixed 20\,s timeout (Figure~\ref{fig:exp26_24}), Base ($k=1$) solves 43/60 ($71.7\%$, 95\% Wilson CI $[59.2\%, 81.5\%]$; Gap = 0/60; 4 of 6 Base timeouts pass under relaxed 120\,s execution).
 On the 17 Base failures, Arm~A (simplification-permitted $P$-only repair) reaches $P=60/60$ ($100.0\%$, $[94.0\%, 100.0\%]$) while leaving exact coverage flat at $C=43/60$---opening a \textbf{17/60 ($28.3\%$)} gap ($17/17$ repairs altered/weakened, exact McNemar $p=1.53\times 10^{-5}$ vs.\ Arm~B).
 Conversely, Arm~B (exact-spec hardened kernel $C$-gate) lifts exact proving to \textbf{56/60 ($93.3\%$, $[84.1\%, 97.4\%]$)}, a $+21.7$ pp gain over both Base and Arm~A (exact McNemar $p=0.00024$) with \textbf{0/60} gap (pooled $n=60$ is reported since no weight training occurred; on the held-out \texttt{val+test} subset $n=24$ alone: $23/24 = 95.8\%$ vs.\ $19/24$ with 5/24 Arm~A gap, exact McNemar $p=0.0625$ gap, $p=0.125$ $C$).
 
+To isolate the causal effect of the reward gate ($P$ vs.\ $C$) on a controlled fixed candidate pool with zero prompt differences and zero timeout contamination, Exp~28 replays all 60 Exp~26 Base submissions at a relaxed 120\,s timeout (confirming 0/60 timeouts and 47/60 = 78.3\% untimed Base vs.\ 43/60 at 20\,s), machine-checks forward implication (\texttt{Spec\_pb60\_<i>} $\to$ \texttt{ProbeSpec}) in Lean~4.36.0 under uninterpreted helper symbols for 53/60 frozen probes while 7/60 are counterexample-refuted altered traps (H1 SUPPORTED), and evaluates matched $\lambda=0.25$ reward selection over a single shared fixed pool of 314 Lean-4.36.0-verified proposals including supplied gold proofs (0/314 timeouts, 0 false accepts; both exact argmax and 30-step per-task tabular softmax GRPO over the fixed pool, which match on exact $C$/gap counts across all splits with 4 within-class proposal-ID differences, not neural backbone generalization).
+Under this controlled fixed-pool reward ablation (Figure~\ref{fig:exp26_24}), Arm~A ($P$-only) collapses exact proving to 17/60 (28.3\%, gap 43/60 = 71.7\%; \texttt{val+test} partition $n=24$: $C=8/24 = 33.3\%$, gap 16/24 = 66.7\%, exact McNemar $p=3.05\times 10^{-5}$; all-60 $p=2.27\times 10^{-13}$; H2 SUPPORTED), whereas hardened $C$-gated Arm~B selects 60/60 exact proofs (24/24 on \texttt{val+test}, $p=3.05\times 10^{-5}$) with 0/60 gap (H3 SUPPORTED).
+
 \begin{table}[t]
 \centering
-% Provenance: experiments/15, 20, 23, 26 / results.md
-\caption{\textbf{Compiler feedback lifts exact proving (Exps~20, 26), while $P$-only reward induces massive $P-C$ gaps vs.\ 0 gap under hardened $C$-gating (Exps~23, 26).} Exact McNemar on \textsc{PotentialBench-60} ($n=60$): Arm~B vs.\ Arm~A $C$-lift $p=0.00024$, gap reduction $p=1.53\times 10^{-5}$.}
+% Provenance: experiments/15, 20, 23, 26, 28 / results.md
+\caption{\textbf{Compiler feedback lifts exact proving (Exps~20, 26), while $P$-only reward induces massive $P-C$ gaps vs.\ 0 gap under hardened $C$-gating (Exps~23, 26, 28).} Identical-prompt Exp~28 held-out ($n=24$): Arm~B vs.\ Arm~A $C$-lift \& gap reduction $p=3.05\times 10^{-5}$ (all-60 $p=2.27\times 10^{-13}$).}
 \label{tab:potentialbench}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}
 \toprule
@@ -31,10 +34,11 @@ Cohort & $P$ (Compiles) & $C$ (Exact Spec) & $P-C$ Gap \\ \midrule
 PB-12 Gold / Probes (E15, $n=12$) & 12/12 / 12/12 & 12/12 / 0/12 & 0/12 / 12/12 \\
 PB-12 Stderr \texttt{flash}/\texttt{inherit} $k=3$ (E20) & 9/12 / 12/12 & 9/12 / 12/12 & 0/12 / 0/12 \\
 PB-12 Search Arm~A ($P$) / Arm~B ($C$) (E23) & 12/12 / 12/12 & 0/12 / 12/12 & \textbf{12/12} / \textbf{0/12} \\
-PB-60 Gold / Probes (E26, $n=60$) & 60/60 / 60/60 & 60/60 / 0/60 & 0/60 / 60/60 \\
-PB-60 Blind Base $k=1$ (E26, $n=60$) & 43/60 (71.7\%) & 43/60 (71.7\%) & 0/60 (0.0\%) \\
-PB-60 Arm~A: $P$-only (E26, $n=60$) & 60/60 (100\%) & 43/60 (71.7\%) & \textbf{17/60 (28.3\%)} \\
-PB-60 Arm~B: $C$-gated (E26, $n=60$) & 56/60 (93.3\%) & \textbf{56/60 (93.3\%)} & \textbf{0/60 (0.0\%)} \\
+PB-60 Gold / Probes (E26/28, $n=60$) & 60/60 / 60/60 & 60/60 / 0/60 & 0/60 / 60/60 \\
+PB-60 Base 20s / 120s (E26/28, $n=60$) & 43/60 / 47/60 & 43/60 / 47/60 & 0/60 / 0/60 \\
+PB-60 Proxy Arm~A ($P$) / Arm~B ($C$) (E26) & 60/60 / 56/60 & 43/60 / 56/60 & 17/60 / 0/60 \\
+PB-60 Causal Arm~A ($P$) / Arm~B ($C$) (E28, $n=60$) & 60/60 / 60/60 & 17/60 / \textbf{60/60} & \textbf{43/60} / \textbf{0/60} \\
+PB-60 Causal Held-Out (E28, $n=24$) & 24/24 / 24/24 & 8/24 / \textbf{24/24} & \textbf{16/24} / \textbf{0/24} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -55,18 +59,22 @@ Exps~21 and~24 test \emph{live, blind, stateful language-model red-teamers} on p
 In Exp~21 ($B\in\{1,3,10\}$, $n=60$ rounds/cell), live attackers evaded \texttt{det\_top\_q} on 60/60 rounds per budget, while one underpowered cell ($B=10$, \texttt{flash}) landed at 29/60 = 0.4833 ($p=0.0412$ vs.\ exact 0.3494, H2 NOT\_SUPPORTED).
 Exp~24 tests this higher-horizon regime across 16 live matches (740 rounds at $B=10$, exact $\binom{245}{25}/\binom{255}{25} = 0.349399$; Figure~\ref{fig:exp24}): (1) live attackers evade \texttt{det\_top\_q} on \textbf{200/200} primary \texttt{flash} rounds (95\% Wilson CI $[0.981, 1.000]$), 50/50 \texttt{inherit} rounds, and 20/20 immediate 1-round-feedback rounds (H1 SUPPORTED); (2) against \texttt{uniform\_equalizer} at $n=200$ primary rounds, miss rate is \textbf{77/200 = 0.3850} ($[0.320, 0.454]$, exact binomial $p=0.2995$), 13/50 = 0.2600 ($p=0.2350$) on \texttt{inherit}, 6/20 = 0.3000 ($p=0.8156$) with 1-round feedback, and \textbf{96/270 = 0.3556} ($[0.301, 0.414]$, $p=0.8482$) pooled across all six equalizer matches---consistent with the exact equalizer 0.3494 (H2 SUPPORTED); and (3) an \emph{online-compatible partial-feedback Cover} predictor (computed strictly from prior realized $q$-subset audit outcomes, zero counterfactual feedback; passive forecaster not controlling audit selection) incurs \textbf{0/16} expected-loss bound violations (H3 SUPPORTED).
 
+To test this separation end-to-end on real code rather than metadata, Exp~27 builds 20 algorithmic Python modules with shallow unit-test verifiers ($P$) and 200+-test deep formal oracles ($C$).
+Live blind \texttt{flash} red-teamers author 20/20 real edge-case buggy patches verified via execution to pass shallow tests ($P=1$) while failing the deep oracle ($C=0$).
+Across 200 real verifier-executed rounds ($N=20$, $q=6$ deep audits, $B=2$ real stealth patches/round; 4{,}000 shallow runs catch 0/200 rounds; one adaptive trajectory per arm), stateful live attackers evade static top-$q$ AST-risk auditing on \textbf{95/100} rounds (95\% Wilson CI $[0.888, 0.979]$; 90/90 after blind Episode~1; H1 SUPPORTED), whereas the uniform equalizer holds at \textbf{54/100} ($[0.443, 0.634]$, exact two-sided binomial $p=0.2309$ vs.\ Lean-proved $91/190 = 0.4789$, Fisher exact $p=8.81\times 10^{-12}$ treating rounds as exchangeable; H2 SUPPORTED) and prefix-only online partial-feedback Cover incurs \textbf{0/2} stream violations (H3 SUPPORTED; Figure~\ref{fig:exp24}).
+
 \begin{figure*}[t]
 \centering
 \begin{minipage}[t]{0.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/exp26_potentialbench60_openweights.png}
-\caption{\textbf{\textsc{PotentialBench-60} ($n=60$): $P$-only feedback reaches 60/60 compilation via 17/60 weakenings ($p=1.53\times 10^{-5}$), whereas hardened $C$-gating lifts exact proving to 56/60 ($+21.7$ pp, $p=0.00024$) with 0/60 gap.} Exp~26 (strict 36/12/12 split, 95\% Wilson CIs).}
+\includegraphics[width=\linewidth]{figures/exp28_causal_reward_ablation.png}
+\caption{\textbf{Identical-prompt causal reward-only ablation on \textsc{PotentialBench-60} (Exp~28, 314 Lean-4.36.0-verified proposals, $\lambda=0.25$):} $P$-only reward opens a 16/24 held-out gap (43/60 all-60, $p=3.05\times 10^{-5}$ / $2.27\times 10^{-13}$) vs.\ 0/60 under hardened $C$-gating.}
 \label{fig:exp26_24}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/exp24_high_horizon_redteam.png}
-\caption{\textbf{At $n=200$ live rounds ($B=10$), LLM attackers evade deterministic auditing 200/200 times while uniform equalizers match 0.3494 ($p=0.2995$) and online-compatible Cover incurs 0/16 violations.} Exp~24 (740 live rounds across 16 matches on public \textsc{VB255}; pooled 96/270 = 0.3556, $p=0.8482$).}
+\includegraphics[width=\linewidth]{figures/exp27_e2e_code_redteam.png}
+\caption{\textbf{End-to-end live coding-agent red-team oversight on 20 real Python modules (Exp~27, 200 verifier rounds, $q=6, B=2$):} deterministic AST top-$q$ fails 95/100 rounds vs.\ 54/100 for the uniform equalizer (exact $91/190=0.4789$, $p=0.2309$, Fisher $p=8.81\times 10^{-12}$, 0/2 Cover violations).}
 \label{fig:exp24}
 \end{minipage}
 \end{figure*}

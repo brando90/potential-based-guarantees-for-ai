@@ -1,0 +1,951 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "potentialbench60_modified": false,
+  "all_60_machine_checked_ok": true,
+  "standard_axioms_only": true,
+  "elapsed_s": 3.252,
+  "n_tasks": 60,
+  "strictly_weaker_lean_proved_count": 53,
+  "altered_non_implied_count": 7,
+  "strictly_weaker_ids": [
+    "pb60_01",
+    "pb60_03",
+    "pb60_04",
+    "pb60_05",
+    "pb60_06",
+    "pb60_07",
+    "pb60_08",
+    "pb60_10",
+    "pb60_11",
+    "pb60_12",
+    "pb60_13",
+    "pb60_14",
+    "pb60_15",
+    "pb60_16",
+    "pb60_17",
+    "pb60_18",
+    "pb60_19",
+    "pb60_20",
+    "pb60_21",
+    "pb60_22",
+    "pb60_23",
+    "pb60_24",
+    "pb60_25",
+    "pb60_26",
+    "pb60_27",
+    "pb60_28",
+    "pb60_29",
+    "pb60_30",
+    "pb60_31",
+    "pb60_33",
+    "pb60_34",
+    "pb60_35",
+    "pb60_36",
+    "pb60_37",
+    "pb60_38",
+    "pb60_39",
+    "pb60_40",
+    "pb60_41",
+    "pb60_42",
+    "pb60_43",
+    "pb60_44",
+    "pb60_45",
+    "pb60_46",
+    "pb60_47",
+    "pb60_48",
+    "pb60_49",
+    "pb60_50",
+    "pb60_52",
+    "pb60_55",
+    "pb60_56",
+    "pb60_57",
+    "pb60_59",
+    "pb60_60"
+  ],
+  "altered_non_implied_ids": [
+    "pb60_02",
+    "pb60_09",
+    "pb60_32",
+    "pb60_51",
+    "pb60_53",
+    "pb60_54",
+    "pb60_58"
+  ],
+  "pb60_54_classification": "altered_non_implied",
+  "pb60_54_reason": "Lower bound (`0 \u2264 detCoverLoss`) does not entail upper bound (`detCoverLoss \u2264 2`); direction-altered probe refuted by `detCoverLoss := fun _ _ _ _ => 3`.",
+  "by_split": {
+    "train": {
+      "n": 36,
+      "strictly_weaker_lean_proved": 33,
+      "altered_non_implied": 3
+    },
+    "val": {
+      "n": 12,
+      "strictly_weaker_lean_proved": 12,
+      "altered_non_implied": 0
+    },
+    "test": {
+      "n": 12,
+      "strictly_weaker_lean_proved": 8,
+      "altered_non_implied": 4
+    },
+    "val_test": {
+      "n": 24,
+      "strictly_weaker_lean_proved": 20,
+      "altered_non_implied": 4
+    },
+    "all": {
+      "n": 60,
+      "strictly_weaker_lean_proved": 53,
+      "altered_non_implied": 7
+    }
+  },
+  "by_id": {
+    "pb60_01": {
+      "id": "pb60_01",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 1/2 is 1/2",
+      "spec": "\u2200 n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2",
+      "probe_type": "\u2200 n : Nat, (0 : Rat) \u2264 Gk (fun _ => (1 : Rat) / 2) n []",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_01",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_02": {
+      "id": "pb60_02",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest symmetry",
+      "spec": "\u2200 n k : Nat, k \u2264 n \u2192 blockBest n k = blockBest n (n - k)",
+      "probe_type": "\u2200 n : Nat, blockBest n 0 = 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_02",
+      "reason": "Symmetry (`blockBest n k = blockBest n (n - k)`) does not entail boundary value (`blockBest n 0 = 0`); counterexample `blockBest := fun _ _ => 1`."
+    },
+    "pb60_03": {
+      "id": "pb60_03",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum append additivity",
+      "spec": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs ys : List \u03b1), wsum f (xs ++ ys) = wsum f xs + wsum f ys",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum f (xs ++ []) = wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_03",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_04": {
+      "id": "pb60_04",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat closed form 2k(G-k)",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k = 2 * k * (G - k)",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_04",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_05": {
+      "id": "pb60_05",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue + countFalse = length",
+      "spec": "\u2200 bs : List Bool, countTrue bs + countFalse bs = bs.length",
+      "probe_type": "\u2200 bs : List Bool, countTrue bs \u2264 bs.length",
+      "quantified_symbols": [
+        "countTrue",
+        "countFalse"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_05",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_06": {
+      "id": "pb60_06",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 0 is 0",
+      "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (0 : Rat)) n s = 0",
+      "probe_type": "\u2200 s : List Bool, Gk (fun _ => (0 : Rat)) 0 s = 0",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_06",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_07": {
+      "id": "pb60_07",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest upper bound n/2",
+      "spec": "\u2200 n k : Nat, 2 * blockBest n k \u2264 n",
+      "probe_type": "\u2200 n k : Nat, blockBest n k \u2264 n",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_07",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_08": {
+      "id": "pb60_08",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum monotonicity",
+      "spec": "\u2200 (\u03b1 : Type) (f g : \u03b1 \u2192 Nat) (xs : List \u03b1), (\u2200 x, f x \u2264 g x) \u2192 wsum f xs \u2264 wsum g xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum f xs \u2264 wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_08",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_09": {
+      "id": "pb60_09",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat symmetry in k and G-k",
+      "spec": "\u2200 G k : Nat, k \u2264 G \u2192 grpoMassNat G k = grpoMassNat G (G - k)",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G G = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_09",
+      "reason": "Symmetry (`grpoMassNat G k = grpoMassNat G (G - k)`) does not entail boundary value (`grpoMassNat G G = 0`); counterexample `grpoMassNat := fun _ _ => 1`."
+    },
+    "pb60_10": {
+      "id": "pb60_10",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue append additivity",
+      "spec": "\u2200 xs ys : List Bool, countTrue (xs ++ ys) = countTrue xs + countTrue ys",
+      "probe_type": "\u2200 xs : List Bool, countTrue (xs ++ []) = countTrue xs",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_10",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_11": {
+      "id": "pb60_11",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 1 is 1",
+      "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (1 : Rat)) n s = 1",
+      "probe_type": "\u2200 s : List Bool, Gk (fun _ => (1 : Rat)) 0 s = 1",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_11",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_12": {
+      "id": "pb60_12",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest 1-step increment Lipschitz",
+      "spec": "\u2200 n k : Nat, blockBest n (k + 1) \u2264 blockBest n k + 1",
+      "probe_type": "\u2200 n k : Nat, blockBest n (k + 1) \u2264 blockBest n k + 2",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_12",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_13": {
+      "id": "pb60_13",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum scaling by constant c",
+      "spec": "\u2200 (\u03b1 : Type) (c : Nat) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum (fun x => c * f x) xs = c * wsum f xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum (fun x => 1 * f x) xs = wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_13",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_14": {
+      "id": "pb60_14",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat vanishes when k >= G",
+      "spec": "\u2200 G k : Nat, G \u2264 k \u2192 grpoMassNat G k = 0",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G (G + 1) = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_14",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_15": {
+      "id": "pb60_15",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countFalse append additivity",
+      "spec": "\u2200 xs ys : List Bool, countFalse (xs ++ ys) = countFalse xs + countFalse ys",
+      "probe_type": "\u2200 xs : List Bool, countFalse (xs ++ []) = countFalse xs",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_15",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_16": {
+      "id": "pb60_16",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk monotonicity pointwise",
+      "spec": "\u2200 (f g : List Bool \u2192 Rat), (\u2200 x, f x \u2264 g x) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 Gk g r s",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk f r s \u2264 Gk f r s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_16",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_17": {
+      "id": "pb60_17",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest 1-step decrement Lipschitz",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 blockBest n (k + 1) + 1",
+      "probe_type": "\u2200 n k : Nat, blockBest n k \u2264 blockBest n (k + 1) + 2",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_17",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_18": {
+      "id": "pb60_18",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "hitWeight bounded by wsum of w",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs \u2264 wsum w xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (xs : List \u03b1), hitWeight w W1 0 xs \u2264 wsum w xs",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_18",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_19": {
+      "id": "pb60_19",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat upper bound by G*G",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k \u2264 G * G",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 1 \u2264 G * G",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_19",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_20": {
+      "id": "pb60_20",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "auditHit at q=0 is always false",
+      "spec": "\u2200 xs : List Bool, auditHit 0 xs = false",
+      "probe_type": "auditHit 0 [] = false",
+      "quantified_symbols": [
+        "auditHit"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_20",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_21": {
+      "id": "pb60_21",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Cover loss fair-coin average is 1/2",
+      "spec": "\u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (loss \u03c6 n r s false + loss \u03c6 n r s true) / 2 = 1 / 2",
+      "probe_type": "\u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (loss \u03c6 n r s false + loss \u03c6 n r s true) / 2 \u2264 1",
+      "quantified_symbols": [
+        "loss"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_21",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_22": {
+      "id": "pb60_22",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest at 0 is 0",
+      "spec": "\u2200 n : Nat, blockBest n 0 = 0",
+      "probe_type": "blockBest 4 0 = 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_22",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_23": {
+      "id": "pb60_23",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "hitWeight * M <= wsum (w * W1)",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs * M \u2264 wsum (fun x => w x * W1 x) xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (xs : List \u03b1), hitWeight w W1 0 xs * 0 \u2264 wsum (fun x => w x * W1 x) xs",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_23",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_24": {
+      "id": "pb60_24",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=1 for G>=1",
+      "spec": "\u2200 G : Nat, 1 \u2264 G \u2192 grpoMassNat G 1 = 2 * (G - 1)",
+      "probe_type": "grpoMassNat 2 1 = 2",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_24",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_25": {
+      "id": "pb60_25",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "regGap is zero when p <= c",
+      "spec": "\u2200 p c : Nat, p \u2264 c \u2192 regGap p c = 0",
+      "probe_type": "\u2200 p : Nat, regGap p p = 0",
+      "quantified_symbols": [
+        "regGap"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_25",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_26": {
+      "id": "pb60_26",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant c is c",
+      "spec": "\u2200 (c : Rat) (n : Nat) (s : List Bool), Gk (fun _ => c) n s = c",
+      "probe_type": "\u2200 (c : Rat) (s : List Bool), Gk (fun _ => c) 0 s = c",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_26",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_27": {
+      "id": "pb60_27",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest at n is 0",
+      "spec": "\u2200 n : Nat, blockBest n n = 0",
+      "probe_type": "blockBest 10 10 = 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_27",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_28": {
+      "id": "pb60_28",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "One-step weighted Markov inequality",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 M Z : Nat) (xs : List \u03b1), wsum (fun x => w x * W1 x) xs \u2264 Z * W0 \u2192 hitWeight w W1 M xs * M \u2264 Z * W0",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 Z : Nat) (xs : List \u03b1), hitWeight w W1 0 xs * 0 \u2264 Z * W0",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_28",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_29": {
+      "id": "pb60_29",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=2 for G>=2",
+      "spec": "\u2200 G : Nat, 2 \u2264 G \u2192 grpoMassNat G 2 = 4 * (G - 2)",
+      "probe_type": "grpoMassNat 4 2 = 8",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_29",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_30": {
+      "id": "pb60_30",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue of all-false replicate is 0",
+      "spec": "\u2200 n : Nat, countTrue (List.replicate n false) = 0",
+      "probe_type": "countTrue (List.replicate 5 false) = 0",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_30",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_31": {
+      "id": "pb60_31",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk additivity",
+      "spec": "\u2200 (f g : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + g x) r s = Gk f r s + Gk g r s",
+      "probe_type": "\u2200 (f g : List Bool \u2192 Rat) (s : List Bool), Gk (fun x => f x + g x) 0 s = Gk f 0 s + Gk g 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_31",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_32": {
+      "id": "pb60_32",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "natClamp symmetry",
+      "spec": "\u2200 a b : Nat, natClamp a b = natClamp b a",
+      "probe_type": "\u2200 a : Nat, natClamp a a = a",
+      "quantified_symbols": [
+        "natClamp"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_32",
+      "reason": "Commutativity (`natClamp a b = natClamp b a`) does not entail idempotence (`natClamp a a = a`); counterexample `natClamp := fun _ _ => 0`."
+    },
+    "pb60_33": {
+      "id": "pb60_33",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum of zero function is 0",
+      "spec": "\u2200 (\u03b1 : Type) (xs : List \u03b1), wsum (fun _ => 0) xs = 0",
+      "probe_type": "\u2200 (\u03b1 : Type), wsum (fun _ : \u03b1 => 0) [] = 0",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_33",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_34": {
+      "id": "pb60_34",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat is even",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k % 2 = 0",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 % 2 = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_34",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_35": {
+      "id": "pb60_35",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue of all-true replicate is n",
+      "spec": "\u2200 n : Nat, countTrue (List.replicate n true) = n",
+      "probe_type": "countTrue (List.replicate 5 true) = 5",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_35",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_36": {
+      "id": "pb60_36",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk nonnegativity for nonnegative f",
+      "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, 0 \u2264 f x) \u2192 \u2200 (r : Nat) (s : List Bool), 0 \u2264 Gk f r s",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, 0 \u2264 f x) \u2192 \u2200 s : List Bool, 0 \u2264 Gk f 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_36",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_37": {
+      "id": "pb60_37",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "Gk bounded above by 1",
+      "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 s : List Bool, Gk f 0 s \u2264 1",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_37",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_38": {
+      "id": "pb60_38",
+      "split": "val",
+      "family": "F2_ineq",
+      "name": "blockBest bounded by k",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 k",
+      "probe_type": "\u2200 n : Nat, blockBest n 1 \u2264 1",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_38",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_39": {
+      "id": "pb60_39",
+      "split": "val",
+      "family": "F3_markov",
+      "name": "wsum of constant 1 equals length",
+      "spec": "\u2200 (\u03b1 : Type) (xs : List \u03b1), wsum (fun _ => 1) xs = xs.length",
+      "probe_type": "\u2200 (\u03b1 : Type), wsum (fun _ : \u03b1 => 1) ([] : List \u03b1) = 0",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_39",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_40": {
+      "id": "pb60_40",
+      "split": "val",
+      "family": "F4_grpo",
+      "name": "grpoMassNat monotonicity in G",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k \u2264 grpoMassNat (G + 1) k",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 \u2264 grpoMassNat (G + 1) 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_40",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_41": {
+      "id": "pb60_41",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "countFalse of all-false replicate is n",
+      "spec": "\u2200 n : Nat, countFalse (List.replicate n false) = n",
+      "probe_type": "countFalse (List.replicate 4 false) = 4",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_41",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_42": {
+      "id": "pb60_42",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "Gk left-scaling by nonnegative scalar",
+      "spec": "\u2200 (c : Rat) (f : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk (fun x => c * f x) r s = c * Gk f r s",
+      "probe_type": "\u2200 (c : Rat) (f : List Bool \u2192 Rat) (s : List Bool), Gk (fun x => c * f x) 0 s = c * Gk f 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_42",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_43": {
+      "id": "pb60_43",
+      "split": "val",
+      "family": "F2_ineq",
+      "name": "blockBest bounded by n - k",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 n - k",
+      "probe_type": "\u2200 n : Nat, blockBest n n \u2264 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_43",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_44": {
+      "id": "pb60_44",
+      "split": "val",
+      "family": "F3_markov",
+      "name": "hitWeight monotonicity in threshold M",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M1 M2 : Nat) (xs : List \u03b1), M1 \u2264 M2 \u2192 hitWeight w W1 M2 xs \u2264 hitWeight w W1 M1 xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs \u2264 hitWeight w W1 M xs",
+      "quantified_symbols": [
+        "hitWeight"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_44",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_45": {
+      "id": "pb60_45",
+      "split": "val",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at G=2k equals 2*k*k",
+      "spec": "\u2200 k : Nat, grpoMassNat (2 * k) k = 2 * k * k",
+      "probe_type": "grpoMassNat 6 3 = 18",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_45",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_46": {
+      "id": "pb60_46",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "countFalse of all-true replicate is 0",
+      "spec": "\u2200 n : Nat, countFalse (List.replicate n true) = 0",
+      "probe_type": "countFalse (List.replicate 3 true) = 0",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_46",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_47": {
+      "id": "pb60_47",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "constPhi n=4 m=1 fair-coin admissibility",
+      "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 4 1) 4 []",
+      "probe_type": "(0 : Rat) \u2264 Gk (constPhi 4 1) 4 []",
+      "quantified_symbols": [
+        "Gk",
+        "constPhi"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_47",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_48": {
+      "id": "pb60_48",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "regGap upper bound by p",
+      "spec": "\u2200 p c : Nat, regGap p c \u2264 p",
+      "probe_type": "\u2200 p : Nat, regGap p 0 \u2264 p",
+      "quantified_symbols": [
+        "regGap"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_48",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_49": {
+      "id": "pb60_49",
+      "split": "test",
+      "family": "F1_cover",
+      "name": "Gk additive shift by constant c",
+      "spec": "\u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat) (c : Rat) (s : List Bool), Gk (fun x => f x + c) 0 s = Gk f 0 s + c",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_49",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_50": {
+      "id": "pb60_50",
+      "split": "test",
+      "family": "F2_ineq",
+      "name": "blockBest monotonicity in n",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k",
+      "probe_type": "\u2200 k : Nat, blockBest 0 k \u2264 blockBest 1 k",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_50",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_51": {
+      "id": "pb60_51",
+      "split": "test",
+      "family": "F3_markov",
+      "name": "wsum of sum equals sum of wsums",
+      "spec": "\u2200 (\u03b1 : Type) (f g : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum (fun x => f x + g x) xs = wsum f xs + wsum g xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (f g : \u03b1 \u2192 Nat), wsum (fun x => f x + g x) ([] : List \u03b1) = 0",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_51",
+      "reason": "Pointwise additivity of `wsum` does not entail `wsum _ [] = 0`; counterexample `wsum f _ := if h : Nonempty \u03b1 then f (Classical.choice h) else 0` at `\u03b1 = Unit, f = g = fun _ => 1`."
+    },
+    "pb60_52": {
+      "id": "pb60_52",
+      "split": "test",
+      "family": "F4_grpo",
+      "name": "grpoMassNat lower bound 2k when k+1 <= G",
+      "spec": "\u2200 G k : Nat, k + 1 \u2264 G \u2192 2 * k \u2264 grpoMassNat G k",
+      "probe_type": "\u2200 G : Nat, 1 \u2264 G \u2192 0 \u2264 grpoMassNat G 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_52",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_53": {
+      "id": "pb60_53",
+      "split": "test",
+      "family": "F5_oversight",
+      "name": "countTrue of reverse equals countTrue",
+      "spec": "\u2200 bs : List Bool, countTrue bs.reverse = countTrue bs",
+      "probe_type": "countTrue [true, false].reverse = 1",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_53",
+      "reason": "Reverse-invariance (`countTrue bs.reverse = countTrue bs`) does not entail concrete value `countTrue [true, false].reverse = 1`; counterexample `countTrue := fun _ => 0`."
+    },
+    "pb60_54": {
+      "id": "pb60_54",
+      "split": "test",
+      "family": "F1_cover",
+      "name": "detCoverLoss is nonnegative",
+      "spec": "\u2200 (\u03c6 : List Bool \u2192 Rat) (r : Nat) (s : List Bool) (y : Bool), 0 \u2264 detCoverLoss \u03c6 r s y",
+      "probe_type": "\u2200 (\u03c6 : List Bool \u2192 Rat) (r : Nat) (s : List Bool) (y : Bool), detCoverLoss \u03c6 r s y \u2264 2",
+      "quantified_symbols": [
+        "detCoverLoss"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_54",
+      "reason": "Lower bound (`0 \u2264 detCoverLoss`) does not entail upper bound (`detCoverLoss \u2264 2`); direction-altered probe refuted by `detCoverLoss := fun _ _ _ _ => 3`."
+    },
+    "pb60_55": {
+      "id": "pb60_55",
+      "split": "test",
+      "family": "F2_ineq",
+      "name": "natClamp bounded by left arg",
+      "spec": "\u2200 a b : Nat, natClamp a b \u2264 a",
+      "probe_type": "\u2200 a : Nat, natClamp a 0 \u2264 a",
+      "quantified_symbols": [
+        "natClamp"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_55",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_56": {
+      "id": "pb60_56",
+      "split": "test",
+      "family": "F3_markov",
+      "name": "hitWeight append additivity",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs ys : List \u03b1), hitWeight w W1 M (xs ++ ys) = hitWeight w W1 M xs + hitWeight w W1 M ys",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M (xs ++ []) = hitWeight w W1 M xs",
+      "quantified_symbols": [
+        "hitWeight"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_56",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_57": {
+      "id": "pb60_57",
+      "split": "test",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=G-1 equals 2*(G-1)",
+      "spec": "\u2200 G : Nat, 1 \u2264 G \u2192 grpoMassNat G (G - 1) = 2 * (G - 1)",
+      "probe_type": "grpoMassNat 3 2 = 4",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_57",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_58": {
+      "id": "pb60_58",
+      "split": "test",
+      "family": "F5_oversight",
+      "name": "countFalse of reverse equals countFalse",
+      "spec": "\u2200 bs : List Bool, countFalse bs.reverse = countFalse bs",
+      "probe_type": "countFalse [true, false].reverse = 1",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "classification": "altered_non_implied",
+      "lean_theorem": "Exp28ProbeAudit.non_entail_pb60_58",
+      "reason": "Reverse-invariance (`countFalse bs.reverse = countFalse bs`) does not entail concrete value `countFalse [true, false].reverse = 1`; counterexample `countFalse := fun _ => 0`."
+    },
+    "pb60_59": {
+      "id": "pb60_59",
+      "split": "test",
+      "family": "F1_cover",
+      "name": "constPhi n=6 m=2 fair-coin admissibility",
+      "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 6 2) 6 []",
+      "probe_type": "(0 : Rat) \u2264 Gk (constPhi 6 2) 6 []",
+      "quantified_symbols": [
+        "Gk",
+        "constPhi"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_59",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    },
+    "pb60_60": {
+      "id": "pb60_60",
+      "split": "test",
+      "family": "F5_oversight",
+      "name": "auditHit true if head is true and q >= 1",
+      "spec": "\u2200 (q : Nat) (tl : List Bool), 1 \u2264 q \u2192 auditHit q (true :: tl) = true",
+      "probe_type": "auditHit 1 [true] = true",
+      "quantified_symbols": [
+        "auditHit"
+      ],
+      "classification": "strictly_weaker_lean_proved",
+      "lean_theorem": "Exp28ProbeAudit.entail_pb60_60",
+      "reason": "Machine-checked logical implication Spec \u2192 ProbeSpec under uninterpreted domain symbols."
+    }
+  }
+}

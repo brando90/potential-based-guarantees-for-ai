@@ -1,14 +1,14 @@
 % !TEX root = 00_main_icml_2027.tex
-\section{Supplementary Material: Complete 27-Experiment Ledger}
+\section{Supplementary Material: Complete 29-Experiment Ledger}
 \label{supp:ledger}
 
-% Provenance: experiments/00-26 / results.md
+% Provenance: experiments/00-28 / results.md
 This supplementary section is compiled in the full arXiv build (\texttt{00\_main\_arxiv.pdf}) and omitted from the double-blind venue build (\texttt{00\_main\_icml\_2027.pdf}).
-Table~\ref{tab:supp_master} lists all 27 experiments (Exps~00--26) with their domain, primary verdict, and headline verified evidence.
+Table~\ref{tab:supp_master} lists all 29 experiments (Exps~00--28) with their domain, primary verdict, and headline verified evidence.
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Master ledger of all 27 experiments (00--26).} Every entry traces directly to its committed \texttt{results.md} receipt.}
+\caption{\textbf{Master ledger of all 29 experiments (00--28).} Every entry traces directly to its committed \texttt{results.md} receipt.}
 \label{tab:supp_master}
 \FitWidth{\begin{tabular}{@{}l l l l@{}}
 \toprule
@@ -40,6 +40,8 @@ Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
 24 & High-Horiz.\ Red-Team & \texttt{SUPPORTED} (H1/H2/H3) & 740 rounds: det 200/200; eq.\ 77/200 ($p=0.2995$); 0/16 online Cover \\
 25 & Core Lean Minimax & \texttt{SUPPORTED} (H1/H2) & 49/49 theorems (Yao/Sion converse); 20/20 false muts; 0/1{,}190 $\mathbb{Q}$ viol. \\
 26 & \textsc{PotentialBench-60} & \texttt{H1 SUPP}; GRPO \texttt{NOT\_EST} & 60/60 gold \& probes; proxy Arm~A 17/60 gap vs.\ Arm~B 56/60 ($p=0.00024$) \\
+27 & E2E Code Red-Team & \texttt{SUPPORTED} (H1/H2/H3) & 20/20 stealth Python patches ($P=1,C=0$); det 95/100 vs.\ eq.\ 54/100 ($p=8.81\times 10^{-12}$); 0/2 Cover \\
+28 & PB-60 Causal Ablation & \texttt{SUPPORTED} (H1/H2/H3) & 120s Base 47/60; 53/60 Lean-weaker probes; identical-prompt Arm~A 43/60 gap ($p=2.27\times 10^{-13}$; held-out 16/24, $p=3.05\times 10^{-5}$) \\
 \bottomrule
 \end{tabular}}
 \end{table*}

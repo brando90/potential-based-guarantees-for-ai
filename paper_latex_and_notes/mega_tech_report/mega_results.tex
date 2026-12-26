@@ -28,7 +28,9 @@
 24 & 12-20-2026 & 23 & All 12 winners compiled under either reward. Requiring the requested statement raised coverage from 0/12 to 12/12. \\
 25 & 12-25-2026 & 24 & SUPPORTED (H1/H2/H3): Live LLM breaks det\_top\_q (200/200=100\%); uniform\_equalizer at n=200 is 77/200=0.3850 (CI [0.320, 0.454], p=0.2995 vs 0.3494; pooled 96/270=0.3556, p=0.8482); 0/16 online Cover viol. \\
 26 & 12-25-2026 & 25 & SUPPORTED (H1/H2): 49/49 pure core-Lean v4.36.0 theorems (Yao/Sion minimax converse, multi-round escape, P-only gaming collapse vs C-gate), 20/20 semantically false mutants killed, 0/1,190 exact-rational violations. \\
-27 & 12-25-2026 & 26 & SUPPORTED (H1/H2/H3): 60/60 gold \& 60/60 probes (0 false accepts); Arm A P-only reaches 60/60 P but 43/60 C (17/60 gap, p=1.53e-5) vs Arm B C-gated 56/60 exact C (+21.7 pp, p=0.00024, 0/60 gap); A100 GRPO smoke verified. \\
+27 & 12-25-2026 & 26 & H1 SUPPORTED (60/60 gold \& probes, 0 false accepts); pre-registered GRPO H2/H3 NOT\_ESTABLISHED (GPU-deferred after A100 smoke); iterative flash proxy Arm A 17/60 gap (p=1.53e-5) vs Arm B 56/60 (+21.7 pp, p=0.00024, 0/60 gap). \\
+28 & 12-26-2026 & 27 & SUPPORTED (H1/H2/H3): 20/20 live LLM stealth Python patches (P=1, C=0); 0/200 caught by shallow tests; det\_top\_q 95/100 vs uniform\_equalizer 54/100 (exact 91/190=0.4789, p=0.2309, Fisher p=8.81e-12); 0/2 Cover violations. \\
+29 & 12-26-2026 & 28 & SUPPORTED (H1/H2/H3): 120s Base 47/60 (vs 43/60 at 20s); 53/60 probes Lean-proved forward-implied (7/60 altered); fixed-pool causal ablation (314 Lean proposals, lambda=0.25) Arm A 43/60 gap vs Arm B 0/60 (all-60 p=2.27e-13; val+test n=24: 16/24 vs 0/24, p=3.05e-5). \\
 \bottomrule
 \end{longtable}
 
@@ -166,3 +168,13 @@
 \section{PotentialBench-60 (n=60) Integrity, P-Only vs. C-Gated Separation, and A100 GRPO Smoke Receipt (12-25-2026)}
 \ResultMeta{27}{26}{12-25-2026 23:59}{26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026}
 \input{results/26_potentialbench60_openweights}
+
+\clearpage
+\section{End-to-End Live Coding-Agent Red-Team Oversight on 20 Real Python Modules (12-26-2026)}
+\ResultMeta{28}{27}{12-26-2026 12:42}{27_end_to_end_code_redteam_oversight_start_26Dec2026}
+\input{results/27_e2e_code_redteam}
+
+\clearpage
+\section{PotentialBench-60 Relaxed-Timeout Audit, Identical-Prompt Causal Reward Ablation, and Lean Probe Audit (12-26-2026)}
+\ResultMeta{29}{28}{12-26-2026 12:44}{28_potentialbench60_identical_prompt_causal_reward_ablation_start_26Dec2026}
+\input{results/28_pb60_causal_ablation}
