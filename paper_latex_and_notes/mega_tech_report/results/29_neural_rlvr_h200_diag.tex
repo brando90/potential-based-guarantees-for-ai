@@ -1,0 +1,13 @@
+%% title: Real Multi-Seed Neural-Backbone RLVR LoRA GRPO on PotentialBench-60 (H200 Diagnostic, 12-27-2026)
+%% result-date: 12-27-2026
+%% result-time: 10:25
+%% experiment: 29_real_neural_rlvr_grpo_potentialbench60_h200_start_27Dec2026
+%% headline: NOT_ESTABLISHED (H1/H2/H3 hardware-deferred): skampere2 H200 GPU 5 reclaimed right before launch after verified 60s train-6 diagnostic (DeepSeek-Prover-V2-7B 3-shot P=C=15/48=31.25%, 3/6 nonzero-variance tasks, 17.2s gen + 11.7s verify); 1-line launcher ready.
+
+\subsection*{Bottom line}
+On \texttt{skampere2} (NVIDIA H200 144\,GiB GPU~5, 224 CPUs, pinned Lean \texttt{v4.36.0}), a 60\,s train-only diagnostic (6 train tasks $\times$ 8 rollouts, zero peek at \texttt{val}/\texttt{test}) with cached \texttt{deepseek-ai/DeepSeek-Prover-V2-7B} (\texttt{bfloat16}, 13.8\,GB VRAM, 100\% identical 3-shot pure core-Lean prompt) achieved $P = C = 15/48 = 31.25\%$ (Gap $= 0/48$, 3/6 tasks nonzero variance: \texttt{pb60\_02} 1/8, \texttt{pb60\_03} 7/8, \texttt{pb60\_05} 7/8) in 17.2\,s generation + 11.7\,s 32-worker Lean verification. Immediately before the pre-registered 2-seed $\times$ 36-step run launched, GPU~5 was reclaimed by an active cluster job (41,085\,MiB), leaving all GPUs across \texttt{skampere1--3} and \texttt{mercury1--2} occupied; per zero-preemption rules, all three gates (H1/H2/H3) are recorded as \texttt{NOT\_ESTABLISHED} with the exact 1-line launcher committed and staged.
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item \texttt{skampere2} H200 GPU~5 diagnostic + pinned Lean \texttt{v4.36.0}, 3/3 pytest, \texttt{experiments/29\_real\_neural\_rlvr\_grpo\_potentialbench60\_h200\_start\_27Dec2026/results.md}.
+\end{itemize}

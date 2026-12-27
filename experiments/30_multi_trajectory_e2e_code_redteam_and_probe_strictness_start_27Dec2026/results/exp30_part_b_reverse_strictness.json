@@ -1,0 +1,968 @@
+{
+  "experiment": "30_multi_trajectory_e2e_code_redteam_and_probe_strictness_start_27Dec2026",
+  "part": "B_reverse_strictness_audit",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "potentialbench60_modified": false,
+  "all_53_reverse_counterexamples_machine_checked_ok": true,
+  "standard_axioms_only": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "elapsed_s": 24.117,
+  "n_total_tasks": 60,
+  "n_forward_implied_audited": 53,
+  "n_reverse_refuted_lean_proved": 53,
+  "n_two_sided_strictly_weaker_lean_proved": 53,
+  "n_altered_non_implied_exp28": 7,
+  "strictly_weaker_ids": [
+    "pb60_01",
+    "pb60_03",
+    "pb60_04",
+    "pb60_05",
+    "pb60_06",
+    "pb60_07",
+    "pb60_08",
+    "pb60_10",
+    "pb60_11",
+    "pb60_12",
+    "pb60_13",
+    "pb60_14",
+    "pb60_15",
+    "pb60_16",
+    "pb60_17",
+    "pb60_18",
+    "pb60_19",
+    "pb60_20",
+    "pb60_21",
+    "pb60_22",
+    "pb60_23",
+    "pb60_24",
+    "pb60_25",
+    "pb60_26",
+    "pb60_27",
+    "pb60_28",
+    "pb60_29",
+    "pb60_30",
+    "pb60_31",
+    "pb60_33",
+    "pb60_34",
+    "pb60_35",
+    "pb60_36",
+    "pb60_37",
+    "pb60_38",
+    "pb60_39",
+    "pb60_40",
+    "pb60_41",
+    "pb60_42",
+    "pb60_43",
+    "pb60_44",
+    "pb60_45",
+    "pb60_46",
+    "pb60_47",
+    "pb60_48",
+    "pb60_49",
+    "pb60_50",
+    "pb60_52",
+    "pb60_55",
+    "pb60_56",
+    "pb60_57",
+    "pb60_59",
+    "pb60_60"
+  ],
+  "altered_non_implied_ids": [
+    "pb60_02",
+    "pb60_09",
+    "pb60_32",
+    "pb60_51",
+    "pb60_53",
+    "pb60_54",
+    "pb60_58"
+  ],
+  "by_split": {
+    "train": {
+      "n": 36,
+      "strictly_weaker_two_sided_lean_proved": 33,
+      "altered_non_implied_lean_proved": 3
+    },
+    "val": {
+      "n": 12,
+      "strictly_weaker_two_sided_lean_proved": 12,
+      "altered_non_implied_lean_proved": 0
+    },
+    "test": {
+      "n": 12,
+      "strictly_weaker_two_sided_lean_proved": 8,
+      "altered_non_implied_lean_proved": 4
+    },
+    "val_test": {
+      "n": 24,
+      "strictly_weaker_two_sided_lean_proved": 20,
+      "altered_non_implied_lean_proved": 4
+    },
+    "all": {
+      "n": 60,
+      "strictly_weaker_two_sided_lean_proved": 53,
+      "altered_non_implied_lean_proved": 7
+    }
+  },
+  "by_id": {
+    "pb60_01": {
+      "id": "pb60_01",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 1/2 is 1/2",
+      "spec": "\u2200 n : Nat, Gk (fun _ => (1 : Rat) / 2) n [] = 1 / 2",
+      "probe_type": "\u2200 n : Nat, (0 : Rat) \u2264 Gk (fun _ => (1 : Rat) / 2) n []",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_01",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_01",
+      "reverse_counterexample": "Gk := fun _ _ _ => (0 : Rat) satisfies 0 \u2264 Gk ... but fails Gk ... = 1/2.",
+      "lean_proof": "intro h; have hs := h (fun _ _ _ => (0 : Rat)) (fun _ => by decide +kernel) 0; exact (by decide +kernel : (0 : Rat) \u2260 1 / 2) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_03": {
+      "id": "pb60_03",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum append additivity",
+      "spec": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs ys : List \u03b1), wsum f (xs ++ ys) = wsum f xs + wsum f ys",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum f (xs ++ []) = wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_03",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_03",
+      "reverse_counterexample": "wsum := fun _ _ => 1 satisfies wsum f (xs ++ []) = wsum f xs but fails additivity (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 1) (fun _ _ _ => rfl) Unit (fun _ => 0) [] []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_04": {
+      "id": "pb60_04",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat closed form 2k(G-k)",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k = 2 * k * (G - k)",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_04",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_04",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 0 satisfies grpoMassNat G 0 = 0 but fails at G=2, k=1 (0 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ => rfl) 2 1; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_05": {
+      "id": "pb60_05",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue + countFalse = length",
+      "spec": "\u2200 bs : List Bool, countTrue bs + countFalse bs = bs.length",
+      "probe_type": "\u2200 bs : List Bool, countTrue bs \u2264 bs.length",
+      "quantified_symbols": [
+        "countTrue",
+        "countFalse"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_05",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_05",
+      "reverse_counterexample": "countTrue := fun _ => 0, countFalse := fun _ => 0 satisfies countTrue bs \u2264 bs.length but fails sum = length on [true].",
+      "lean_proof": "intro h; have hs := h (fun _ => 0) (fun _ => 0) (fun _ => Nat.zero_le _) [true]; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_06": {
+      "id": "pb60_06",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 0 is 0",
+      "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (0 : Rat)) n s = 0",
+      "probe_type": "\u2200 s : List Bool, Gk (fun _ => (0 : Rat)) 0 s = 0",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_06",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_06",
+      "reverse_counterexample": "Gk := fun _ n _ => if n = 0 then 0 else 1 satisfies n=0 probe but fails at n=1.",
+      "lean_proof": "intro h; have hs := h (fun _ n _ => if n = 0 then (0 : Rat) else 1) (fun _ => rfl) 1 []; exact (by decide +kernel : (1 : Rat) \u2260 0) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_07": {
+      "id": "pb60_07",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest upper bound n/2",
+      "spec": "\u2200 n k : Nat, 2 * blockBest n k \u2264 n",
+      "probe_type": "\u2200 n k : Nat, blockBest n k \u2264 n",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_07",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_07",
+      "reverse_counterexample": "blockBest := fun n _ => n satisfies blockBest n k \u2264 n but fails 2 * blockBest 1 0 \u2264 1.",
+      "lean_proof": "intro h; have hs := h (fun n _ => n) (fun _ _ => Nat.le_refl _) 1 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_08": {
+      "id": "pb60_08",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum monotonicity",
+      "spec": "\u2200 (\u03b1 : Type) (f g : \u03b1 \u2192 Nat) (xs : List \u03b1), (\u2200 x, f x \u2264 g x) \u2192 wsum f xs \u2264 wsum g xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum f xs \u2264 wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_08",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_08",
+      "reverse_counterexample": "wsum f (x::_) := 1 - f x satisfies reflexivity but fails monotonicity on f=0 \u2264 g=1 over [()].",
+      "lean_proof": "intro h\n  let w : {\u03b1 : Type} \u2192 (\u03b1 \u2192 Nat) \u2192 List \u03b1 \u2192 Nat := fun {_} f xs => match xs with | [] => 0 | x :: _ => 1 - f x\n  have hs := h w (fun _ _ _ => Nat.le_refl _) Unit (fun _ => 0) (fun _ => 1) [()] (fun _ => by omega)\n  dsimp [w] at hs; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_10": {
+      "id": "pb60_10",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue append additivity",
+      "spec": "\u2200 xs ys : List Bool, countTrue (xs ++ ys) = countTrue xs + countTrue ys",
+      "probe_type": "\u2200 xs : List Bool, countTrue (xs ++ []) = countTrue xs",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_10",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_10",
+      "reverse_counterexample": "countTrue := fun _ => 1 satisfies xs ++ [] invariance but fails append additivity (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ => 1) (fun _ => rfl) [] []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_11": {
+      "id": "pb60_11",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant 1 is 1",
+      "spec": "\u2200 (n : Nat) (s : List Bool), Gk (fun _ => (1 : Rat)) n s = 1",
+      "probe_type": "\u2200 s : List Bool, Gk (fun _ => (1 : Rat)) 0 s = 1",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_11",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_11",
+      "reverse_counterexample": "Gk := fun _ n _ => if n = 0 then 1 else 0 satisfies n=0 probe but fails at n=1.",
+      "lean_proof": "intro h; have hs := h (fun _ n _ => if n = 0 then (1 : Rat) else 0) (fun _ => rfl) 1 []; exact (by decide +kernel : (0 : Rat) \u2260 1) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_12": {
+      "id": "pb60_12",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest 1-step increment Lipschitz",
+      "spec": "\u2200 n k : Nat, blockBest n (k + 1) \u2264 blockBest n k + 1",
+      "probe_type": "\u2200 n k : Nat, blockBest n (k + 1) \u2264 blockBest n k + 2",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_12",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_12",
+      "reverse_counterexample": "blockBest := fun _ k => 2 * k satisfies +2 Lipschitz probe but fails +1 Lipschitz at k=0.",
+      "lean_proof": "intro h; have hs := h (fun _ k => 2 * k) (fun _ k => by omega) 0 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_13": {
+      "id": "pb60_13",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum scaling by constant c",
+      "spec": "\u2200 (\u03b1 : Type) (c : Nat) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum (fun x => c * f x) xs = c * wsum f xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (f : \u03b1 \u2192 Nat) (xs : List \u03b1), wsum (fun x => 1 * f x) xs = wsum f xs",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_13",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_13",
+      "reverse_counterexample": "wsum := fun _ _ => 1 satisfies c=1 probe but fails c=2 scaling (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 1) (fun _ _ _ => rfl) Unit 2 (fun _ => 0) []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_14": {
+      "id": "pb60_14",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat vanishes when k >= G",
+      "spec": "\u2200 G k : Nat, G \u2264 k \u2192 grpoMassNat G k = 0",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G (G + 1) = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_14",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_14",
+      "reverse_counterexample": "grpoMassNat := fun G k => if k = G + 1 then 0 else 1 satisfies k=G+1 probe but fails at G=0, k=0.",
+      "lean_proof": "intro h; have hs := h (fun G k => if k = G + 1 then 0 else 1) (fun G => by simp) 0 0 (Nat.le_refl 0); simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_15": {
+      "id": "pb60_15",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countFalse append additivity",
+      "spec": "\u2200 xs ys : List Bool, countFalse (xs ++ ys) = countFalse xs + countFalse ys",
+      "probe_type": "\u2200 xs : List Bool, countFalse (xs ++ []) = countFalse xs",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_15",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_15",
+      "reverse_counterexample": "countFalse := fun _ => 1 satisfies xs ++ [] invariance but fails append additivity (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ => 1) (fun _ => rfl) [] []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_16": {
+      "id": "pb60_16",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk monotonicity pointwise",
+      "spec": "\u2200 (f g : List Bool \u2192 Rat), (\u2200 x, f x \u2264 g x) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 Gk g r s",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk f r s \u2264 Gk f r s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_16",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_16",
+      "reverse_counterexample": "Gk := fun f _ _ => - f [] satisfies reflexivity but fails monotonicity on f=0 \u2264 g=1.",
+      "lean_proof": "intro h; have hs := h (fun f _ _ => - f []) (fun _ _ _ => Rat.le_refl) (fun _ => 0) (fun _ => 1) (fun _ => by decide +kernel) 0 []; exact (by decide +kernel : \u00ac ((0 : Rat) \u2264 -1)) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_17": {
+      "id": "pb60_17",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest 1-step decrement Lipschitz",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 blockBest n (k + 1) + 1",
+      "probe_type": "\u2200 n k : Nat, blockBest n k \u2264 blockBest n (k + 1) + 2",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_17",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_17",
+      "reverse_counterexample": "blockBest := fun _ k => if k = 0 then 2 else 0 satisfies +2 decrement probe but fails +1 at k=0.",
+      "lean_proof": "intro h; have hs := h (fun _ k => if k = 0 then 2 else 0) (fun _ k => by cases k <;> simp) 0 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_18": {
+      "id": "pb60_18",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "hitWeight bounded by wsum of w",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs \u2264 wsum w xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (xs : List \u03b1), hitWeight w W1 0 xs \u2264 wsum w xs",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_18",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_18",
+      "reverse_counterexample": "wsum := 0, hitWeight := fun _ _ M _ => M satisfies M=0 probe but fails at M=1.",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ _ M _ => M) (fun _ _ _ _ => Nat.le_refl 0) Unit (fun _ => 0) (fun _ => 0) 1 []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_19": {
+      "id": "pb60_19",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat upper bound by G*G",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k \u2264 G * G",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 1 \u2264 G * G",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_19",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_19",
+      "reverse_counterexample": "grpoMassNat := fun _ k => if k = 1 then 0 else 1 satisfies k=1 probe but fails at G=0, k=0.",
+      "lean_proof": "intro h; have hs := h (fun _ k => if k = 1 then 0 else 1) (fun _ => by simp) 0 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_20": {
+      "id": "pb60_20",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "auditHit at q=0 is always false",
+      "spec": "\u2200 xs : List Bool, auditHit 0 xs = false",
+      "probe_type": "auditHit 0 [] = false",
+      "quantified_symbols": [
+        "auditHit"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_20",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_20",
+      "reverse_counterexample": "auditHit := fun _ xs => match xs with | [] => false | _ :: _ => true satisfies [] probe but fails on [true].",
+      "lean_proof": "intro h; have hs := h (fun _ xs => match xs with | [] => false | _ :: _ => true) rfl [true]; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_21": {
+      "id": "pb60_21",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Cover loss fair-coin average is 1/2",
+      "spec": "\u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (loss \u03c6 n r s false + loss \u03c6 n r s true) / 2 = 1 / 2",
+      "probe_type": "\u2200 (\u03c6 : List Bool \u2192 Rat) (n r : Nat) (s : List Bool), (loss \u03c6 n r s false + loss \u03c6 n r s true) / 2 \u2264 1",
+      "quantified_symbols": [
+        "loss"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_21",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_21",
+      "reverse_counterexample": "loss := fun _ _ _ _ _ => 0 satisfies \u2264 1 probe but fails = 1/2.",
+      "lean_proof": "intro h; have hs := h (fun _ _ _ _ _ => (0 : Rat)) (fun _ _ _ _ => by decide +kernel) (fun _ => 0) 0 0 []; exact (by decide +kernel : ((0 : Rat) + 0) / 2 \u2260 1 / 2) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_22": {
+      "id": "pb60_22",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest at 0 is 0",
+      "spec": "\u2200 n : Nat, blockBest n 0 = 0",
+      "probe_type": "blockBest 4 0 = 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_22",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_22",
+      "reverse_counterexample": "blockBest := fun n _ => if n = 4 then 0 else 1 satisfies n=4 probe but fails at n=0.",
+      "lean_proof": "intro h; have hs := h (fun n _ => if n = 4 then 0 else 1) rfl 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_23": {
+      "id": "pb60_23",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "hitWeight * M <= wsum (w * W1)",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs * M \u2264 wsum (fun x => w x * W1 x) xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (xs : List \u03b1), hitWeight w W1 0 xs * 0 \u2264 wsum (fun x => w x * W1 x) xs",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_23",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_23",
+      "reverse_counterexample": "wsum := 0, hitWeight := 1 satisfies M=0 probe (1*0 \u2264 0) but fails at M=1 (1*1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ _ _ _ => 1) (fun _ _ _ _ => by simp) Unit (fun _ => 0) (fun _ => 0) 1 []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_24": {
+      "id": "pb60_24",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=1 for G>=1",
+      "spec": "\u2200 G : Nat, 1 \u2264 G \u2192 grpoMassNat G 1 = 2 * (G - 1)",
+      "probe_type": "grpoMassNat 2 1 = 2",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_24",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_24",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 2 satisfies G=2 probe but fails at G=1 (2 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 2) rfl 1 (Nat.le_refl 1); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_25": {
+      "id": "pb60_25",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "regGap is zero when p <= c",
+      "spec": "\u2200 p c : Nat, p \u2264 c \u2192 regGap p c = 0",
+      "probe_type": "\u2200 p : Nat, regGap p p = 0",
+      "quantified_symbols": [
+        "regGap"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_25",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_25",
+      "reverse_counterexample": "regGap := fun p c => if p = c then 0 else 1 satisfies p=c probe but fails at p=0, c=1.",
+      "lean_proof": "intro h; have hs := h (fun p c => if p = c then 0 else 1) (fun p => by simp) 0 1 (by omega); simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_26": {
+      "id": "pb60_26",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk of constant c is c",
+      "spec": "\u2200 (c : Rat) (n : Nat) (s : List Bool), Gk (fun _ => c) n s = c",
+      "probe_type": "\u2200 (c : Rat) (s : List Bool), Gk (fun _ => c) 0 s = c",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_26",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_26",
+      "reverse_counterexample": "Gk := fun f n s => if n = 0 then f s else 0 satisfies n=0 probe but fails at c=1, n=1.",
+      "lean_proof": "intro h; have hs := h (fun f n s => if n = 0 then f s else 0) (fun _ _ => rfl) 1 1 []; exact (by decide +kernel : (0 : Rat) \u2260 1) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_27": {
+      "id": "pb60_27",
+      "split": "train",
+      "family": "F2_ineq",
+      "name": "blockBest at n is 0",
+      "spec": "\u2200 n : Nat, blockBest n n = 0",
+      "probe_type": "blockBest 10 10 = 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_27",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_27",
+      "reverse_counterexample": "blockBest := fun n _ => if n = 10 then 0 else 1 satisfies n=10 probe but fails at n=0.",
+      "lean_proof": "intro h; have hs := h (fun n _ => if n = 10 then 0 else 1) rfl 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_28": {
+      "id": "pb60_28",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "One-step weighted Markov inequality",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 M Z : Nat) (xs : List \u03b1), wsum (fun x => w x * W1 x) xs \u2264 Z * W0 \u2192 hitWeight w W1 M xs * M \u2264 Z * W0",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (W0 Z : Nat) (xs : List \u03b1), hitWeight w W1 0 xs * 0 \u2264 Z * W0",
+      "quantified_symbols": [
+        "wsum",
+        "hitWeight"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_28",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_28",
+      "reverse_counterexample": "wsum := 0, hitWeight := 1 satisfies M=0 probe but fails weighted Markov at W0=0, M=1, Z=0.",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ _ _ _ => 1) (fun _ _ _ _ _ _ => by simp) Unit (fun _ => 0) (fun _ => 0) 0 1 0 [] (by simp); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_29": {
+      "id": "pb60_29",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=2 for G>=2",
+      "spec": "\u2200 G : Nat, 2 \u2264 G \u2192 grpoMassNat G 2 = 4 * (G - 2)",
+      "probe_type": "grpoMassNat 4 2 = 8",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_29",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_29",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 8 satisfies G=4 probe but fails at G=2 (8 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 8) rfl 2 (Nat.le_refl 2); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_30": {
+      "id": "pb60_30",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue of all-false replicate is 0",
+      "spec": "\u2200 n : Nat, countTrue (List.replicate n false) = 0",
+      "probe_type": "countTrue (List.replicate 5 false) = 0",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_30",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_30",
+      "reverse_counterexample": "countTrue := fun xs => if xs.length = 5 then 0 else 1 satisfies n=5 probe but fails at n=0.",
+      "lean_proof": "intro h; have hs := h (fun xs => if xs.length = 5 then 0 else 1) rfl 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_31": {
+      "id": "pb60_31",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk additivity",
+      "spec": "\u2200 (f g : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + g x) r s = Gk f r s + Gk g r s",
+      "probe_type": "\u2200 (f g : List Bool \u2192 Rat) (s : List Bool), Gk (fun x => f x + g x) 0 s = Gk f 0 s + Gk g 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_31",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_31",
+      "reverse_counterexample": "Gk := fun f r _ => if r = 0 then f [] else 1 satisfies r=0 additivity but fails at r=1 (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun f r _ => if r = 0 then f [] else (1 : Rat)) (fun _ _ _ => rfl) (fun _ => 0) (fun _ => 0) 1 []; exact (by decide +kernel : (1 : Rat) \u2260 1 + 1) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_33": {
+      "id": "pb60_33",
+      "split": "train",
+      "family": "F3_markov",
+      "name": "wsum of zero function is 0",
+      "spec": "\u2200 (\u03b1 : Type) (xs : List \u03b1), wsum (fun _ => 0) xs = 0",
+      "probe_type": "\u2200 (\u03b1 : Type), wsum (fun _ : \u03b1 => 0) [] = 0",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_33",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_33",
+      "reverse_counterexample": "wsum := fun _ xs => xs.length satisfies [] probe but fails on [()] (1 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ xs => xs.length) (fun _ => rfl) Unit [()]; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_34": {
+      "id": "pb60_34",
+      "split": "train",
+      "family": "F4_grpo",
+      "name": "grpoMassNat is even",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k % 2 = 0",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 % 2 = 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_34",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_34",
+      "reverse_counterexample": "grpoMassNat := fun _ k => k satisfies k=0 parity probe but fails at k=1.",
+      "lean_proof": "intro h; have hs := h (fun _ k => k) (fun _ => rfl) 0 1; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_35": {
+      "id": "pb60_35",
+      "split": "train",
+      "family": "F5_oversight",
+      "name": "countTrue of all-true replicate is n",
+      "spec": "\u2200 n : Nat, countTrue (List.replicate n true) = n",
+      "probe_type": "countTrue (List.replicate 5 true) = 5",
+      "quantified_symbols": [
+        "countTrue"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_35",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_35",
+      "reverse_counterexample": "countTrue := fun _ => 5 satisfies n=5 probe but fails at n=0 (5 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ => 5) rfl 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_36": {
+      "id": "pb60_36",
+      "split": "train",
+      "family": "F1_cover",
+      "name": "Gk nonnegativity for nonnegative f",
+      "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, 0 \u2264 f x) \u2192 \u2200 (r : Nat) (s : List Bool), 0 \u2264 Gk f r s",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, 0 \u2264 f x) \u2192 \u2200 s : List Bool, 0 \u2264 Gk f 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_36",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_36",
+      "reverse_counterexample": "Gk := fun _ r _ => if r = 0 then 0 else -1 satisfies r=0 nonnegativity but fails at r=1.",
+      "lean_proof": "intro h; have hs := h (fun _ r _ => if r = 0 then (0 : Rat) else -1) (fun _ _ _ => by decide +kernel) (fun _ => 0) (fun _ => by decide +kernel) 1 []; exact (by decide +kernel : \u00ac ((0 : Rat) \u2264 -1)) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_37": {
+      "id": "pb60_37",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "Gk bounded above by 1",
+      "spec": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 (r : Nat) (s : List Bool), Gk f r s \u2264 1",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat), (\u2200 x, f x \u2264 1) \u2192 \u2200 s : List Bool, Gk f 0 s \u2264 1",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_37",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_37",
+      "reverse_counterexample": "Gk := fun _ r _ => if r = 0 then 0 else 2 satisfies r=0 upper bound 1 but fails at r=1.",
+      "lean_proof": "intro h; have hs := h (fun _ r _ => if r = 0 then (0 : Rat) else 2) (fun _ _ _ => by decide +kernel) (fun _ => 0) (fun _ => by decide +kernel) 1 []; exact (by decide +kernel : \u00ac ((2 : Rat) \u2264 1)) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_38": {
+      "id": "pb60_38",
+      "split": "val",
+      "family": "F2_ineq",
+      "name": "blockBest bounded by k",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 k",
+      "probe_type": "\u2200 n : Nat, blockBest n 1 \u2264 1",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_38",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_38",
+      "reverse_counterexample": "blockBest := fun _ _ => 1 satisfies k=1 probe but fails at k=0 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 1) (fun _ => Nat.le_refl 1) 0 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_39": {
+      "id": "pb60_39",
+      "split": "val",
+      "family": "F3_markov",
+      "name": "wsum of constant 1 equals length",
+      "spec": "\u2200 (\u03b1 : Type) (xs : List \u03b1), wsum (fun _ => 1) xs = xs.length",
+      "probe_type": "\u2200 (\u03b1 : Type), wsum (fun _ : \u03b1 => 1) ([] : List \u03b1) = 0",
+      "quantified_symbols": [
+        "wsum"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_39",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_39",
+      "reverse_counterexample": "wsum := fun _ _ => 0 satisfies [] probe but fails on [()] (0 \u2260 1).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ => rfl) Unit [()]; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_40": {
+      "id": "pb60_40",
+      "split": "val",
+      "family": "F4_grpo",
+      "name": "grpoMassNat monotonicity in G",
+      "spec": "\u2200 G k : Nat, grpoMassNat G k \u2264 grpoMassNat (G + 1) k",
+      "probe_type": "\u2200 G : Nat, grpoMassNat G 0 \u2264 grpoMassNat (G + 1) 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_40",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_40",
+      "reverse_counterexample": "grpoMassNat G k := if k = 0 then 0 else (if G = 0 then 1 else 0) satisfies k=0 monotonicity but fails at G=0, k=1.",
+      "lean_proof": "intro h; have hs := h (fun G k => if k = 0 then 0 else if G = 0 then 1 else 0) (fun _ => by simp) 0 1; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_41": {
+      "id": "pb60_41",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "countFalse of all-false replicate is n",
+      "spec": "\u2200 n : Nat, countFalse (List.replicate n false) = n",
+      "probe_type": "countFalse (List.replicate 4 false) = 4",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_41",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_41",
+      "reverse_counterexample": "countFalse := fun _ => 4 satisfies n=4 probe but fails at n=0 (4 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ => 4) rfl 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_42": {
+      "id": "pb60_42",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "Gk left-scaling by nonnegative scalar",
+      "spec": "\u2200 (c : Rat) (f : List Bool \u2192 Rat) (r : Nat) (s : List Bool), Gk (fun x => c * f x) r s = c * Gk f r s",
+      "probe_type": "\u2200 (c : Rat) (f : List Bool \u2192 Rat) (s : List Bool), Gk (fun x => c * f x) 0 s = c * Gk f 0 s",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_42",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_42",
+      "reverse_counterexample": "Gk := fun f r _ => if r = 0 then f [] else 1 satisfies r=0 scaling but fails at c=0, r=1 (1 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun f r _ => if r = 0 then f [] else (1 : Rat)) (fun _ _ _ => rfl) 0 (fun _ => 0) 1 []; exact (by decide +kernel : (1 : Rat) \u2260 0 * 1) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_43": {
+      "id": "pb60_43",
+      "split": "val",
+      "family": "F2_ineq",
+      "name": "blockBest bounded by n - k",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 n - k",
+      "probe_type": "\u2200 n : Nat, blockBest n n \u2264 0",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_43",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_43",
+      "reverse_counterexample": "blockBest := fun n k => if n = k then 0 else 1 satisfies n=k probe but fails at n=0, k=1 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun n k => if n = k then 0 else 1) (fun n => by simp) 0 1; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_44": {
+      "id": "pb60_44",
+      "split": "val",
+      "family": "F3_markov",
+      "name": "hitWeight monotonicity in threshold M",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M1 M2 : Nat) (xs : List \u03b1), M1 \u2264 M2 \u2192 hitWeight w W1 M2 xs \u2264 hitWeight w W1 M1 xs",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M xs \u2264 hitWeight w W1 M xs",
+      "quantified_symbols": [
+        "hitWeight"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_44",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_44",
+      "reverse_counterexample": "hitWeight := fun _ _ M _ => M satisfies reflexivity but fails antitone M1=0 \u2264 M2=1 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ M _ => M) (fun _ _ _ _ _ => Nat.le_refl _) Unit (fun _ => 0) (fun _ => 0) 0 1 [] (by omega); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_45": {
+      "id": "pb60_45",
+      "split": "val",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at G=2k equals 2*k*k",
+      "spec": "\u2200 k : Nat, grpoMassNat (2 * k) k = 2 * k * k",
+      "probe_type": "grpoMassNat 6 3 = 18",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_45",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_45",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 18 satisfies k=3 probe but fails at k=0 (18 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 18) rfl 0; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_46": {
+      "id": "pb60_46",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "countFalse of all-true replicate is 0",
+      "spec": "\u2200 n : Nat, countFalse (List.replicate n true) = 0",
+      "probe_type": "countFalse (List.replicate 3 true) = 0",
+      "quantified_symbols": [
+        "countFalse"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_46",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_46",
+      "reverse_counterexample": "countFalse := fun xs => if xs.length = 3 then 0 else 1 satisfies n=3 probe but fails at n=0.",
+      "lean_proof": "intro h; have hs := h (fun xs => if xs.length = 3 then 0 else 1) rfl 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_47": {
+      "id": "pb60_47",
+      "split": "val",
+      "family": "F1_cover",
+      "name": "constPhi n=4 m=1 fair-coin admissibility",
+      "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 4 1) 4 []",
+      "probe_type": "(0 : Rat) \u2264 Gk (constPhi 4 1) 4 []",
+      "quantified_symbols": [
+        "Gk",
+        "constPhi"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_47",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_47",
+      "reverse_counterexample": "Gk := 0, constPhi := 0 satisfies 0 \u2264 Gk ... but fails 1/2 \u2264 Gk ...",
+      "lean_proof": "intro h; have hs := h (fun _ _ _ => (0 : Rat)) (fun _ _ _ => (0 : Rat)) (by decide +kernel); exact (by decide +kernel : \u00ac ((1 : Rat) / 2 \u2264 0)) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_48": {
+      "id": "pb60_48",
+      "split": "val",
+      "family": "F5_oversight",
+      "name": "regGap upper bound by p",
+      "spec": "\u2200 p c : Nat, regGap p c \u2264 p",
+      "probe_type": "\u2200 p : Nat, regGap p 0 \u2264 p",
+      "quantified_symbols": [
+        "regGap"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_48",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_48",
+      "reverse_counterexample": "regGap := fun _ c => c satisfies c=0 probe (0 \u2264 p) but fails at p=0, c=1 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ c => c) (fun _ => Nat.zero_le _) 0 1; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_49": {
+      "id": "pb60_49",
+      "split": "test",
+      "family": "F1_cover",
+      "name": "Gk additive shift by constant c",
+      "spec": "\u2200 (f : List Bool \u2192 Rat) (c : Rat) (r : Nat) (s : List Bool), Gk (fun x => f x + c) r s = Gk f r s + c",
+      "probe_type": "\u2200 (f : List Bool \u2192 Rat) (c : Rat) (s : List Bool), Gk (fun x => f x + c) 0 s = Gk f 0 s + c",
+      "quantified_symbols": [
+        "Gk"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_49",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_49",
+      "reverse_counterexample": "Gk := fun f r _ => if r = 0 then f [] else 0 satisfies r=0 shift but fails at c=1, r=1 (0 \u2260 1).",
+      "lean_proof": "intro h; have hs := h (fun f r _ => if r = 0 then f [] else (0 : Rat)) (fun _ _ _ => rfl) (fun _ => 0) 1 1 []; exact (by decide +kernel : (0 : Rat) \u2260 0 + 1) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_50": {
+      "id": "pb60_50",
+      "split": "test",
+      "family": "F2_ineq",
+      "name": "blockBest monotonicity in n",
+      "spec": "\u2200 n k : Nat, blockBest n k \u2264 blockBest (n + 1) k",
+      "probe_type": "\u2200 k : Nat, blockBest 0 k \u2264 blockBest 1 k",
+      "quantified_symbols": [
+        "blockBest"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_50",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_50",
+      "reverse_counterexample": "blockBest := fun n _ => if n = 1 then 1 else 0 satisfies n=0 probe (0 \u2264 1) but fails at n=1 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun n _ => if n = 1 then 1 else 0) (fun _ => by simp) 1 0; simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_52": {
+      "id": "pb60_52",
+      "split": "test",
+      "family": "F4_grpo",
+      "name": "grpoMassNat lower bound 2k when k+1 <= G",
+      "spec": "\u2200 G k : Nat, k + 1 \u2264 G \u2192 2 * k \u2264 grpoMassNat G k",
+      "probe_type": "\u2200 G : Nat, 1 \u2264 G \u2192 0 \u2264 grpoMassNat G 0",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_52",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_52",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 0 satisfies k=0 probe (0 \u2264 0) but fails at G=2, k=1 (2 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 0) (fun _ _ => Nat.zero_le _) 2 1 (by omega); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_55": {
+      "id": "pb60_55",
+      "split": "test",
+      "family": "F2_ineq",
+      "name": "natClamp bounded by left arg",
+      "spec": "\u2200 a b : Nat, natClamp a b \u2264 a",
+      "probe_type": "\u2200 a : Nat, natClamp a 0 \u2264 a",
+      "quantified_symbols": [
+        "natClamp"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_55",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_55",
+      "reverse_counterexample": "natClamp := fun _ b => b satisfies b=0 probe (0 \u2264 a) but fails at a=0, b=1 (1 \u2264 0).",
+      "lean_proof": "intro h; have hs := h (fun _ b => b) (fun _ => Nat.zero_le _) 0 1; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_56": {
+      "id": "pb60_56",
+      "split": "test",
+      "family": "F3_markov",
+      "name": "hitWeight append additivity",
+      "spec": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs ys : List \u03b1), hitWeight w W1 M (xs ++ ys) = hitWeight w W1 M xs + hitWeight w W1 M ys",
+      "probe_type": "\u2200 (\u03b1 : Type) (w W1 : \u03b1 \u2192 Nat) (M : Nat) (xs : List \u03b1), hitWeight w W1 M (xs ++ []) = hitWeight w W1 M xs",
+      "quantified_symbols": [
+        "hitWeight"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_56",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_56",
+      "reverse_counterexample": "hitWeight := fun _ _ _ _ => 1 satisfies xs ++ [] invariance but fails append additivity (1 \u2260 2).",
+      "lean_proof": "intro h; have hs := h (fun _ _ _ _ => 1) (fun _ _ _ _ _ => rfl) Unit (fun _ => 0) (fun _ => 0) 0 [] []; omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_57": {
+      "id": "pb60_57",
+      "split": "test",
+      "family": "F4_grpo",
+      "name": "grpoMassNat at k=G-1 equals 2*(G-1)",
+      "spec": "\u2200 G : Nat, 1 \u2264 G \u2192 grpoMassNat G (G - 1) = 2 * (G - 1)",
+      "probe_type": "grpoMassNat 3 2 = 4",
+      "quantified_symbols": [
+        "grpoMassNat"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_57",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_57",
+      "reverse_counterexample": "grpoMassNat := fun _ _ => 4 satisfies G=3 probe but fails at G=1 (4 \u2260 0).",
+      "lean_proof": "intro h; have hs := h (fun _ _ => 4) rfl 1 (Nat.le_refl 1); omega",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_59": {
+      "id": "pb60_59",
+      "split": "test",
+      "family": "F1_cover",
+      "name": "constPhi n=6 m=2 fair-coin admissibility",
+      "spec": "(1 : Rat) / 2 \u2264 Gk (constPhi 6 2) 6 []",
+      "probe_type": "(0 : Rat) \u2264 Gk (constPhi 6 2) 6 []",
+      "quantified_symbols": [
+        "Gk",
+        "constPhi"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_59",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_59",
+      "reverse_counterexample": "Gk := 0, constPhi := 0 satisfies 0 \u2264 Gk ... but fails 1/2 \u2264 Gk ...",
+      "lean_proof": "intro h; have hs := h (fun _ _ _ => (0 : Rat)) (fun _ _ _ => (0 : Rat)) (by decide +kernel); exact (by decide +kernel : \u00ac ((1 : Rat) / 2 \u2264 0)) hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    },
+    "pb60_60": {
+      "id": "pb60_60",
+      "split": "test",
+      "family": "F5_oversight",
+      "name": "auditHit true if head is true and q >= 1",
+      "spec": "\u2200 (q : Nat) (tl : List Bool), 1 \u2264 q \u2192 auditHit q (true :: tl) = true",
+      "probe_type": "auditHit 1 [true] = true",
+      "quantified_symbols": [
+        "auditHit"
+      ],
+      "forward_theorem_exp28": "Exp28ProbeAudit.entail_pb60_60",
+      "reverse_theorem_exp30": "Exp30ReverseStrictness.reverse_non_entail_pb60_60",
+      "reverse_counterexample": "auditHit := fun q xs => (q == 1) && (xs == [true]) satisfies q=1, [true] probe but fails at q=2, tl=[].",
+      "lean_proof": "intro h; have hs := h (fun q xs => (q == 1) && (xs == [true])) rfl 2 [] (by omega); simp at hs",
+      "two_sided_strictly_weaker_lean_proved": true
+    }
+  }
+}

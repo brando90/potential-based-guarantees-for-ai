@@ -1,7 +1,7 @@
 # Experiment 29: Real Multi-Seed Neural-Backbone RLVR (`DeepSeek-Prover-V2-7B` LoRA GRPO) on `PotentialBench-60` (`skampere2` H200)
 
 **Date:** `12-27-2026` (`America/Los_Angeles`)
-**Status:** `PRE-REGISTERED` (see [PROTOCOL.md](PROTOCOL.md))
+**Status:** `NOT_ESTABLISHED` (`H1`/`H2`/`H3` GPU-deferred after verified 60 s H200 `train` diagnostic; see [PROTOCOL.md](PROTOCOL.md) and [results.md](results.md))
 
 ## Research Question
 Under **100% identical prompts, zero seeded trap proposals, and real neural-backbone LoRA Group Relative Policy Optimization (`GRPO`) weight updates** on `deepseek-ai/DeepSeek-Prover-V2-7B` (`bfloat16`, `skampere2` `NVIDIA H200` `144 GiB` GPU 5, `2` independent seeds × `36` steps over `train = 36` tasks = `4,608` on-policy Lean `v4.36.0` training rollouts):

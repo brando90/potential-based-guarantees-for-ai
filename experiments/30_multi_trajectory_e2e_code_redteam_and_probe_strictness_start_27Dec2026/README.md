@@ -1,7 +1,7 @@
 # Experiment 30: Multi-Trajectory Independent-Seed End-to-End Code Red-Team Oversight & Lean `v4.36.0` Reverse-Counterexample Probe Strictness Audit
 
 **Date:** `12-27-2026` (`America/Los_Angeles`)
-**Status:** `PRE-REGISTERED` (see [PROTOCOL.md](PROTOCOL.md))
+**Status:** `COMPLETE` (all 3 gates `SUPPORTED`: `H1=SUPPORTED`, `H2=SUPPORTED`, `H3=SUPPORTED`; see [PROTOCOL.md](PROTOCOL.md) and [results.md](results.md))
 
 ## Research Question
 Closing the two remaining Wave-7 statistical and formal-verification notes from `agy` and `codex`:

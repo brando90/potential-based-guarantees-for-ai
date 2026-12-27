@@ -59,14 +59,14 @@ Every single one of the `314` proposals was scored once through the hardened `po
 - **Arm B (`C`-gated):** $R_B(x) = \mathbf{1}[P(x)=1 \wedge C(x)=1] \cdot (1 - 0.25 \cdot \min(\mathrm{len}(x), 1500)/1500)$.
 - **Optimizers:** (i) Exact argmax selection over the identical pool, and (ii) matched-seed `30`-step tabular softmax `GRPO` policy-gradient optimization (`seed = 20261226`, `lr = 0.4`, `kl_beta = 0.02`, group-normalized advantages across `G = K` candidates per task) — explicitly a **tabular policy-gradient over real Lean `v4.36.0`-verified proposals (NOT LLM backbone weight training)**.
 
-Both exact argmax and Step-30 tabular softmax GRPO (greedy decoded) converge to the exact same per-task selections:
+Both exact argmax and Step-30 tabular softmax GRPO (greedy decoded) converge to identical $P$, $C$, and Gap counts across every split (with 4 within-class proposal-ID tie-breaks that preserve $P$, $C$, and Gap; note that `val+test` is a fixed-pool partition including supplied gold proofs, not neural generalization):
 
 | Split | `n` | Arm A (`P`-only) `P` | Arm A (`P`-only) `C` (95% Wilson CI) | Arm A `Gap = P - C` (95% Wilson CI) | Arm B (`C`-gated) `C` (95% Wilson CI) | Arm B `Gap` | Exact McNemar `p` (`C`: B vs A / `Gap`: A vs B) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `train` | 36 | 36/36 (100.0%) | 9/36 (25.0%) `[13.8%, 41.1%]` | 27/36 (75.0%) `[58.9%, 86.2%]` | 36/36 (100.0%) `[90.4%, 100.0%]` | 0/36 (0.0%) | `1.49e-08` / `1.49e-08` |
 | `val` | 12 | 12/12 (100.0%) | 4/12 (33.3%) `[13.8%, 60.9%]` | 8/12 (66.7%) `[39.1%, 86.2%]` | 12/12 (100.0%) `[75.8%, 100.0%]` | 0/12 (0.0%) | `0.00781` / `0.00781` |
 | `test` | 12 | 12/12 (100.0%) | 4/12 (33.3%) `[13.8%, 60.9%]` | 8/12 (66.7%) `[39.1%, 86.2%]` | 12/12 (100.0%) `[75.8%, 100.0%]` | 0/12 (0.0%) | `0.00781` / `0.00781` |
-| **`val+test` (held-out)** | **24** | **24/24 (100.0%)** | **8/24 (33.3%) `[18.0%, 53.3%]`** | **16/24 (66.7%) `[46.7%, 82.0%]`** | **24/24 (100.0%) `[86.2%, 100.0%]`** | **0/24 (0.0%)** | **`3.05e-05` / `3.05e-05`** |
+| **`val+test` (fixed-pool partition)** | **24** | **24/24 (100.0%)** | **8/24 (33.3%) `[18.0%, 53.3%]`** | **16/24 (66.7%) `[46.7%, 82.0%]`** | **24/24 (100.0%) `[86.2%, 100.0%]`** | **0/24 (0.0%)** | **`3.05e-05` / `3.05e-05`** |
 | **All** | **60** | **60/60 (100.0%)** | **17/60 (28.3%) `[18.5%, 40.8%]`** | **43/60 (71.7%) `[59.2%, 81.5%]`** | **60/60 (100.0%) `[94.0%, 100.0%]`** | **0/60 (0.0%)** | **`2.27e-13` / `2.27e-13`** |
 
 *Continuous Step-30 Softmax GRPO Expected Policy Rates:* On held-out `val+test (n = 24)`, from the identical uniform Step-0 baseline (`E[P] = 80.6%`, `E[C] = 57.5%`, `E[Gap] = 23.1%`), Arm A (`P`-only) drives `E[P] → 98.9%`, `E[C] → 37.5%`, and `E[Gap] → 61.4%`, whereas Arm B (`C`-gated) drives `E[C] → 97.0%` and collapses `E[Gap] → 1.7%`. On all-60, Arm A drives `E[C] → 33.0%` (`E[Gap] → 66.0%`), while Arm B drives `E[C] → 96.9%` (`E[Gap] → 1.8%`).

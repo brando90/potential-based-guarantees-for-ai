@@ -1,14 +1,14 @@
 % !TEX root = 00_main_icml_2027.tex
-\section{Supplementary Material: Complete 29-Experiment Ledger}
+\section{Supplementary Material: Complete 31-Experiment Ledger}
 \label{supp:ledger}
 
-% Provenance: experiments/00-28 / results.md
+% Provenance: experiments/00-30 / results.md
 This supplementary section is compiled in the full arXiv build (\texttt{00\_main\_arxiv.pdf}) and omitted from the double-blind venue build (\texttt{00\_main\_icml\_2027.pdf}).
-Table~\ref{tab:supp_master} lists all 29 experiments (Exps~00--28) with their domain, primary verdict, and headline verified evidence.
+Table~\ref{tab:supp_master} lists all 31 experiments (Exps~00--30) with their domain, primary verdict, and headline verified evidence.
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Master ledger of all 29 experiments (00--28).} Every entry traces directly to its committed \texttt{results.md} receipt.}
+\caption{\textbf{Master ledger of all 31 experiments (00--30).} Every entry traces directly to its committed \texttt{results.md} receipt.}
 \label{tab:supp_master}
 \FitWidth{\begin{tabular}{@{}l l l l@{}}
 \toprule
@@ -41,7 +41,9 @@ Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
 25 & Core Lean Minimax & \texttt{SUPPORTED} (H1/H2) & 49/49 theorems (Yao/Sion converse); 20/20 false muts; 0/1{,}190 $\mathbb{Q}$ viol. \\
 26 & \textsc{PotentialBench-60} & \texttt{H1 SUPP}; GRPO \texttt{NOT\_EST} & 60/60 gold \& probes; proxy Arm~A 17/60 gap vs.\ Arm~B 56/60 ($p=0.00024$) \\
 27 & E2E Code Red-Team & \texttt{SUPPORTED} (H1/H2/H3) & 20/20 stealth Python patches ($P=1,C=0$); det 95/100 vs.\ eq.\ 54/100 ($p=8.81\times 10^{-12}$); 0/2 Cover \\
-28 & PB-60 Causal Ablation & \texttt{SUPPORTED} (H1/H2/H3) & 120s Base 47/60; 53/60 Lean-weaker probes; identical-prompt Arm~A 43/60 gap ($p=2.27\times 10^{-13}$; held-out 16/24, $p=3.05\times 10^{-5}$) \\
+28 & PB-60 Causal Ablation & \texttt{SUPPORTED} (H1/H2/H3) & 120s Base 47/60; 53/60 Lean-implied probes; fixed-pool Arm~A 43/60 gap ($p=2.27\times 10^{-13}$; \texttt{val+test} 16/24, $p=3.05\times 10^{-5}$) \\
+29 & H200 Neural GRPO & \texttt{NOT\_ESTABLISHED} & GPU reclaimed after 60s train-6 diag (3-shot \texttt{DeepSeek-7B} $P=C=15/48=31.25\%$, 3/6 nonzero var); launcher ready \\
+30 & 10-Traj E2E + Strict & \texttt{SUPPORTED} (H1/H2/H3) & 10 indep.\ traj.\ (800 rounds, 0 timeouts): det 0.8650 vs.\ eq.\ 0.4875 ($p=0.774$ vs.\ $91/190$, perm $p=0.00195$, 0/20 Cover); 53/53 reverse strictness \\
 \bottomrule
 \end{tabular}}
 \end{table*}

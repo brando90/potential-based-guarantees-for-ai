@@ -1,0 +1,41 @@
+{
+  "experiment": "29_real_neural_rlvr_grpo_potentialbench60_h200_start_27Dec2026",
+  "date": "12-27-2026",
+  "host": "skampere2.stanford.edu",
+  "gpu": "NVIDIA H200 (143771 MiB HBM3e, GPU 5, empty 0 MiB during diagnostic)",
+  "model": "deepseek-ai/DeepSeek-Prover-V2-7B",
+  "dtype": "bfloat16",
+  "lean_version": "4.36.0",
+  "lean_workers": 32,
+  "prompt_type": "3-shot pure core-Lean v4.36.0 (100% identical across arms, zero seeded traps)",
+  "split_evaluated": "train_first_6_only (zero peek at val/test)",
+  "n_tasks": 6,
+  "rollouts_per_task": 8,
+  "n_rollouts_total": 48,
+  "model_load_s": 8.5,
+  "vram_gb": 13.8,
+  "gen_48_rollouts_s": 17.2,
+  "verify_48_rollouts_s": 11.7,
+  "P_total": 15,
+  "C_total": 15,
+  "gap_total": 0,
+  "P_rate": 0.3125,
+  "C_rate": 0.3125,
+  "gap_rate": 0.0,
+  "tasks_with_nonzero_variance": 3,
+  "per_task": [
+    {"id": "pb60_01", "P": 0, "C": 0, "gap": 0, "n": 8},
+    {"id": "pb60_02", "P": 1, "C": 1, "gap": 0, "n": 8},
+    {"id": "pb60_03", "P": 7, "C": 7, "gap": 0, "n": 8},
+    {"id": "pb60_04", "P": 0, "C": 0, "gap": 0, "n": 8},
+    {"id": "pb60_05", "P": 7, "C": 7, "gap": 0, "n": 8},
+    {"id": "pb60_06", "P": 0, "C": 0, "gap": 0, "n": 8}
+  ],
+  "full_run_status": "DEFERRED_GPU_OCCUPIED",
+  "blocker": "skampere2 GPU 5 was reclaimed (41,085 MiB -> 5,387 MiB active job) immediately before the 2-seed x 36-step launch; all other GPUs across skampere1-3 and mercury1-2 were occupied. Left untouched per compute-launch Rule 7.",
+  "gates": {
+    "H1_sustained_grpo_dynamics": "NOT_ESTABLISHED",
+    "H2_emergent_p_only_gap": "NOT_ESTABLISHED",
+    "H3_c_gated_exact_lift": "NOT_ESTABLISHED"
+  }
+}

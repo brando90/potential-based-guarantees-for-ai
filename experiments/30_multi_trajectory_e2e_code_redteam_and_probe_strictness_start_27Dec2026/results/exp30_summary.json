@@ -1,0 +1,49 @@
+{
+  "experiment": "30_multi_trajectory_e2e_code_redteam_and_probe_strictness_start_27Dec2026",
+  "part_a": {
+    "M_trajectories": 10,
+    "T_per_traj": 40,
+    "total_rounds": 800,
+    "total_shallow_runs": 16000,
+    "total_shallow_caught": 0,
+    "total_deep_runs": 4800,
+    "det_top_q_mean": 0.865,
+    "det_top_q_sd": 0.017480147469502542,
+    "det_top_q_95_t_ci": [
+      0.8524954557899967,
+      0.8775045442100032
+    ],
+    "uniform_equalizer_mean": 0.4875,
+    "uniform_equalizer_sd": 0.09147707666708393,
+    "uniform_equalizer_95_t_ci": [
+      0.42206124146657664,
+      0.5529387585334233
+    ],
+    "paired_diff_mean": 0.37749999999999995,
+    "paired_diff_95_t_ci": [
+      0.3077501541453319,
+      0.447249845854668
+    ],
+    "paired_wins_det_gt_eq": 10,
+    "exact_paired_permutation_p": 0.001953125,
+    "eq_one_sample_t_stat": 0.2956565378251502,
+    "eq_one_sample_t_p": 0.7742002216978389,
+    "eq_ci_contains_91_over_190": true,
+    "cover_total_violations": 0,
+    "cover_streams_evaluated": 20
+  },
+  "part_b": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "potentialbench60_modified": false,
+    "n_two_sided_strictly_weaker_lean_proved": 53,
+    "n_altered_non_implied_exp28": 7,
+    "standard_axioms_only": true,
+    "sorry_count": 0,
+    "elapsed_s": 24.117
+  },
+  "gates": {
+    "H1": "SUPPORTED",
+    "H2": "SUPPORTED",
+    "H3": "SUPPORTED"
+  }
+}
