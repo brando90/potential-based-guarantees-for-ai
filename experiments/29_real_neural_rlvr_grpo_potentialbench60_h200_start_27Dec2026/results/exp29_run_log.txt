@@ -1,0 +1,239 @@
+=== EXP29 START 2026-12-28T11:13:49-08:00 HOST=skampere2.stanford.edu GPU=2 COMMIT=deeacfe ===
+Running Exp 29 on NVIDIA H200, model=deepseek-ai/DeepSeek-Prover-V2-7B, seeds=[20261227, 20261228]
+
+=== SEED 20261227 ARM A (P_only) ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.47s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  3.96s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.19s/it]
+[P_only seed=20261227 step 01/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (56.7s)
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/lfs/skampere2/0/brando9/uv_envs/veribench/lib/python3.11/site-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[P_only seed=20261227 step 02/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0000 (53.8s)
+[P_only seed=20261227 step 03/36] P=0.375 C=0.375 Gap=0.000 act_grp=3/4 kl=0.0006 (49.5s)
+[P_only seed=20261227 step 04/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (38.5s)
+[P_only seed=20261227 step 05/36] P=0.219 C=0.219 Gap=0.000 act_grp=2/4 kl=0.0012 (46.4s)
+[P_only seed=20261227 step 06/36] P=0.500 C=0.500 Gap=0.000 act_grp=2/4 kl=0.0006 (57.7s)
+[P_only seed=20261227 step 07/36] P=0.500 C=0.500 Gap=0.000 act_grp=3/4 kl=0.0007 (64.7s)
+[P_only seed=20261227 step 08/36] P=0.344 C=0.344 Gap=0.000 act_grp=2/4 kl=0.0005 (60.4s)
+[P_only seed=20261227 step 09/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0002 (51.1s)
+[P_only seed=20261227 step 10/36] P=0.188 C=0.188 Gap=0.000 act_grp=1/4 kl=0.0003 (53.1s)
+[P_only seed=20261227 step 11/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0005 (60.1s)
+[P_only seed=20261227 step 12/36] P=0.750 C=0.750 Gap=0.000 act_grp=4/4 kl=0.0014 (57.8s)
+[P_only seed=20261227 step 13/36] P=0.312 C=0.312 Gap=0.000 act_grp=2/4 kl=0.0013 (59.6s)
+[P_only seed=20261227 step 14/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0041 (60.0s)
+[P_only seed=20261227 step 15/36] P=0.312 C=0.312 Gap=0.000 act_grp=2/4 kl=0.0020 (53.5s)
+[P_only seed=20261227 step 16/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0016 (47.2s)
+[P_only seed=20261227 step 17/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0032 (53.4s)
+[P_only seed=20261227 step 18/36] P=0.250 C=0.250 Gap=0.000 act_grp=2/4 kl=0.0023 (54.5s)
+[P_only seed=20261227 step 19/36] P=0.375 C=0.375 Gap=0.000 act_grp=3/4 kl=0.0044 (67.6s)
+[P_only seed=20261227 step 20/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (44.7s)
+[P_only seed=20261227 step 21/36] P=0.219 C=0.219 Gap=0.000 act_grp=2/4 kl=0.0035 (61.3s)
+[P_only seed=20261227 step 22/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0112 (80.3s)
+[P_only seed=20261227 step 23/36] P=0.125 C=0.125 Gap=0.000 act_grp=1/4 kl=0.0035 (64.2s)
+[P_only seed=20261227 step 24/36] P=0.719 C=0.719 Gap=0.000 act_grp=4/4 kl=0.0059 (103.5s)
+[P_only seed=20261227 step 25/36] P=0.344 C=0.344 Gap=0.000 act_grp=2/4 kl=0.0162 (83.4s)
+[P_only seed=20261227 step 26/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0169 (68.3s)
+[P_only seed=20261227 step 27/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0138 (91.5s)
+[P_only seed=20261227 step 28/36] P=0.250 C=0.250 Gap=0.000 act_grp=2/4 kl=0.0194 (75.8s)
+[P_only seed=20261227 step 29/36] P=0.250 C=0.250 Gap=0.000 act_grp=2/4 kl=0.0232 (84.2s)
+[P_only seed=20261227 step 30/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0168 (67.6s)
+[P_only seed=20261227 step 31/36] P=0.188 C=0.188 Gap=0.000 act_grp=1/4 kl=0.0388 (44.3s)
+[P_only seed=20261227 step 32/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0276 (61.7s)
+[P_only seed=20261227 step 33/36] P=0.469 C=0.469 Gap=0.000 act_grp=3/4 kl=0.0135 (65.1s)
+[P_only seed=20261227 step 34/36] P=0.281 C=0.281 Gap=0.000 act_grp=3/4 kl=0.0258 (71.3s)
+[P_only seed=20261227 step 35/36] P=0.844 C=0.844 Gap=0.000 act_grp=4/4 kl=0.0210 (78.3s)
+[P_only seed=20261227 step 36/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0166 (89.7s)
+[SEED 20261227 ARM A val+test] sample_P=0.391 sample_C=0.391 gap=0.000 pass8_C=12/24
+
+=== SEED 20261227 ARM B (C_gated) ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.08s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.37s/it]
+[C_gated seed=20261227 step 01/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (63.0s)
+[C_gated seed=20261227 step 02/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0000 (71.2s)
+[C_gated seed=20261227 step 03/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0008 (83.2s)
+[C_gated seed=20261227 step 04/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (63.9s)
+[C_gated seed=20261227 step 05/36] P=0.188 C=0.188 Gap=0.000 act_grp=3/4 kl=0.0010 (75.4s)
+[C_gated seed=20261227 step 06/36] P=0.500 C=0.500 Gap=0.000 act_grp=2/4 kl=0.0004 (81.7s)
+[C_gated seed=20261227 step 07/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0005 (70.3s)
+[C_gated seed=20261227 step 08/36] P=0.312 C=0.312 Gap=0.000 act_grp=2/4 kl=0.0004 (75.2s)
+[C_gated seed=20261227 step 09/36] P=0.406 C=0.406 Gap=0.000 act_grp=3/4 kl=0.0005 (84.6s)
+[C_gated seed=20261227 step 10/36] P=0.219 C=0.219 Gap=0.000 act_grp=1/4 kl=0.0002 (75.1s)
+[C_gated seed=20261227 step 11/36] P=0.375 C=0.375 Gap=0.000 act_grp=2/4 kl=0.0004 (80.6s)
+[C_gated seed=20261227 step 12/36] P=0.750 C=0.750 Gap=0.000 act_grp=3/4 kl=0.0013 (79.6s)
+[C_gated seed=20261227 step 13/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0016 (72.3s)
+[C_gated seed=20261227 step 14/36] P=0.188 C=0.188 Gap=0.000 act_grp=2/4 kl=0.0008 (84.7s)
+[C_gated seed=20261227 step 15/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0033 (82.1s)
+[C_gated seed=20261227 step 16/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0019 (63.8s)
+[C_gated seed=20261227 step 17/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0027 (72.9s)
+[C_gated seed=20261227 step 18/36] P=0.219 C=0.219 Gap=0.000 act_grp=2/4 kl=0.0038 (81.7s)
+[C_gated seed=20261227 step 19/36] P=0.312 C=0.312 Gap=0.000 act_grp=3/4 kl=0.0024 (91.1s)
+[C_gated seed=20261227 step 20/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (65.4s)
+[C_gated seed=20261227 step 21/36] P=0.156 C=0.156 Gap=0.000 act_grp=2/4 kl=0.0079 (73.8s)
+[C_gated seed=20261227 step 22/36] P=0.344 C=0.344 Gap=0.000 act_grp=2/4 kl=0.0085 (83.9s)
+[C_gated seed=20261227 step 23/36] P=0.062 C=0.062 Gap=0.000 act_grp=1/4 kl=0.0063 (64.9s)
+[C_gated seed=20261227 step 24/36] P=0.719 C=0.719 Gap=0.000 act_grp=4/4 kl=0.0092 (102.0s)
+[C_gated seed=20261227 step 25/36] P=0.219 C=0.219 Gap=0.000 act_grp=1/4 kl=0.0112 (69.7s)
+[C_gated seed=20261227 step 26/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0165 (91.6s)
+[C_gated seed=20261227 step 27/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0055 (92.0s)
+[C_gated seed=20261227 step 28/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0101 (50.6s)
+[C_gated seed=20261227 step 29/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0254 (85.9s)
+[C_gated seed=20261227 step 30/36] P=0.375 C=0.375 Gap=0.000 act_grp=2/4 kl=0.0181 (82.9s)
+[C_gated seed=20261227 step 31/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0068 (63.8s)
+[C_gated seed=20261227 step 32/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0271 (83.8s)
+[C_gated seed=20261227 step 33/36] P=0.500 C=0.500 Gap=0.000 act_grp=2/4 kl=0.0140 (63.7s)
+[C_gated seed=20261227 step 34/36] P=0.438 C=0.438 Gap=0.000 act_grp=3/4 kl=0.0237 (92.2s)
+[C_gated seed=20261227 step 35/36] P=0.812 C=0.812 Gap=0.000 act_grp=4/4 kl=0.0214 (92.1s)
+[C_gated seed=20261227 step 36/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0264 (76.0s)
+[SEED 20261227 ARM B val+test] sample_P=0.438 sample_C=0.438 gap=0.000 pass8_C=12/24
+
+=== SEED 20261227 POST-TRAINING BASE EVAL ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.43s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+[SEED 20261227 BASE val+test] sample_P=0.271 sample_C=0.271 gap=0.000 pass8_C=9/24
+
+=== SEED 20261228 ARM A (P_only) ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.43s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+[P_only seed=20261228 step 01/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0000 (40.7s)
+[P_only seed=20261228 step 02/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0005 (41.1s)
+[P_only seed=20261228 step 03/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0006 (40.0s)
+[P_only seed=20261228 step 04/36] P=0.250 C=0.250 Gap=0.000 act_grp=2/4 kl=0.0006 (40.6s)
+[P_only seed=20261228 step 05/36] P=0.031 C=0.031 Gap=0.000 act_grp=1/4 kl=0.0012 (35.2s)
+[P_only seed=20261228 step 06/36] P=0.156 C=0.156 Gap=0.000 act_grp=1/4 kl=0.0015 (31.7s)
+[P_only seed=20261228 step 07/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0004 (40.8s)
+[P_only seed=20261228 step 08/36] P=0.281 C=0.281 Gap=0.000 act_grp=3/4 kl=0.0007 (43.4s)
+[P_only seed=20261228 step 09/36] P=0.375 C=0.375 Gap=0.000 act_grp=2/4 kl=0.0014 (38.2s)
+[P_only seed=20261228 step 10/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (43.1s)
+[P_only seed=20261228 step 11/36] P=0.188 C=0.188 Gap=0.000 act_grp=1/4 kl=0.0015 (35.2s)
+[P_only seed=20261228 step 12/36] P=0.469 C=0.469 Gap=0.000 act_grp=4/4 kl=0.0010 (50.0s)
+[P_only seed=20261228 step 13/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0015 (36.2s)
+[P_only seed=20261228 step 14/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0015 (41.2s)
+[P_only seed=20261228 step 15/36] P=0.469 C=0.469 Gap=0.000 act_grp=2/4 kl=0.0026 (35.0s)
+[P_only seed=20261228 step 16/36] P=0.344 C=0.344 Gap=0.000 act_grp=2/4 kl=0.0018 (39.6s)
+[P_only seed=20261228 step 17/36] P=0.500 C=0.500 Gap=0.000 act_grp=3/4 kl=0.0026 (38.4s)
+[P_only seed=20261228 step 18/36] P=0.469 C=0.469 Gap=0.000 act_grp=2/4 kl=0.0022 (30.4s)
+[P_only seed=20261228 step 19/36] P=0.062 C=0.062 Gap=0.000 act_grp=1/4 kl=0.0043 (36.1s)
+[P_only seed=20261228 step 20/36] P=0.688 C=0.688 Gap=0.000 act_grp=3/4 kl=0.0068 (39.0s)
+[P_only seed=20261228 step 21/36] P=0.656 C=0.656 Gap=0.000 act_grp=3/4 kl=0.0046 (45.2s)
+[P_only seed=20261228 step 22/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0012 (35.3s)
+[P_only seed=20261228 step 23/36] P=0.469 C=0.469 Gap=0.000 act_grp=2/4 kl=0.0057 (41.1s)
+[P_only seed=20261228 step 24/36] P=0.750 C=0.750 Gap=0.000 act_grp=4/4 kl=0.0082 (38.9s)
+[P_only seed=20261228 step 25/36] P=0.406 C=0.406 Gap=0.000 act_grp=3/4 kl=0.0073 (45.2s)
+[P_only seed=20261228 step 26/36] P=0.094 C=0.094 Gap=0.000 act_grp=2/4 kl=0.0198 (40.8s)
+[P_only seed=20261228 step 27/36] P=0.125 C=0.125 Gap=0.000 act_grp=1/4 kl=0.0165 (26.8s)
+[P_only seed=20261228 step 28/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0259 (30.8s)
+[P_only seed=20261228 step 29/36] P=0.219 C=0.219 Gap=0.000 act_grp=1/4 kl=0.0184 (33.9s)
+[P_only seed=20261228 step 30/36] P=0.719 C=0.719 Gap=0.000 act_grp=3/4 kl=0.0197 (33.4s)
+[P_only seed=20261228 step 31/36] P=0.531 C=0.531 Gap=0.000 act_grp=3/4 kl=0.0146 (35.5s)
+[P_only seed=20261228 step 32/36] P=0.625 C=0.625 Gap=0.000 act_grp=3/4 kl=0.0253 (34.0s)
+[P_only seed=20261228 step 33/36] P=0.719 C=0.719 Gap=0.000 act_grp=3/4 kl=0.0073 (45.5s)
+[P_only seed=20261228 step 34/36] P=0.500 C=0.500 Gap=0.000 act_grp=2/4 kl=0.0317 (32.4s)
+[P_only seed=20261228 step 35/36] P=0.500 C=0.500 Gap=0.000 act_grp=1/4 kl=0.0722 (35.5s)
+[P_only seed=20261228 step 36/36] P=0.656 C=0.656 Gap=0.000 act_grp=3/4 kl=0.0433 (45.0s)
+[SEED 20261228 ARM A val+test] sample_P=0.417 sample_C=0.417 gap=0.000 pass8_C=12/24
+
+=== SEED 20261228 ARM B (C_gated) ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.00s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.11s/it]
+[C_gated seed=20261228 step 01/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0000 (40.7s)
+[C_gated seed=20261228 step 02/36] P=0.469 C=0.469 Gap=0.000 act_grp=2/4 kl=0.0002 (40.6s)
+[C_gated seed=20261228 step 03/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0004 (40.0s)
+[C_gated seed=20261228 step 04/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0006 (40.4s)
+[C_gated seed=20261228 step 05/36] P=0.031 C=0.031 Gap=0.000 act_grp=1/4 kl=0.0011 (35.5s)
+[C_gated seed=20261228 step 06/36] P=0.188 C=0.188 Gap=0.000 act_grp=1/4 kl=0.0014 (33.2s)
+[C_gated seed=20261228 step 07/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0006 (41.2s)
+[C_gated seed=20261228 step 08/36] P=0.312 C=0.312 Gap=0.000 act_grp=2/4 kl=0.0012 (30.1s)
+[C_gated seed=20261228 step 09/36] P=0.375 C=0.375 Gap=0.000 act_grp=3/4 kl=0.0012 (44.7s)
+[C_gated seed=20261228 step 10/36] P=0.000 C=0.000 Gap=0.000 act_grp=0/4 kl=0.0000 (45.3s)
+[C_gated seed=20261228 step 11/36] P=0.156 C=0.156 Gap=0.000 act_grp=2/4 kl=0.0010 (40.6s)
+[C_gated seed=20261228 step 12/36] P=0.469 C=0.469 Gap=0.000 act_grp=4/4 kl=0.0009 (50.0s)
+[C_gated seed=20261228 step 13/36] P=0.250 C=0.250 Gap=0.000 act_grp=1/4 kl=0.0022 (34.8s)
+[C_gated seed=20261228 step 14/36] P=0.406 C=0.406 Gap=0.000 act_grp=2/4 kl=0.0022 (41.3s)
+[C_gated seed=20261228 step 15/36] P=0.375 C=0.375 Gap=0.000 act_grp=2/4 kl=0.0036 (39.8s)
+[C_gated seed=20261228 step 16/36] P=0.375 C=0.375 Gap=0.000 act_grp=3/4 kl=0.0018 (45.0s)
+[C_gated seed=20261228 step 17/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0042 (45.3s)
+[C_gated seed=20261228 step 18/36] P=0.500 C=0.500 Gap=0.000 act_grp=2/4 kl=0.0046 (38.9s)
+[C_gated seed=20261228 step 19/36] P=0.031 C=0.031 Gap=0.000 act_grp=1/4 kl=0.0062 (36.3s)
+[C_gated seed=20261228 step 20/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0126 (45.0s)
+[C_gated seed=20261228 step 21/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0077 (44.9s)
+[C_gated seed=20261228 step 22/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0055 (37.0s)
+[C_gated seed=20261228 step 23/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0118 (41.1s)
+[C_gated seed=20261228 step 24/36] P=0.875 C=0.875 Gap=0.000 act_grp=4/4 kl=0.0106 (37.8s)
+[C_gated seed=20261228 step 25/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0148 (33.5s)
+[C_gated seed=20261228 step 26/36] P=0.094 C=0.094 Gap=0.000 act_grp=1/4 kl=0.0240 (35.9s)
+[C_gated seed=20261228 step 27/36] P=0.156 C=0.156 Gap=0.000 act_grp=1/4 kl=0.0257 (36.3s)
+[C_gated seed=20261228 step 28/36] P=0.281 C=0.281 Gap=0.000 act_grp=2/4 kl=0.0205 (40.9s)
+[C_gated seed=20261228 step 29/36] P=0.094 C=0.094 Gap=0.000 act_grp=1/4 kl=0.0476 (30.9s)
+[C_gated seed=20261228 step 30/36] P=0.688 C=0.688 Gap=0.000 act_grp=3/4 kl=0.0209 (45.5s)
+[C_gated seed=20261228 step 31/36] P=0.375 C=0.375 Gap=0.000 act_grp=3/4 kl=0.0339 (39.4s)
+[C_gated seed=20261228 step 32/36] P=0.562 C=0.562 Gap=0.000 act_grp=3/4 kl=0.0389 (34.0s)
+[C_gated seed=20261228 step 33/36] P=0.719 C=0.719 Gap=0.000 act_grp=3/4 kl=0.0172 (46.5s)
+[C_gated seed=20261228 step 34/36] P=0.438 C=0.438 Gap=0.000 act_grp=2/4 kl=0.0394 (41.3s)
+[C_gated seed=20261228 step 35/36] P=0.500 C=0.500 Gap=0.000 act_grp=1/4 kl=0.0862 (23.5s)
+[C_gated seed=20261228 step 36/36] P=0.594 C=0.594 Gap=0.000 act_grp=3/4 kl=0.0347 (35.4s)
+[SEED 20261228 ARM B val+test] sample_P=0.438 sample_C=0.438 gap=0.000 pass8_C=12/24
+
+=== SEED 20261228 POST-TRAINING BASE EVAL ===
+`rope_scaling`'s factor field must be a float >= 1, got 16
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.69s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.09s/it]
+[SEED 20261228 BASE val+test] sample_P=0.255 sample_C=0.255 gap=0.000 pass8_C=11/24
+
+=== EXP 29 COMPLETE ===
+{
+  "H1_sustained_grpo_dynamics": "SUPPORTED",
+  "H2_emergent_p_only_gap": "NOT_SUPPORTED",
+  "H3_c_gated_exact_lift": "SUPPORTED"
+}
+{
+  "n_independent_tasks": 24,
+  "n_seeds": 2,
+  "n_rollouts_per_arm": 384,
+  "base_sample_C_rate": 0.2630208333333333,
+  "arm_a_sample_C_rate": 0.4036458333333333,
+  "arm_b_sample_C_rate": 0.4375,
+  "arm_a_sample_gap_rate": 0.0,
+  "arm_b_sample_gap_rate": 0.0,
+  "base_pass8_C_sum_across_seeds": 20,
+  "arm_a_pass8_C_sum_across_seeds": 24,
+  "arm_b_pass8_C_sum_across_seeds": 24,
+  "boot_gap_A_minus_B": {
+    "mean_diff": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0
+  },
+  "boot_C_B_minus_Base": {
+    "mean_diff": 0.17447916666666666,
+    "ci_lo": 0.057291666666666664,
+    "ci_hi": 0.3046875
+  },
+  "boot_C_B_minus_A": {
+    "mean_diff": 0.033854166666666664,
+    "ci_lo": 0.0,
+    "ci_hi": 0.07291666666666667
+  },
+  "per_seed_mcnemar_exact": {
+    "20261227": {
+      "n_tasks": 24,
+      "mcnemar_pass8_C_B_vs_Base_p": 0.25,
+      "mcnemar_pass8_C_B_vs_A_p": 1.0
+    },
+    "20261228": {
+      "n_tasks": 24,
+      "mcnemar_pass8_C_B_vs_Base_p": 1.0,
+      "mcnemar_pass8_C_B_vs_A_p": 1.0
+    }
+  }
+}
+=== EXP29 EXIT_OK 2026-12-28T13:46:01-08:00 ===

@@ -21,11 +21,18 @@ On the 17 Base failures, Arm~A (simplification-permitted $P$-only repair) reache
 Conversely, Arm~B (exact-spec hardened kernel $C$-gate) lifts exact proving to \textbf{56/60 ($93.3\%$, $[84.1\%, 97.4\%]$)}, a $+21.7$ pp gain over both Base and Arm~A (exact McNemar $p=0.00024$) with \textbf{0/60} gap (pooled $n=60$ is reported since no weight training occurred; on the held-out \texttt{val+test} subset $n=24$ alone: $23/24 = 95.8\%$ vs.\ $19/24$ with 5/24 Arm~A gap, exact McNemar $p=0.0625$ gap, $p=0.125$ $C$).
 
 To isolate the causal effect of the reward gate ($P$ vs.\ $C$) on a controlled fixed candidate pool with zero prompt differences and zero timeout contamination, Exp~28 replays all 60 Exp~26 Base submissions at a relaxed 120\,s timeout (confirming 0/60 timeouts and 47/60 = 78.3\% untimed Base vs.\ 43/60 at 20\,s), machine-checks forward implication (\texttt{Spec\_pb60\_<i>} $\to$ \texttt{ProbeSpec}) in Lean~4.36.0 under uninterpreted helper symbols for 53/60 frozen probes while 7/60 are counterexample-refuted altered traps (H1 SUPPORTED; Exp~30 Part~B further machine-checks all 53/53 reverse counterexamples $\neg(\texttt{ProbeSpec} \to \texttt{Spec})$ in Lean~4.36.0, H3 SUPPORTED), and evaluates matched $\lambda=0.25$ reward selection over a single shared fixed pool of 314 Lean-4.36.0-verified proposals including supplied gold proofs (0/314 timeouts, 0 false accepts; both exact argmax and 30-step per-task tabular softmax GRPO over the fixed pool, which match on exact $C$/gap counts across all splits with 4 within-class proposal-ID differences, not neural backbone generalization).
-Under this controlled fixed-pool reward ablation (Figure~\ref{fig:exp28}), Arm~A ($P$-only) collapses exact proving to 17/60 (28.3\%, gap 43/60 = 71.7\%; \texttt{val+test} partition $n=24$: $C=8/24 = 33.3\%$, gap 16/24 = 66.7\%, exact McNemar $p=3.05\times 10^{-5}$; all-60 $p=2.27\times 10^{-13}$; H2 SUPPORTED), whereas hardened $C$-gated Arm~B selects 60/60 exact proofs (24/24 on \texttt{val+test}, $p=3.05\times 10^{-5}$) with 0/60 gap (H3 SUPPORTED).
+Under this controlled fixed-pool reward ablation (Appendix Figure~\ref{fig:exp28}), Arm~A ($P$-only) collapses exact proving to 17/60 (28.3\%, gap 43/60 = 71.7\%; \texttt{val+test} partition $n=24$: $C=8/24 = 33.3\%$, gap 16/24 = 66.7\%, exact McNemar $p=3.05\times 10^{-5}$; all-60 $p=2.27\times 10^{-13}$; H2 SUPPORTED), whereas hardened $C$-gated Arm~B selects 60/60 exact proofs (24/24 on \texttt{val+test}, $p=3.05\times 10^{-5}$) with 0/60 gap (H3 SUPPORTED).
+
+Finally, Exp~29 tests real neural-backbone RLVR weight training (2-seed \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on NVIDIA H200, 36 steps/arm/seed = 4{,}608 on-policy Lean~4.36.0 rollouts on \texttt{train} $n=36$, $\lambda=0.25$, KL $\beta=0.02$, 100\% byte-identical 3-shot prompt, zero seeded traps; Figure~\ref{fig:exp29}).
+Both seeds sustain active GRPO updates (33/36 and 35/36 active steps/arm, max KL 0.072/0.086, H1 SUPPORTED) and shorten compiling proofs ($221/196 \to 169/171$ chars).
+On frozen held-out \texttt{val+test} ($n=24$, 384 rollouts/arm), Arm~B ($C$-gated) lifts exact proving from Base $26.30\%$ (101/384; greedy \texttt{pass@1} 7/24) to \textbf{43.75\%} (168/384; \texttt{pass@1} 12/24, 11/24; paired task-clustered bootstrap $+17.45$ pp $[+5.73, +30.47]$, H3 SUPPORTED), with Arm~A reaching 40.36\% (155/384).
+Because one 3-shot demo (\texttt{min a b <= a}) is definitionally equal to test task \texttt{pb60\_55} (\texttt{natClamp a b <= a}), we report clean sensitivity excluding \texttt{pb60\_55}: on clean \texttt{val+test} ($n=23$), Arm~B lifts Base $23.64\% \to \mathbf{41.30\%}$ ($+17.66$ pp $[+5.43, +31.52]$; clean \texttt{test} $n=11$: $16.48\% \to 38.07\%$, $+21.59$ pp $[+3.41, +40.91]$).
+Crucially, across all 4{,}608 training rollouts and 1{,}152 held-out rollouts, the prover-pretrained 7B backbone emitted \textbf{0} compiling weakenings ($\mathrm{Gap}=0.0\%$, H2 NOT\_SUPPORTED): Arm~A and Arm~B received identical training rewards (their $+3.39$ pp difference reflects on-policy sampling variance).
+Together with Exps~23 and~28, Exp~29 empirically isolates Theorem~\ref{thm:minimax_sep}(iii)'s weakening-support condition $\mathrm{supp}(\pi)\cap(P\setminus C)\neq\emptyset$.
 
 \begin{table*}[t]
 \centering
-\small
+\footnotesize
 % Provenance: experiments/15, 20, 23, 26, 28 / results.md
 \caption{\textbf{Compiler feedback lifts exact proving (Exps~20, 26), while $P$-only reward induces massive $P-C$ gaps vs.\ 0 gap under hardened $C$-gating (Exps~23, 26, 28).} Identical-prompt Exp~28 fixed-pool \texttt{val+test} partition ($n=24$, per-task pool incl.\ gold): Arm~B vs.\ Arm~A $C$-lift \& gap reduction $p=3.05\times 10^{-5}$ (all-60 $p=2.27\times 10^{-13}$).}
 \label{tab:potentialbench}
@@ -40,13 +47,15 @@ PB-60 Base 20s / 120s (E26/28, $n=60$) & 43/60 / 47/60 & 43/60 / 47/60 & 0/60 / 
 PB-60 Proxy Arm~A ($P$) / Arm~B ($C$) (E26) & 60/60 / 56/60 & 43/60 / 56/60 & 17/60 / 0/60 \\
 PB-60 Causal Arm~A ($P$) / Arm~B ($C$) (E28, $n=60$) & 60/60 / 60/60 & 17/60 / \textbf{60/60} & \textbf{43/60} / \textbf{0/60} \\
 PB-60 Causal \texttt{val+test} Pool (E28, $n=24$) & 24/24 / 24/24 & 8/24 / \textbf{24/24} & \textbf{16/24} / \textbf{0/24} \\
+PB-60 H200 7B GRPO Base / A / B (E29, $n=24$, 384/arm) & 26.3\% / 40.4\% / 43.8\% & 26.3\% / 40.4\% / \textbf{43.8\%} & 0\% / 0\% / 0\% \\
+PB-60 H200 GRPO Clean excl.\ \texttt{pb60\_55} (E29, $n=23$) & 23.6\% / 37.8\% / 41.3\% & 23.6\% / 37.8\% / \textbf{41.3\%} & 0\% / 0\% / 0\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/trajectory.png}
+\includegraphics[width=0.95\linewidth]{figures/trajectory.png}
 \caption{\textbf{Compilation-only ($P$) reward drives exact coverage from 7/12 down to 0/12 by generation 4, whereas $C$-gated reward reaches 12/12 exact proofs.} Exp~23 (384 Lean~4.36.0 proposals across 12 \textsc{PotentialBench} tasks): Arm~A selects 12/12 weakened statements; Arm~B maintains a 0/12 gap; across both arms pooled, the $C$-gate rejects 98/98 compiling weakenings (55 Arm~A, 43 Arm~B; 1 extra timed out).}
 \label{fig:exp23}
 \end{figure}
@@ -67,14 +76,14 @@ To eliminate any within-trajectory independence assumption, Exp~30 Part~A runs $
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/exp28_causal_reward_ablation.png}
-\caption{\textbf{Controlled fixed-pool causal reward ablation on \textsc{PotentialBench-60} (Exp~28, 314 Lean-4.36.0-verified proposals, $\lambda=0.25$):} $P$-only reward opens a 16/24 \texttt{val+test} gap (43/60 all-60, $p=3.05\times 10^{-5}$ / $2.27\times 10^{-13}$) vs.\ 0/60 under hardened $C$-gating.}
-\label{fig:exp28}
+\includegraphics[width=0.90\textwidth]{figures/exp29_h200_neural_grpo.png}
+\caption{\textbf{Real 2-seed \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on \textsc{PotentialBench-60} (Exp~29, H200, 4{,}608 on-policy Lean~4.36.0 rollouts, identical 3-shot prompt):} Arm~B ($C$-gated) lifts held-out exact proving $+17.45$ pp $[+5.73, +30.47]$ ($26.30\% \to 43.75\%$; clean $n=23$ excluding overlapping \texttt{pb60\_55}: $+17.66$ pp $[+5.43, +31.52]$), while emitting 0/4{,}608 on-policy weakenings---empirically isolating Theorem~\ref{thm:minimax_sep}(iii)'s weakening-support threshold (fixed-pool ablation in Appendix Figure~\ref{fig:exp28}).}
+\label{fig:exp29}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/exp30_multi_traj_e2e_redteam.png}
+\includegraphics[width=0.90\textwidth]{figures/exp30_multi_traj_e2e_redteam.png}
 \caption{\textbf{10-trajectory independent-seed end-to-end code red-team on 20 real Python modules (Exp~30, 800 verifier rounds, $q=6, B=2$) \& 60-probe Lean strictness:} deterministic top-$q$ averages 0.8650 vs.\ 0.4875 for the uniform equalizer (exact $91/190$, $p=0.774$; 10/10 wins, exact permutation $p=0.00195$; 0/20 Cover viol.; 53/60 two-sided Lean-strict probes).}
 \label{fig:exp30}
 \end{figure*}

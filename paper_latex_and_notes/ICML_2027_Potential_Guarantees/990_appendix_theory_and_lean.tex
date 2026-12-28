@@ -14,3 +14,10 @@ All 30 mutants in Exp~09, 20 mutants in Exp~22, and 20 mutants in Exp~25 are bac
 \paragraph{Shared Python library.}
 We release a dependency-light library (\texttt{src/potential\_guarantees/}) implementing exact Cover predictors (\texttt{cover.py}), log-space Hedge and exp-concave MixableEWA (\texttt{ewa.py}), outward-bracketed WSR with- and without-replacement betting confidence sequences (\texttt{betting\_cs.py}), parameterized Exp3/IGW/equalizer bounds (\texttt{bandits.py}), and the hardened kernel-level \textsc{PotentialBench} evaluator (\texttt{potentialbench\_eval.py}).
 Unified deterministic verification across \texttt{src/tests/} and all 26 experiment test suites passes 100\% of \texttt{pytest} checks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/exp22_relaxation_tightness.png}
+\caption{\textbf{Integer-scaled sequential Rademacher potentials upper-bound minimax value with 0/1{,}000 tree violations.} Exact rational cross-check (Exp~22, seed 20261214, 200 trees per horizon $n\in\{2,\dots,6\}$, $K\in\{2,\dots,5\}$) confirms $V^*(0) \le \mathrm{seqRadRel}(0) \le \mathrm{seqRadUpperRel}(0)$ on every tree alongside 43/43 Lean declarations and 20/20 semantically false mutants killed.}
+\label{fig:exp22}
+\end{figure*}

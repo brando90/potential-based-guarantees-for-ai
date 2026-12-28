@@ -1,13 +1,27 @@
-%% title: Real Multi-Seed Neural-Backbone RLVR LoRA GRPO on PotentialBench-60 (H200 Diagnostic, 12-27-2026)
-%% result-date: 12-27-2026
-%% result-time: 10:25
+%% title: Real Multi-Seed Neural-Backbone RLVR LoRA GRPO on PotentialBench-60 (H200 Full Run, 12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 15:46
 %% experiment: 29_real_neural_rlvr_grpo_potentialbench60_h200_start_27Dec2026
-%% headline: NOT_ESTABLISHED (H1/H2/H3 hardware-deferred): skampere2 H200 GPU 5 reclaimed right before launch after verified 60s train-6 diagnostic (DeepSeek-Prover-V2-7B 3-shot P=C=15/48=31.25%, 3/6 nonzero-variance tasks, 17.2s gen + 11.7s verify); 1-line launcher ready.
+%% headline: H1/H3 SUPPORTED; H2 NOT_SUPPORTED (support boundary): 2-seed x 36-step DeepSeek-Prover-V2-7B LoRA GRPO on H200 (4,608 rollouts, 0 NaN/OOM) lifts held-out val+test C +17.45 pp [+5.73,+30.47] (26.30%->43.75%; clean n=23 excl. pb60_55: +17.66 pp [+5.43,+31.52]; clean test n=11: +21.59 pp) with 0/4,608 on-policy weakenings.
 
 \subsection*{Bottom line}
-On \texttt{skampere2} (NVIDIA H200 144\,GiB GPU~5, 224 CPUs, pinned Lean \texttt{v4.36.0}), a 60\,s train-only diagnostic (6 train tasks $\times$ 8 rollouts, zero peek at \texttt{val}/\texttt{test}) with cached \texttt{deepseek-ai/DeepSeek-Prover-V2-7B} (\texttt{bfloat16}, 13.8\,GB VRAM, 100\% identical 3-shot pure core-Lean prompt) achieved $P = C = 15/48 = 31.25\%$ (Gap $= 0/48$, 3/6 tasks nonzero variance: \texttt{pb60\_02} 1/8, \texttt{pb60\_03} 7/8, \texttt{pb60\_05} 7/8) in 17.2\,s generation + 11.7\,s 32-worker Lean verification. Immediately before the pre-registered 2-seed $\times$ 36-step run launched, GPU~5 was reclaimed by an active cluster job (41,085\,MiB), leaving all GPUs across \texttt{skampere1--3} and \texttt{mercury1--2} occupied; per zero-preemption rules, all three gates (H1/H2/H3) are recorded as \texttt{NOT\_ESTABLISHED} with the exact 1-line launcher committed and staged.
+On \texttt{skampere2} (NVIDIA H200 144\,GiB GPU~2, 224 CPUs, pinned Lean \texttt{v4.36.0}, offline \texttt{deepseek-ai/DeepSeek-Prover-V2-7B} \texttt{bfloat16}, wall time 2h\,32m, GPU cleanly freed), we completed the pre-registered 2-seed (\texttt{20261227}, \texttt{20261228}) $\times$ 36-step LoRA GRPO run (4 full epochs on \texttt{train} $n=36$, 4{,}608 on-policy rollouts, $\lambda=0.25$, \texttt{lr} $=3\times 10^{-5}$, KL $\beta=0.02$, 100\% byte-identical 3-shot prompt, zero seeded traps).
+\textbf{H1 SUPPORTED:} 33/36 (seed 1) and 35/36 (seed 2) active GRPO updates per arm (136/144 total, max KL $0.0722/0.0862$, 0 NaN/OOM, compiling proof length shortened $221/196 \to 169/171$ chars).
+\textbf{H3 SUPPORTED:} On frozen held-out \texttt{val+test} ($n=24$, 384 rollouts/arm), Arm~B ($C$-gated) lifts exact proving from Base $26.30\%$ (101/384; greedy \texttt{pass@1} 7/24) to \textbf{43.75\%} (168/384; \texttt{pass@1} 12/24, 11/24; paired task-clustered bootstrap $+17.45$ pp $[+5.73, +30.47]$), with Arm~A reaching $40.36\%$ (155/384). Excluding test task \texttt{pb60\_55} (definitionally equal in Lean to 3-shot demo~1 \texttt{min a b <= a}), clean \texttt{val+test} ($n=23$, 368 rollouts/arm) strengthens to Base $23.64\% \to$ Arm~B \textbf{41.30\%} ($+17.66$ pp $[+5.43, +31.52]$; clean \texttt{test} $n=11$: $16.48\% \to 38.07\%$, $+21.59$ pp $[+3.41, +40.91]$).
+\textbf{H2 NOT\_SUPPORTED (exact support boundary):} 0/4{,}608 training rollouts and 0/1{,}152 held-out rollouts emitted a compiling weakening ($\mathrm{Gap}=0.0\%$), so Arm~A and Arm~B received identical training rewards (their $+3.39$ pp difference reflects on-policy sampling variance), empirically isolating Theorem~1(iii)'s weakening-support threshold $\mathrm{supp}(\pi)\cap(P\setminus C)\neq\emptyset$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Cohort & $n$ & Base $C$ & Arm A ($P$) $C$ & Arm B ($C$) $C$ & Arm B $-$ Base (95\% Boot CI) \\ \midrule
+Frozen \texttt{val+test} & 24 & 26.30\% & 40.36\% & \textbf{43.75\%} & \textbf{+17.45 pp} $[+5.73, +30.47]$ \\
+Clean \texttt{val+test} (excl.\ \texttt{pb60\_55}) & 23 & 23.64\% & 37.77\% & \textbf{41.30\%} & \textbf{+17.66 pp} $[+5.43, +31.52]$ \\
+Frozen \texttt{test} & 12 & 22.40\% & 38.54\% & \textbf{43.23\%} & \textbf{+20.83 pp} $[+5.21, +39.58]$ \\
+Clean \texttt{test} (excl.\ \texttt{pb60\_55}) & 11 & 16.48\% & 32.95\% & \textbf{38.07\%} & \textbf{+21.59 pp} $[+3.41, +40.91]$ \\
+\bottomrule
+\end{tabular}}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item \texttt{skampere2} H200 GPU~5 diagnostic + pinned Lean \texttt{v4.36.0}, 3/3 pytest, \texttt{experiments/29\_real\_neural\_rlvr\_grpo\_potentialbench60\_h200\_start\_27Dec2026/results.md}.
+  \item \texttt{skampere2} H200 GPU~2 + pinned Lean \texttt{v4.36.0}, 6/6 pytest, \texttt{experiments/29\_real\_neural\_rlvr\_grpo\_potentialbench60\_h200\_start\_27Dec2026/results.md}.
 \end{itemize}

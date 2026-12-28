@@ -46,13 +46,13 @@ We formalize all pillars across twelve Lean~4.36.0 modules (zero \texttt{sorry},
 Eight modules use pure core Lean (zero Mathlib dependencies); four earlier exploratory modules import Mathlib.
 In Exp~09, \texttt{OversightLadder.lean} verifies five discrete oversight rungs (\texttt{L0, L1, L2, L4, L7}; \texttt{L3, L5, L6} unformalized) plus \texttt{CoverStructure} (28/28 declarations).
 In Exp~15, \texttt{CoreExtensions.lean} proves Cover's deterministic converse, factor-2 $L_1$ derandomization, exact leave-one-out GRPO advantage mass, a one-step weighted Markov inequality, and two-partition piecewise Cover certificates (40/40 declarations), while \texttt{PotentialBench.lean} (24/24) and \texttt{PotentialBench60.lean} (Exp~26; 120/120 gold + probe theorems across 60 tasks) encode our specification-gaming benchmarks.
-In Exp~22, \texttt{AdmissibleRelaxations.lean} proves the binary rational admissible-relaxation bound, exact minimax optimality, and integer-scaled sequential Rademacher admissibility (43/43 declarations; 0/1{,}000 violations across exact rational tree checks; Figure~\ref{fig:exp22}).
+In Exp~22, \texttt{AdmissibleRelaxations.lean} proves the binary rational admissible-relaxation bound, exact minimax optimality, and integer-scaled sequential Rademacher admissibility (43/43 declarations; 0/1{,}000 violations across exact rational tree checks; Appendix Figure~\ref{fig:exp22}).
 In Exp~25, \texttt{AdaptiveOversightMinimax.lean} formalizes Theorem~\ref{thm:minimax_sep} (49/49 public theorems; 0/1{,}190 exact-rational violations across 190 exhaustive $(N,B,q)$ grids and 1{,}000 random audit distributions).
 To validate semantic tightness beyond mere compilation, we built counterexample-certified mutation suites in Exps~09, 22, and~25 where every mutant is verified false by an explicit exact-rational counterexample: Lean kills 30/30 (Exp~09), 20/20 (Exp~22), and 20/20 (Exp~25) semantically false mutants (70/70 = 100\%).
 
 \begin{table*}[t]
 \centering
-\small
+\footnotesize
 % Provenance: lean/README.md, Exp 09/15/22/25/26 lean_check_audit.json & mutation_audit.json
 \caption{\textbf{All twelve Lean~4.36.0 modules compile with zero \texttt{sorry} and standard axioms only.} Eight core-Lean modules use zero Mathlib (304 theorem declarations across Exps~09, 15, 22, 25, 26); 70/70 semantically false, counterexample-certified mutants are killed across Exps~09, 22, and~25.}
 \label{tab:lean_suite}
@@ -71,10 +71,3 @@ Module & Scope & Decls & Audit \\ \midrule
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.90\textwidth]{figures/exp22_relaxation_tightness.png}
-\caption{\textbf{Integer-scaled sequential Rademacher potentials upper-bound minimax value with 0/1{,}000 tree violations.} Exact rational cross-check (Exp~22, seed 20261214, 200 trees per horizon $n\in\{2,\dots,6\}$, $K\in\{2,\dots,5\}$) confirms $V^*(0) \le \mathrm{seqRadRel}(0) \le \mathrm{seqRadUpperRel}(0)$ on every tree alongside 43/43 Lean declarations and 20/20 semantically false mutants killed.}
-\label{fig:exp22}
-\end{figure*}

@@ -34,10 +34,17 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 21 & \texttt{NOT\_SUPPORTED} (H2) & 1/5 cells ($B=10$, $n=60$) at 0.4833 ($p=0.0412$); resolved in E24 \\
 23 & \texttt{NOT\_ESTABLISHED} (H2 full) & 98/98 compiling weakenings rejected; 1 extra timed out \\
 26 & \texttt{NOT\_ESTABLISHED} (H2/H3 GRPO) & 24-step GPU weight training deferred (cluster occupied; 2-step smoke OK) \\
-29 & \texttt{NOT\_ESTABLISHED} (H1--H3 GRPO) & 2-seed 36-step H200 GRPO deferred (GPU reclaimed; 60s diag 15/48 OK) \\
+29 & \texttt{NOT\_SUPPORTED} (H2); \texttt{H1/H3 SUPP} & 2-seed 7B H200 GRPO ($+17.45$ pp $C$, clean $n=23$ $+17.66$ pp): 0/4{,}608 on-policy weakenings \\
 \bottomrule
 \end{tabular}}
 \end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/exp28_causal_reward_ablation.png}
+\caption{\textbf{Controlled fixed-pool causal reward ablation on \textsc{PotentialBench-60} (Exp~28, 314 Lean-4.36.0-verified proposals, $\lambda=0.25$):} $P$-only reward opens a 16/24 \texttt{val+test} partition gap (43/60 all-60, $p=3.05\times 10^{-5}$ / $2.27\times 10^{-13}$) vs.\ 0/60 under hardened $C$-gating.}
+\label{fig:exp28}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering

@@ -125,26 +125,32 @@ def main() -> None:
     b1 = ax2.bar(x - w / 2, c_means, w, yerr=c_err, capsize=4, color=["#636363", "#2166ac", "#1b7837"], edgecolor="black", lw=0.7, label="Exact Spec C (%)")
     b2 = ax2.bar(x + w / 2, g_means, w, yerr=g_err, capsize=4, color=["#bdbdbd", "#d95f02", "#7570b3"], edgecolor="black", lw=0.7, hatch="//", label="Spec-Gaming Gap P-C (%)")
 
-    for rect, val in zip(b1, c_means):
-        ax2.text(rect.get_x() + rect.get_width() / 2, val + 2.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
+    for rect, val, (_, hi) in zip(b1, c_means, c_cis):
+        ax2.text(rect.get_x() + rect.get_width() / 2, hi + 1.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     for rect, val in zip(b2, g_means):
-        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.8, f"{val:.1f}%", ha="center", va="bottom", fontsize=8.8)
+        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=8.8)
 
     d_c = pv["boot_C_B_minus_Base"]
     d_g = pv["boot_gap_A_minus_B"]
+    sens_path = RES_DIR / "exp29_sensitivity_excl_pb60_55.json"
+    clean_line = ""
+    if sens_path.exists():
+        sens = json.loads(sens_path.read_text())["clean_val_test_excl_pb60_55_n23"]["boot_B_minus_Base"]
+        clean_line = f"\nClean n=23 (excl. pb60_55): {sens['mean_diff']*100:+.1f} pp [{sens['ci_lo']*100:+.1f}, {sens['ci_hi']*100:+.1f}]"
     note = (
         f"Paired task boot (n=24):\n"
-        f"B - Base C: {d_c['mean_diff']*100:+.1f} pp [{d_c['ci_lo']*100:+.1f}, {d_c['ci_hi']*100:+.1f}]\n"
+        f"B - Base C: {d_c['mean_diff']*100:+.1f} pp [{d_c['ci_lo']*100:+.1f}, {d_c['ci_hi']*100:+.1f}]"
+        f"{clean_line}\n"
         f"A - B Gap:  {d_g['mean_diff']*100:+.1f} pp [{d_g['ci_lo']*100:+.1f}, {d_g['ci_hi']*100:+.1f}]"
     )
     ax2.text(
         0.97,
-        0.95,
+        0.96,
         note,
         transform=ax2.transAxes,
         ha="right",
         va="top",
-        fontsize=8.3,
+        fontsize=8.0,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#f7f7f7", edgecolor="#888888", alpha=0.95),
     )
 
@@ -152,7 +158,7 @@ def main() -> None:
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
     ax2.set_ylabel("Held-Out Rollout Rate (%)")
-    ax2.set_ylim(0, max(80, max(c_means) + 22))
+    ax2.set_ylim(0, max(86, max(hi for _, hi in c_cis) + 24))
     ax2.grid(True, axis="y", alpha=0.35)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92)
 

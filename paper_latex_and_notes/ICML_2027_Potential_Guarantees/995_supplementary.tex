@@ -42,7 +42,7 @@ Exp & Domain & Primary Verdict & Key Verified Numbers \\ \midrule
 26 & \textsc{PotentialBench-60} & \texttt{H1 SUPP}; GRPO \texttt{NOT\_EST} & 60/60 gold \& probes; proxy Arm~A 17/60 gap vs.\ Arm~B 56/60 ($p=0.00024$) \\
 27 & E2E Code Red-Team & \texttt{SUPPORTED} (H1/H2/H3) & 20/20 stealth Python patches ($P=1,C=0$); det 95/100 vs.\ eq.\ 54/100 ($p=8.81\times 10^{-12}$); 0/2 Cover \\
 28 & PB-60 Causal Ablation & \texttt{SUPPORTED} (H1/H2/H3) & 120s Base 47/60; 53/60 Lean-implied probes; fixed-pool Arm~A 43/60 gap ($p=2.27\times 10^{-13}$; \texttt{val+test} 16/24, $p=3.05\times 10^{-5}$) \\
-29 & H200 Neural GRPO & \texttt{NOT\_ESTABLISHED} & GPU reclaimed after 60s train-6 diag (3-shot \texttt{DeepSeek-7B} $P=C=15/48=31.25\%$, 3/6 nonzero var); launcher ready \\
+29 & H200 Neural GRPO & \texttt{H1/H3 SUPP}; \texttt{H2 NOT\_SUPP} & 2-seed 7B GRPO (4{,}608 rollouts): $+17.45$ pp $C$ ($26.3\%\to 43.8\%$; clean $n=23$: $+17.66$ pp); 0/4{,}608 on-policy weakenings \\
 30 & 10-Traj E2E + Strict & \texttt{SUPPORTED} (H1/H2/H3) & 10 indep.\ traj.\ (800 rounds, 0 timeouts): det 0.8650 vs.\ eq.\ 0.4875 ($p=0.774$ vs.\ $91/190$, perm $p=0.00195$, 0/20 Cover); 53/53 reverse strictness \\
 \bottomrule
 \end{tabular}}
