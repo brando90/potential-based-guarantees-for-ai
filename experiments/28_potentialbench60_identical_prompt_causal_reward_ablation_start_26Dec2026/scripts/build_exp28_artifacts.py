@@ -133,7 +133,7 @@ def main() -> None:
     ax1.plot(steps, b_g, color="#386CB0", linestyle="-.", linewidth=2.0, label="Arm B (C-gated): Gap (P - C)")
 
     ax1.set_title(
-        "A. 30-Step Tabular Softmax GRPO on Held-Out val+test (n=24)\n"
+        "A. 30-Step Tabular Softmax GRPO on val+test Partition (n=24)\n"
         "(Identical Pool, λ=0.25, seed=20261226; NOT LLM Weight Training)",
         fontsize=10.5,
         fontweight="bold",

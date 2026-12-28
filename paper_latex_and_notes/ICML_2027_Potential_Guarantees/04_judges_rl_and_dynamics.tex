@@ -2,6 +2,24 @@
 \section{Cross-Domain Boundary Map}
 \label{sec:judges_rl}
 
+\begin{table*}[t]
+\centering
+\small
+% Provenance: experiments/04-19/results.md (post Wave-5 reruns)
+\caption{\textbf{Individual-sequence bounds hold with zero expected-loss violations while pre-registered negative gates map exact operational boundaries.} All Wave-5 re-runs verified under strict constraints and held-out bootstrap separation.}
+\label{tab:boundary_map}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Domain (Exps) & Verified Guarantee & Operational Boundary \\ \midrule
+Judges (07, 12, 17) & EWA $<2\ln N$; anchoring $-0.0587$ nRPS & Rand.\ Best-of-$n$ hurts; $G_{\mathrm{route}}\le 0.003$ \\
+RL / Vero (03, 04, 16) & 0/105k Cover/Hedge viol.; strict $U$ $+0.85$ pp & Vero 77.8\% stab.; unconstrained $\rho\to 0$ \\
+VB-Inf / PM (19) & Exact $\mathbb{Q}$ PM $\Theta(T^{2/3})$; $v^*=0.75$ & Disagr.\ IPW wider than WoR unif.\ ($1.31\times$) \\
+Audits (05, 06, 08) & Ladder $>7.1\times$; WoR CS cov $\ge 0.96$ & Tight 2--3 pp gaps $1.1$--$1.6\times$; noisy WoR bias \\
+Dynamics (10, 14, 18) & 2-part Cover $6.3$--$7.0\times$; 0/10k viol. & Ceiling saturation at $w\ge 128$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 % Provenance: experiments/00-12, 14, 16-19 / results.md (post Wave-5 M10/M12/M19-20/M23 reruns)
 To establish where individual-sequence guarantees transfer cleanly and where finite-horizon limits intervene, we stress-tested the same potential and regret primitives across four adjacent AI settings (Table~\ref{tab:boundary_map}; full per-study receipts appear in Appendix~\ref{app:negatives} and the supplementary ledger).
 
@@ -21,20 +39,3 @@ Anytime-valid betting~\citep{waudbysmith2024estimating} saves $2.84\times$--$3.3
 The Ladder mechanism~\citep{blum2015ladder} delays adaptive-analyst overfitting $>7.1\times$--$15.3\times$ (Exp~05, censored at $4n$).
 On non-stationary training streams (Exps~10, 18; 616 CPU MLP runs), identical multisets show 134--199 pp order-only spread, $w=32$ bursts decay with half-life $m_{1/2}=561.5$ updates ($R^2=0.933$) before ceiling saturation at $w\ge 128$, and two-partition piecewise Cover tightens RLVR bounds $6.29\times$--$6.96\times$ (0/3{,}507 checks).
 On \textsc{Putnam-AXIOM} (Exp~14), per-sequence Cover races incur 0/5{,}253 Cover and 0/1{,}326 EWA violations, keep 10/10 baseline shuffled nulls at $[0,0]$, and separate \texttt{gemma-2b-it} epoch-10 memorization ($\Delta=+0.0900$ $[+0.01,+0.18]$).
-
-\begin{table}[t]
-\centering
-% Provenance: experiments/04-19/results.md (post Wave-5 reruns)
-\caption{\textbf{Individual-sequence bounds hold with zero expected-loss violations while pre-registered negative gates map exact operational boundaries.} All Wave-5 re-runs verified under strict constraints and held-out bootstrap separation.}
-\label{tab:boundary_map}
-\FitWidth{\begin{tabular}{@{}l l l@{}}
-\toprule
-Domain (Exps) & Verified Guarantee & Operational Boundary \\ \midrule
-Judges (07, 12, 17) & EWA $<2\ln N$; anchoring $-0.0587$ nRPS & Rand.\ Best-of-$n$ hurts; $G_{\mathrm{route}}\le 0.003$ \\
-RL / Vero (03, 04, 16) & 0/105k Cover/Hedge viol.; strict $U$ $+0.85$ pp & Vero 77.8\% stab.; unconstrained $\rho\to 0$ \\
-VB-Inf / PM (19) & Exact $\mathbb{Q}$ PM $\Theta(T^{2/3})$; $v^*=0.75$ & Disagr.\ IPW wider than WoR unif.\ ($1.31\times$) \\
-Audits (05, 06, 08) & Ladder $>7.1\times$; WoR CS cov $\ge 0.96$ & Tight 2--3 pp gaps $1.1$--$1.6\times$; noisy WoR bias \\
-Dynamics (10, 14, 18) & 2-part Cover $6.3$--$7.0\times$; 0/10k viol. & Ceiling saturation at $w\ge 128$ \\
-\bottomrule
-\end{tabular}}
-\end{table}

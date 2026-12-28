@@ -19,3 +19,11 @@ In Exp~01, offline candidate-level replay awaits public release of the missing p
 This work develops formal verification benchmarks, machine-checked Lean~4.36.0 theorems, and randomized auditing protocols intended to make AI evaluation and oversight more reliable under adaptive or adversarial use.
 Documenting how deterministic top-$q$ audits fail against adaptive attackers and how compilation-only rewards select weakened specifications carries minimal dual-use risk because the defensive remedies---uniform without-replacement equalizers, online Cover potentials, and kernel-level $C$-gates---are simple, public, and cheaper to deploy than the attacks.
 All experiments use strictly public datasets and local compute with zero private user data or human-subject PII.
+
+\section*{AI Disclosure Statement}
+\label{sec:ai_disclosure}
+
+Large language models and coding assistants were used as auxiliary tools for Lean~4 proof-tactic drafting, deterministic test-harness scaffolding, figure-generation scripts, and manuscript copyediting.
+All mathematical theorems are machine-checked from scratch by the pinned Lean~4.36.0 kernel (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only, validated against counterexample-certified mutation suites), and all empirical claims, statistics, and tables are verified by deterministic scripts directly from archived experiment logs.
+Language models evaluated as experimental subjects (formal provers and live adaptive red-team agents in Exps~15, 20, 21, 23, 24, and 26--30) are explicitly specified in Section~\ref{sec:oversight} and the committed experiment protocols.
+The authors take full responsibility for all claims, proofs, code, and reported results.

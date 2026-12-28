@@ -50,12 +50,13 @@ In Exp~22, \texttt{AdmissibleRelaxations.lean} proves the binary rational admiss
 In Exp~25, \texttt{AdaptiveOversightMinimax.lean} formalizes Theorem~\ref{thm:minimax_sep} (49/49 public theorems; 0/1{,}190 exact-rational violations across 190 exhaustive $(N,B,q)$ grids and 1{,}000 random audit distributions).
 To validate semantic tightness beyond mere compilation, we built counterexample-certified mutation suites in Exps~09, 22, and~25 where every mutant is verified false by an explicit exact-rational counterexample: Lean kills 30/30 (Exp~09), 20/20 (Exp~22), and 20/20 (Exp~25) semantically false mutants (70/70 = 100\%).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
+\small
 % Provenance: lean/README.md, Exp 09/15/22/25/26 lean_check_audit.json & mutation_audit.json
 \caption{\textbf{All twelve Lean~4.36.0 modules compile with zero \texttt{sorry} and standard axioms only.} Eight core-Lean modules use zero Mathlib (304 theorem declarations across Exps~09, 15, 22, 25, 26); 70/70 semantically false, counterexample-certified mutants are killed across Exps~09, 22, and~25.}
 \label{tab:lean_suite}
-\FitWidth{\begin{tabular}{@{}l l r l@{}}
+\begin{tabular}{@{}l l r l@{}}
 \toprule
 Module & Scope & Decls & Audit \\ \midrule
 \texttt{Cover}, \texttt{CoverPotential} & Cover (1965) core (Mathlib) & Core & 0 \texttt{sorry} \\
@@ -68,8 +69,8 @@ Module & Scope & Decls & Audit \\ \midrule
 \texttt{AdaptiveOversightMinimax} (E25) & Yao/Sion converse, escape, $P$/$C$ & 49/49 & 20/20 false muts \\
 \texttt{PotentialBench60} (E26) & 60 gold + 60 probes (36/12/12) & 120/120 & 0/60 false accepts \\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
