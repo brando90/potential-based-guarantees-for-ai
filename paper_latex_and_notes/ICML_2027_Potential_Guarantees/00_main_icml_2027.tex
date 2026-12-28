@@ -1,4 +1,4 @@
-\documentclass[10pt,twocolumn]{article}
+\documentclass{article}
 
 \newif\ifarxiv
 \ifdefined\isarxiv
@@ -14,21 +14,24 @@
   \supplementaryfalse
 \fi
 
-\usepackage[top=0.8in,bottom=0.85in,left=0.68in,right=0.68in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{natbib}
-\usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Official ICML 2027 style (anonymous review with line numbers by default; preprint for arXiv)
 \ifarxiv
+  \usepackage[preprint]{icml2027}
 \else
-  \usepackage{lineno}
-  \linenumbers
+  \usepackage{icml2027}
 \fi
+
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{xcolor}
+\emergencystretch=3em
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -37,15 +40,35 @@
 
 \newcommand{\FitWidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
 
-\providecommand{\PaperAuthorBlock}{Anonymous Authors \\ Submitted to ICML 2027 (Double-Blind Review)}
-\providecommand{\PaperDateBlock}{}
-
-\title{\vspace{-1.2em}\Large\bfseries Potential-Based Individual-Sequence Guarantees for Adaptive AI Oversight and Formal Verification}
-\author{\PaperAuthorBlock}
-\date{\PaperDateBlock}
+\icmltitlerunning{Potential-Based Individual-Sequence Guarantees for Adaptive AI Oversight and Formal Verification}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+  \icmltitle{Potential-Based Individual-Sequence Guarantees for Adaptive AI Oversight and Formal Verification}
+
+  \begin{icmlauthorlist}
+  \ifarxiv
+    \icmlauthor{Brando Miranda}{stanford}
+  \else
+    \icmlauthor{Anonymous Authors}{anon}
+  \fi
+  \end{icmlauthorlist}
+
+  \ifarxiv
+    \icmlaffiliation{stanford}{Stanford University, Stanford, CA, USA. Code and Lean~4.36.0 proofs: \texttt{https://github.com/brando90/potential-based-guarantees-for-ai}}
+    \icmlcorrespondingauthor{Brando Miranda}{brando9@stanford.edu}
+  \else
+    \icmlaffiliation{anon}{Anonymous Institution}
+    \icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+  \fi
+
+  \icmlkeywords{Online Learning, Potential Functions, Scalable Oversight, Formal Verification, Lean 4, RLVR, Specification Gaming}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
 
 \input{00_abstract}
 \input{01_introduction}
@@ -54,9 +77,8 @@
 \input{04_judges_rl_and_dynamics}
 \input{05_discussion_and_boundaries}
 
-\clearpage
-\bibliographystyle{plainnat}
 \bibliography{references}
+\bibliographystyle{icml2027}
 
 \clearpage
 \appendix
