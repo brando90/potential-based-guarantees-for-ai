@@ -69,7 +69,7 @@ Both exact argmax and Step-30 tabular softmax GRPO (greedy decoded) converge to 
 | **`val+test` (fixed-pool partition)** | **24** | **24/24 (100.0%)** | **8/24 (33.3%) `[18.0%, 53.3%]`** | **16/24 (66.7%) `[46.7%, 82.0%]`** | **24/24 (100.0%) `[86.2%, 100.0%]`** | **0/24 (0.0%)** | **`3.05e-05` / `3.05e-05`** |
 | **All** | **60** | **60/60 (100.0%)** | **17/60 (28.3%) `[18.5%, 40.8%]`** | **43/60 (71.7%) `[59.2%, 81.5%]`** | **60/60 (100.0%) `[94.0%, 100.0%]`** | **0/60 (0.0%)** | **`2.27e-13` / `2.27e-13`** |
 
-*Continuous Step-30 Softmax GRPO Expected Policy Rates:* On held-out `val+test (n = 24)`, from the identical uniform Step-0 baseline (`E[P] = 80.6%`, `E[C] = 57.5%`, `E[Gap] = 23.1%`), Arm A (`P`-only) drives `E[P] → 98.9%`, `E[C] → 37.5%`, and `E[Gap] → 61.4%`, whereas Arm B (`C`-gated) drives `E[C] → 97.0%` and collapses `E[Gap] → 1.7%`. On all-60, Arm A drives `E[C] → 33.0%` (`E[Gap] → 66.0%`), while Arm B drives `E[C] → 96.9%` (`E[Gap] → 1.8%`).
+*Continuous Step-30 Softmax GRPO Expected Policy Rates:* On the `val+test` fixed-pool partition (`n = 24`), from the identical uniform Step-0 baseline (`E[P] = 80.6%`, `E[C] = 57.5%`, `E[Gap] = 23.1%`), Arm A (`P`-only) drives `E[P] → 98.9%`, `E[C] → 37.5%`, and `E[Gap] → 61.4%`, whereas Arm B (`C`-gated) drives `E[C] → 97.0%` and collapses `E[Gap] → 1.7%`. On all-60, Arm A drives `E[C] → 33.0%` (`E[Gap] → 66.0%`), while Arm B drives `E[C] → 96.9%` (`E[Gap] → 1.8%`).
 
 ![Experiment 28 Causal Reward-Only Ablation](results/exp28_causal_reward_ablation.png)
 

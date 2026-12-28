@@ -31,7 +31,7 @@
 27 & 12-25-2026 & 26 & H1 SUPPORTED (60/60 gold \& probes, 0 false accepts); pre-registered GRPO H2/H3 NOT\_ESTABLISHED (GPU-deferred after A100 smoke); iterative flash proxy Arm A 17/60 gap (p=1.53e-5) vs Arm B 56/60 (+21.7 pp, p=0.00024, 0/60 gap). \\
 28 & 12-26-2026 & 27 & SUPPORTED (H1/H2/H3): 20/20 live LLM stealth Python patches (P=1, C=0); 0/200 caught by shallow tests; det\_top\_q 95/100 vs uniform\_equalizer 54/100 (exact 91/190=0.4789, p=0.2309, Fisher p=8.81e-12); 0/2 Cover violations. \\
 29 & 12-26-2026 & 28 & SUPPORTED (H1/H2/H3): 120s Base 47/60 (vs 43/60 at 20s); 53/60 probes Lean-proved forward-implied (7/60 altered); fixed-pool causal ablation (314 Lean proposals, lambda=0.25) Arm A 43/60 gap vs Arm B 0/60 (all-60 p=2.27e-13; val+test n=24: 16/24 vs 0/24, p=3.05e-5). \\
-30 & 12-27-2026 & 29 & NOT\_ESTABLISHED (H1/H2/H3 hardware-deferred): skampere2 H200 GPU 5 reclaimed after 60s train-6 diagnostic (DeepSeek-Prover-V2-7B 3-shot P=C=15/48=31.25\%, 3/6 nonzero-variance tasks); 1-line launcher staged. \\
+30 & 12-28-2026 & 29 & H1/H3 SUPPORTED; H2 NOT\_SUPPORTED (support boundary): 2-seed x 36-step DeepSeek-Prover-V2-7B LoRA GRPO on H200 GPU 2 (4,608 rollouts, 0 NaN/OOM) lifts held-out val+test C +17.45 pp [+5.73,+30.47] (26.30\%->43.75\%; clean n=23 excl. pb60\_55: +17.66 pp [+5.43,+31.52]; clean test n=11: +21.59 pp) with 0/4,608 on-policy weakenings. \\
 31 & 12-27-2026 & 30 & SUPPORTED (H1/H2/H3): M=10 independent live trajectories (800 real Python verifier rounds, 0 timeouts) det 0.8650 vs eq 0.4875 (t-CI [0.422, 0.553] vs 91/190, p=0.774; 10/10 wins, exact perm p=0.00195; 0/20 Cover); 53/53 Lean reverse-counterexample strictness proofs. \\
 \bottomrule
 \end{longtable}

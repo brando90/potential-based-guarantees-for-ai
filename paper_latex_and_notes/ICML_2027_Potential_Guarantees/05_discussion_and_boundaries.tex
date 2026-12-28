@@ -8,7 +8,7 @@ Equally, pre-registered negative gates prevent over-claiming: anytime-valid stop
 
 \paragraph{Limitations.}
 Exps~00--28 and~30 ran on local CPU, frozen public datasets, pure core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 completed 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 with zero private data.
-In Exp~29, the prover-pretrained 7B backbone emitted 0/4{,}608 on-policy weakenings under an exact-target prompt (H2 \texttt{NOT\_SUPPORTED}, giving identical training rewards across arms; testing weaker backbones or exploration-rich prompts remains future work), and one 3-shot demo (\texttt{min a b <= a}) matched test task \texttt{pb60\_55}, handled via clean $n=23$ and $n=11$ sensitivity.
+In Exp~29, the prover-pretrained 7B backbone emitted 0/4{,}608 on-policy weakenings under an exact-target prompt (H2 \texttt{NOT\_SUPPORTED}, so $R_A=R_B$ pointwise on every observed completion; testing weaker backbones or exploration-rich prompts remains future work), and one 3-shot demo (\texttt{min a b <= a}) matched test task \texttt{pb60\_55}, handled via clean $n=23$ and $n=11$ sensitivity.
 In Exp~01, offline replay awaits public release of the missing pre-RL probe table.
 
 \section*{Impact Statement}
