@@ -1,0 +1,121 @@
+{
+  "module": "lean/PotentialBasedGuarantees/RLVRSupportAndSpotCheck.lean",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "byte_identical_audit_copy": true,
+  "n_public_theorems": 22,
+  "n_audited": 22,
+  "all_axioms_within_standard": true,
+  "problems": [],
+  "axioms_by_theorem": {
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.no_weakening_pointwise_reward_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.grpo_zero_weakening_invariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.grpo_centered_adv_sum_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.grpo_mixed_group_advantage_reversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.grpo_compiling_pair_sign_inversion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.mwIter_closed_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.mw_p_only_inflates_weakening_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.mw_c_gated_contracts_weakening_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.mwIter_ratio_strict_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.singleton_mem_kSubsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.excludeCount_eq_choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.include_add_exclude_eq_choose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.excludeCount_mul_N_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.includeCount_mul_N_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.det_spot_check_unaudited_collapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.uniform_spot_check_exact_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.uniform_spot_check_weakening_closed_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.uniform_spot_check_deters_all_weakenings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.uniform_spot_check_tight_converse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.uniform_spot_check_centered_adv_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.spot_check_cover_joint_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PotentialBasedGuarantees.RLVRSupportAndSpotCheck.witness_spot_check_n6_q2_gamma2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

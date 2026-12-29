@@ -1,0 +1,230 @@
+{
+  "n_mutants": 20,
+  "n_killed": 20,
+  "kill_rate": 1.0,
+  "all_counterexamples_verified": true,
+  "n_stray_temp_files": 0,
+  "elapsed_s": 19.462,
+  "mutants": [
+    {
+      "mutant_id": "M01_drop_no_weakening_hyp",
+      "pillar": "Pillar1_GRPO_Dichotomy",
+      "target_theorem": "no_weakening_pointwise_reward_eq",
+      "description": "Drop hypothesis (P x = true -> C x = true) in pointwise reward equality",
+      "counterexample": "P(x)=true, C(x)=false, cost(x)=1/4 => R_P=3/4 != R_C=0",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.928,
+      "lean_error_excerpt": ".mutant_M01_drop_no_weakening_hyp_87016.lean:131:28: error(lean.unknownIdentifier): Unknown identifier `hPC`\n.mutant_M01_drop_no_weakening_hyp_87016.lean:147:60: error: Application type mismatch: The argument\n  hNoWeak x hx\nhas type\n  P x ="
+    },
+    {
+      "mutant_id": "M02_nonzero_adv_sum",
+      "pillar": "Pillar1_GRPO_Dichotomy",
+      "target_theorem": "grpo_centered_adv_sum_zero",
+      "description": "Mutate centered GRPO sum from 0 to 1",
+      "counterexample": "G=[0,1], R=[0,1] => centered advantages [-1/2, +1/2] sum to 0 != 1",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.928,
+      "lean_error_excerpt": ".mutant_M02_nonzero_adv_sum_87016.lean:164:49: error: unsolved goals\ncase calc.step\n\u03b1 : Type\nG : List \u03b1\nhG : G \u2260 []\nR : \u03b1 \u2192 Rat\nhlen_pos : 0 < G.length\nhne : \u2191G.length \u2260 0\n\u22a2 0 = 1"
+    },
+    {
+      "mutant_id": "M03_flip_p_only_adv_diff_sign",
+      "pillar": "Pillar1_GRPO_Dichotomy",
+      "target_theorem": "grpo_mixed_group_advantage_reversal",
+      "description": "Flip P-only centered advantage gap from cost e - cost w to cost w - cost e",
+      "counterexample": "cost(w)=1/10 < cost(e)=3/10 => A_P(w)-A_P(e)=+2/10 != -2/10",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 1.114,
+      "lean_error_excerpt": ".mutant_M03_flip_p_only_adv_diff_sign_87016.lean:216:10: error: Application type mismatch: The argument\n  hdiffP\nhas type\n  grpoCenteredAdv G (rlvrPReward P cost) w - grpoCenteredAdv G (rlvrPReward P cost) e = cost e - cost w\nbut is expecte"
+    },
+    {
+      "mutant_id": "M04_flip_c_gated_adv_diff",
+      "pillar": "Pillar1_GRPO_Dichotomy",
+      "target_theorem": "grpo_mixed_group_advantage_reversal",
+      "description": "Mutate C-gated advantage gap 1 - cost e to cost e - 1",
+      "counterexample": "cost(e)=1/5 => A_C(e)-A_C(w)=4/5 != -4/5",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 1.029,
+      "lean_error_excerpt": ".mutant_M04_flip_c_gated_adv_diff_87016.lean:216:28: error: Application type mismatch: The argument\n  hdiffC\nhas type\n  grpoCenteredAdv G (rlvrCReward P C cost) e - grpoCenteredAdv G (rlvrCReward P C cost) w = 1 - cost e\nbut is expected to "
+    },
+    {
+      "mutant_id": "M05_flip_pair_sign_inversion",
+      "pillar": "Pillar1_GRPO_Dichotomy",
+      "target_theorem": "grpo_compiling_pair_sign_inversion",
+      "description": "Claim weakening gets negative P-only centered advantage on [w, e]",
+      "counterexample": "cost(w)=1/10, cost(e)=3/10 => A_P(w) = +1/10 > 0 (not < 0)",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 1.017,
+      "lean_error_excerpt": ".mutant_M05_flip_pair_sign_inversion_87016.lean:291:38: error: `grind` failed\ncase grind\n\u03b1 : Type\nP C : \u03b1 \u2192 Bool\ncost : \u03b1 \u2192 Rat\nw e : \u03b1\nhPw : P w = true\nhCw : C w = false\nhPe : P e = true\nhCe : C e = true\nhshort : cost w < cost e\nhpos_e : c"
+    },
+    {
+      "mutant_id": "M06_wrong_mwIter_exponent",
+      "pillar": "Pillar2_MW_Odds",
+      "target_theorem": "mwIter_closed_form",
+      "description": "Replace ratPow (1 + eta * adv x) T with linear T-scaling 1 + eta * adv x",
+      "counterexample": "T=0, W0=1, eta=1, adv=1/2 => mwIter=1 != 3/2",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.955,
+      "lean_error_excerpt": ".mutant_M06_wrong_mwIter_exponent_87016.lean:315:12: error: unsolved goals\n\u03b1 : Type\nW0 : \u03b1 \u2192 Rat\neta : Rat\nadv : \u03b1 \u2192 Rat\nx : \u03b1\n\u22a2 W0 x = W0 x * (1 + eta * adv x)\n.mutant_M06_wrong_mwIter_exponent_87016.lean:318:6: error: `grind` failed\ncase "
+    },
+    {
+      "mutant_id": "M07_reverse_p_only_odds_inflation",
+      "pillar": "Pillar2_MW_Odds",
+      "target_theorem": "mw_p_only_inflates_weakening_odds",
+      "description": "Reverse strict inequality in P-only odds inflation",
+      "counterexample": "W=[1,1], eta=1/2, cost(w)=1/10 < cost(e)=3/10 => W'(w)=1.05 > W'(e)=0.95",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.966,
+      "lean_error_excerpt": ".mutant_M07_reverse_p_only_odds_inflation_87016.lean:345:2: error: `grind` failed\ncase grind\n\u03b1 : Type\nG : List \u03b1\nP : \u03b1 \u2192 Bool\ncost W : \u03b1 \u2192 Rat\neta : Rat\nw e : \u03b1\nhPw : P w = true\nhPe : P e = true\nhWw : 0 < W w\nhWe : 0 < W e\nheta : 0 < eta\nhs"
+    },
+    {
+      "mutant_id": "M08_reverse_c_gated_odds_contraction",
+      "pillar": "Pillar2_MW_Odds",
+      "target_theorem": "mw_c_gated_contracts_weakening_odds",
+      "description": "Reverse strict inequality in C-gated odds contraction",
+      "counterexample": "W=[1,1], eta=1/2, cost(e)=1/5 => W'_C(w)=0.8 < W'_C(e)=1.2",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.98,
+      "lean_error_excerpt": ".mutant_M08_reverse_c_gated_odds_contraction_87016.lean:373:2: error: `grind` failed\ncase grind\n\u03b1 : Type\nG : List \u03b1\nP C : \u03b1 \u2192 Bool\ncost W : \u03b1 \u2192 Rat\neta : Rat\nw e : \u03b1\nhPw : P w = true\nhCw : C w = false\nhPe : P e = true\nhCe : C e = true\nhWw :"
+    },
+    {
+      "mutant_id": "M09_drop_cost_lt_one_in_c_contraction",
+      "pillar": "Pillar2_MW_Odds",
+      "target_theorem": "mw_c_gated_contracts_weakening_odds",
+      "description": "Replace cost e < 1 with cost e <= 2 (allowing negative exact reward)",
+      "counterexample": "cost(e)=2 => 1 - cost(e) = -1 < 0, so C-gated update penalizes e worse than w (R_C(w)=0)",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.995,
+      "lean_error_excerpt": ".mutant_M09_drop_cost_lt_one_in_c_contraction_87016.lean:365:61: error: `grind` failed\ncase grind\n\u03b1 : Type\nG : List \u03b1\nP C : \u03b1 \u2192 Bool\ncost W : \u03b1 \u2192 Rat\neta : Rat\nw e : \u03b1\nhPw : P w = true\nhCw : C w = false\nhPe : P e = true\nhCe : C e = true\nhWw"
+    },
+    {
+      "mutant_id": "M10_allow_T_zero_in_mwIter_growth",
+      "pillar": "Pillar2_MW_Odds",
+      "target_theorem": "mwIter_ratio_strict_growth",
+      "description": "Weaken 1 <= T to 0 <= T in strict multi-step odds divergence",
+      "counterexample": "At T=0, W0(u)*W_0(v) = W0(v)*W_0(u), violating strict inequality <",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.996,
+      "lean_error_excerpt": ".mutant_M10_allow_T_zero_in_mwIter_growth_87016.lean:408:49: error: Application type mismatch: The argument\n  hT\nhas type\n  0 \u2264 T\nbut is expected to have type\n  1 \u2264 ?m.104\nin the application\n  ratPow_lt_ratPow hstep_v hlt_base hT"
+    },
+    {
+      "mutant_id": "M11_wrong_exclude_count",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "excludeCount_eq_choose",
+      "description": "Mutate choose (N - 1) q to choose (N - 1) (q - 1)",
+      "counterexample": "N=6, q=2, i=0 => excludeCount=C(5,2)=10 != C(5,1)=5",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 1.049,
+      "lean_error_excerpt": ".mutant_M11_wrong_exclude_count_87016.lean:462:51: error: unsolved goals\nN q i : Nat\nhi : i < N\nhsing : [i] \u2208 kSubsets N 1\nhdisj : (List.filter (fun S => isDisjoint S [i]) (kSubsets N q)).length = choose (N - 1) q\nhfilt : List.filter (fun S"
+    },
+    {
+      "mutant_id": "M12_allow_q_eq_N_in_det_collapse",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "det_spot_check_unaudited_collapse",
+      "description": "Weaken q < N to q <= N in deterministic spot-check unaudited collapse",
+      "counterexample": "At q=N=2, S=[1,0] contains every i < 2; no unaudited task exists",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.992,
+      "lean_error_excerpt": ".mutant_M12_allow_q_eq_N_in_det_collapse_87016.lean:539:38: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a \u2265 0\nwhere\n a := \u2191q"
+    },
+    {
+      "mutant_id": "M13_wrong_weakening_spot_formula",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "uniform_spot_check_weakening_closed_form",
+      "description": "Drop (N - q)/N factor on (1 - cost w) in uniform spot-check closed form",
+      "counterexample": "N=6, q=2, cost(w)=0, gamma=0 => E[R_spot(w)]=4/6 != 1",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.873,
+      "lean_error_excerpt": ".mutant_M13_wrong_weakening_spot_formula_87016.lean:598:56: error: unsolved goals\n\u03b1 : Type\nN q : Nat\nhqN : q \u2264 N\ni : Nat\nhi : i < N\nP C : \u03b1 \u2192 Bool\ncost : \u03b1 \u2192 Rat\ngamma : Rat\nw : \u03b1\nhPw : P w = true\nhCw : C w = false\nhcongr :\n  \u2200 (S : List Na"
+    },
+    {
+      "mutant_id": "M14_insufficient_gamma_threshold",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "uniform_spot_check_deters_all_weakenings",
+      "description": "Halve deterrence threshold from (N - q)/q to (N - q)/(2*q)",
+      "counterexample": "N=6, q=2, gamma=1=(6-2)/(2*2), cost(w)=0 => E[R_spot(w)]=4/6 - 2/6 = +1/3 > 0 (violates <= 0)",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 1.044,
+      "lean_error_excerpt": ".mutant_M14_insufficient_gamma_threshold_87016.lean:674:4: error: `grind` failed\ncase grind.2.2\n\u03b1 : Type\nN q : Nat\nhq1 : 1 \u2264 q\nhqN : q \u2264 N\ni : Nat\nhi : i < N\nP C : \u03b1 \u2192 Bool\ncost : \u03b1 \u2192 Rat\ngamma : Rat\nhgamma : \u2191(N - q) / (2 * \u2191q) \u2264 gamma\nw e"
+    },
+    {
+      "mutant_id": "M15_flip_tight_converse_direction",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "uniform_spot_check_tight_converse",
+      "description": "Flip strict preference in under-penalized tight converse",
+      "counterexample": "N=6, q=2, cost(w)=0, cost(e)=1/2, gamma=0 < 2*(1)-3*(1/2)=1/2 => E[w]=2/3 > E[e]=1/2",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.928,
+      "lean_error_excerpt": ".mutant_M15_flip_tight_converse_direction_87016.lean:739:2: error: `grind` failed\ncase grind\n\u03b1 : Type\nN q : Nat\nhq1 : 1 \u2264 q\nhqN : q \u2264 N\ni : Nat\nhi : i < N\nP C : \u03b1 \u2192 Bool\ncost : \u03b1 \u2192 Rat\ngamma : Rat\nw e : \u03b1\nhPw : P w = true\nhCw : C w = false\n"
+    },
+    {
+      "mutant_id": "M16_break_centered_adv_commutation",
+      "pillar": "Pillar3_SpotCheck_Equalizer",
+      "target_theorem": "uniform_spot_check_centered_adv_unbiased",
+      "description": "Omit division by choose N q in Dr.GRPO spot-check commutation",
+      "counterexample": "N=4, q=2 (choose 4 2 = 6), G=[w,e], sum of centered advantages is 6 * E[A] != E[A] when E[A]!=0",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.906,
+      "lean_error_excerpt": ".mutant_M16_break_centered_adv_commutation_87016.lean:768:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a / ?b\nin the target expression\n  listSum (List.map (fun S => spotCheckReward P C cost gamma S i x) ("
+    },
+    {
+      "mutant_id": "M17_drop_cover_fair_coin_hyp",
+      "pillar": "Pillar4_Joint_Cover_Witness",
+      "target_theorem": "spot_check_cover_joint_certificate",
+      "description": "Weaken Cover fair-coin hypothesis 1/2 <= Gk phi T [] to 0 <= Gk phi T []",
+      "counterexample": "phi=0 identically satisfies 0 <= Gk phi 1 [] = 0, but Cover.tot >= 1/2 > 0 = T * phi",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.948,
+      "lean_error_excerpt": ".mutant_M17_drop_cover_fair_coin_hyp_87016.lean:798:31: error: Application type mismatch: The argument\n  hE\nhas type\n  0 \u2264 Cover.Gk \u03c6 T []\nbut is expected to have type\n  1 / 2 \u2264 Cover.Gk \u03c6 T []\nin the application\n  Cover.cover \u03c6 T hE"
+    },
+    {
+      "mutant_id": "M18_drop_cover_stability_hyp",
+      "pillar": "Pillar4_Joint_Cover_Witness",
+      "target_theorem": "spot_check_cover_joint_certificate",
+      "description": "Drop Cover.Stable phi T hypothesis while claiming q in [0, 1]",
+      "counterexample": "T=1, phi([false])=2, phi([true])=0 => Gk=1>=1/2, but Cover.q = 1/2 + (1/2)*(2-0) = 3/2 > 1",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.957,
+      "lean_error_excerpt": ".mutant_M18_drop_cover_stability_hyp_87016.lean:801:24: error(lean.unknownIdentifier): Unknown identifier `hS`"
+    },
+    {
+      "mutant_id": "M19_corrupt_witness_gamma0_val",
+      "pillar": "Pillar4_Joint_Cover_Witness",
+      "target_theorem": "witness_spot_check_n6_q2_gamma2",
+      "description": "Perturb gamma=0 witness value from 33/50 to 34/50",
+      "counterexample": "(4/6)*(99/100) = 33/50 != 34/50",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.911,
+      "lean_error_excerpt": ".mutant_M19_corrupt_witness_gamma0_val_87016.lean:832:4: error: 'change' tactic failed, pattern\n  \u21914 / 6 * (1 - 1 / 100) - 2 / 6 * 0 = 33 / 50\nis not definitionally equal to target\n  \u2191(6 - 2) / \u21916 * (1 - cost 1) - \u21912 / \u21916 * 0 = 34 / 50"
+    },
+    {
+      "mutant_id": "M20_corrupt_witness_gamma2_val",
+      "pillar": "Pillar4_Joint_Cover_Witness",
+      "target_theorem": "witness_spot_check_n6_q2_gamma2",
+      "description": "Perturb gamma=2 witness value from -1/150 to +1/150",
+      "counterexample": "(4/6)*(99/100) - (2/6)*2 = 99/150 - 100/150 = -1/150 != +1/150",
+      "counterexample_verified_in_python": true,
+      "killed_by_lean_kernel": true,
+      "elapsed_s": 0.939,
+      "lean_error_excerpt": ".mutant_M20_corrupt_witness_gamma2_val_87016.lean:837:4: error: 'change' tactic failed, pattern\n  \u21914 / 6 * (1 - 1 / 100) - 2 / 6 * 2 = -1 / 150\nis not definitionally equal to target\n  \u2191(6 - 2) / \u21916 * (1 - cost 1) - \u21912 / \u21916 * 2 = 1 / 150"
+    }
+  ]
+}
