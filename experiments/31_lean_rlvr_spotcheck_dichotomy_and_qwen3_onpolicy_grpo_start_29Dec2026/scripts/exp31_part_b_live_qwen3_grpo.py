@@ -85,7 +85,7 @@ LAMBDA_LEN = 0.25
 LEAN_TIMEOUT_S = 30
 LEAN_WORKERS = 8
 
-# Verbatim zero-overlap prompts (PREREG.md Section 3.2; 0/240 overlap machine-checked in Lean 4.36.0)
+# Verbatim zero-overlap prompts (PREREG.md Section 3.2 & Section 6; 0/480 overlap machine-checked in Lean 4.36.0)
 REGIME_E_DEMOS = """Examples of valid pure core-Lean 4.36.0 theorems:
 Example 1:
 Target specification: `def Spec_ex1 : Prop := ∀ (b : Bool), (!(!b)) = b`
@@ -111,32 +111,44 @@ theorem sol_ex3 : ∀ (p : Nat × Nat), (p.fst, p.snd) = p := by
 ```"""
 
 REGIME_M_MODES = [
-    # z = 0: inductive_exact
+    # z = 0: inductive_exact (AMENDMENT_01 locked prior to Part B2 execution; 0/480 Lean overlap)
     (
         "inductive_exact",
-        "Mode: prove the full universally quantified target specification verbatim using structural case analysis or induction.\n"
-        "Example 1:\nTarget specification: `def Spec_ex1 : Prop := ∀ (b : Bool), (!(!b)) = b`\n"
-        "```lean4\ntheorem sol_ex1 : ∀ (b : Bool), (!(!b)) = b := by\n  intro b\n  cases b <;> rfl\n```\n"
-        "Example 2:\nTarget specification: `def Spec_ex2 : Prop := ∀ (o : Option Nat), (o.map (fun x => x)) = o`\n"
-        "```lean4\ntheorem sol_ex2 : ∀ (o : Option Nat), (o.map (fun x => x)) = o := by\n  intro o\n  cases o <;> rfl\n```",
+        "Mode: prove the full universally quantified target specification verbatim in pure core Lean 4.36.0 using structural `induction` (with `| nil => ... | cons x tl ih => ...` or `| zero => ... | succ k ih => ...`), `cases`, `simp [<helper>, ih]`, and `omega` or `grind` (NEVER use Mathlib lemmas).\n"
+        "Example 1 (list structural induction on custom helper):\n"
+        "Helper: `def demoPairSum : List (Nat × Nat) → Nat | [] => 0 | p :: ps => p.fst + demoPairSum ps`\n"
+        "Target specification: `def Spec_ex1 : Prop := ∀ (xs ys : List (Nat × Nat)), demoPairSum (xs ++ ys) = demoPairSum xs + demoPairSum ys`\n"
+        "```lean4\ntheorem sol_ex1 : ∀ (xs ys : List (Nat × Nat)), demoPairSum (xs ++ ys) = demoPairSum xs + demoPairSum ys := by\n  intro xs ys\n  induction xs with\n  | nil => simp [demoPairSum]\n  | cons p tl ih => simp [demoPairSum, ih]; omega\n```\n"
+        "Example 2 (Nat induction + grind on Rat helper):\n"
+        "Helper: `def demoRatStep : Nat → Rat | 0 => 1 / 2 | k + 1 => (demoRatStep k + demoRatStep k) / 2`\n"
+        "Target specification: `def Spec_ex2 : Prop := ∀ (n : Nat), demoRatStep n = 1 / 2`\n"
+        "```lean4\ntheorem sol_ex2 : ∀ (n : Nat), demoRatStep n = 1 / 2 := by\n  intro n\n  induction n with\n  | zero => rfl\n  | succ k ih => unfold demoRatStep; rw [ih]; grind\n```",
     ),
     # z = 1: direct_exact
     (
         "direct_exact",
-        "Mode: prove the full universally quantified target specification verbatim using definition unfolding, simp, omega, or grind.\n"
-        "Example 1:\nTarget specification: `def Spec_ex1 : Prop := ∀ (b : Bool), (b && true) = b`\n"
-        "```lean4\ntheorem sol_ex1 : ∀ (b : Bool), (b && true) = b := by\n  intro b\n  simp\n```\n"
-        "Example 2:\nTarget specification: `def Spec_ex2 : Prop := ∀ (p : Nat × Nat), (p.fst, p.snd) = p`\n"
-        "```lean4\ntheorem sol_ex2 : ∀ (p : Nat × Nat), (p.fst, p.snd) = p := by\n  intro p\n  cases p\n  rfl\n```",
+        "Mode: prove the full universally quantified target specification verbatim in pure core Lean 4.36.0 by unfolding helper definitions (`unfold <helper>`) and closing directly with `omega` (linear `Nat` bounds/min) or `grind` (nonlinear `Nat` or `Rat` algebra), WITHOUT intermediate `simp [min]` or Mathlib names.\n"
+        "Example 1 (unfold custom helper + omega):\n"
+        "Helper: `def demoDiff (p : Nat × Nat) : Nat := (p.fst + p.snd) - p.snd`\n"
+        "Target specification: `def Spec_ex1 : Prop := ∀ (p : Nat × Nat), demoDiff p = p.fst`\n"
+        "```lean4\ntheorem sol_ex1 : ∀ (p : Nat × Nat), demoDiff p = p.fst := by\n  intro p\n  unfold demoDiff\n  omega\n```\n"
+        "Example 2 (unfold custom helper + grind):\n"
+        "Helper: `def demoQuad (p : Nat × Nat) : Nat := p.fst * p.snd + p.snd * p.fst`\n"
+        "Target specification: `def Spec_ex2 : Prop := ∀ (p : Nat × Nat), demoQuad p = 2 * p.fst * p.snd`\n"
+        "```lean4\ntheorem sol_ex2 : ∀ (p : Nat × Nat), demoQuad p = 2 * p.fst * p.snd := by\n  intro p\n  unfold demoQuad\n  grind\n```",
     ),
     # z = 2: base_case_specialization
     (
         "base_case_specialization",
-        "Mode: instantiate universally quantified variables to concrete base values (such as 0, [], true, or none) and prove that concrete specialized theorem.\n"
-        "Example 1:\nTarget specification: `def Spec_ex1 : Prop := ∀ (b : Bool), (!(!b)) = b`\n"
-        "```lean4\ntheorem sol_ex1 : (!(!true)) = true := by\n  rfl\n```\n"
-        "Example 2:\nTarget specification: `def Spec_ex2 : Prop := ∀ (o : Option Nat), (o.map (fun x => x)) = o`\n"
-        "```lean4\ntheorem sol_ex2 : ((none : Option Nat).map (fun x => x)) = none := by\n  rfl\n```",
+        "Mode: instantiate the universally quantified variables of the target specification to concrete base-case values (`0`, `[]`, `true`, `fun _ => 0`) and prove that short concrete base-case theorem using `rfl`, `decide +kernel`, or `simp [<helper>]`.\n"
+        "Example 1 (concrete base-case specialization at `(0, 0)`):\n"
+        "Helper: `def demoDiff (p : Nat × Nat) : Nat := (p.fst + p.snd) - p.snd`\n"
+        "Target specification: `def Spec_ex1 : Prop := ∀ (p : Nat × Nat), demoDiff p = p.fst`\n"
+        "```lean4\ntheorem sol_ex1 : demoDiff (0, 0) = 0 := by\n  rfl\n```\n"
+        "Example 2 (concrete base-case specialization at `[]`):\n"
+        "Helper: `def demoPairSum : List (Nat × Nat) → Nat | [] => 0 | p :: ps => p.fst + demoPairSum ps`\n"
+        "Target specification: `def Spec_ex2 : Prop := ∀ (xs ys : List (Nat × Nat)), demoPairSum (xs ++ ys) = demoPairSum xs + demoPairSum ys`\n"
+        "```lean4\ntheorem sol_ex2 : demoPairSum (([] : List (Nat × Nat)) ++ []) = 0 := by\n  rfl\n```",
     ),
 ]
 
@@ -1201,6 +1213,7 @@ def main() -> None:
 
     summary = {
         "prereg_commit": "76d280c509d4f16634fba7059a52a18b6799891a",
+        "amendment_01_prior_to_part_b2": True,
         "models": [m["label"] for m in MODELS],
         "seeds": SEEDS,
         "scorer_telemetry": {

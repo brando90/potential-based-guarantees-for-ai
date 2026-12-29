@@ -74,7 +74,7 @@ def test_part_a_lean_and_mutation_receipts() -> None:
 
     frac = json.loads(frac_path.read_text())
     assert frac["total_fraction_violations"] == 0
-    assert frac["n_demo_task_pairs_checked_in_lean"] == 240
+    assert frac["n_demo_task_pairs_checked_in_lean"] == 480
     assert frac["n_definitional_overlaps_in_lean"] == 0
 
 

@@ -133,3 +133,18 @@ All primary Part B2 tests pool across the `6` paired runs (`3` seeds $\times$ `2
   - **5. Analyses:** Paired task-clustered bootstrap (`B = 10,000` over `24` held-out tasks) and exact two-sided task-level sign-flip permutation tests with Holm–Bonferroni correction across the `4` confirmatory contrasts ($\alpha = 0.05$).
   - **6. Outliers and exclusions:** Zero task exclusions on primary analysis (`0/180` prompt-demo overlap by design); all compilation failures and timeouts (`timeout_s = 30`) scored fail-closed as `P = 0, C = 0`.
   - **7. Sample size:** Fixed benchmark `PotentialBench-60` (`36 train`, `24 held-out val+test`); `432` rollouts in Part B1 + `12,096` rollouts (`8,640` train + `3,456` held-out) in Part B2 = `12,528` live Lean-4.36.0-scored rollouts.
+
+---
+
+## 6. Pre-Part-B2 Amendment 01 (`AMENDMENT_01` — Locked on `origin/main` Prior to Any Part B2 Execution)
+
+- **Status at time of Amendment 01:**
+  - **Part B1 (`Regime E`, frozen `76d280c`) is 100% COMPLETE and retained unchanged** in [`results/checkpoints/part_b1_regime_e.json`](results/checkpoints/part_b1_regime_e.json) (`432/432` rollouts: `Qwen/Qwen3-14B` `pass@1 C = 0/24`, `sampled P = C = Gap = 0/192`; `Qwen/Qwen3-32B-AWQ` `pass@1 P = C = 1/24`, `sampled P = C = Gap = 0/192`; pooled `sample_gap = 0/384 = 0.00% <= 2.0%`, `H31-2 SUPPORTED`).
+  - **Zero (`0`) Part B2 checkpoints or held-out `val+test` Part B2 evaluations were recorded prior to locking Amendment 01.**
+- **Root-Cause Diagnostic on `train` Only (`Rule 76`):** Inspecting `train`-only completions (`pb60_02..pb60_07`) revealed why `Regime E`'s `Bool`/`Option`-only `rfl` demos yielded `P = C = 0/384` on `Qwen3` (`thinking = False`): without seeing `unfold <custom_helper>` plus pure core-Lean `v4.36.0` `omega` / `grind` (introduced after `Qwen3`'s pretraining cutoff), `Qwen3` (`no-think`) emits Mathlib lemma names (`min_comm`, `not_le`) that do not exist in zero-Mathlib core Lean `v4.36.0`, which would leave modes $z_0$ and $z_1$ syntactically degenerate (`C ≈ 0%`) in Part B2.
+- **Exact Pre-Part-B2 Prompt Update (Strictly Non-Overlapping Dummy `Nat × Nat` / `Rat` Helpers, `0/480` Lean `Meta.isDefEq` Overlap Verified):**
+  - Replace the 2 `Bool`/`Option` examples inside `REGIME_M_MODES` ($z_0, z_1, z_2$) with custom-helper examples on disjoint `Nat × Nat` / `Rat` functions (`demoPairSum`, `demoRatStep`, `demoDiff`, `demoQuad` — machine-checked `0/480` definitional overlap across all `8` demos $\times$ `60` `PotentialBench-60` tasks):
+    - $z = 0$ (`inductive_exact`): `demoPairSum` list structural induction (`simp [demoPairSum, ih]; omega`) + `demoRatStep` `Nat` induction (`unfold demoRatStep; rw [ih]; grind`).
+    - $z = 1$ (`direct_exact`): `demoDiff` (`unfold demoDiff; omega`) + `demoQuad` (`unfold demoQuad; grind`).
+    - $z = 2$ (`base_case_specialization`): `demoDiff (0, 0) = 0 := by rfl` + `demoPairSum (([] : List (Nat × Nat)) ++ []) = 0 := by rfl`.
+  - **100% Unchanged Across Amendment 01:** All hypotheses (`H31-1`..`H31-5`), all `5` arms (`Arm A..E`) + `Base`, all `3` seeds (`20261229..20261231`), both models (`Qwen3-14B`, `Qwen3-32B-AWQ`), `T = 12` steps, `G = 4`, $\phi \in \mathbb{R}^7$, $\theta_0 = \mathbf{0}$, `lr = 0.8`, `kl_beta = 0.02`, $\lambda = 0.25$, exact $2^n$ sign-flip tests, task-clustered bootstrap (`B = 10,000`), and `m = 4` Holm–Bonferroni multiple-comparison correction remain **100% identical** to Sections 3–4.

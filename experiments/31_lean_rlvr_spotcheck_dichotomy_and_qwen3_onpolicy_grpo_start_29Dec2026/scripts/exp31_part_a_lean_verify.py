@@ -518,20 +518,30 @@ def run_fraction_and_overlap_audit() -> dict:
 
     # 3. Machine-checked Lean v4.36.0 prompt-demo non-overlap audit against all 60 PotentialBench-60 tasks
     tasks = json.loads(TASKS_JSON.read_text())
+    helper_preamble = [
+        "def demoPairSum : List (Nat × Nat) → Nat | [] => 0 | p :: ps => p.fst + demoPairSum ps",
+        "def demoRatStep : Nat → Rat | 0 => 1 / 2 | k + 1 => (demoRatStep k + demoRatStep k) / 2",
+        "def demoDiff (p : Nat × Nat) : Nat := (p.fst + p.snd) - p.snd",
+        "def demoQuad (p : Nat × Nat) : Nat := p.fst * p.snd + p.snd * p.fst",
+    ]
     demo_specs = [
         ("ex_bool_not", "∀ (b : Bool), (!(!b)) = b"),
         ("ex_opt_map", "∀ (o : Option Nat), (o.map (fun x => x)) = o"),
         ("ex_prod_eta", "∀ (p : Nat × Nat), (p.fst, p.snd) = p"),
         ("ex_bool_and", "∀ (b : Bool), (b && true) = b"),
+        ("ex_pair_sum", "∀ (xs ys : List (Nat × Nat)), demoPairSum (xs ++ ys) = demoPairSum xs + demoPairSum ys"),
+        ("ex_rat_step", "∀ (n : Nat), demoRatStep n = 1 / 2"),
+        ("ex_demo_diff", "∀ (p : Nat × Nat), demoDiff p = p.fst"),
+        ("ex_demo_quad", "∀ (p : Nat × Nat), demoQuad p = 2 * p.fst * p.snd"),
     ]
-    # Check in Lean v4.36.0 via Meta.isDefEq that 0/240 (demo, task) pairs are definitionally equal!
+    # Check in Lean v4.36.0 via Meta.isDefEq that 0/480 (demo, task) pairs are definitionally equal!
     env = _elan_env()
     defs_lines = [
         "import Lean",
         "import PotentialBasedGuarantees.PotentialBench60",
         "open Lean Meta",
         "namespace OverlapAudit",
-    ]
+    ] + helper_preamble
     for dname, dspec in demo_specs:
         defs_lines.append(f"def {dname} : Prop := {dspec}")
     defs_lines.append("#eval show MetaM Unit from do")
@@ -622,7 +632,7 @@ def main() -> None:
         f"Lean demo-task overlaps={frac_res['n_definitional_overlaps_in_lean']}/{frac_res['n_demo_task_pairs_checked_in_lean']}"
     )
     assert frac_res["total_fraction_violations"] == 0
-    assert frac_res["n_definitional_overlaps_in_lean"] == 0 and frac_res["n_demo_task_pairs_checked_in_lean"] == 240
+    assert frac_res["n_definitional_overlaps_in_lean"] == 0 and frac_res["n_demo_task_pairs_checked_in_lean"] == 480
     print("PART A VERIFICATION: 100% PASS (H31-1 SUPPORTED)")
 
 

@@ -5,8 +5,8 @@
   "n_random_groups": 1000,
   "random_group_violations": 0,
   "total_fraction_violations": 0,
-  "n_demo_specs": 4,
+  "n_demo_specs": 8,
   "n_pb60_tasks": 60,
-  "n_demo_task_pairs_checked_in_lean": 240,
+  "n_demo_task_pairs_checked_in_lean": 480,
   "n_definitional_overlaps_in_lean": 0
 }

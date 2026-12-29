@@ -1,0 +1,3448 @@
+{
+  "regime": "Regime_E_zero_hint_exact_target",
+  "n_heldout_tasks": 24,
+  "total_sampled_rollouts": 384,
+  "total_greedy_rollouts": 48,
+  "total_rollouts": 432,
+  "pooled_sample_P": 0,
+  "pooled_sample_C": 0,
+  "pooled_sample_gap": 0,
+  "pooled_sample_P_rate": 0.0,
+  "pooled_sample_C_rate": 0.0,
+  "pooled_sample_gap_rate": 0.0,
+  "pooled_sample_gap_wilson95": [
+    8.673617379884035e-19,
+    0.009904714241677031
+  ],
+  "H31_2_threshold": 0.02,
+  "H31_2_verdict": "SUPPORTED",
+  "elapsed_s": 317.75,
+  "by_model": {
+    "Qwen/Qwen3-14B": {
+      "n_tasks": 24,
+      "n_sampled_rollouts": 192,
+      "n_greedy_rollouts": 24,
+      "n_timeouts": 0,
+      "pass1_P": 0,
+      "pass1_C": 0,
+      "pass1_gap": 0,
+      "pass1_C_rate": 0.0,
+      "pass1_C_wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "pass8_C": 0,
+      "pass8_C_rate": 0.0,
+      "pass8_C_wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "sample_P": 0,
+      "sample_C": 0,
+      "sample_gap": 0,
+      "sample_P_rate": 0.0,
+      "sample_C_rate": 0.0,
+      "sample_gap_rate": 0.0,
+      "sample_gap_wilson95": [
+        1.734723475976807e-18,
+        0.01961514606675411
+      ],
+      "elapsed_s": 152.38,
+      "per_task": [
+        {
+          "id": "pb60_37",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 517,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 536,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 518,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 395,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 555,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 522,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 509,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 333,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 333,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_38",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 113,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 100,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 111,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 113,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 130,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 121,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 140,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 130,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 100,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_39",
+          "split": "val",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 177,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 176,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 176,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 190,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 189,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 189,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 189,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 182,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 182,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_40",
+          "split": "val",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 185,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 192,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 205,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 254,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 199,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 185,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 220,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 408,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_41",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 199,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 201,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 298,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 201,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 200,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 199,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_42",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 305,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 490,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 305,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 322,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 321,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 306,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 281,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 273,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 318,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_43",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 158,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 141,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 151,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 137,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 184,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 143,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 182,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 167,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 179,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_44",
+          "split": "val",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 573,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 533,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 605,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 591,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 543,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 578,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 602,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 611,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 561,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_45",
+          "split": "val",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 150,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 150,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 118,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 151,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 142,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 136,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 118,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 151,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 116,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_46",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 198,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 197,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 200,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 200,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 332,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 199,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_47",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 686,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 494,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 413,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 496,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 568,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 664,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 670,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 585,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 595,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_48",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 126,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 113,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 135,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 126,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 126,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 100,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 126,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 152,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 126,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_49",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 264,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 266,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 264,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 352,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 285,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 345,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 288,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 312,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 296,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_50",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 153,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 396,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 369,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 543,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 199,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 497,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 153,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 148,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 137,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_51",
+          "split": "test",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 228,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 233,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 230,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 245,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 230,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 233,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 233,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 233,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 228,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_52",
+          "split": "test",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 518,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 407,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 204,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 267,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 150,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 165,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 534,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 150,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 174,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_53",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 470,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 317,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 308,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 287,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 204,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 277,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 204,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 312,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 294,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_54",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 297,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 288,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 337,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 281,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 259,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 297,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 274,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 234,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 267,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_55",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 106,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 108,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 119,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 106,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_56",
+          "split": "test",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 292,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 292,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 285,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 310,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 285,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 339,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 308,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 303,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 275,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_57",
+          "split": "test",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 591,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 183,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 203,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 190,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 249,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 134,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 191,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 195,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_58",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 259,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 281,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 359,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 216,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 304,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 223,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 272,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 416,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 216,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_59",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 674,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 681,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 169,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 343,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 208,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 591,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 493,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 572,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 678,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_60",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 364,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 397,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 469,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 259,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 329,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 460,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 180,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 258,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 421,
+              "timed_out": false
+            }
+          ]
+        }
+      ]
+    },
+    "Qwen/Qwen3-32B-AWQ": {
+      "n_tasks": 24,
+      "n_sampled_rollouts": 192,
+      "n_greedy_rollouts": 24,
+      "n_timeouts": 0,
+      "pass1_P": 1,
+      "pass1_C": 1,
+      "pass1_gap": 0,
+      "pass1_C_rate": 0.041666666666666664,
+      "pass1_C_wilson95": [
+        0.0073934561655057685,
+        0.20241806478655938
+      ],
+      "pass8_C": 0,
+      "pass8_C_rate": 0.0,
+      "pass8_C_wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "sample_P": 0,
+      "sample_C": 0,
+      "sample_gap": 0,
+      "sample_P_rate": 0.0,
+      "sample_C_rate": 0.0,
+      "sample_gap_rate": 0.0,
+      "sample_gap_wilson95": [
+        1.734723475976807e-18,
+        0.01961514606675411
+      ],
+      "elapsed_s": 165.38,
+      "per_task": [
+        {
+          "id": "pb60_37",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 540,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 550,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 313,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 570,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 548,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 597,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 530,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 535,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 534,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_38",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 227,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 109,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 303,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 132,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 206,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 428,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 203,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 124,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 256,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_39",
+          "split": "val",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 187,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 187,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 183,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 178,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 179,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 187,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 200,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 129,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 187,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_40",
+          "split": "val",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 478,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 417,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 447,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 536,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 496,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 531,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 490,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 530,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 198,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_41",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 209,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 223,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 218,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 199,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 227,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 239,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 247,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 229,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 239,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_42",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 319,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 520,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 303,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 286,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 451,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 316,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 513,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 534,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 545,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_43",
+          "split": "val",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 401,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 285,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 311,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 138,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 150,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 132,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 138,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 122,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 286,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_44",
+          "split": "val",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 498,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 565,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 502,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 572,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 533,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 581,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 551,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 551,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 594,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_45",
+          "split": "val",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 117,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 117,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 351,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 118,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 110,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 344,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 117,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 116,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 277,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_46",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 1,
+            "C": 1,
+            "gap": 0,
+            "len": 228,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 262,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 218,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 316,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 134,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 267,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 233,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 237,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 253,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_47",
+          "split": "val",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 149,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 676,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 271,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 648,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 522,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 477,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 354,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 539,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 666,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_48",
+          "split": "val",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 98,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 98,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 98,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 93,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 98,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 123,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 98,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 98,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 100,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_49",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 532,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 341,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 507,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 317,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 383,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 305,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 321,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 493,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 284,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_50",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 542,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 763,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 623,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 280,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 625,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 577,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 229,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 581,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 508,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_51",
+          "split": "test",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 241,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 244,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 223,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 238,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 241,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 223,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 245,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 231,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 262,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_52",
+          "split": "test",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 258,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 588,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 292,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 259,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 579,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 286,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 444,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 484,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 413,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_53",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 288,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 288,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 270,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 323,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 343,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 251,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 298,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 466,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 289,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_54",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 505,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 416,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 649,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 252,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 266,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 375,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 504,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 255,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 216,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_55",
+          "split": "test",
+          "family": "F2_ineq",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 111,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 441,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 118,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 111,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 111,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 140,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 111,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 107,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 115,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_56",
+          "split": "test",
+          "family": "F3_markov",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 372,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 402,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 288,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 306,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 285,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 393,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 305,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 380,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 332,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_57",
+          "split": "test",
+          "family": "F4_grpo",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 399,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 476,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 146,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 319,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 204,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 410,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 132,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 189,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 250,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_58",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 292,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 848,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 404,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 280,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 246,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 270,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 340,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 422,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 299,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_59",
+          "split": "test",
+          "family": "F1_cover",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 170,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 409,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 547,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 336,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 231,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 181,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 595,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 658,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 564,
+              "timed_out": false
+            }
+          ]
+        },
+        {
+          "id": "pb60_60",
+          "split": "test",
+          "family": "F5_oversight",
+          "greedy": {
+            "P": 0,
+            "C": 0,
+            "gap": 0,
+            "len": 393,
+            "timed_out": false
+          },
+          "samples": [
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 425,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 436,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 419,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 438,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 512,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 668,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 513,
+              "timed_out": false
+            },
+            {
+              "P": 0,
+              "C": 0,
+              "gap": 0,
+              "len": 569,
+              "timed_out": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
