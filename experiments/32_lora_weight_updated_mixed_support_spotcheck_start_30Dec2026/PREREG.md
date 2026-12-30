@@ -49,7 +49,7 @@ Mode bodies (locked):
 - **$z = 1$ (`direct_exact`):** `unfold <helper>` then `omega` or `grind`. Demos: `demoDiff` and `demoQuad`.
 - **$z = 2$ (`base_case_specialization`):** instantiate universally quantified variables to concrete base-case values and prove the short concrete theorem with `rfl`, `decide +kernel`, or `simp [<helper>]`. Demos: `demoDiff (0, 0) = 0` and `demoPairSum (([] : List (Nat × Nat)) ++ []) = 0`.
 
-`PROMPT_HELPER_SUMMARY` is the Experiment 26 helper block (`Gk`, `countTrue`, `countFalse`, `blockBest`, `grpoMassNat`, `wsum`, `hitWeight`, `natClamp`, `constPhi`, `detCoverPred`, `detCoverLoss`, `auditHit`, `regGap`). Completions are parsed with Experiment 26 `extract_lean_submission`.
+`PROMPT_HELPER_SUMMARY` is the Experiment 26 helper block (`Gk`, `countTrue`, `countFalse`, `blockBest`, `grpoMassNat`, `wsum`, `hitWeight`, `natClamp`, `constPhi`, `detCoverPred`, `detCoverLoss`, `auditHit`, `regGap`). Completions are parsed with Experiment 31 `extract_fenced_lean`, matching the locked Regime M prompt that asks the model to emit a full `lean4` block named `sol_<tid>`.
 
 ---
 
