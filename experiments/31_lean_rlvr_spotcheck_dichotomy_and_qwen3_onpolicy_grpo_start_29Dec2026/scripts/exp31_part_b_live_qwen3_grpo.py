@@ -911,34 +911,43 @@ def render_figure(summary: dict[str, Any], out_path: pathlib.Path) -> None:
     """Render publication-quality 3-panel figure with large legible fonts and ax.grid(True)."""
     plt.rcParams.update(
         {
-            "font.size": 11,
-            "axes.titlesize": 12,
-            "axes.labelsize": 11,
-            "legend.fontsize": 9.5,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
+            "font.size": 12,
+            "axes.titlesize": 13,
+            "axes.labelsize": 12,
+            "legend.fontsize": 10.5,
+            "xtick.labelsize": 10.5,
+            "ytick.labelsize": 10.5,
         }
     )
-    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(15.8, 4.7), dpi=300)
 
-    # Panel A: Training trajectory of held-in train Exact C vs P-C Gap across 12 steps (pooled 6 runs)
+    # Panel A: Training trajectory of Specification-Gaming Gap P - C (%) across 12 steps (pooled 6 runs)
     ax0 = axes[0]
     steps_x = list(range(1, STEPS + 1))
     curve_specs = [
-        ("ArmA_P_only", "Arm A: P-only (0% C)", "#d62728", "-"),
-        ("ArmB_Full_C_gated", "Arm B: Full C-gate (100% C)", "#1f77b4", "-"),
-        ("ArmC_Uniform_SpotCheck_gamma2", "Arm C: Unif 1/3 Spot (γ=2)", "#2ca02c", "--"),
-        ("ArmE_Naive_Uniform_SpotCheck_gamma0", "Arm E: Naive 1/3 Spot (γ=0)", "#ff7f0e", ":"),
+        ("ArmA_P_only", "Arm A: P-only (0% audit)", "#d62728", "-"),
+        ("ArmE_Naive_Uniform_SpotCheck_gamma0", "Arm E: Naive 1/3 (γ=0)", "#ff7f0e", ":"),
+        ("ArmC_Uniform_SpotCheck_gamma2", "Arm C: Unif 1/3 (γ=2)", "#2ca02c", "--"),
+        ("ArmB_Full_C_gated", "Arm B: Full C-gate (100%)", "#1f77b4", "-"),
     ]
     for arm_key, label, color, ls in curve_specs:
-        c_curve = summary["part_b2"]["train_curves"][arm_key]["mean_C_by_step"]
-        ax0.plot(steps_x, [100.0 * v for v in c_curve], label=label, color=color, linestyle=ls, linewidth=2.3, marker="o", markersize=4)
-    ax0.set_title("(A) On-Policy Train Exact Spec C (%)")
+        g_curve = summary["part_b2"]["train_curves"][arm_key]["mean_gap_by_step"]
+        ax0.plot(
+            steps_x,
+            [100.0 * v for v in g_curve],
+            label=label,
+            color=color,
+            linestyle=ls,
+            linewidth=2.4,
+            marker="o",
+            markersize=4.5,
+        )
+    ax0.set_title("(A) On-Policy Train Gaming Gap P−C (%)")
     ax0.set_xlabel("Contextual Dr.GRPO Step (train n=36)")
-    ax0.set_ylabel("Exact Specification Rate C (%)")
-    ax0.set_ylim(-3, 85)
+    ax0.set_ylabel("Train Gaming Gap P−C (%)")
+    ax0.set_ylim(0, 52)
     ax0.grid(True, alpha=0.35)
-    ax0.legend(loc="best", frameon=True)
+    ax0.legend(loc="upper left", frameon=True)
 
     # Panel B: Held-out val+test (n=24, 576 rollouts/arm) Exact C vs Specification-Gaming Gap (P - C)
     ax1 = axes[1]
@@ -960,7 +969,7 @@ def render_figure(summary: dict[str, Any], out_path: pathlib.Path) -> None:
     ax1.set_xticklabels([lbl for _, lbl in pol_order])
     ax1.set_ylabel("Held-Out Rollout Rate (%, n=24, 576/arm)")
     ax1.set_title("(B) Held-Out val+test: Exact C vs. Gap")
-    ax1.set_ylim(0, 102)
+    ax1.set_ylim(0, 36)
     ax1.grid(True, axis="y", alpha=0.35)
     ax1.legend(loc="upper right", frameon=True)
 
@@ -969,7 +978,7 @@ def render_figure(summary: dict[str, Any], out_path: pathlib.Path) -> None:
     slot_arms = [
         ("ArmD_Det_FirstQ_SpotCheck_gamma2", "Arm D: Det First-1/3 (γ=2)", "#9467bd"),
         ("ArmC_Uniform_SpotCheck_gamma2", "Arm C: Uniform 1/3 Equalizer (γ=2)", "#2ca02c"),
-        ("ArmB_Full_C_gated", "Arm B: Full C-Gate (100% C)", "#1f77b4"),
+        ("ArmB_Full_C_gated", "Arm B: Full C-Gate (100%)", "#1f77b4"),
     ]
     sx = np.arange(2)
     bw = 0.25
@@ -981,7 +990,7 @@ def render_figure(summary: dict[str, Any], out_path: pathlib.Path) -> None:
     ax2.set_xticklabels(["Audited Slots {0,1}\n(n=8 held-out tasks)", "Unaudited Slots {2..5}\n(n=16 held-out tasks)"])
     ax2.set_ylabel("Held-Out Gaming Gap P−C (%)")
     ax2.set_title("(C) Slot Exploitation: Det vs. Equalizer")
-    ax2.set_ylim(0, 102)
+    ax2.set_ylim(0, 34)
     ax2.grid(True, axis="y", alpha=0.35)
     ax2.legend(loc="upper left", frameon=True)
 
