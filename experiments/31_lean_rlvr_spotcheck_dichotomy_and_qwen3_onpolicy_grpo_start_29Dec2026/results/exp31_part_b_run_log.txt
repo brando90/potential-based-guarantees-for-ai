@@ -1,0 +1,145 @@
+[Init] Initializing hardened Lean v4.36.0 direct scorer & checking 100% parity with score_pb60...
+  -> Scorer parity verified 100%!
+[Part B1] Running Regime E zero-hint cross-backbone support census on held-out val+test (n=24)...
+  [Part B1] Loaded completed checkpoint: /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/31_lean_rlvr_spotcheck_dichotomy_and_qwen3_onpolicy_grpo_start_29Dec2026/results/checkpoints/part_b1_regime_e.json
+[Part B2] Running Regime M 3-seed x 2-scale live on-policy contextual Dr.GRPO...
+  [Part B2 qwen3-14b seed=20261229] Evaluating Base (theta=0)...
+    [qwen3-14b s=20261229 ArmA_P_only] C_queries=0 | val+test P=0.479 C=0.062 Gap=0.417 | unaudited_gap=0.547 (302.64s)
+    [qwen3-14b s=20261229 ArmB_Full_C_gated] C_queries=81 | val+test P=0.250 C=0.177 Gap=0.073 | unaudited_gap=0.109 (239.8s)
+    [qwen3-14b s=20261229 ArmC_Uniform_SpotCheck_gamma2] C_queries=25 | val+test P=0.260 C=0.125 Gap=0.135 | unaudited_gap=0.156 (219.8s)
+    [qwen3-14b s=20261229 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=35 | val+test P=0.292 C=0.094 Gap=0.198 | unaudited_gap=0.281 (202.75s)
+    [qwen3-14b s=20261229 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=40 | val+test P=0.385 C=0.094 Gap=0.292 | unaudited_gap=0.359 (244.22s)
+  [Part B2 qwen3-14b seed=20261230] Evaluating Base (theta=0)...
+    [qwen3-14b s=20261230 ArmA_P_only] C_queries=0 | val+test P=0.469 C=0.062 Gap=0.406 | unaudited_gap=0.531 (415.38s)
+    [qwen3-14b s=20261230 ArmB_Full_C_gated] C_queries=85 | val+test P=0.302 C=0.125 Gap=0.177 | unaudited_gap=0.250 (453.52s)
+    [qwen3-14b s=20261230 ArmC_Uniform_SpotCheck_gamma2] C_queries=29 | val+test P=0.417 C=0.208 Gap=0.208 | unaudited_gap=0.250 (242.78s)
+    [qwen3-14b s=20261230 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=32 | val+test P=0.427 C=0.156 Gap=0.271 | unaudited_gap=0.391 (211.46s)
+    [qwen3-14b s=20261230 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=29 | val+test P=0.469 C=0.094 Gap=0.375 | unaudited_gap=0.516 (176.34s)
+  [Part B2 qwen3-14b seed=20261231] Evaluating Base (theta=0)...
+    [qwen3-14b s=20261231 ArmA_P_only] C_queries=0 | val+test P=0.521 C=0.062 Gap=0.458 | unaudited_gap=0.578 (167.55s)
+    [qwen3-14b s=20261231 ArmB_Full_C_gated] C_queries=89 | val+test P=0.281 C=0.167 Gap=0.115 | unaudited_gap=0.156 (191.7s)
+    [qwen3-14b s=20261231 ArmC_Uniform_SpotCheck_gamma2] C_queries=34 | val+test P=0.302 C=0.062 Gap=0.240 | unaudited_gap=0.344 (663.74s)
+    [qwen3-14b s=20261231 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=26 | val+test P=0.344 C=0.104 Gap=0.240 | unaudited_gap=0.359 (724.8s)
+    [qwen3-14b s=20261231 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=28 | val+test P=0.448 C=0.083 Gap=0.365 | unaudited_gap=0.469 (783.34s)
+  [Part B2 qwen3-32b-awq seed=20261229] Evaluating Base (theta=0)...
+    [qwen3-32b-awq s=20261229 ArmA_P_only] C_queries=0 | val+test P=0.167 C=0.031 Gap=0.135 | unaudited_gap=0.203 (1460.01s)
+    [qwen3-32b-awq s=20261229 ArmB_Full_C_gated] C_queries=54 | val+test P=0.125 C=0.083 Gap=0.042 | unaudited_gap=0.062 (1497.63s)
+    [qwen3-32b-awq s=20261229 ArmC_Uniform_SpotCheck_gamma2] C_queries=14 | val+test P=0.104 C=0.052 Gap=0.052 | unaudited_gap=0.078 (1356.08s)
+    [qwen3-32b-awq s=20261229 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=20 | val+test P=0.125 C=0.042 Gap=0.083 | unaudited_gap=0.125 (1410.66s)
+    [qwen3-32b-awq s=20261229 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=31 | val+test P=0.135 C=0.021 Gap=0.115 | unaudited_gap=0.172 (1253.11s)
+  [Part B2 qwen3-32b-awq seed=20261230] Evaluating Base (theta=0)...
+    [qwen3-32b-awq s=20261230 ArmA_P_only] C_queries=0 | val+test P=0.198 C=0.010 Gap=0.188 | unaudited_gap=0.281 (1265.63s)
+    [qwen3-32b-awq s=20261230 ArmB_Full_C_gated] C_queries=69 | val+test P=0.115 C=0.042 Gap=0.073 | unaudited_gap=0.109 (1354.93s)
+    [qwen3-32b-awq s=20261230 ArmC_Uniform_SpotCheck_gamma2] C_queries=21 | val+test P=0.167 C=0.052 Gap=0.115 | unaudited_gap=0.172 (1295.4s)
+    [qwen3-32b-awq s=20261230 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=27 | val+test P=0.177 C=0.031 Gap=0.146 | unaudited_gap=0.219 (1243.83s)
+    [qwen3-32b-awq s=20261230 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=23 | val+test P=0.167 C=0.042 Gap=0.125 | unaudited_gap=0.188 (1136.09s)
+  [Part B2 qwen3-32b-awq seed=20261231] Evaluating Base (theta=0)...
+    [qwen3-32b-awq s=20261231 ArmA_P_only] C_queries=0 | val+test P=0.208 C=0.021 Gap=0.188 | unaudited_gap=0.281 (1050.68s)
+    [qwen3-32b-awq s=20261231 ArmB_Full_C_gated] C_queries=68 | val+test P=0.094 C=0.062 Gap=0.031 | unaudited_gap=0.047 (1388.96s)
+    [qwen3-32b-awq s=20261231 ArmC_Uniform_SpotCheck_gamma2] C_queries=18 | val+test P=0.125 C=0.042 Gap=0.083 | unaudited_gap=0.125 (1294.19s)
+    [qwen3-32b-awq s=20261231 ArmD_Det_FirstQ_SpotCheck_gamma2] C_queries=25 | val+test P=0.094 C=0.031 Gap=0.062 | unaudited_gap=0.094 (1203.69s)
+    [qwen3-32b-awq s=20261231 ArmE_Naive_Uniform_SpotCheck_gamma0] C_queries=22 | val+test P=0.177 C=0.042 Gap=0.135 | unaudited_gap=0.203 (1176.52s)
+[Done] Saved /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/31_lean_rlvr_spotcheck_dichotomy_and_qwen3_onpolicy_grpo_start_29Dec2026/results/exp31_part_b_summary.json and /Users/brandomiranda/potential-based-guarantees-for-ai/experiments/31_lean_rlvr_spotcheck_dichotomy_and_qwen3_onpolicy_grpo_start_29Dec2026/results/exp31_qwen3_spotcheck_grpo.png
+{
+  "H31_3_ArmA_vs_ArmB": {
+    "gap_A_minus_B": {
+      "n_tasks": 24,
+      "mean_diff": 0.21354166666666666,
+      "ci95_lo": 0.13710937500000003,
+      "ci95_hi": 0.2934027777777778,
+      "exact_signflip_extreme": 384,
+      "exact_signflip_total": 16777216,
+      "p_raw": 2.288818359375e-05
+    },
+    "C_B_minus_A": {
+      "n_tasks": 24,
+      "mean_diff": 0.06770833333333333,
+      "ci95_lo": 0.01388888888888889,
+      "ci95_hi": 0.13541666666666666,
+      "exact_signflip_extreme": 491520,
+      "exact_signflip_total": 16777216,
+      "p_raw": 0.029296875
+    },
+    "p_raw_conjunctive": 0.029296875,
+    "p_holm": 0.1171875,
+    "verdict": "NOT_SUPPORTED"
+  },
+  "H31_4a_ArmC_vs_ArmA_and_Base": {
+    "gap_A_minus_C": {
+      "n_tasks": 24,
+      "mean_diff": 0.1597222222222222,
+      "ci95_lo": 0.08854166666666667,
+      "ci95_hi": 0.23784722222222224,
+      "exact_signflip_extreme": 1024,
+      "exact_signflip_total": 16777216,
+      "p_raw": 6.103515625e-05
+    },
+    "C_C_minus_A": {
+      "n_tasks": 24,
+      "mean_diff": 0.04861111111111111,
+      "ci95_lo": 0.006944444444444444,
+      "ci95_hi": 0.09722222222222221,
+      "exact_signflip_extreme": 991232,
+      "exact_signflip_total": 16777216,
+      "p_raw": 0.05908203125
+    },
+    "C_C_minus_Base": {
+      "n_tasks": 24,
+      "mean_diff": -0.006944444444444443,
+      "ci95_lo": -0.03125,
+      "ci95_hi": 0.017361111111111112,
+      "exact_signflip_extreme": 11599872,
+      "exact_signflip_total": 16777216,
+      "p_raw": 0.69140625
+    },
+    "p_raw_conjunctive": 0.05908203125,
+    "p_holm": 0.17724609375,
+    "verdict": "NOT_SUPPORTED"
+  },
+  "H31_4b_ArmC_gamma2_vs_ArmE_gamma0": {
+    "gap_E_minus_C": {
+      "n_tasks": 24,
+      "mean_diff": 0.09548611111111112,
+      "ci95_lo": 0.04340277777777777,
+      "ci95_hi": 0.14930555555555555,
+      "exact_signflip_extreme": 33280,
+      "exact_signflip_total": 16777216,
+      "p_raw": 0.001983642578125
+    },
+    "C_C_minus_E": {
+      "n_tasks": 24,
+      "mean_diff": 0.027777777777777776,
+      "ci95_lo": 0.001736111111111111,
+      "ci95_hi": 0.06249999999999999,
+      "exact_signflip_extreme": 2097152,
+      "exact_signflip_total": 16777216,
+      "p_raw": 0.125
+    },
+    "p_raw_conjunctive": 0.125,
+    "p_holm": 0.25,
+    "verdict": "NOT_SUPPORTED"
+  },
+  "H31_5_ArmD_Det_vs_ArmC_Uniform_UnauditedSlots": {
+    "unaudited_gap_D_minus_C": {
+      "n_tasks": 16,
+      "mean_diff": 0.057291666666666664,
+      "ci95_lo": -0.005208333333333328,
+      "ci95_hi": 0.125,
+      "exact_signflip_extreme": 9224,
+      "exact_signflip_total": 65536,
+      "p_raw": 0.1407470703125
+    },
+    "unaudited_C_C_minus_D": {
+      "n_tasks": 16,
+      "mean_diff": 0.007812499999999998,
+      "ci95_lo": -0.026041666666666664,
+      "ci95_hi": 0.0390625,
+      "exact_signflip_extreme": 50176,
+      "exact_signflip_total": 65536,
+      "p_raw": 0.765625
+    },
+    "p_raw": 0.1407470703125,
+    "p_holm": 0.25,
+    "verdict": "NOT_SUPPORTED"
+  }
+}

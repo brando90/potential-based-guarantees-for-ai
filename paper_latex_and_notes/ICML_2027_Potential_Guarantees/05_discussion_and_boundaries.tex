@@ -2,15 +2,16 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-Our 31 studies and twelve Lean~4.36.0 modules separate where distribution-free guarantees deliver immediate operational value from where finite-sample geometry limits them.
-Whenever evaluation faces adaptive adversaries, compilation-only reward search, or non-stationary streams, constructive potentials and randomized equalizers deliver zero-violation guarantees: $C$-gated verification blocks 98/98 compiling weakenings (Exp~23), eliminates the 43/60 fixed-pool $P$-only gap (Exp~28, \texttt{val+test} $p=3.05\times 10^{-5}$; all-60 $p=2.27\times 10^{-13}$), and pairs with real 2-seed H200 LoRA GRPO to lift held-out proving $+17.45$ pp (Exp~29; clean $n=23$: $+17.66$ pp); randomized equalizers hold against live red-teamers on \textsc{VB255} (Exp~24: det 200/200 vs.\ eq.\ 77/200, $p=0.2995$) and end-to-end across $M=10$ real-code trajectories (Exp~30: det 0.8650 vs.\ eq.\ 0.4875, perm $p=0.00195$, $t$-test $p=0.774$, 0/20 Cover violations); and online proper-score aggregation reduces anchoring contamination by $-0.0587$ nRPS (Exp~17).
+Our 32 studies and thirteen Lean~4.36.0 modules separate where distribution-free guarantees deliver immediate operational value from where finite-sample geometry limits them.
+Whenever evaluation faces adaptive adversaries, compilation-only reward search, or non-stationary streams, constructive potentials and randomized equalizers deliver verifiable protection: $C$-gated verification blocks 98/98 compiling weakenings (Exp~23), eliminates the 43/60 fixed-pool $P$-only gap (Exp~28, \texttt{val+test} $p=3.05\times 10^{-5}$; all-60 $p=2.27\times 10^{-13}$), pairs with 2-seed H200 LoRA GRPO to lift held-out proving $+17.45$ pp (Exp~29; clean $n=23$: $+17.66$ pp), and under $1/3$-budget uniform spot-checking ($\gamma^\star=2$) cuts live \texttt{Qwen3-14B}/\texttt{32B} specification gaming from $29.9\%$ ($P$-only) and $23.4\%$ ($\gamma=0$) to $13.9\%$ at $68.4\%$ fewer $C$-queries (Exp~31); randomized equalizers hold against live red-teamers on \textsc{VB255} (Exp~24: det 200/200 vs.\ eq.\ 77/200, $p=0.2995$) and end-to-end across $M=10$ real-code trajectories (Exp~30: det 0.8650 vs.\ eq.\ 0.4875, perm $p=0.00195$, $t$-test $p=0.774$, 0/20 Cover violations); and online proper-score aggregation cuts anchoring contamination by $-0.0587$ nRPS (Exp~17).
 Equally, pre-registered negative gates prevent over-claiming: anytime-valid stopping cannot bypass finite-$N$ resolution limits on 2--3 pp gaps (Exps~02, 06, 08), noisy WoR betting certifies judge flags rather than latent defects (Exp~06), utility surfaces require explicit $\rho$ trust regions (Exp~16), static top judges beat contextual routing when $G_{\mathrm{route}} \ll \mathrm{MAE}$ (Exp~17), and exact WoR uniform IPW outperforms disagreement weighting on $N=776$ (Exp~19).
 
 \paragraph{Limitations.}
-Exps~00--28 and~30 ran on local CPU, frozen public datasets, pure core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 completed 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 with zero private data.
-In Exp~29, the prover-pretrained 7B backbone emitted 0/4{,}608 on-policy weakenings under an exact-target prompt (H2 \texttt{NOT\_SUPPORTED}, so $R_A=R_B$ pointwise on every observed completion; testing weaker backbones or exploration-rich prompts remains future work), and one 3-shot demo (\texttt{min a b <= a}) matched test task \texttt{pb60\_55}, handled via clean $n=23$ and $n=11$ sensitivity.
+Exps~00--28 and~30 ran on local CPU, frozen public datasets, pure core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 ran 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 (0/4{,}608 weakenings under exact-target prompting; one overlapping demo \texttt{pb60\_55} handled via clean $n=23$ sensitivity); and Exp~31 optimized a 21-parameter contextual prompt-strategy policy (0 transformer weight updates) across 12{,}528 zero-overlap \texttt{Qwen3-14B}/\texttt{32B} rollouts, where sparse zero-Mathlib solvability produced 17/24 exact-$C$ ties leaving strict conjunctive Holm--Bonferroni gates \texttt{NOT\_SUPPORTED}.
 In Exp~01, offline replay awaits public release of the missing pre-RL probe table.
 
+\clearpage
+\phantomsection
 \section*{Impact Statement}
 \label{sec:impact}
 
@@ -18,10 +19,11 @@ This work develops formal verification benchmarks, machine-checked Lean~4.36.0 t
 Documenting how deterministic top-$q$ audits fail against adaptive attackers and how compilation-only rewards select weakened specifications carries minimal dual-use risk because the defensive remedies---uniform without-replacement equalizers, online Cover potentials, and kernel-level $C$-gates---are simple, public, and cheaper to deploy than the attacks.
 All experiments use strictly public datasets and local compute with zero private user data or human-subject PII.
 
+\phantomsection
 \section*{AI Disclosure Statement}
 \label{sec:ai_disclosure}
 
 Large language models and coding assistants were used as auxiliary tools for Lean~4 proof-tactic drafting, deterministic test-harness scaffolding, figure-generation scripts, and manuscript copyediting.
 All mathematical theorems are machine-checked from scratch by the pinned Lean~4.36.0 kernel (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only, validated against counterexample-certified mutation suites), and all empirical claims, statistics, and tables are verified by deterministic scripts directly from archived experiment logs.
-Language models evaluated as experimental subjects (formal provers and live adaptive red-team agents in Exps~15, 20, 21, 23, 24, and 26--30) are explicitly specified in Section~\ref{sec:oversight} and the committed experiment protocols.
+Language models evaluated as experimental subjects (formal provers and live adaptive red-team agents in Exps~15, 20, 21, 23, 24, and 26--31) are explicitly specified in Section~\ref{sec:oversight} and the committed experiment protocols.
 The authors take full responsibility for all claims, proofs, code, and reported results.

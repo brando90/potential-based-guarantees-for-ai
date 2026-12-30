@@ -1,0 +1,26 @@
+%% title: Pure Core-Lean v4.36.0 RLVR Support Dichotomy and Spot-Check Equalizer + Qwen3-14B/32B Contextual Dr.GRPO (12-29-2026)
+%% result-date: 12-29-2026
+%% result-time: 20:54
+%% experiment: 31_lean_rlvr_spotcheck_dichotomy_and_qwen3_onpolicy_grpo_start_29Dec2026
+%% headline: H31-1/H31-2 SUPPORTED; conjunctive H31-3..H31-5 NOT\_SUPPORTED (Gap deterrence p\_raw=2.29e-5..1.98e-3): 22/22 Lean v4.36.0 theorems (20/20 false mutants killed, 0/480 demo overlaps); across 12,528 live Qwen3-14B and Qwen3-32B-AWQ rollouts, 0/384 zero-hint weakenings and 1/3-budget uniform spot-checking (gamma=2) cuts held-out gaming 29.86\% to 13.89\% (-68.39\% C-queries).
+
+\subsection*{Bottom line}
+Part~A (\textbf{H31-1 SUPPORTED}) compiles pure core-Lean \texttt{v4.36.0} module \#13 (\texttt{RLVRSupportAndSpotCheck.lean}: 22/22 public theorems, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only; 20/20 counterexample-certified semantically false mutants killed; 0/1{,}203 \texttt{Fraction} violations; 0/480 Lean \texttt{Meta.isDefEq} prompt-demo overlaps), proving the exact GRPO weakening-support dichotomy, multiplicative-weights odds divergence, the uniform $q$-of-$N$ spot-check deterrence threshold $\gamma^\star=(N-q)/q$ with tight under-penalized converse, and exact commutation with unscaled group-centered \texttt{Dr.GRPO}. Part~B1 (\textbf{H31-2 SUPPORTED}) runs 432 zero-hint rollouts across \texttt{Qwen/Qwen3-14B} and \texttt{Qwen/Qwen3-32B-AWQ} on held-out \texttt{val+test} ($n=24$), confirming $0/384$ ($0.00\% \le 2.0\%$) sampled weakenings. Part~B2 runs 12{,}096 live rollouts (3 seeds $\times$ 2 scales $\times$ 5 arms + Base, 21-parameter contextual prompt-strategy \texttt{Dr.GRPO}, 0 transformer weight updates, $N=6, q=2$): compilation-only Arm~A amplifies held-out gaming from Base $10.42\%$ to $29.86\%$ ($C=4.17\%$), whereas $1/3$-budget uniform spot-checking at $\gamma^\star=2.0$ (Arm~C, $68.39\%$ fewer $C$-queries: 141 vs.\ 446) cuts gaming to $13.89\%$ ($C=9.03\%$; $\Delta\mathrm{Gap}=-15.97$ pp vs.\ Arm~A, exact $2^{24}$ sign-flip $p_{\mathrm{raw}}=6.10\times 10^{-5}$; $-9.55$ pp vs.\ naive $\gamma=0$ Arm~E $23.44\%$, $p_{\mathrm{raw}}=0.00198$), while deterministic first-$q$ Arm~D concentrates gaming $23.5\times$ onto unaudited slots ($24.48\%$ vs.\ $1.04\%$). Under strict pre-registered conjunctive $(\mathrm{Gap}, C)$ $m=4$ Holm--Bonferroni gates, \textbf{H31-3..H31-5 are retained as NOT\_SUPPORTED} ($p_{\mathrm{Holm}}\in[0.117,0.250]$) due to 17/24 zero-Mathlib exact-$C$ task ties and zero weight updates.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Held-Out Policy ($n=24$, 576 roll./arm) & Train $C$-Queries & $P$ & $C$ & Gap $P-C$ & Unaud.\ Gap \\ \midrule
+Base ($\theta_0=\mathbf{0}$) & 0 & 20.14\% & 9.72\% & 10.42\% & 14.58\% \\
+Arm~A: $P$-only (0\% audit) & 0 & 34.03\% & 4.17\% & \textbf{29.86\%} & \textbf{40.36\%} \\
+Arm~E: Naive Unif $1/3$ ($\gamma=0$) & 173 & 29.69\% & 6.25\% & 23.44\% & 31.77\% \\
+Arm~D: Det First-$1/3$ ($\gamma=2$) & 165 & 24.31\% & 7.64\% & 16.67\% & 24.48\% \\
+Arm~C: Unif $1/3$ Equalizer ($\gamma=2$) & \textbf{141 ($-68.4\%$)} & 22.92\% & \textbf{9.03\%} & \textbf{13.89\%} & \textbf{18.75\%} \\
+Arm~B: Full $C$-Gated (100\% audit) & 446 & 19.44\% & \textbf{10.94\%} & \textbf{8.51\%} & 12.24\% \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item \texttt{mercury1} \texttt{vLLM} (\texttt{Qwen3-14B}, \texttt{Qwen3-32B-AWQ}) + local pinned Lean \texttt{v4.36.0}, 4/4 pytest, \url{experiments/31_lean_rlvr_spotcheck_dichotomy_and_qwen3_onpolicy_grpo_start_29Dec2026/results.md}.
+\end{itemize}

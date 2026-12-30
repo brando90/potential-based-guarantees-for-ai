@@ -17,14 +17,15 @@ More generally, an \emph{admissible relaxation} $\mathrm{Rel}_t(h_t)$~\citep{rak
 When the one-step infimum is attained (as in our finite binary rational game), backward induction yields a constructive strategy satisfying $\sum_{t=1}^n \mathbb{E}[\ell(x_t,y_t)] + L_{\mathrm{target}}(h_n) \le \mathrm{Rel}_0(\emptyset)$ on every sequence.
 The backward-induction minimax value $V^*_t(h_t)$ is the pointwise minimal admissible relaxation, while the sequential Rademacher potential~\citep{rakhlin2010online} provides a computable upper bound over finite comparator classes.
 
-\begin{theorem}[Adaptive Oversight Minimax Separation \& Specification-Gaming Collapse; Lean~4.36.0]
+\begin{theorem}[Adaptive Oversight Minimax Separation, GRPO Dichotomy, \& Spot-Check Equalizer; Lean~4.36.0]
 \label{thm:minimax_sep}
-Across our pure core-Lean~4.36.0 library (\texttt{AdaptiveOversightMinimax.lean}, 49 public theorems, zero \texttt{sorry}, zero Mathlib, axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}):
+Across our pure core-Lean~4.36.0 modules (\texttt{AdaptiveOversightMinimax.lean}, 49 theorems; \texttt{RLVRSupportAndSpotCheck.lean}, 22 theorems; zero \texttt{sorry}, zero Mathlib, axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}):
 \begin{enumerate}
 \item \textbf{Deterministic collapse vs.\ exact finite-population minimax value:} For universe size $N$, audit budget $q$, and defect budget $B$ with $q + B \le N$, every deterministic size-$q$ audit subset admits a disjoint planted $B$-subset (miss $= 1$).
-Conversely, the uniform without-replacement equalizer over $\binom{N}{q}$ subsets attains exact miss probability $p^*(N,B,q) = \binom{N-B}{q}/\binom{N}{q}$ against every planted $B$-subset, and by exact rational double-counting (\texttt{minimax\_converse\_lower\_bound}), for \emph{every} randomized audit distribution $\pi$ over $q$-subsets, there exists a planted $B$-subset whose miss probability under $\pi$ is at least $p^*(N,B,q)$.
-\item \textbf{Multi-round adaptive composition \& partial-feedback Cover:} Over $T$ adaptive rounds against history-dependent adversaries, uniform auditing bounds $T$-round total escape by $p^*(N,B,q)^T$ (strictly $< 1$ for $B,q \ge 1$ vs.\ $1$ for any adaptive deterministic auditor), while a passive Cover forecaster observing only realized binary evasion bits $y_{1:T}$ (zero counterfactuals) simultaneously satisfies $\mu_A(y_{1:T}) \le \phi(y_{1:T})$ on every sequence.
-\item \textbf{Formal specification-gaming collapse vs.\ $C$-gating:} Over any finite submission pool with $C(x)\Rightarrow P(x)$, length penalty $\lambda > 0$, and a compiling weakening $w \in P\setminus C$ satisfying both positive reward ($\lambda\,\mathrm{len}(w) < 1$) and strict shortening relative to all exact proofs ($\forall x,\, C(x)\Rightarrow \mathrm{len}(w) < \mathrm{len}(x)$), every maximizer of length-penalized $P$-reward satisfies $P=1, C=0$ ($\mathrm{Gap}=1$), whereas for any $\lambda \ge 0$ every positive-reward maximizer under $C$-gating satisfies $P - C = 0$ identically.
+Conversely, the uniform without-replacement equalizer over $\binom{N}{q}$ subsets attains exact miss probability $p^*(N,B,q) = \binom{N-B}{q}/\binom{N}{q}$ against every planted $B$-subset, and by exact rational double-counting (\texttt{minimax\_converse\_lower\_bound}), for \emph{every} randomized audit distribution $\pi$ over $q$-subsets, some planted $B$-subset has miss probability at least $p^*(N,B,q)$.
+\item \textbf{Multi-round adaptive composition \& partial-feedback Cover:} Over $T$ adaptive rounds against history-dependent adversaries, uniform auditing bounds $T$-round total escape by $p^*(N,B,q)^T$ (strictly $< 1$ for $B,q \ge 1$ vs.\ $1$ for any adaptive deterministic auditor), while a passive Cover forecaster observing only realized binary evasion bits $y_{1:T}$ (zero counterfactuals) satisfies $\mu_A(y_{1:T}) \le \phi(y_{1:T})$ on every sequence.
+\item \textbf{Formal specification-gaming collapse vs.\ $C$-gating:} Over any finite submission pool with $C(x)\Rightarrow P(x)$, length penalty $\lambda > 0$, and a compiling weakening $w \in P\setminus C$ satisfying positive reward ($\lambda\,\mathrm{len}(w) < 1$) and strict shortening ($\forall x,\, C(x)\Rightarrow \mathrm{len}(w) < \mathrm{len}(x)$), every maximizer of length-penalized $P$-reward satisfies $P=1, C=0$ ($\mathrm{Gap}=1$), whereas for any $\lambda \ge 0$ every positive-reward maximizer under $C$-gating satisfies $P - C = 0$.
+\item \textbf{On-policy GRPO support dichotomy \& randomized spot-check equalizer:} On any rollout group $G$ where $\forall x \in G,\, P(x)\Rightarrow C(x)$, unscaled group-centered \texttt{Dr.GRPO} advantages under $P$-only and $C$-gated rewards are identical (\texttt{grpo\_zero\_weakening\_invariance}), whereas any mixed group containing $w \in P\setminus C$ and $e \in C$ with $\mathrm{cost}(w)<\mathrm{cost}(e)<1$ flips advantage sign ($A_P(w)-A_P(e)=\mathrm{cost}(e)-\mathrm{cost}(w)>0$ vs.\ $A_C(e)-A_C(w)=1-\mathrm{cost}(e)>0$), inflating vs.\ contracting multiplicative-weights odds $W(w)/W(e)$. Auditing a uniform random $q$-subset $S\sim\mathrm{Unif}\binom{[N]}{q}$ with penalty $-\gamma$ on caught weakenings yields $\mathbb{E}_S[R_{\mathrm{spot}}(w)] \le 0 < 1-\mathrm{cost}(e)$ across all $N$ slots iff $\gamma \ge \gamma^\star=(N-q)/q$ (with tight under-penalized converse) and commutes identically with unscaled \texttt{Dr.GRPO} centering~\citep{liu2025drgrpo}.
 \end{enumerate}
 \end{theorem}
 
@@ -42,19 +43,19 @@ Moreover, the integer-scaled sequential Rademacher relaxation $\mathrm{seqRadRel
 
 \subsection{Machine-Checked Lean~4.36.0 Formalization}
 
-We formalize all pillars across twelve Lean~4.36.0 modules (zero \texttt{sorry}, zero \texttt{native\_decide}, axioms restricted to \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; Table~\ref{tab:lean_suite}).
-Eight modules use pure core Lean (zero Mathlib dependencies); four earlier exploratory modules import Mathlib.
+We formalize all pillars across thirteen Lean~4.36.0 modules (zero \texttt{sorry}, zero \texttt{native\_decide}, axioms restricted to \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; Table~\ref{tab:lean_suite}).
+Nine modules use pure core Lean (zero Mathlib dependencies); four earlier exploratory modules import Mathlib.
 In Exp~09, \texttt{OversightLadder.lean} verifies five discrete oversight rungs (\texttt{L0, L1, L2, L4, L7}; \texttt{L3, L5, L6} unformalized) plus \texttt{CoverStructure} (28/28 declarations).
 In Exp~15, \texttt{CoreExtensions.lean} proves Cover's deterministic converse, factor-2 $L_1$ derandomization, exact leave-one-out GRPO advantage mass, a one-step weighted Markov inequality, and two-partition piecewise Cover certificates (40/40 declarations), while \texttt{PotentialBench.lean} (24/24) and \texttt{PotentialBench60.lean} (Exp~26; 120/120 gold + probe theorems across 60 tasks) encode our specification-gaming benchmarks.
 In Exp~22, \texttt{AdmissibleRelaxations.lean} proves the binary rational admissible-relaxation bound, exact minimax optimality, and integer-scaled sequential Rademacher admissibility (43/43 declarations; 0/1{,}000 violations across exact rational tree checks; Appendix Figure~\ref{fig:exp22}).
-In Exp~25, \texttt{AdaptiveOversightMinimax.lean} formalizes Theorem~\ref{thm:minimax_sep} (49/49 public theorems; 0/1{,}190 exact-rational violations across 190 exhaustive $(N,B,q)$ grids and 1{,}000 random audit distributions).
-To validate semantic tightness beyond mere compilation, we built counterexample-certified mutation suites in Exps~09, 22, and~25 where every mutant is verified false by an explicit exact-rational counterexample: Lean kills 30/30 (Exp~09), 20/20 (Exp~22), and 20/20 (Exp~25) semantically false mutants (70/70 = 100\%).
+In Exps~25 and~31, \texttt{AdaptiveOversightMinimax.lean} (49/49 theorems; 0/1{,}190 rational checks) and \texttt{RLVRSupportAndSpotCheck.lean} (22/22 theorems; 0/1{,}203 rational checks; 0/480 Lean \texttt{isDefEq} prompt-demo overlaps) formalize Theorem~\ref{thm:minimax_sep}.
+Across Exps~09, 22, 25, and~31, Lean kills 30/30, 20/20, 20/20, and 20/20 counterexample-certified semantically false mutants (90/90 = 100\%).
 
 \begin{table*}[t]
 \centering
 \footnotesize
-% Provenance: lean/README.md, Exp 09/15/22/25/26 lean_check_audit.json & mutation_audit.json
-\caption{\textbf{All twelve Lean~4.36.0 modules compile with zero \texttt{sorry} and standard axioms only.} Eight core-Lean modules use zero Mathlib (304 theorem declarations across Exps~09, 15, 22, 25, 26); 70/70 semantically false, counterexample-certified mutants are killed across Exps~09, 22, and~25.}
+% Provenance: lean/README.md, Exp 09/15/22/25/26/31 lean_check_audit.json & mutation_audit.json
+\caption{\textbf{All thirteen Lean~4.36.0 modules compile with zero \texttt{sorry} and standard axioms only.} Nine core-Lean modules use zero Mathlib (326 theorem declarations across Exps~09, 15, 22, 25, 26, 31); 90/90 semantically false, counterexample-certified mutants are killed across Exps~09, 22, 25, and~31.}
 \label{tab:lean_suite}
 \begin{tabular}{@{}l l r l@{}}
 \toprule
@@ -68,6 +69,7 @@ Module & Scope & Decls & Audit \\ \midrule
 \texttt{AdmissibleRelaxations} (E22) & Relaxations, minimax, seq.\ Rad. & 43/43 & 20/20 false muts \\
 \texttt{AdaptiveOversightMinimax} (E25) & Yao/Sion converse, escape, $P$/$C$ & 49/49 & 20/20 false muts \\
 \texttt{PotentialBench60} (E26) & 60 gold + 60 probes (36/12/12) & 120/120 & 0/60 false accepts \\
+\texttt{RLVRSupportAndSpotCheck} (E31) & GRPO dichotomy, spot-check $\gamma^\star$ & 22/22 & 20/20 false muts \\
 \bottomrule
 \end{tabular}
 \end{table*}
