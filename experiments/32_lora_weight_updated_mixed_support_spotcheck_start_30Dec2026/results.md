@@ -1,9 +1,9 @@
 # Experiment 32 results (live)
 
-**Status:** `PREREG LOCKED` (`12-30-2026`). No Experiment 32 `PotentialBench-60` rollout has been generated or scored.
+**Status:** `RUNNING` (`12-30-2026` `15:55 PST`). Pre-registration locked at `b9c2995` / parser correction `4ad6a25` before launch.
 
 **Split:** frozen `PotentialBench-60` (`36 train / 12 val / 12 test`). Primary analysis is held-out `val+test` (`n = 24`).
-**Model / harness / compute:** `deepseek-ai/DeepSeek-Prover-V2-7B` LoRA; Lean `v4.36.0`; `$0.00` spend. Device recorded at launch.
+**Model / harness / compute:** `deepseek-ai/DeepSeek-Prover-V2-7B` 4-bit NF4 QLoRA on `mercury1.stanford.edu` GPU 3 (`NVIDIA RTX A4000`); Lean `v4.36.0`; `$0.00` spend. PID `3034473`.
 **Seed:** `20261230` (single-seed).
 
 ## Pre-registered gates
@@ -17,4 +17,8 @@
 
 ## Next harvest
 
-Launch command, job PID, and harvest command will be recorded here after the pre-registration commit is on `origin/main`.
+- Job: `mercury1` PID `3034473`, GPU 3
+- Log: `/lfs/mercury1/0/brando9/pbg_exp32/logs/exp32_live.log`
+- Results: `/lfs/mercury1/0/brando9/pbg_exp32/results/`
+- Harvest: `scp -r brando9@mercury1.stanford.edu:/lfs/mercury1/0/brando9/pbg_exp32/results experiments/32_lora_weight_updated_mixed_support_spotcheck_start_30Dec2026/results/`
+- Minute-45 cutoff: `16:29 PST` / `18:29 CST`
