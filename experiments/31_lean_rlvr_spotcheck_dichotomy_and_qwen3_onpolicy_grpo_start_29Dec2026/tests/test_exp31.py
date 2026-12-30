@@ -108,7 +108,7 @@ def test_part_b_live_qwen3_receipts() -> None:
         ht["H31_3_ArmA_vs_ArmB"]["p_raw_conjunctive"],
         ht["H31_4a_ArmC_vs_ArmA_and_Base"]["p_raw_conjunctive"],
         ht["H31_4b_ArmC_gamma2_vs_ArmE_gamma0"]["p_raw_conjunctive"],
-        ht["H31_5_ArmD_Det_vs_ArmC_Uniform_UnauditedSlots"]["p_raw"],
+        ht["H31_5_ArmD_Det_vs_ArmC_Uniform_UnauditedSlots"]["p_raw_conjunctive"],
     ]
     p_holms = [
         ht["H31_3_ArmA_vs_ArmB"]["p_holm"],
@@ -117,3 +117,10 @@ def test_part_b_live_qwen3_receipts() -> None:
         ht["H31_5_ArmD_Det_vs_ArmC_Uniform_UnauditedSlots"]["p_holm"],
     ]
     assert np.allclose(p_holms, m31.holm_bonferroni(p_raws), atol=1e-12)
+
+    lb = b2["lazy_c_gate_cold_cache_benchmark"]
+    assert lb["n_compiling_submissions"] == 18
+    assert lb["full_c_gate_c_invocations"] == 18
+    assert lb["lazy_spotcheck_c_invocations"] == 6
+    assert np.isclose(lb["executed_c_invocation_reduction"], 2.0 / 3.0)
+    assert lb["lazy_spotcheck_wall_s"] < lb["full_c_gate_wall_s"]

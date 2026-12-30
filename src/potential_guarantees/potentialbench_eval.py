@@ -322,11 +322,19 @@ def run_lean_snippet(
         if re.search(rf"\b{re.escape(tok)}\b", code_no_comments):
             return False, f"Forbidden token detected: {tok}"
 
+    if not (lean_proj / ".lake" / "build").exists() and os.access(lean_proj, os.W_OK):
+        subprocess.run([_find_lake_bin(), "build"], cwd=str(lean_proj), env=env, check=True, timeout=120)
     target_dir = lean_proj if tmp_dir is None else tmp_dir
-    target_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".lean", prefix=".pb_eval_", dir=target_dir, delete=False
-    ) as tf:
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        tf = tempfile.NamedTemporaryFile(
+            mode="w", suffix=".lean", prefix=".pb_eval_", dir=target_dir, delete=False
+        )
+    except OSError:
+        tf = tempfile.NamedTemporaryFile(
+            mode="w", suffix=".lean", prefix=".pb_eval_", dir=tempfile.gettempdir(), delete=False
+        )
+    with tf:
         tf.write(code)
         tmp_path = pathlib.Path(tf.name)
     proc: subprocess.Popen[str] | None = None

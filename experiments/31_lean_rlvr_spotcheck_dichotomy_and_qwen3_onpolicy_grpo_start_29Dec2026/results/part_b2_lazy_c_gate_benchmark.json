@@ -1,0 +1,15 @@
+{
+  "n_compiling_submissions": 18,
+  "n_batches_N6_q2": 3,
+  "full_c_gate_p_invocations": 18,
+  "full_c_gate_c_invocations": 18,
+  "full_c_gate_total_lean_invocations": 36,
+  "full_c_gate_wall_s": 31.056,
+  "lazy_spotcheck_p_invocations": 18,
+  "lazy_spotcheck_c_invocations": 6,
+  "lazy_spotcheck_total_lean_invocations": 24,
+  "lazy_spotcheck_wall_s": 20.089,
+  "executed_c_invocation_reduction": 0.6666666666666667,
+  "executed_total_lean_reduction": 0.33333333333333337,
+  "wall_clock_reduction": 0.3531306677349997
+}

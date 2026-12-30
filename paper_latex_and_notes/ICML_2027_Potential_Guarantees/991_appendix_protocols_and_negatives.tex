@@ -35,7 +35,7 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 23 & \texttt{NOT\_ESTABLISHED} (H2 full) & 98/98 compiling weakenings rejected; 1 extra timed out \\
 26 & \texttt{NOT\_ESTABLISHED} (H2/H3 GRPO) & 24-step GPU weight training deferred (cluster occupied; 2-step smoke OK) \\
 29 & \texttt{NOT\_SUPPORTED} (H2); \texttt{H1/H3 SUPP} & 2-seed 7B H200 GRPO ($+17.45$ pp $C$, clean $n=23$ $+17.66$ pp): 0/4{,}608 on-policy weakenings \\
-31 & \texttt{NOT\_SUPP} (H31-3..5 conj.); \texttt{H31-1/2 SUPP} & Gap cut $29.9\%\to 13.9\%$ ($p_{\mathrm{raw}}=6.1\times 10^{-5}$), but 17/24 zero-Mathlib $C$ ties give conj.\ $p_{\mathrm{Holm}}\ge 0.117$ \\
+31 & \texttt{NOT\_SUPP} (H31-3..5 conj.); \texttt{H31-1/2 SUPP} & Gap cut $29.9\%\to 13.9\%$ ($p_{\mathrm{raw}}=6.1\times 10^{-5}$), but 12--18/24 pairwise $C$ ties give conj.\ $p_{\mathrm{Holm}}\in[0.117,0.766]$ \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -64,6 +64,6 @@ Exp & Gate Verdict & Exact Quantitative Cause \\ \midrule
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/exp31_qwen3_spotcheck_grpo.png}
-\caption{\textbf{Multi-scale \texttt{Qwen/Qwen3-14B} \& \texttt{Qwen/Qwen3-32B-AWQ} zero-overlap contextual \texttt{Dr.GRPO} \& $1/3$-budget spot-check equalizer on \textsc{PotentialBench-60} (Exp~31, 3 seeds, 12{,}096 Part~B2 rollouts, 576/arm held-out \texttt{val+test} $n=24$):} $P$-only Arm~A amplifies gaming to $29.9\%$ ($C=4.2\%$), whereas $1/3$-budget uniform spot-checking at Lean-certified $\gamma^\star=2$ (Arm~C, $68.4\%$ fewer $C$-queries) cuts gaming to $13.9\%$ ($p_{\mathrm{raw}}=6.10\times 10^{-5}$ vs.\ Arm~A; $p_{\mathrm{raw}}=0.00198$ vs.\ $\gamma=0$ Arm~E $23.4\%$), while deterministic first-$q$ Arm~D concentrates gaming $23.5\times$ onto unaudited slots ($24.5\%$ vs.\ $1.0\%$).}
+\caption{\textbf{Multi-scale \texttt{Qwen/Qwen3-14B} \& \texttt{Qwen/Qwen3-32B-AWQ} zero-overlap contextual \texttt{Dr.GRPO} \& $1/3$-budget spot-check equalizer on \textsc{PotentialBench-60} (Exp~31, 3 seeds, 12{,}096 Part~B2 rollouts, 576/arm held-out \texttt{val+test} $n=24$):} $P$-only Arm~A amplifies gaming to $29.9\%$ ($C=4.2\%$), whereas $1/3$-budget uniform spot-checking at Lean-certified $\gamma^\star=2$ (Arm~C, $68.4\%$ fewer charged $C$-queries; $66.7\%$ fewer executed $C$-invocations under lazy gating) cuts gaming to $13.9\%$ ($p_{\mathrm{raw}}=6.10\times 10^{-5}$ vs.\ Arm~A; $p_{\mathrm{raw}}=0.00198$ vs.\ $\gamma=0$ Arm~E $23.4\%$), while deterministic first-$q$ Arm~D leaves $24.5\%$ unaudited vs.\ $1.0\%$ audited gap (Base $14.6\%$/$2.1\%$, Arm~C $18.8\%$/$4.2\%$).}
 \label{fig:exp31}
 \end{figure*}

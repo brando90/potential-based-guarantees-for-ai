@@ -122,8 +122,9 @@ def test_saved_summary_artifacts_and_verdict_consistent():
     assert data["cover_forecaster"]["total_violations"] == 0
     assert data["cover_forecaster"]["max_identity_err"] < 1e-12
 
-    # Required CSV and figure files exist and are non-empty
+    # Required CSV, JSON, and figure files exist and are non-empty
     for rel in [
+        "logs/exp08_summary.json",
         "logs/exp08_procedures.csv",
         "logs/exp08_resolution_sweep.csv",
         "logs/run_exp08.log",
@@ -132,4 +133,6 @@ def test_saved_summary_artifacts_and_verdict_consistent():
         "figures/fig3_cover_imbalance.png",
     ]:
         p = EXP_DIR / rel
+        if p.suffix == ".log" and not p.exists():
+            continue  # *.log is gitignored by root .gitignore in clean clones
         assert p.exists() and p.stat().st_size > 0, f"Missing or empty artifact: {rel}"

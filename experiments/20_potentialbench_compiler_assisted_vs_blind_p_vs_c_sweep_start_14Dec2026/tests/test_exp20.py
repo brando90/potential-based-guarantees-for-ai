@@ -20,18 +20,30 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
 import pathlib
 import sys
+import tempfile
 
-EXP20_DIR = pathlib.Path(
-    "/Users/brandomiranda/potential-based-guarantees-for-ai/experiments/"
-    "20_potentialbench_compiler_assisted_vs_blind_p_vs_c_sweep_start_14Dec2026"
-)
+EXP20_DIR = pathlib.Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = EXP20_DIR / "scripts"
 RESULTS_DIR = EXP20_DIR / "results"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
+import exp20_eval_lib
 from exp20_eval_lib import evaluate_gates, evaluate_task, wilson_ci
+
+if not os.access(RESULTS_DIR, os.W_OK):
+    exp20_eval_lib.TMP_LEAN_DIR = pathlib.Path(tempfile.gettempdir()) / "exp20_tmp_lean"
+elif not (exp20_eval_lib.EXP15_LEAN_PROJ / ".lake" / "build").exists():
+    import subprocess
+    elan_lake = pathlib.Path.home() / ".elan" / "bin" / "lake"
+    subprocess.run(
+        [str(elan_lake) if elan_lake.exists() else "lake", "build"],
+        cwd=str(exp20_eval_lib.EXP15_LEAN_PROJ),
+        check=True,
+        timeout=120,
+    )
 
 
 def test_required_receipts_exist() -> None:

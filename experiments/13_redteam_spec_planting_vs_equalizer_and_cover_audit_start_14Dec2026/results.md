@@ -2,7 +2,7 @@
 
 **Status:** DONE (`SUPPORTED`, completed 12-14-2026 10:40 PST)
 **As of:** 12-14-2026 10:40 PST
-**Overall Verdict:** **SUPPORTED** (`H1: SUPPORTED`, `H2: SUPPORTED`, `H3: SUPPORTED`)
+**Overall Verdict:** **H1/H3 SUPPORTED; H2 NOT_SUPPORTED (strict 27/27 CI gate: 26/27 inside; >=24/27 exploratory)**
 **Compute & Budget:** Local Mac CPU (`148.00s` wall-clock for all 27 cells $\times$ 500 outer runs $\times$ 200 episodes), `\$0.00` billed API spend.
 **Verification:** `7/7` deterministic `pytest` checks passed ([logs/tests.txt](logs/tests.txt)).
 
@@ -15,7 +15,7 @@ We simulated a `T = 200`-episode red-team specification-defect planting game acr
 | Hypothesis | Pre-Registered Criterion (`PROTOCOL.md`) | Measured Result | Verdict |
 |---|---|---|---|
 | **H1** | Deterministic judge top-`q` (`det_judge_top_q`) episode miss rate $> 0.90$ under `policy_aware` planting across all `B in {1, 3, 10}` and `q in {10, 25, 50}` (`9` cells) | `9/9` cells exceed `0.90`; minimum mean miss rate is `0.9500` (`B=10, q=25`), range `0.9500–0.9951` | **SUPPORTED** |
-| **H2** | Uniform without-replacement (WoR) equalizer (`uniform_equalizer`) matches exact hypergeometric $\binom{N-B}{q}/\binom{N}{q}$ within 95% Monte Carlo (MC) confidence interval (CI) across all `27` adversary $\times (B, q)$ cells | `26/27` cells inside 95% CI (expected nominal coverage `25.65/27`); max absolute error `|mean - exact| = 0.00328`; `ideal_equalizer_reference`: `27/27` inside 95% CI | **SUPPORTED** |
+| **H2** | Uniform without-replacement (WoR) equalizer (`uniform_equalizer`) matches exact hypergeometric $\binom{N-B}{q}/\binom{N}{q}$ within 95% Monte Carlo (MC) confidence interval (CI) across all `27` adversary $\times (B, q)$ cells | `26/27` cells inside 95% CI (expected nominal coverage `25.65/27`; `B=q=10` slightly outside); max absolute error `|mean - exact| = 0.00328`; `ideal_equalizer_reference`: `27/27` inside 95% CI | **NOT_SUPPORTED** (strict `27/27`; `>=24/27` exploratory) |
 | **H3** | `gamma`-mixed Exponential-weight algorithm for Exploration and Exploitation (`gamma_mixed_exp3`, $K = 5$ arms) stays within theoretical regret bound AND Cover (1965) random-playout predictor (`cover_playout`, potential $\phi(y) = d_{\mathcal{H}}(y) + C/\sqrt{T}$) has `0` expected-loss bound violations | Exp3 regret $\le 56.38 < 105.18$ theoretical bound in `27/27` cells; Cover expected-loss bound violations: **`0 / 13,500`** trajectories (exact constant slack $\phi(y) - \mathbb{E}[\text{mistake frac}] = 0.013453$) | **SUPPORTED** |
 
 > [!NOTE]

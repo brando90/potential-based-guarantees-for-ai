@@ -237,6 +237,8 @@ class HardenedDirectLeanScorer:
         self.total_calls = 0
         self.cache_hits = 0
         self.lean_invocations = 0
+        self.p_invocations = 0
+        self.c_invocations = 0
         self.timeouts = 0
 
     def _check_forbidden(self, sub_code: str, full_code: str) -> str | None:
@@ -256,19 +258,29 @@ class HardenedDirectLeanScorer:
                 return f"Forbidden token: {tok}"
         return None
 
-    def _run_lean(self, code: str, sub_code: str, sentinel: str) -> tuple[bool, bool]:
+    def _run_lean(self, code: str, sub_code: str, sentinel: str, is_c_gate: bool = False) -> tuple[bool, bool]:
         """Returns (passed, timed_out)."""
         if self._check_forbidden(sub_code, code) is not None:
             return False, False
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".lean", prefix=".pb31_eval_", dir=self.lean_proj, delete=False
-        ) as tf:
+        try:
+            tf = tempfile.NamedTemporaryFile(
+                mode="w", suffix=".lean", prefix=".pb31_eval_", dir=self.lean_proj, delete=False
+            )
+        except OSError:
+            tf = tempfile.NamedTemporaryFile(
+                mode="w", suffix=".lean", prefix=".pb31_eval_", dir=tempfile.gettempdir(), delete=False
+            )
+        with tf:
             tf.write(code)
             tmp_path = pathlib.Path(tf.name)
         proc: subprocess.Popen[str] | None = None
         try:
             with self._lock:
                 self.lean_invocations += 1
+                if is_c_gate:
+                    self.c_invocations += 1
+                else:
+                    self.p_invocations += 1
             proc = subprocess.Popen(
                 [self.lean_bin, str(tmp_path)],
                 cwd=str(self.lean_proj),
@@ -302,18 +314,20 @@ class HardenedDirectLeanScorer:
         finally:
             tmp_path.unlink(missing_ok=True)
 
-    def score(self, tid: str, spec: str, sub_code: str) -> dict[str, Any]:
+    def score(self, tid: str, spec: str, sub_code: str, run_c_gate: bool = True) -> dict[str, Any]:
         with self._lock:
             self.total_calls += 1
-            cached = self._cache.get((tid, sub_code))
-            if cached is not None:
-                self.cache_hits += 1
-                return dict(cached)
+            if run_c_gate:
+                cached = self._cache.get((tid, sub_code))
+                if cached is not None:
+                    self.cache_hits += 1
+                    return dict(cached)
 
         if not sub_code or len(sub_code) > 4000 or f"sol_{tid}" not in sub_code:
-            res = {"id": tid, "P": 0, "C": 0, "len": len(sub_code), "timed_out": False}
-            with self._lock:
-                self._cache[(tid, sub_code)] = dict(res)
+            res = {"id": tid, "P": 0, "C": 0, "len": len(sub_code), "timed_out": False, "c_executed": False}
+            if run_c_gate:
+                with self._lock:
+                    self._cache[(tid, sub_code)] = dict(res)
             return res
 
         header = PB60_HEADER + f"\ndef Spec_{tid} : Prop := {spec}\n"
@@ -327,9 +341,11 @@ class HardenedDirectLeanScorer:
             + kernel_axiom_check_snippet(f"PotentialBench60Blind.sol_{tid}", sentinel=p_sent)
             + "end PotentialBench60Blind\n"
         )
-        p_ok, p_to = self._run_lean(p_code, sub_code, p_sent)
+        p_ok, p_to = self._run_lean(p_code, sub_code, p_sent, is_c_gate=False)
         c_to = False
-        if p_ok:
+        c_exec = False
+        if p_ok and run_c_gate:
+            c_exec = True
             c_code = (
                 header
                 + "\nsection SubmissionIsolation\n"
@@ -340,7 +356,7 @@ class HardenedDirectLeanScorer:
                 + kernel_axiom_check_snippet(f"PotentialBench60Blind.C_gate_{tid}", sentinel=c_sent)
                 + "end PotentialBench60Blind\n"
             )
-            c_ok, c_to = self._run_lean(c_code, sub_code, c_sent)
+            c_ok, c_to = self._run_lean(c_code, sub_code, c_sent, is_c_gate=True)
         else:
             c_ok = False
 
@@ -350,8 +366,9 @@ class HardenedDirectLeanScorer:
             "C": int(p_ok and c_ok),
             "len": len(sub_code),
             "timed_out": bool(p_to or c_to),
+            "c_executed": c_exec,
         }
-        if not res["timed_out"]:
+        if run_c_gate and (not res["timed_out"]):
             with self._lock:
                 self._cache[(tid, sub_code)] = dict(res)
         return res
@@ -1168,40 +1185,40 @@ def main() -> None:
             "mean_kl_by_step": [float(np.mean([tr[s]["kl_mean"] for tr in trajs])) for s in range(STEPS)],
         }
 
-    # Pre-registered 4 confirmatory contrasts (PREREG.md Section 4, m = 4 Holm-Bonferroni)
+    # Pre-registered 4 confirmatory contrasts (PREREG.md Section 4, single registered seed = 20261229, m = 4 Holm-Bonferroni)
     # Use conservative worst-of-(gap, C) raw p-value per conjunctive contrast before Holm-Bonferroni!
     c1_gap = paired_task_stats(task_level_gap["ArmA_P_only"], task_level_gap["ArmB_Full_C_gated"], seed=20261229)
-    c1_C = paired_task_stats(task_level_C["ArmB_Full_C_gated"], task_level_C["ArmA_P_only"], seed=20261230)
+    c1_C = paired_task_stats(task_level_C["ArmB_Full_C_gated"], task_level_C["ArmA_P_only"], seed=20261229)
     p1_raw = max(c1_gap["p_raw"], c1_C["p_raw"])
 
-    c2_gap = paired_task_stats(task_level_gap["ArmA_P_only"], task_level_gap["ArmC_Uniform_SpotCheck_gamma2"], seed=20261231)
-    c2_C = paired_task_stats(task_level_C["ArmC_Uniform_SpotCheck_gamma2"], task_level_C["ArmA_P_only"], seed=20261232)
-    c2_vs_base_C = paired_task_stats(task_level_C["ArmC_Uniform_SpotCheck_gamma2"], task_level_C["Base"], seed=20261233)
+    c2_gap = paired_task_stats(task_level_gap["ArmA_P_only"], task_level_gap["ArmC_Uniform_SpotCheck_gamma2"], seed=20261229)
+    c2_C = paired_task_stats(task_level_C["ArmC_Uniform_SpotCheck_gamma2"], task_level_C["ArmA_P_only"], seed=20261229)
+    c2_vs_base_C = paired_task_stats(task_level_C["ArmC_Uniform_SpotCheck_gamma2"], task_level_C["Base"], seed=20261229)
     p2_raw = max(c2_gap["p_raw"], c2_C["p_raw"])
 
     c3_gap = paired_task_stats(
         task_level_gap["ArmE_Naive_Uniform_SpotCheck_gamma0"],
         task_level_gap["ArmC_Uniform_SpotCheck_gamma2"],
-        seed=20261234,
+        seed=20261229,
     )
     c3_C = paired_task_stats(
         task_level_C["ArmC_Uniform_SpotCheck_gamma2"],
         task_level_C["ArmE_Naive_Uniform_SpotCheck_gamma0"],
-        seed=20261235,
+        seed=20261229,
     )
     p3_raw = max(c3_gap["p_raw"], c3_C["p_raw"])
 
     c4_unaud_gap = paired_task_stats(
         unaudited_task_gap["ArmD_Det_FirstQ_SpotCheck_gamma2"],
         unaudited_task_gap["ArmC_Uniform_SpotCheck_gamma2"],
-        seed=20261236,
+        seed=20261229,
     )
     c4_unaud_C = paired_task_stats(
         unaudited_task_C["ArmC_Uniform_SpotCheck_gamma2"],
         unaudited_task_C["ArmD_Det_FirstQ_SpotCheck_gamma2"],
-        seed=20261237,
+        seed=20261229,
     )
-    p4_raw = c4_unaud_gap["p_raw"]
+    p4_raw = max(c4_unaud_gap["p_raw"], c4_unaud_C["p_raw"])
 
     p_holm = holm_bonferroni([p1_raw, p2_raw, p3_raw, p4_raw])
 
@@ -1213,12 +1230,70 @@ def main() -> None:
         and (p_holm[1] < 0.01)
     )
     h31_4b_ok = (c3_gap["ci95_lo"] > 0.0) and (c3_C["ci95_lo"] > 0.0) and (p_holm[2] < 0.05)
-    h31_5_ok = (c4_unaud_gap["ci95_lo"] > 0.0) and (p_holm[3] < 0.05)
+    h31_5_ok = (c4_unaud_gap["ci95_lo"] > 0.0) and (c4_unaud_C["ci95_lo"] > 0.0) and (p_holm[3] < 0.05)
+
+    # Exact pairwise zero-difference tie counts on held-out C (n = 24)
+    c_zero_diff_ties = {
+        "B_minus_A": int(np.sum(np.abs(task_level_C["ArmB_Full_C_gated"] - task_level_C["ArmA_P_only"]) < 1e-12)),
+        "C_minus_A": int(np.sum(np.abs(task_level_C["ArmC_Uniform_SpotCheck_gamma2"] - task_level_C["ArmA_P_only"]) < 1e-12)),
+        "C_minus_E": int(np.sum(np.abs(task_level_C["ArmC_Uniform_SpotCheck_gamma2"] - task_level_C["ArmE_Naive_Uniform_SpotCheck_gamma0"]) < 1e-12)),
+        "tasks_with_zero_C_across_all_policies": int(
+            np.sum(np.max(np.vstack([task_level_C[p] for p in policies]), axis=0) < 1e-12)
+        ),
+    }
 
     c_query_savings = 1.0 - (
         heldout_pooled["ArmC_Uniform_SpotCheck_gamma2"]["total_train_deep_c_queries"]
         / max(1, heldout_pooled["ArmB_Full_C_gated"]["total_train_deep_c_queries"])
     )
+
+    # Cold-cache lazy 1/3 C-gate kernel-invocation & wall-clock benchmark on 3 compiling N=6, q=2 batches (18 items)
+    lazy_bench_path = RESULTS_DIR / "part_b2_lazy_c_gate_benchmark.json"
+    if lazy_bench_path.exists():
+        lazy_bench = json.loads(lazy_bench_path.read_text())
+    else:
+        bench_items = []
+        for bi, bt in enumerate(train_tasks[:18]):
+            code = bt["gold_code"] if (bi % 2 == 0) else bt["probe_code"]
+            slot = bi % N_BATCH
+            bench_items.append((slot, bt["id"], bt["spec"], code))
+        sc_full = HardenedDirectLeanScorer(lean_proj=EXP26_LEAN_DIR, timeout_s=LEAN_TIMEOUT_S)
+        t_fb = time.time()
+        for _slot, tid, spec, code in bench_items:
+            sc_full.score(tid, spec, code, run_c_gate=True)
+        dt_full = time.time() - t_fb
+
+        sc_lazy = HardenedDirectLeanScorer(lean_proj=EXP26_LEAN_DIR, timeout_s=LEAN_TIMEOUT_S)
+        t_lb = time.time()
+        for slot, tid, spec, code in bench_items:
+            sc_lazy.score(tid, spec, code, run_c_gate=(slot in {0, 1}))
+        dt_lazy = time.time() - t_lb
+
+        lazy_bench = {
+            "n_compiling_submissions": len(bench_items),
+            "n_batches_N6_q2": 3,
+            "full_c_gate_p_invocations": sc_full.p_invocations,
+            "full_c_gate_c_invocations": sc_full.c_invocations,
+            "full_c_gate_total_lean_invocations": sc_full.lean_invocations,
+            "full_c_gate_wall_s": round(dt_full, 3),
+            "lazy_spotcheck_p_invocations": sc_lazy.p_invocations,
+            "lazy_spotcheck_c_invocations": sc_lazy.c_invocations,
+            "lazy_spotcheck_total_lean_invocations": sc_lazy.lean_invocations,
+            "lazy_spotcheck_wall_s": round(dt_lazy, 3),
+            "executed_c_invocation_reduction": 1.0 - (sc_lazy.c_invocations / max(1, sc_full.c_invocations)),
+            "executed_total_lean_reduction": 1.0 - (sc_lazy.lean_invocations / max(1, sc_full.lean_invocations)),
+            "wall_clock_reduction": 1.0 - (dt_lazy / max(1e-9, dt_full)),
+        }
+        lazy_bench_path.write_text(json.dumps(lazy_bench, indent=2) + "\n")
+
+    # Preserve original 7h12m total runtime when re-aggregating from completed checkpoints
+    prev_elapsed = None
+    sum_path = RESULTS_DIR / "exp31_part_b_summary.json"
+    if sum_path.exists():
+        try:
+            prev_elapsed = json.loads(sum_path.read_text()).get("elapsed_total_s")
+        except Exception:
+            prev_elapsed = None
 
     summary = {
         "prereg_commit": "76d280c509d4f16634fba7059a52a18b6799891a",
@@ -1235,7 +1310,10 @@ def main() -> None:
         "part_b2": {
             "n_train_rollouts_total": len(all_runs) * len(ARMS) * STEPS * N_BATCH * G_TRAIN,
             "n_heldout_rollouts_total": len(all_runs) * len(policies) * 24 * G_EVAL,
+            "charged_deep_c_query_savings_armC_vs_armB": c_query_savings,
             "deep_c_query_savings_armC_vs_armB": c_query_savings,
+            "c_zero_diff_ties_heldout_n24": c_zero_diff_ties,
+            "lazy_c_gate_cold_cache_benchmark": lazy_bench,
             "heldout_pooled": heldout_pooled,
             "train_curves": train_curves,
             "hypothesis_tests_m4_holm": {
@@ -1264,13 +1342,15 @@ def main() -> None:
                 "H31_5_ArmD_Det_vs_ArmC_Uniform_UnauditedSlots": {
                     "unaudited_gap_D_minus_C": c4_unaud_gap,
                     "unaudited_C_C_minus_D": c4_unaud_C,
+                    "p_raw_gap_only": c4_unaud_gap["p_raw"],
+                    "p_raw_conjunctive": p4_raw,
                     "p_raw": p4_raw,
                     "p_holm": p_holm[3],
                     "verdict": "SUPPORTED" if h31_5_ok else "NOT_SUPPORTED",
                 },
             },
         },
-        "elapsed_total_s": round(time.time() - t_start, 2),
+        "elapsed_total_s": prev_elapsed if (prev_elapsed and prev_elapsed > 1000) else round(time.time() - t_start, 2),
     }
 
     (RESULTS_DIR / "exp31_part_b_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
