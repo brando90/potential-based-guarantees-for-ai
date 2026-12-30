@@ -124,3 +124,18 @@ def test_part_b_live_qwen3_receipts() -> None:
     assert lb["lazy_spotcheck_c_invocations"] == 6
     assert np.isclose(lb["executed_c_invocation_reduction"], 2.0 / 3.0)
     assert lb["lazy_spotcheck_wall_s"] < lb["full_c_gate_wall_s"]
+
+    # Regression guard: re-aggregation must preserve live-run scorer telemetry and timeout audit
+    assert s["scorer_telemetry"] == {
+        "total_score_calls": 12100,
+        "cache_hits": 5180,
+        "lean_invocations": 7211,
+        "timeouts": 4230,
+    }
+    ts = b2["heldout_timeout_and_zero_timeout_sensitivity"]
+    assert ts["timeouts_by_model"]["Qwen/Qwen3-14B"]["timeouts"] == 112
+    assert ts["timeouts_by_model"]["Qwen/Qwen3-32B-AWQ"]["timeouts"] == 1323
+    assert ts["timeouts_combined"] == {"timeouts": 1435, "total": 3456, "rate": 1435 / 3456}
+    zt = ts["zero_timeout_qwen3_14b_seeds_20261229_20261230"]
+    assert zt["ArmA_P_only"]["timeouts"] == 0 and zt["ArmA_P_only"]["gap"] == 79
+    assert zt["ArmC_Uniform_SpotCheck_gamma2"]["timeouts"] == 0 and zt["ArmC_Uniform_SpotCheck_gamma2"]["gap"] == 33

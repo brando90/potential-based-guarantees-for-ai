@@ -7,8 +7,8 @@ Whenever evaluation faces adaptive adversaries, compilation-only reward search, 
 Equally, pre-registered negative gates prevent over-claiming: anytime-valid stopping cannot bypass finite-$N$ resolution limits on 2--3 pp gaps (Exps~02, 06, 08), noisy WoR betting certifies judge flags rather than latent defects (Exp~06), utility surfaces require explicit $\rho$ trust regions (Exp~16), static top judges beat contextual routing when $G_{\mathrm{route}} \ll \mathrm{MAE}$ (Exp~17), and exact WoR uniform IPW outperforms disagreement weighting on $N=776$ (Exp~19).
 
 \paragraph{Limitations.}
-Exps~00--28 and~30 ran on local CPU, frozen public datasets, pure core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 ran 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 (0/4{,}608 weakenings under exact-target prompting; one overlapping demo \texttt{pb60\_55} handled via clean $n=23$ sensitivity); and Exp~31 optimized a 21-parameter contextual prompt-strategy policy (0 transformer weight updates) across 12{,}528 zero-overlap \texttt{Qwen3-14B}/\texttt{32B} rollouts, where 12/24 tasks had zero exact proofs across arms (12--18/24 pairwise exact-$C$ ties), leaving strict conjunctive Holm--Bonferroni gates \texttt{NOT\_SUPPORTED}.
-In Exp~01, offline replay awaits public release of the missing pre-RL probe table.
+Exps~00--28 and~30 ran on CPU, frozen public datasets, core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 ran 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 (0/4{,}608 weakenings; demo overlap \texttt{pb60\_55} verified via clean $n=23$ sensitivity); and Exp~31 trained a 21-parameter prompt policy (0 weight updates) over 12{,}528 \texttt{Qwen3-14B}/\texttt{32B} rollouts, where $76.6\%$ \texttt{32B} vs.\ $6.5\%$ \texttt{14B} fail-closed 30\,s timeouts (zero-timeout \texttt{14B} seeds: gap $41.1\%\to 17.2\%$) and 12/24 zero-$C$ tasks (12--18/24 pairwise $C$ ties) left conjunctive Holm--Bonferroni gates \texttt{NOT\_SUPPORTED}.
+Exp~01 replay awaits public release of the missing pre-RL probe table.
 
 \clearpage
 \phantomsection

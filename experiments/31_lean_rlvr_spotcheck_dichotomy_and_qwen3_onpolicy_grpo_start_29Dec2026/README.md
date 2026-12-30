@@ -9,6 +9,6 @@
 - [`PREREG.md`](PREREG.md): Full ICML 2027 Scientific Rigor 12 pre-registration (`76d280c` + pre-Part-B2 `AMENDMENT_01` `11d8610`), exact prompts, models, decoding, tests, `m = 4` Holm–Bonferroni correction, anonymous OSF/AsPredicted deposit text, and ICML 2027 form answer.
 - [`PROTOCOL.md`](PROTOCOL.md): Summary of frozen gates `H31-1` through `H31-5`.
 - [`CKPT_exp31_wave2_12-29-2026.md`](CKPT_exp31_wave2_12-29-2026.md): Execution checkpoint and hardware audit.
-- [`results.md`](results.md): Canonical verified results ledger.
+- [`results.md`](results.md): Canonical verified results ledger (authoritative alongside [`results/exp31_part_b_summary.json`](results/exp31_part_b_summary.json); [`logs/part_b2_live_run.log`](logs/part_b2_live_run.log) is retained unmodified as the immutable initial live-run console transcript).
 - [`scripts/exp31_part_a_lean_verify.py`](scripts/exp31_part_a_lean_verify.py) & [`scripts/exp31_part_b_live_qwen3_grpo.py`](scripts/exp31_part_b_live_qwen3_grpo.py): Reproducible verification and live rollout/GRPO scripts.
 - [`tests/test_exp31.py`](tests/test_exp31.py): Deterministic `4/4` `pytest` verification suite.
