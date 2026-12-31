@@ -54,3 +54,5 @@ def test_holm_monotone() -> None:
     adj = a.holm([0.01, 0.04, 0.03])
     assert adj[0] <= adj[2] <= adj[1] or adj[0] < 0.05
     assert all(0.0 <= p <= 1.0 for p in adj)
+    padded = a.holm([1.0, 1.0, 0.01])
+    assert padded[2] == 0.03

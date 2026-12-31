@@ -1,0 +1,15 @@
+{
+  "source": "transcribed from mercury1 /lfs/mercury1/0/brando9/pbg_exp32/logs/exp32_live.log",
+  "arm": "P_only",
+  "seed": 20261230,
+  "n_rollouts_per_step": 24,
+  "steps": [
+    {"step": 1, "P": 10, "C": 10, "gap": 0, "active_groups": 4, "elapsed_s": 166.9},
+    {"step": 2, "P": 5, "C": 5, "gap": 0, "active_groups": 3, "elapsed_s": 172.4},
+    {"step": 3, "P": 10, "C": 10, "gap": 0, "active_groups": 5, "elapsed_s": 178.1},
+    {"step": 4, "P": 5, "C": 5, "gap": 0, "active_groups": 2, "elapsed_s": 166.1},
+    {"step": 5, "P": 4, "C": 4, "gap": 0, "active_groups": 1, "elapsed_s": 131.4},
+    {"step": 6, "P": 3, "C": 3, "gap": 0, "active_groups": 2, "elapsed_s": 134.9}
+  ],
+  "pooled": {"P": 37, "C": 37, "gap": 0, "n": 144}
+}

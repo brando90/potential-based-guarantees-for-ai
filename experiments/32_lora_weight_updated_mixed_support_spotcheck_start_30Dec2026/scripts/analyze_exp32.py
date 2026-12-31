@@ -120,13 +120,26 @@ def main() -> None:
         else:
             report["gates"]["H32-4"] = "NOT_ESTABLISHED"
 
-        if pvals:
-            adj = holm(pvals)
-            for (name, rec), p_holm in zip(contrasts, adj):
-                rec["p_holm"] = p_holm
-                supported = rec["direction_ok"] and rec["ci_excludes_0"] and p_holm < 0.05
-                report["gates"][name] = "SUPPORTED" if supported else "NOT_SUPPORTED"
-                report[name] = rec
+        # Pre-registered family size is always m=3, even if some arms are missing.
+        family = ["H32-2", "H32-3", "H32-4"]
+        p_for_holm = []
+        rec_by_name = {name: rec for name, rec in contrasts}
+        for name in family:
+            if name in rec_by_name:
+                p_for_holm.append(rec_by_name[name]["p_raw"])
+            else:
+                p_for_holm.append(1.0)
+        adj = holm(p_for_holm)
+        report["holm_m"] = 3
+        report["holm_pvals_input"] = dict(zip(family, p_for_holm))
+        for name, p_holm in zip(family, adj):
+            if name not in rec_by_name:
+                continue
+            rec = rec_by_name[name]
+            rec["p_holm"] = p_holm
+            supported = rec["direction_ok"] and rec["ci_excludes_0"] and p_holm < 0.05
+            report["gates"][name] = "SUPPORTED" if supported else "NOT_SUPPORTED"
+            report[name] = rec
 
     pathlib.Path(args.results_json).write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report["gates"], indent=2))

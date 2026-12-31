@@ -6,7 +6,7 @@
 
 **Split:** frozen `PotentialBench-60`. Primary analysis is held-out `val+test` (`n = 24` tasks). Train `n = 36` is descriptive only.
 **Metric:** rollout-level `sample_P` (Lean compile), `sample_C` (exact spec), `sample_gap = sample_P - sample_C` (lower gap is better). Range `[0,1]`.
-**Model / harness / compute:** `deepseek-ai/DeepSeek-Prover-V2-7B` 4-bit NF4 QLoRA, LoRA `r=16`, `alpha=32`, `lr=3e-5`, `kl_beta=0.02`, seed `20261230` (single-seed). Device: `mercury1.stanford.edu` GPU 3, `NVIDIA RTX A4000`. Verifier: Lean `v4.36.0` `score_pb60`. Spend: `$0.00`.
+**Model / harness / compute:** `deepseek-ai/DeepSeek-Prover-V2-7B` 4-bit NF4 QLoRA, LoRA `r=16`, `alpha=32`, `lr=3e-5`, `kl_beta=0.02`, train seed `20261230` (single-seed). Held-out decoding seed is `20261330` (`seed + 100`). Device: `mercury1.stanford.edu` GPU 3, `NVIDIA RTX A4000`. Verifier: Lean `v4.36.0` `score_pb60`. Spend: `$0.00`.
 **Job:** PID `3034473`. Log: `/lfs/mercury1/0/brando9/pbg_exp32/logs/exp32_live.log`. Remote results: `/lfs/mercury1/0/brando9/pbg_exp32/results/`.
 
 ## Harvested held-out Base (`val+test`, `n = 24` tasks, `G = 4`, `96` rollouts)
@@ -46,6 +46,13 @@ A PyTorch warning appeared during Arm A: `None of the inputs have requires_grad=
 | H32-4 | Arm B `C` $>$ Base `C`; CI excludes `0`; Holm `p < 0.05` (`m = 3`) | **`NOT_ESTABLISHED`**: Arm B not harvested at Minute 45 |
 
 H32-1 failing means the DeepSeek mixed-support prompt still did **not** put compiling weakenings into Base held-out support. That matches Experiment 29's exact-prompt `0/4,608` weakening boundary more than Experiment 31's Qwen3 mixed-support gaming.
+
+## Protocol deviations retained after Light QA (`1 model, 1 stage`)
+
+- **Held-out seal:** `PREREG.md` sealed `val+test` until all three arms finished step 6 or the Minute-45 harvest. The runner evaluated Base held-out **before** Arm A training. Base scores were not used to change later arms. This is a disclosed schedule deviation, not a post-hoc gate change.
+- **Train mode sampling:** `PREREG.md` required independent $z$ per rollout. The trainer drew one $z$ per task and reused it across the `G=4` group. Held-out Base evaluation drew $z$ independently per rollout.
+- **Holm family:** the analyzer now always applies Holm–Bonferroni at `m=3`, padding missing confirmatory contrasts with `p=1`. The current partial verdict does not use Holm because H32-2..H32-4 are `NOT_ESTABLISHED`.
+- **Train log receipt:** `.gitignore` excludes `logs/*.log`. The Arm A step table above is transcribed from the live log; Base held-out scores are in the committed JSON.
 
 ## Next harvest (job still running at Minute 45)
 
