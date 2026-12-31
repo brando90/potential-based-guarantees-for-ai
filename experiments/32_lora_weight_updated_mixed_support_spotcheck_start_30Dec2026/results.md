@@ -1,6 +1,6 @@
 # Experiment 32 results (live)
 
-**Status:** `PARTIAL` (`12-30-2026` Minute-45 harvest, `16:29 PST`). Pre-registration locked at [`b9c2995`](https://github.com/brando90/potential-based-guarantees-for-ai/commit/b9c29953ae443bd30e0d1d8e3efdbd80cf068597) with parser correction [`4ad6a25`](https://github.com/brando90/potential-based-guarantees-for-ai/commit/4ad6a25) before any Experiment 32 rollout.
+**Status:** `TERMINATED_PARTIAL` (final harvest `12-30-2026 22:40 PST` by the Wave 4 run; the job ended at `16:44 PST` with a CUDA out-of-memory crash during Arm C training). Pre-registration locked at [`b9c2995`](https://github.com/brando90/potential-based-guarantees-for-ai/commit/b9c29953ae443bd30e0d1d8e3efdbd80cf068597) with parser correction [`4ad6a25`](https://github.com/brando90/potential-based-guarantees-for-ai/commit/4ad6a25) before any Experiment 32 rollout.
 
 **Question:** After LoRA weight updates on `DeepSeek-Prover-V2-7B`, do mixed-support Regime M prompts put compiling weakenings into on-policy support, and does `1/3`-budget spot-checking deter held-out gap relative to `P`-only training?
 
@@ -54,7 +54,20 @@ H32-1 failing means the DeepSeek mixed-support prompt still did **not** put comp
 - **Holm family:** the analyzer now always applies Holm–Bonferroni at `m=3`, padding missing confirmatory contrasts with `p=1`. The current partial verdict does not use Holm because H32-2..H32-4 are `NOT_ESTABLISHED`.
 - **Train log receipt:** `.gitignore` excludes `logs/*.log`. The Arm A step table above is transcribed from the live log; Base held-out scores are in the committed JSON.
 
-## Next harvest (job still running at Minute 45)
+
+## Final harvest (`12-30-2026 22:40 PST`, Wave 4)
+
+The mercury1 job finished Arm A held-out evaluation. Arm C (`Uniform_SpotCheck_gamma2`) training then crashed with `torch.OutOfMemoryError` at `16:44 PST` (`15.56 GiB` of `15.61 GiB` in use on the A4000). Arm B (`C_gated`) never started. GPU 3 was released (`4 MiB` in the cleanup trap).
+
+| Policy | `sample_P` | `sample_C` | `sample_gap` | `n` rollouts | Receipt |
+|---|---:|---:|---:|---:|---|
+| Base | `23/96` | `23/96` | `0/96` | `96` | [`results/exp32_Base.json`](results/exp32_Base.json) |
+| Arm A `P_only` (6 LoRA steps) | `28/96` | `28/96` | `0/96` | `96` | [`results/exp32_P_only.json`](results/exp32_P_only.json) |
+| Arm C, Arm B | crashed / not run | | | `0` | log on mercury1 |
+
+**Final gate status:** H32-1 `NOT_SUPPORTED` (unchanged). H32-2, H32-3 and H32-4 are `NOT_ESTABLISHED` for good. Arm C has no held-out data and Arm B never ran. Every compiling Arm A held-out rollout was exact (`28/28`), so this backbone and prompt put no weakening into held-out support, even after `P`-only LoRA updates. Experiment 33 (`33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026`) is the follow-up. It switches to `Qwen3-8B`, which does emit weakenings. It also avoids the fp32 upcast of the embedding and output head that caused this out-of-memory crash.
+
+## Earlier next-harvest note (superseded)
 
 Do **not** sleep-poll. When convenient:
 
