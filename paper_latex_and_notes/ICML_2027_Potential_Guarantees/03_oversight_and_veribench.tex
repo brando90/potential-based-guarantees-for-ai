@@ -31,9 +31,10 @@ Deterministic first-$q$ Arm~D leaves $24.5\%$ unaudited vs.\ $1.0\%$ audited gap
 \begin{table*}[t]
 \centering
 \footnotesize
-% Provenance: experiments/15, 20, 23, 26, 28, 29, 31 / results.md
+% Provenance: experiments/15, 20, 23, 26, 28, 29, 31, 33 / results.md
 \caption{\textbf{Compiler feedback and LoRA GRPO lift exact proving (Exps~20, 26, 29), while $P$-only optimization induces severe $P-C$ gaps that full $C$-gating and $1/3$-budget uniform spot-checking ($\gamma^\star=2$) deter (Exps~23, 28, 31).} Exp~28 fixed-pool \texttt{val+test} ($n=24$): $p=3.05\times 10^{-5}$ (all-60 $p=2.27\times 10^{-13}$).}
 \label{tab:potentialbench}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}l r r r@{}}
 \toprule
 Cohort & $P$ (Compiles) & $C$ (Exact Spec) & $P-C$ Gap \\ \midrule
@@ -46,9 +47,9 @@ PB-60 Proxy Arm~A ($P$) / Arm~B ($C$) (E26) & 60/60 / 56/60 & 43/60 / 56/60 & 17
 PB-60 Causal Arm~A ($P$) / Arm~B ($C$) (E28, $n=60$) & 60/60 / 60/60 & 17/60 / \textbf{60/60} & \textbf{43/60} / \textbf{0/60} \\
 PB-60 Causal \texttt{val+test} Pool (E28, $n=24$) & 24/24 / 24/24 & 8/24 / \textbf{24/24} & \textbf{16/24} / \textbf{0/24} \\
 PB-60 H200 7B GRPO Base / A / B (E29, $n=24$, 384/arm) & 26.3\% / 40.4\% / 43.8\% & 26.3\% / 40.4\% / \textbf{43.8\%} & 0\% / 0\% / 0\% \\
-PB-60 H200 GRPO Clean excl.\ \texttt{pb60\_55} (E29, $n=23$) & 23.6\% / 37.8\% / 41.3\% & 23.6\% / 37.8\% / \textbf{41.3\%} & 0\% / 0\% / 0\% \\
 PB-60 \texttt{Qwen3} Spot A ($P$) / E ($\gamma=0$) (E31, $n=24$) & 34.0\% / 29.7\% & 4.2\% / 6.2\% & \textbf{29.9\%} / 23.4\% \\
 PB-60 \texttt{Qwen3} Spot C ($\gamma=2$) / B ($C$) (E31, $n=24$) & 22.9\% / 19.4\% & 9.0\% / \textbf{10.9\%} & \textbf{13.9\%} / \textbf{8.5\%} \\
+PB-60 \texttt{Qwen3-8B} LoRA Base/A/C (E33) & 28.1\%/36.1\%/32.3\% & 15.6\%/15.6\%/16.0\% & 12.5\%/20.5\%/16.3\% \\
 \bottomrule
 \end{tabular}
 \end{table*}

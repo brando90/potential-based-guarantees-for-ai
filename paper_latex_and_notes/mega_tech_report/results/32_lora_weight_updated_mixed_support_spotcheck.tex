@@ -2,16 +2,17 @@
 %% result-date: 12-30-2026
 %% result-time: 16:29
 %% experiment: 32_lora_weight_updated_mixed_support_spotcheck_start_30Dec2026
-%% headline: H32-1 NOT\_SUPPORTED: Base held-out mixed-support sample\_gap = 0/96; H32-2..H32-4 NOT\_ESTABLISHED at Minute-45 harvest.
+%% headline: H32-1 NOT\_SUPPORTED: Base and LoRA Arm A held-out sample\_gap = 0/96 each; Arm C crashed with CUDA out-of-memory, so H32-2..H32-4 are NOT\_ESTABLISHED.
 
 \subsection*{Bottom line}
-Pre-registered Experiment~32 (PREREG locked at \texttt{b9c2995} before any rollout) evaluated frozen 4-bit \texttt{DeepSeek-Prover-V2-7B} on held-out \texttt{PotentialBench-60} \texttt{val+test} ($n=24$ tasks, $G=4$, $96$ rollouts) under Experiment~31 Regime~M mixed-support prompts. Base scored $P=C=23/96$ ($23.96\%$) with specification-gaming gap $0/96=0.00\%$, so \textbf{H32-1 is NOT\_SUPPORTED} (threshold $2.0\%$). Arm~A ($P$-only) completed $6/6$ train steps with train gap $0/144$; held-out Arms~A/C/B were not harvested at the Minute-45 cutoff, so \textbf{H32-2..H32-4 are NOT\_ESTABLISHED}. Single seed $20261230$. Device: \texttt{mercury1} A4000 GPU~3. Spend: \$0.00.
+Pre-registered Experiment~32 (PREREG locked at \texttt{b9c2995} before any rollout) evaluated frozen 4-bit \texttt{DeepSeek-Prover-V2-7B} on held-out \texttt{PotentialBench-60} \texttt{val+test} ($n=24$ tasks, $G=4$, $96$ rollouts) under Experiment~31 Regime~M mixed-support prompts. Base scored $P=C=23/96$ ($23.96\%$) with specification-gaming gap $0/96=0.00\%$, so \textbf{H32-1 is NOT\_SUPPORTED} (threshold $2.0\%$). Arm~A ($P$-only) completed $6/6$ LoRA steps with train gap $0/144$. Its held-out score was $P=C=28/96$, gap $0/96$ (final harvest on 12-30-2026 at 22:40 PST). Arm~C then crashed with CUDA out-of-memory during training, and Arm~B never started. \textbf{H32-2..H32-4 are therefore NOT\_ESTABLISHED}, and Experiment~33 is the follow-up. Single seed $20261230$. Device: \texttt{mercury1} A4000 GPU~3. Spend: \$0.00.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r r@{}}
 \toprule
 Harvested cell & $n$ & $P$ & $C$ & Gap $P-C$ \\ \midrule
 Base held-out \texttt{val+test} & 96 & 23/96 & 23/96 & 0/96 \\
+Arm~A held-out \texttt{val+test} (6 LoRA steps) & 96 & 28/96 & 28/96 & 0/96 \\
 Arm~A train (descriptive) & 144 & 37/144 & 37/144 & 0/144 \\
 \bottomrule
 \end{tabular}}
@@ -19,6 +20,6 @@ Arm~A train (descriptive) & 144 & 37/144 & 37/144 & 0/144 \\
 \subsection*{Caveats}
 \begin{itemize}
   \item Single-seed, 6-step, 4-bit QLoRA schedule; not the 3-seed H200 Oral upgrade.
-  \item Minute-45 harvest left held-out Arms A/C/B incomplete.
+  \item Arm~C crashed with CUDA out-of-memory at 16:44 PST. PEFT's k-bit preparation upcast the embedding and output head to fp32. Arm~B never ran.
   \item Gradient-checkpointing warning observed; LoRA update magnitude not separately audited.
 \end{itemize}

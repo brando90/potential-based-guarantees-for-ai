@@ -142,6 +142,33 @@ def build_receipt_derived_claims() -> list[tuple[str, str, str]]:
             ("e31_supp_row", "995_supplementary.tex", "31 &"),
         ]
     )
+    # Exp 33 numbers derived from exp33_gates.json (pre-registered Qwen3-8B QLoRA, 3 seeds)
+    e33 = load_json("experiments/33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/results/exp33_gates.json")
+    e33p = e33["pooled_all_valid"]
+
+    def pct(arm: str, key: str) -> str:
+        return f"{100.0 * e33p[arm][key] / e33p[arm]['n']:.1f}\\%"
+
+    claims.extend(
+        [
+            ("e33_base_gap", "03_oversight_and_veribench.tex", pct("Base", "gap")),
+            ("e33_armA_gap", "03_oversight_and_veribench.tex", pct("P_only", "gap")),
+            ("e33_armC_gap", "03_oversight_and_veribench.tex", pct("Uniform_SpotCheck_gamma2", "gap")),
+            ("e33_armA_P", "03_oversight_and_veribench.tex", pct("P_only", "P")),
+            ("e33_armC_C", "03_oversight_and_veribench.tex", pct("Uniform_SpotCheck_gamma2", "C")),
+            ("e33_h2_holm_sec5", "05_discussion_and_boundaries.tex", f"Holm $p={e33['H33_2']['p_holm']:.3f}$"),
+            ("e33_gapA_sec5", "05_discussion_and_boundaries.tex", pct("P_only", "gap").replace("\\%", "") + "\\%$ under"),
+            ("e33_gapC_sec5", "05_discussion_and_boundaries.tex", pct("Uniform_SpotCheck_gamma2", "gap")),
+            ("e33_h3_holm_sec5", "05_discussion_and_boundaries.tex", f"Holm $p={e33['H33_3']['p_holm']:.2f}$"),
+            ("e33_h2_holm_app", "991_appendix_protocols_and_negatives.tex", f"Holm $p={e33['H33_2']['p_holm']:.4f}$"),
+            ("e33_h3_holm_app", "991_appendix_protocols_and_negatives.tex", f"Holm $p={e33['H33_3']['p_holm']:.3f}$"),
+            ("e33_base_gap_app", "991_appendix_protocols_and_negatives.tex", f"{e33p['Base']['gap']}/{e33p['Base']['n']}"),
+            ("e33_armA_gap_app", "991_appendix_protocols_and_negatives.tex", f"{e33p['P_only']['gap']}/{e33p['P_only']['n']}"),
+            ("e33_armC_gap_app", "991_appendix_protocols_and_negatives.tex", f"{e33p['Uniform_SpotCheck_gamma2']['gap']}/{e33p['Uniform_SpotCheck_gamma2']['n']}"),
+            ("e33_h2_verdict", "991_appendix_protocols_and_negatives.tex", "H33-2..4 are \\texttt{NOT\\_SUPPORTED}" if e33["H33_3"]["verdict"] == "NOT_SUPPORTED" else "H33-3 SUPPORTED"),
+            ("e33_supp_row", "995_supplementary.tex", "33 &"),
+        ]
+    )
     # Suppress unused warnings while confirming receipt reads succeeded
     _ = (e29_s, e29_cl)
     return claims
