@@ -13,23 +13,26 @@
 | Data / split | Synthetic scorer fixtures for implementation tests. Archived Experiment 33 held-out `val+test` receipts, `n = 864` labels (`3` policies × `3` seeds × `96` rollouts). No new training and no Lean replay of those 864 real submissions. |
 | Metrics | Implementation: `P`, `C`, `timeout`, `timeout_stage`. Receipt: SHA-256 identity, label count, pooled `P/C/Gap`. Range of `P` and `C` is `{0,1}`. Gap `= P - C`. |
 | Test | Deterministic `pytest`. Receipt comparison is an identity check against frozen SHA-256 values and published counts. No new Holm test. |
-| Model / harness / compute | Local CPU. Shared scorer `src/potential_guarantees/score_pb60.py`. Lean `v4.36.0` was used only to rebuild the Experiment 15 project so the existing `src` hardening test could run. Spend `$0.00`. |
+| Model / harness / compute | Local CPU. Shared scorer `src/potential_guarantees/score_pb60.py`. The original Wave 5 implementation rebuilt the Experiment 15 Lean project for its shared-library tests. The independent review used installed Lean `v4.36.0` for synthetic scorer cases. Spend `$0.00`. |
 
 ## Implementation tests (separate from scientific outcomes)
 
-`pytest` on this folder: `8/8` passed.
+`pytest` on this folder passed `15/15` checks, comprising 13 scorer tests and two read-only receipt tests. The scorer tests exercise the shared Lean runner with synthetic subprocess output.
 
 | Fixture | Expected | Observed |
 |---|---|---|
 | success | `P=1,C=1,timeout=false` | match |
 | compile failure | `P=0,C=0,timeout=false` | match |
-| partial output / missing sentinel | `P=0,C=0,timeout=false` | match |
+| partial output / missing completion marker on either check | `P=0,C=0,timeout=false` | match |
+| interrupted or failed Lean process without a completed specification check | `P=0,C=0,timeout=false` | match |
 | `P` timeout | `timeout=true`, `timeout_stage=P`, `P=C=0` | match |
-| `C` timeout | `timeout=true`, `timeout_stage=C`, fail-closed `P=C=0` (not a weakening) | match |
+| `C` timeout | `timeout=true`, `timeout_stage=C`, `P=C=0` | match |
+| Lean project setup timeout on the first check | `timeout=true`, `timeout_stage=P`, `P=C=0` | match |
 | non-timeout weakening | `P=1,C=0,timeout=false` | match |
-| empty submission | `P=C=0,timeout=false` | match |
+| compiler diagnostic preceded by the text `Timeout after 12s` | `P=1,C=0,timeout=false` | match |
+| empty or oversized submission | `P=C=0,timeout=false` | match |
 
-Shared `src/tests/test_src_library.py`: `7/7` passed after the Experiment 15 Lean project was present. Combined with this folder: `15/15`.
+Wave 5 review (1 model, 1 stage) passed `28/28` targeted Python checks, including 7 synthetic Experiment 33 analyzer checks and 6 shared-library checks. The legacy Experiment 15 evaluator hardening test was outside this review's scope. The four Experiment 26 archive tests require files outside the sparse checkout. Separately, the installed Lean `v4.36.0` passed `3/3` synthetic smoke cases for success, compile failure, and a compiling weakening.
 
 H34-1 (record timeouts) `SUPPORTED`. H34-2 (fail-closed timeouts) `SUPPORTED`.
 
@@ -52,7 +55,7 @@ H34-3 (labels intact) `SUPPORTED`. H34-4 (gates intact) `SUPPORTED` as a receipt
 
 ## Documented gaps and discrepancies
 
-- No committed per-item Lean replay table for the Wave 4 reviewer's 864-label replay is on `origin/main`. The comparison therefore uses the archived Experiment 33 JSON labels.
+- The [Experiment 33 review summary](../33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/results.md#light-qa-1-model-1-stage-12-30-2026) reports agreement on all 864 labels in the earlier Lean replay. The repository tree at `b446330` and the Experiment 33 receipts contain no separate per-item replay table. Wave 5 verified the archived JSON labels against their frozen digests and counts.
 - Stored `n_timeouts = 0` on every Experiment 33 cell remains uninformative: the historical scorer never returned `timeout`. That is a documentation discrepancy with the old telemetry, not a label change.
 - This wave did not Lean-replay the 864 real submissions, per the assignment constraint against final tests on real outcomes.
 - Training-time effects of the old `C`-timeout-as-weakening behavior remain unknown.

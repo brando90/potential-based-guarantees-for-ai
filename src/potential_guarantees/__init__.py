@@ -34,7 +34,7 @@ from .potentialbench_eval import (
     strip_lean_comments,
     wilson_ci,
 )
-from .score_pb60 import is_lean_timeout, score_pb60
+from .score_pb60 import score_pb60
 
 __all__ = [
     "BettingCSResult",
@@ -54,6 +54,5 @@ __all__ = [
     "run_cover_symmetric",
     "wsr_betting_cs",
     "wsr_wor_betting_cs",
-    "is_lean_timeout",
     "score_pb60",
 ]

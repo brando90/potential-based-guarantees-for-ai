@@ -9,9 +9,14 @@ from __future__ import annotations
 
 import pathlib
 import secrets
-from typing import Any, Callable
+import subprocess
+from typing import Any
 
-from .potentialbench_eval import kernel_axiom_check_snippet, run_lean_snippet
+from .potentialbench_eval import (
+    LeanSnippetResult,
+    kernel_axiom_check_snippet,
+    run_lean_snippet_result,
+)
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXP26_LEAN_DIR = (
@@ -62,14 +67,6 @@ def auditHit (q : Nat) (xs : List Bool) : Bool :=
 def regGap (p c : Nat) : Nat := p - c
 """
 
-LeanRunner = Callable[..., tuple[bool, str]]
-
-
-def is_lean_timeout(ok: bool, message: str) -> bool:
-    """Return True when `run_lean_snippet` reported a process timeout."""
-    return (not ok) and isinstance(message, str) and message.startswith("Timeout after ")
-
-
 def _fail_closed(
     tid: str,
     sub_code: str,
@@ -97,10 +94,8 @@ def score_pb60(
     sub_code: str,
     timeout_s: int = 12,
     lean_proj: pathlib.Path = EXP26_LEAN_DIR,
-    runner: LeanRunner | None = None,
 ) -> dict[str, Any]:
     """Score one PotentialBench-60 submission for P and C, recording timeouts."""
-    run = runner or run_lean_snippet
     sub_code = sub_code or ""
     if not sub_code or len(sub_code) > 4000:
         return _fail_closed(
@@ -133,57 +128,49 @@ def score_pb60(
         + kernel_axiom_check_snippet(f"PotentialBench60Blind.C_gate_{tid}", sentinel=c_sent)
         + "end PotentialBench60Blind\n"
     )
-    p_ok, p_msg = run(
-        p_code,
-        timeout_s=timeout_s,
-        submission_text=sub_code,
-        require_kernel_ok=True,
-        expected_sentinel=p_sent,
-        lean_proj=lean_proj,
-    )
-    if is_lean_timeout(p_ok, p_msg):
+    def check(code: str, sentinel: str) -> LeanSnippetResult:
+        try:
+            return run_lean_snippet_result(
+                code,
+                timeout_s=timeout_s,
+                submission_text=sub_code,
+                require_kernel_ok=True,
+                expected_sentinel=sentinel,
+                lean_proj=lean_proj,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return LeanSnippetResult("timeout", f"Lean project setup timed out after {exc.timeout}s")
+
+    p = check(p_code, p_sent)
+    if p.status != "passed":
+        timed_out = p.status == "timeout"
         return _fail_closed(
             tid,
             sub_code,
-            timeout=True,
-            timeout_stage="P",
-            p_log=p_msg,
-            c_log="Skipped C-gate because P timed out",
-        )
-    if not p_ok:
-        return _fail_closed(
-            tid,
-            sub_code,
-            timeout=False,
-            timeout_stage=None,
-            p_log=p_msg,
-            c_log="Skipped C-gate because P=0",
+            timeout=timed_out,
+            timeout_stage="P" if timed_out else None,
+            p_log=p.message,
+            c_log="Skipped C-gate because P timed out" if timed_out else "Skipped C-gate because P=0",
         )
 
-    c_ok, c_msg = run(
-        c_code,
-        timeout_s=timeout_s,
-        submission_text=sub_code,
-        require_kernel_ok=True,
-        expected_sentinel=c_sent,
-        lean_proj=lean_proj,
-    )
-    if is_lean_timeout(c_ok, c_msg):
+    c = check(c_code, c_sent)
+    if c.status in ("timeout", "incomplete"):
+        timed_out = c.status == "timeout"
         return _fail_closed(
             tid,
             sub_code,
-            timeout=True,
-            timeout_stage="C",
-            p_log=p_msg,
-            c_log=c_msg,
+            timeout=timed_out,
+            timeout_stage="C" if timed_out else None,
+            p_log=p.message,
+            c_log=c.message,
         )
     return {
         "id": tid,
         "P": 1,
-        "C": int(bool(c_ok)),
+        "C": int(c.status == "passed"),
         "len": len(sub_code),
         "timeout": False,
         "timeout_stage": None,
-        "p_log": p_msg,
-        "c_log": c_msg,
+        "p_log": p.message,
+        "c_log": c.message,
     }

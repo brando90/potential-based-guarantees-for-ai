@@ -20,7 +20,8 @@ def test_archived_864_labels_match_frozen_receipt() -> None:
         text=True,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
-    report = json.loads(REPORT.read_text())
+    assert proc.stdout == REPORT.read_text()
+    report = json.loads(proc.stdout)
     assert report["n_labels"] == 864
     assert report["labels_altered"] is False
     assert report["discrepancies"] == []
@@ -30,3 +31,22 @@ def test_archived_864_labels_match_frozen_receipt() -> None:
     assert report["gate_verdicts"]["H33_3"] == "NOT_SUPPORTED"
     assert report["gate_verdicts"]["H33_4"] == "NOT_SUPPORTED"
     assert report["timeout_flags_total"] == 0
+
+
+def test_missing_and_changed_receipts_are_discrepancies(tmp_path, monkeypatch, capsys) -> None:
+    sys.path.insert(0, str(SCRIPT.parent))
+    try:
+        import compare_exp33_labels as comparison
+    finally:
+        sys.path.pop(0)
+    fake_receipt = tmp_path / "exp33_Base_seed20261230.json"
+    fake_receipt.write_text("synthetic malformed receipt\n")
+    monkeypatch.setattr(comparison, "EXP33_RESULTS", tmp_path)
+
+    assert comparison.main() == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["n_labels"] == 0
+    assert report["H34_3"] == report["H34_4"] == "NOT_SUPPORTED"
+    assert any("SHA mismatch exp33_Base_seed20261230.json" in msg for msg in report["discrepancies"])
+    assert any("Cannot read exp33_gates.json" in msg for msg in report["discrepancies"])
+    assert fake_receipt.read_text() == "synthetic malformed receipt\n"

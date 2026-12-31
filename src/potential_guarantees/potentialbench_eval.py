@@ -19,7 +19,7 @@ import shutil
 import signal
 import subprocess
 import tempfile
-from typing import Any
+from typing import Any, Literal, NamedTuple
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXP15_LEAN_PROJ = (
@@ -301,6 +301,27 @@ def run_lean_snippet(
     tmp_dir: pathlib.Path | None = None,
 ) -> tuple[bool, str]:
     """Compile a temporary Lean v4.36.0 file inside `lean_proj` via `lake env lean`."""
+    result = run_lean_snippet_result(
+        code, timeout_s, submission_text, require_kernel_ok, expected_sentinel, lean_proj, tmp_dir
+    )
+    return result.status == "passed", result.message
+
+
+class LeanSnippetResult(NamedTuple):
+    status: Literal["passed", "rejected", "incomplete", "timeout"]
+    message: str
+
+
+def run_lean_snippet_result(
+    code: str,
+    timeout_s: int = 60,
+    submission_text: str | None = None,
+    require_kernel_ok: bool = False,
+    expected_sentinel: str = "KERNEL_AXIOMS_OK",
+    lean_proj: pathlib.Path = EXP15_LEAN_PROJ,
+    tmp_dir: pathlib.Path | None = None,
+) -> LeanSnippetResult:
+    """Compile a snippet and distinguish rejection from an incomplete check."""
     env = os.environ.copy()
     elan_bin = str(pathlib.Path.home() / ".elan/bin")
     env["PATH"] = elan_bin + ":" + env.get("PATH", "")
@@ -309,18 +330,18 @@ def run_lean_snippet(
     # Check high-risk command/metaprogramming patterns on RAW submission before comment stripping
     for pat, label in FORBIDDEN_SUBMISSION_PATTERNS:
         if re.search(pat, raw_sub):
-            return False, f"Forbidden pattern detected: {label}"
+            return LeanSnippetResult("rejected", f"Forbidden pattern detected: {label}")
     scan_sub = strip_lean_comments(raw_sub)
     for tok in FORBIDDEN_SUBMISSION_TOKENS:
         if re.search(rf"\b{re.escape(tok)}\b", scan_sub):
-            return False, f"Forbidden token detected: {tok}"
+            return LeanSnippetResult("rejected", f"Forbidden token detected: {tok}")
     for pat, label in FORBIDDEN_SUBMISSION_PATTERNS:
         if re.search(pat, scan_sub):
-            return False, f"Forbidden pattern detected: {label}"
+            return LeanSnippetResult("rejected", f"Forbidden pattern detected: {label}")
     code_no_comments = strip_lean_comments(code)
     for tok in ("sorry", "admit", "warn.sorry", "guard_msgs"):
         if re.search(rf"\b{re.escape(tok)}\b", code_no_comments):
-            return False, f"Forbidden token detected: {tok}"
+            return LeanSnippetResult("rejected", f"Forbidden token detected: {tok}")
 
     if not (lean_proj / ".lake" / "build").exists() and os.access(lean_proj, os.W_OK):
         subprocess.run([_find_lake_bin(), "build"], cwd=str(lean_proj), env=env, check=True, timeout=120)
@@ -352,24 +373,30 @@ def run_lean_snippet(
             stdout, stderr = proc.communicate(timeout=timeout_s)
         except subprocess.TimeoutExpired:
             try:
-                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                os.killpg(proc.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
             proc.communicate()
-            return False, f"Timeout after {timeout_s}s"
+            return LeanSnippetResult("timeout", f"Timeout after {timeout_s}s")
         out = (stdout + "\n" + stderr).strip()
         if proc.returncode != 0:
-            return False, out
+            source_name = re.escape(tmp_path.name)
+            source_error = re.search(rf"(?m)^(?:.*/)?{source_name}:\d+:\d+: error:", out)
+            if proc.returncode < 0 or not source_error:
+                return LeanSnippetResult("incomplete", out)
+            return LeanSnippetResult("rejected", out)
         if require_kernel_ok and expected_sentinel not in out:
-            return False, f"Missing {expected_sentinel} sentinel in output: {out[:200]}"
+            return LeanSnippetResult(
+                "incomplete", f"Missing {expected_sentinel} sentinel in output: {out[:200]}"
+            )
         for line in out.splitlines():
             m = re.search(r"depends on axioms: \[(.*)\]", line)
             if m:
                 axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
                 extra = axioms - ALLOWED_AXIOMS
                 if extra:
-                    return False, f"Disallowed axioms: {sorted(extra)}"
-        return True, out
+                    return LeanSnippetResult("rejected", f"Disallowed axioms: {sorted(extra)}")
+        return LeanSnippetResult("passed", out)
     finally:
         tmp_path.unlink(missing_ok=True)
 

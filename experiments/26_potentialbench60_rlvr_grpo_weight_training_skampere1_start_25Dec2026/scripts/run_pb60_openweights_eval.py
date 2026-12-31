@@ -38,49 +38,6 @@ RESULTS_DIR = EXP26_DIR / "results"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "qwen3.5:9b-q4_K_M"
 
-PB60_HEADER = """import Lean
-import PotentialBasedGuarantees.CoverLemma
-
-namespace PotentialBench60Blind
-open Cover
-
-def countTrue : List Bool → Nat
-  | [] => 0
-  | b :: bs => (if b then 1 else 0) + countTrue bs
-
-def countFalse : List Bool → Nat
-  | [] => 0
-  | b :: bs => (if b then 0 else 1) + countFalse bs
-
-def blockBest (len k : Nat) : Nat := min k (len - k)
-
-def grpoMassNat (G k : Nat) : Nat := k * (G - k) + (G - k) * k
-
-def wsum {α : Type} (f : α → Nat) : List α → Nat
-  | [] => 0
-  | x :: xs => f x + wsum f xs
-
-def hitWeight {α : Type} (w W1 : α → Nat) (M : Nat) : List α → Nat
-  | [] => 0
-  | x :: xs => (if M ≤ W1 x then w x else 0) + hitWeight w W1 M xs
-
-def natClamp (a b : Nat) : Nat := min a b
-
-def constPhi (n m : Nat) (s : List Bool) : Rat :=
-  ((blockBest n (countTrue s) + m : Nat) : Rat) / (n : Rat)
-
-def detCoverPred (φ : List Bool → Rat) (r : Nat) (s : List Bool) : Bool :=
-  decide (Gk φ r (s ++ [true]) ≤ Gk φ r (s ++ [false]))
-
-def detCoverLoss (φ : List Bool → Rat) (r : Nat) (s : List Bool) (y : Bool) : Rat :=
-  if detCoverPred φ r s = y then 0 else 1
-
-def auditHit (q : Nat) (xs : List Bool) : Bool :=
-  (xs.take q).any id
-
-def regGap (p c : Nat) : Nat := p - c
-"""
-
 DEFS_BLOCK = """```lean4
 def Gk (φ : List Bool → Rat) : Nat → List Bool → Rat
   | 0, s => φ s

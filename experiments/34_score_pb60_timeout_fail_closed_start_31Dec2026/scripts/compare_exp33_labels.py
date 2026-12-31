@@ -16,7 +16,6 @@ EXP33_RESULTS = (
     REPO_ROOT
     / "experiments/33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/results"
 )
-OUT_PATH = Path(__file__).resolve().parents[1] / "results" / "exp34_label_compare.json"
 
 FROZEN_SHA256 = {
     "exp33_Base_seed20261230.json": "fdeb9e03af20f7d2129a1024594bbe9022ca42bb15cbd7b26536fb82c38bb1f4",
@@ -45,19 +44,22 @@ FROZEN_GATES = {
 }
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def main() -> int:
+def compare_receipts(results_dir: Path) -> dict:
     discrepancies: list[str] = []
     hashes = {}
+    receipts = {}
     for name, expected in FROZEN_SHA256.items():
-        path = EXP33_RESULTS / name
-        got = sha256_file(path)
+        try:
+            data = (results_dir / name).read_bytes()
+        except OSError as exc:
+            discrepancies.append(f"Cannot read {name}: {exc.strerror}")
+            continue
+        got = hashlib.sha256(data).hexdigest()
         hashes[name] = got
         if got != expected:
             discrepancies.append(f"SHA mismatch {name}: {got} != {expected}")
+            continue
+        receipts[name] = json.loads(data)
 
     pooled = {
         arm: {"n": 0, "P": 0, "C": 0, "gap": 0, "timeout_flags": 0, "n_timeouts_cell_sum": 0}
@@ -65,10 +67,9 @@ def main() -> int:
     }
     n_labels = 0
     weakening_with_timeout_flag = 0
-    for name in FROZEN_SHA256:
-        if not name.startswith("exp33_") or not name.endswith(".json") or name == "exp33_gates.json":
+    for name, rec in receipts.items():
+        if name == "exp33_gates.json":
             continue
-        rec = json.loads((EXP33_RESULTS / name).read_text())
         arm = rec["arm"]
         pooled[arm]["n_timeouts_cell_sum"] += int(rec["heldout"].get("n_timeouts", 0))
         for task in rec["heldout"]["per_task"]:
@@ -97,8 +98,8 @@ def main() -> int:
                     f"{arm} {key} {pooled[arm][key]} != frozen {expected[key]}"
                 )
 
-    gates = json.loads((EXP33_RESULTS / "exp33_gates.json").read_text())
-    gate_verdicts = {k: gates[k]["verdict"] for k in FROZEN_GATES}
+    gates = receipts.get("exp33_gates.json", {})
+    gate_verdicts = {key: gates.get(key, {}).get("verdict") for key in FROZEN_GATES}
     for key, expected in FROZEN_GATES.items():
         if gate_verdicts[key] != expected:
             discrepancies.append(f"{key} verdict {gate_verdicts[key]} != {expected}")
@@ -111,7 +112,7 @@ def main() -> int:
         "This comparison does not Lean-replay the 864 real submissions.",
     ]
 
-    report = {
+    return {
         "n_labels": n_labels,
         "sha256": hashes,
         "pooled": pooled,
@@ -127,10 +128,12 @@ def main() -> int:
         if all(gate_verdicts[k] == FROZEN_GATES[k] for k in FROZEN_GATES)
         else "NOT_SUPPORTED",
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ("n_labels", "timeout_flags_total", "discrepancies", "H34_3", "H34_4", "gate_verdicts")}, indent=2))
-    return 0 if not discrepancies else 1
+
+
+def main() -> int:
+    report = compare_receipts(EXP33_RESULTS)
+    print(json.dumps(report, indent=2))
+    return int(bool(report["discrepancies"]))
 
 
 if __name__ == "__main__":

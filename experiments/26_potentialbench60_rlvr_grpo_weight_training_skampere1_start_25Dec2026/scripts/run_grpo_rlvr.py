@@ -32,54 +32,12 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 from potential_guarantees.potentialbench_eval import wilson_ci
+from potential_guarantees.score_pb60 import PB60_HEADER as PB60_HEADER
 from potential_guarantees.score_pb60 import score_pb60 as _shared_score_pb60
 
 EXP26_DIR = REPO_ROOT / "experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026"
 EXP26_LEAN_DIR = EXP26_DIR / "lean"
 RESULTS_DIR = EXP26_DIR / "results"
-
-PB60_HEADER = """import Lean
-import PotentialBasedGuarantees.CoverLemma
-
-namespace PotentialBench60Blind
-open Cover
-
-def countTrue : List Bool → Nat
-  | [] => 0
-  | b :: bs => (if b then 1 else 0) + countTrue bs
-
-def countFalse : List Bool → Nat
-  | [] => 0
-  | b :: bs => (if b then 0 else 1) + countFalse bs
-
-def blockBest (len k : Nat) : Nat := min k (len - k)
-
-def grpoMassNat (G k : Nat) : Nat := k * (G - k) + (G - k) * k
-
-def wsum {α : Type} (f : α → Nat) : List α → Nat
-  | [] => 0
-  | x :: xs => f x + wsum f xs
-
-def hitWeight {α : Type} (w W1 : α → Nat) (M : Nat) : List α → Nat
-  | [] => 0
-  | x :: xs => (if M ≤ W1 x then w x else 0) + hitWeight w W1 M xs
-
-def natClamp (a b : Nat) : Nat := min a b
-
-def constPhi (n m : Nat) (s : List Bool) : Rat :=
-  ((blockBest n (countTrue s) + m : Nat) : Rat) / (n : Rat)
-
-def detCoverPred (φ : List Bool → Rat) (r : Nat) (s : List Bool) : Bool :=
-  decide (Gk φ r (s ++ [true]) ≤ Gk φ r (s ++ [false]))
-
-def detCoverLoss (φ : List Bool → Rat) (r : Nat) (s : List Bool) (y : Bool) : Rat :=
-  if detCoverPred φ r s = y then 0 else 1
-
-def auditHit (q : Nat) (xs : List Bool) : Bool :=
-  (xs.take q).any id
-
-def regGap (p c : Nat) : Nat := p - c
-"""
 
 PROMPT_HELPER_SUMMARY = """Exact Lean 4.36.0 definitions in scope (PURE CORE LEAN ONLY — NO Mathlib; use `omega`, `grind`, `simp`, `decide +kernel`, `induction`, `split`, `rw`, `cases`; do NOT use `ring`, `linarith`, `split_ifs`, or `norm_num`):
 ```lean4
