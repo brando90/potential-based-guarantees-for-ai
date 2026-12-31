@@ -70,6 +70,7 @@ def task_rates(runs: list[dict[str, Any]], key: str) -> tuple[list[str], np.ndar
     ids = [t["id"] for t in runs[0]["heldout"]["per_task"]]
     acc = {i: [] for i in ids}
     for r in runs:
+        assert [t["id"] for t in r["heldout"]["per_task"]] == ids, "task order differs across seeds"
         for t in r["heldout"]["per_task"]:
             acc[t["id"]].extend(int(s[key]) for s in t["samples"])
     return ids, np.array([np.mean(acc[i]) for i in ids])
@@ -130,7 +131,9 @@ def analyze(results_dir: pathlib.Path) -> dict[str, Any]:
     raw = []
     for h, hi, lo, key, label in contrasts:
         ids, r_hi = task_rates([valid[(hi, s)] for s in complete_seeds], key)
-        _, r_lo = task_rates([valid[(lo, s)] for s in complete_seeds], key)
+        ids_lo, r_lo = task_rates([valid[(lo, s)] for s in complete_seeds], key)
+        assert ids == ids_lo, "held-out task order differs between policies; refusing to pair"
+
         d = r_hi - r_lo
         p = exact_signflip_p(d)
         ci = bootstrap_ci(d)
