@@ -8,6 +8,7 @@ Equally, pre-registered negative gates prevent over-claiming: anytime-valid stop
 
 \paragraph{Limitations.}
 Exps~00--28 and~30 ran on CPU, frozen public datasets, core Lean~4.36.0, and a 2-step A100 smoke check (Exp~26, H2/H3 \texttt{NOT\_ESTABLISHED}); Exp~29 ran 2-seed 36-step \texttt{DeepSeek-Prover-V2-7B} LoRA GRPO on H200 (0/4{,}608 weakenings; demo overlap \texttt{pb60\_55} verified via clean $n=23$ sensitivity); and Exp~31 trained a 21-parameter prompt policy (0 weight updates) over 12{,}528 \texttt{Qwen3-14B}/\texttt{32B} rollouts, where $76.6\%$ \texttt{32B} vs.\ $6.5\%$ \texttt{14B} fail-closed 30\,s timeouts (zero-timeout \texttt{14B} seeds: gap $41.1\%\to 17.2\%$) and 12/24 zero-$C$ tasks (12--18/24 pairwise $C$ ties) left conjunctive Holm--Bonferroni gates \texttt{NOT\_SUPPORTED}.
+Exp~32 then applied mixed-support Regime~M prompts to 4-bit \texttt{DeepSeek-Prover-V2-7B} QLoRA on an A4000: Base held-out \texttt{val+test} scored $P=C=23/96$ with gap $0/96$ (H32-1 \texttt{NOT\_SUPPORTED}); remaining weight-updated held-out arms were unharvested at the Wave~3 cutoff (H32-2..H32-4 \texttt{NOT\_ESTABLISHED}).
 Exp~01 replay awaits public release of the missing pre-RL probe table.
 
 \clearpage

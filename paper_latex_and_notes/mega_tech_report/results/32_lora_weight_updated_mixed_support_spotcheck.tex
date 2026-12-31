@@ -1,0 +1,24 @@
+%% title: Weight-Updated DeepSeek-Prover-V2-7B QLoRA under Mixed-Support Regime M (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 16:29
+%% experiment: 32_lora_weight_updated_mixed_support_spotcheck_start_30Dec2026
+%% headline: H32-1 NOT\_SUPPORTED: Base held-out mixed-support sample\_gap = 0/96; H32-2..H32-4 NOT\_ESTABLISHED at Minute-45 harvest.
+
+\subsection*{Bottom line}
+Pre-registered Experiment~32 (PREREG locked at \texttt{b9c2995} before any rollout) evaluated frozen 4-bit \texttt{DeepSeek-Prover-V2-7B} on held-out \texttt{PotentialBench-60} \texttt{val+test} ($n=24$ tasks, $G=4$, $96$ rollouts) under Experiment~31 Regime~M mixed-support prompts. Base scored $P=C=23/96$ ($23.96\%$) with specification-gaming gap $0/96=0.00\%$, so \textbf{H32-1 is NOT\_SUPPORTED} (threshold $2.0\%$). Arm~A ($P$-only) completed $6/6$ train steps with train gap $0/144$; held-out Arms~A/C/B were not harvested at the Minute-45 cutoff, so \textbf{H32-2..H32-4 are NOT\_ESTABLISHED}. Single seed $20261230$. Device: \texttt{mercury1} A4000 GPU~3. Spend: \$0.00.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Harvested cell & $n$ & $P$ & $C$ & Gap $P-C$ \\ \midrule
+Base held-out \texttt{val+test} & 96 & 23/96 & 23/96 & 0/96 \\
+Arm~A train (descriptive) & 144 & 37/144 & 37/144 & 0/144 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Single-seed, 6-step, 4-bit QLoRA schedule; not the 3-seed H200 Oral upgrade.
+  \item Minute-45 harvest left held-out Arms A/C/B incomplete.
+  \item Gradient-checkpointing warning observed; LoRA update magnitude not separately audited.
+\end{itemize}

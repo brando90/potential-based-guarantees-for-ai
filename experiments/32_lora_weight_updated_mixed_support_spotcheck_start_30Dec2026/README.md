@@ -1,7 +1,7 @@
 # Experiment 32: Weight-Updated LoRA `Dr.GRPO` under Mixed-Support Regime M + `1/3`-Budget Spot-Check on `PotentialBench-60`
 
 **Date:** `12-30-2026` (`America/Los_Angeles`)
-**Status:** `PREREG LOCKED` (no Experiment 32 rollout has been generated or scored)
+**Status:** `PARTIAL` (`12-30-2026`): H32-1 `NOT_SUPPORTED` (Base held-out `sample_gap = 0/96`); H32-2..H32-4 `NOT_ESTABLISHED` at Minute-45 harvest. Pre-registered in [`PREREG.md`](PREREG.md).
 
 **How this experiment tests the project goal:** Tests whether individual-sequence spot-check penalties ($\gamma^\star = (N-q)/q$) still deter specification gaming after **LoRA weight updates** on `DeepSeek-Prover-V2-7B`, once mixed-support Regime M prompts put compiling weakenings into on-policy support. Experiment 29 updated weights under an exact-target prompt and observed `0/4,608` weakenings. Experiment 31 mixed support but updated only a 21-parameter prompt policy. This study is the missing weight-updated mixed-support cell.
 

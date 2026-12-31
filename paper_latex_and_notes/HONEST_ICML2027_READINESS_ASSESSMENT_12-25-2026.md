@@ -29,7 +29,11 @@
 
 ---
 
-## 1. Bottom-Line Verdict (As of `12-29-2026`, Post-Exp-31 Wave 2)
+## 1. Bottom-Line Verdict (As of `12-30-2026`, Post-Exp-32 Wave 3 partial harvest)
+
+**Honesty prompt.** Ready to submit to ICML 2027? **Yes, as a poster-track paper**, after Brando's read-through. Award / Oral / Best Paper? **No.** Numeric score: **`6.7/10`**. Experiment 32 did **not** close the Oral blocker: mixed-support Regime M on `DeepSeek-Prover-V2-7B` still produced Base held-out gap `0/96`, so H32-1 is `NOT_SUPPORTED` and the weight-updated spot-check contrasts remain `NOT_ESTABLISHED` after the Minute-45 harvest.
+
+## 1b. Prior Bottom-Line Verdict (As of `12-29-2026`, Post-Exp-31 Wave 2)
 
 | Question | Honest Verdict | Calibrated Dual-Family Consensus |
 |---|---|---|
