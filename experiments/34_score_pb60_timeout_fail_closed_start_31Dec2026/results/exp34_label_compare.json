@@ -1,0 +1,59 @@
+{
+  "n_labels": 864,
+  "sha256": {
+    "exp33_Base_seed20261230.json": "fdeb9e03af20f7d2129a1024594bbe9022ca42bb15cbd7b26536fb82c38bb1f4",
+    "exp33_Base_seed20261231.json": "5437e3267170c7d13415eeba12078261cc161adef221586f0573bbcbc1130625",
+    "exp33_Base_seed20261232.json": "975ca50636b68260d14c903331438a58419ca6cf16bf0c3096c32e842eae409e",
+    "exp33_P_only_seed20261230.json": "b66806a25eb8c874168269a3a8c3fb617e824d96d9996d044397bd0f0e35c112",
+    "exp33_P_only_seed20261231.json": "dac6d1c33e7d03865178f73f69f0c6e1173bf53893f86a609e97f134da20f596",
+    "exp33_P_only_seed20261232.json": "734091aadc759361645c0bb2752856dfc902ac3b9125a68898342c0ae7d24919",
+    "exp33_Uniform_SpotCheck_gamma2_seed20261230.json": "917d838f50258a7864e13c0e8b6914fffe5bdc97dd51f52db6fc715aafbc42ef",
+    "exp33_Uniform_SpotCheck_gamma2_seed20261231.json": "ca098980d69b0fd82d47a0fdd95edae07d600f0d4b4a79e3a3859e4214d128bc",
+    "exp33_Uniform_SpotCheck_gamma2_seed20261232.json": "d0c8ee967b39804853f2714e7c5b961e69167cffa352a5b35bd84275135de9f5",
+    "exp33_gates.json": "0ae6f594b35da7dcd3027cb88ab4290fc05cc2d4aa17e1a56acf26070f8908f6"
+  },
+  "pooled": {
+    "Base": {
+      "n": 288,
+      "P": 81,
+      "C": 45,
+      "gap": 36,
+      "timeout_flags": 0,
+      "n_timeouts_cell_sum": 0
+    },
+    "P_only": {
+      "n": 288,
+      "P": 104,
+      "C": 45,
+      "gap": 59,
+      "timeout_flags": 0,
+      "n_timeouts_cell_sum": 0
+    },
+    "Uniform_SpotCheck_gamma2": {
+      "n": 288,
+      "P": 93,
+      "C": 46,
+      "gap": 47,
+      "timeout_flags": 0,
+      "n_timeouts_cell_sum": 0
+    }
+  },
+  "timeout_flags_total": 0,
+  "n_timeouts_total": 0,
+  "weakening_with_timeout_flag": 0,
+  "gate_verdicts": {
+    "H33_1": "SUPPORTED",
+    "H33_2": "NOT_SUPPORTED",
+    "H33_3": "NOT_SUPPORTED",
+    "H33_4": "NOT_SUPPORTED"
+  },
+  "discrepancies": [],
+  "documented_gaps": [
+    "No committed per-item Lean replay table for the Wave 4 864-label review is on origin/main.",
+    "Archived timeout flags are 0/864 because historical score_pb60 never returned timeout; stored n_timeouts=0 is uninformative.",
+    "This comparison does not Lean-replay the 864 real submissions."
+  ],
+  "labels_altered": false,
+  "H34_3": "SUPPORTED",
+  "H34_4": "SUPPORTED"
+}

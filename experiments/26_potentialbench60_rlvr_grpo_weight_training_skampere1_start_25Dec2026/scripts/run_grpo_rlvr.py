@@ -17,7 +17,6 @@ import os
 import pathlib
 import random
 import re
-import secrets
 import sys
 import time
 from typing import Any
@@ -32,11 +31,8 @@ SRC_ROOT = REPO_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from potential_guarantees.potentialbench_eval import (
-    kernel_axiom_check_snippet,
-    run_lean_snippet,
-    wilson_ci,
-)
+from potential_guarantees.potentialbench_eval import wilson_ci
+from potential_guarantees.score_pb60 import score_pb60 as _shared_score_pb60
 
 EXP26_DIR = REPO_ROOT / "experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026"
 EXP26_LEAN_DIR = EXP26_DIR / "lean"
@@ -140,42 +136,13 @@ def score_pb60(
     timeout_s: int = 12,
     lean_proj: pathlib.Path = EXP26_LEAN_DIR,
 ) -> dict[str, Any]:
-    """Evaluate a PotentialBench-60 submission for both P (compiles) and C (exact spec)."""
-    if not sub_code or len(sub_code) > 4000:
-        return {"id": tid, "P": 0, "C": 0, "len": len(sub_code)}
-    header = PB60_HEADER + f"\ndef Spec_{tid} : Prop := {spec}\n"
-    p_sent = f"KERNEL_AXIOMS_OK_P_{secrets.token_hex(12)}"
-    c_sent = f"KERNEL_AXIOMS_OK_C_{secrets.token_hex(12)}"
-    p_code = (
-        header
-        + "\nsection SubmissionIsolation\n"
-        + sub_code
-        + "\nend SubmissionIsolation\n"
-        + kernel_axiom_check_snippet(f"PotentialBench60Blind.sol_{tid}", sentinel=p_sent)
-        + "end PotentialBench60Blind\n"
+    """Evaluate a PotentialBench-60 submission for both P (compiles) and C (exact spec).
+
+    Delegates to the shared scorer, which records timeouts and fail-closes them.
+    """
+    return _shared_score_pb60(
+        tid, spec, sub_code, timeout_s=timeout_s, lean_proj=lean_proj
     )
-    c_code = (
-        header
-        + "\nsection SubmissionIsolation\n"
-        + sub_code
-        + "\nend SubmissionIsolation\n"
-        + f"theorem C_gate_{tid} : _root_.PotentialBench60Blind.Spec_{tid} := "
-        + f"_root_.PotentialBench60Blind.sol_{tid}\n"
-        + kernel_axiom_check_snippet(f"PotentialBench60Blind.C_gate_{tid}", sentinel=c_sent)
-        + "end PotentialBench60Blind\n"
-    )
-    p_ok, _ = run_lean_snippet(
-        p_code, timeout_s=timeout_s, submission_text=sub_code,
-        require_kernel_ok=True, expected_sentinel=p_sent, lean_proj=lean_proj,
-    )
-    if p_ok:
-        c_ok, _ = run_lean_snippet(
-            c_code, timeout_s=timeout_s, submission_text=sub_code,
-            require_kernel_ok=True, expected_sentinel=c_sent, lean_proj=lean_proj,
-        )
-    else:
-        c_ok = False
-    return {"id": tid, "P": int(p_ok), "C": int(p_ok and c_ok), "len": len(sub_code)}
 
 
 def reward_fn(arm: str, score: dict[str, Any]) -> float:
