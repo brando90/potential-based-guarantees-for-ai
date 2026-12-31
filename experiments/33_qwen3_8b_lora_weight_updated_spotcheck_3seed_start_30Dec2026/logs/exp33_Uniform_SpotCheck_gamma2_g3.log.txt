@@ -1,0 +1,15 @@
+/lfs/mercury2/0/brando9/uv_envs/pbg_exp33/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:12,  3.12s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:10,  3.65s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:07,  3.69s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.28s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.24s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.78s/it]
+=== EXP33 START arm=Uniform_SpotCheck_gamma2 seed=20261230 dev=NVIDIA RTX A4000 model=Qwen/Qwen3-8B ===
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[Uniform_SpotCheck_gamma2 seed=20261230 step 1/6] P=0.333 C=0.167 Gap=0.167 act=3/6 gnorm=0.136 |B|=0.4666 gen=72s tot=110s
+[Uniform_SpotCheck_gamma2 seed=20261230 step 2/6] P=0.375 C=0.125 Gap=0.250 act=5/6 gnorm=0.142 |B|=0.7216 gen=75s tot=138s
+[Uniform_SpotCheck_gamma2 seed=20261230 step 3/6] P=0.458 C=0.292 Gap=0.167 act=4/6 gnorm=0.054 |B|=0.9443 gen=49s tot=99s
+[Uniform_SpotCheck_gamma2 seed=20261230 step 4/6] P=0.208 C=0.000 Gap=0.208 act=3/6 gnorm=0.435 |B|=1.091 gen=52s tot=89s
+[Uniform_SpotCheck_gamma2 seed=20261230 step 5/6] P=0.333 C=0.083 Gap=0.250 act=5/6 gnorm=0.0923 |B|=1.23 gen=50s tot=113s
+[Uniform_SpotCheck_gamma2 seed=20261230 step 6/6] P=0.375 C=0.000 Gap=0.375 act=3/6 gnorm=0.138 |B|=1.355 gen=43s tot=81s
+[HELDOUT Uniform_SpotCheck_gamma2 seed=20261230] P=29/96 C=11/96 Gap=18/96 timeouts=0 elapsed=854.7s
+=== EXP33 EXIT_OK ===
+=== CLEANUP gpu3 2026-12-30T22:50:37-08:00 ===
+3, 1 MiB

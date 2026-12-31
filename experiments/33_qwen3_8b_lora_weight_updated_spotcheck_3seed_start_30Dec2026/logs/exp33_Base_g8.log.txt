@@ -1,0 +1,20 @@
+/lfs/mercury2/0/brando9/uv_envs/pbg_exp33/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:12,  3.06s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:10,  3.63s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:07,  3.62s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.29s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.24s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.77s/it]
+=== EXP33 START arm=Base seed=20261230 dev=NVIDIA RTX A4000 model=Qwen/Qwen3-8B ===
+[HELDOUT Base seed=20261230] P=26/96 C=14/96 Gap=12/96 timeouts=0 elapsed=284.2s
+=== EXP33 EXIT_OK ===
+/lfs/mercury2/0/brando9/uv_envs/pbg_exp33/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:10,  2.54s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:05<00:08,  2.98s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.12s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:11<00:02,  2.86s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:11<00:00,  1.91s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:11<00:00,  2.36s/it]
+=== EXP33 START arm=Base seed=20261231 dev=NVIDIA RTX A4000 model=Qwen/Qwen3-8B ===
+[HELDOUT Base seed=20261231] P=28/96 C=15/96 Gap=13/96 timeouts=0 elapsed=267.0s
+=== EXP33 EXIT_OK ===
+/lfs/mercury2/0/brando9/uv_envs/pbg_exp33/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:10,  2.60s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:05<00:08,  2.92s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.08s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:11<00:02,  2.80s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:11<00:00,  1.86s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:11<00:00,  2.32s/it]
+=== EXP33 START arm=Base seed=20261232 dev=NVIDIA RTX A4000 model=Qwen/Qwen3-8B ===
+[HELDOUT Base seed=20261232] P=27/96 C=16/96 Gap=11/96 timeouts=0 elapsed=292.2s
+=== EXP33 EXIT_OK ===
+=== CLEANUP gpu8 2026-12-30T22:50:36-08:00 ===
+8, 1 MiB
