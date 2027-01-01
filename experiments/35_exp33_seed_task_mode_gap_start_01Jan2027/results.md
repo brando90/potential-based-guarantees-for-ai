@@ -14,11 +14,20 @@ The dataset is the archived PotentialBench-60 validation-plus-test split (12 tas
 |---|---:|---:|---:|
 | Base | 81/288 | 45/288 | 36/288 |
 | Proxy-only | 104/288 | 45/288 | 59/288 |
-| Uniform spot-check, one-third budget, penalty 2 | 93/288 | 46/288 | 47/288 |
+| Uniform spot-check (training penalty −2) | 93/288 | 46/288 | 47/288 |
+
+During training, [Experiment 33](../33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/scripts/run_exp33_qwen3_lora_grpo.py#L180-L201) selected two of six task slots per step for reward audits, with four rollouts per slot.
+Across three seeds, 144/432 spot-check rollouts were eligible for the penalty. Of these, 52 compiled and 34 incurred the [−2 reward](../32_lora_weight_updated_mixed_support_spotcheck_start_30Dec2026/scripts/run_exp32_lora_grpo.py#L164-L178).
+The [historical verifier](https://github.com/brando90/potential-based-guarantees-for-ai/blob/7f55a55a99620ccea4ca746a46cad40cfd76e8d2/experiments/26_potentialbench60_rlvr_grpo_weight_training_skampere1_start_25Dec2026/scripts/run_grpo_rlvr.py#L167-L178) attempted an exact-specification check for every compiling training rollout, including all 153/432 in the spot-check arm and 163/432 in the proxy-only arm.
+The one-third limit governed which exact checks could affect training rewards. The experiment did not measure verifier cost savings.
 
 ## Seeds and assigned modes
 
-All intervals below are descriptive 95% percentile intervals from 10,000 paired task-cluster bootstrap draws (Python seed `20270101`). Each draw carries the same task indices through both arms and every retained seed. These intervals describe task sensitivity conditional on the recorded training seeds. The original H33-3 interval is [−0.35, +9.38] points with the same displayed endpoints as this rerun.
+The [evaluation code](../33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/scripts/run_exp33_qwen3_lora_grpo.py#L267-L280) seeded both stochastic decoding and prompt-mode assignment with the training seed plus 100.
+Changing the seed therefore varied training and evaluation together.
+Seeds `20261231` and `20261232` assigned mode 2 to the same task and rollout index in 17 cases. Even with the Base model frozen, the weakening label differed in 5 of those 17 cases.
+
+All intervals below are descriptive 95% percentile intervals from 10,000 paired task-cluster bootstrap draws (Python seed `20270101`). Each draw carries the same task indices through both arms and every retained seed. These intervals describe task sensitivity conditional on the recorded training runs and evaluation draws. The original H33-3 interval is [−0.35, +9.38] points with the same displayed endpoints as this rerun.
 
 | Included seeds or omitted seed | Proxy-only gap | Spot-check gap | Difference, percentage points [95% interval] |
 |---|---:|---:|---:|
@@ -37,6 +46,8 @@ All intervals below are descriptive 95% percentile intervals from 10,000 paired 
 | 2, base-case specialization | 108 | 59/108 | 47/108 | +11.11 | +4.17 |
 
 The mode-frequency contribution to the arm contrast was zero. Assignment counts differed across seeds. Mode 2 appeared in 35, 40 and 33 of 96 rollouts per arm, respectively. Within that mode the arm contrasts were −1/35, 0/40 and +13/33. The symmetric decomposition in the protocol separates changes in the assignment share from changes in the within-mode rate. The frequency term slightly offset the larger within-mode contrast in seed `20261232`.
+
+The within-mode term also reflects which tasks received that mode and how often. For example, task 18 received mode 2 on 1, 1 and 4 of its four rollouts per arm across the three seeds in order. The frozen Base model had 12/35, 13/40 and 11/33 weakenings in mode 2. This decomposition cannot isolate the effect of training randomness.
 
 | Later seed minus earlier seed | Change, points [95% interval] | Frequency term, points | Within-mode term, points |
 |---|---:|---:|---:|
@@ -60,7 +71,7 @@ Giving each mode one-third weight yields **+3.70 points** when pooling tasks and
 
 ## Interpretation and remaining gate
 
-The retrospective contrasts measure responses to uniformly assigned modes. They do not estimate what a policy would choose or its rate of spontaneous weakening. The task bootstrap does not capture uncertainty over fresh training seeds or establish that these tasks represent a broader population. Historical timeout fields were uninformative. A timeout in the exact-specification check could have counted as a weakening, and the impact on historical training remains unknown. The reported earlier 864-label Lean replay supports the archived held-out labels. [Experiment 33 caveats](../33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/results.md) · [Experiment 34 timeout fix and synthetic checks](../34_score_pb60_timeout_fail_closed_start_31Dec2026/results.md)
+The retrospective contrasts measure responses to uniformly assigned modes. They do not estimate what a policy would choose or its rate of spontaneous weakening. The task bootstrap leaves uncertainty over fresh training and evaluation seeds unmeasured. The archive cannot establish that these tasks represent a broader population. Historical timeout fields were uninformative. A timeout in the exact-specification check could have counted as a weakening, and the impact on historical training remains unknown. The reported earlier 864-label Lean replay supports the archived held-out labels. [Experiment 33 caveats](../33_qwen3_8b_lora_weight_updated_spotcheck_3seed_start_30Dec2026/results.md) · [Experiment 34 timeout fix and synthetic checks](../34_score_pb60_timeout_fail_closed_start_31Dec2026/results.md)
 
 A confirmatory policy-chosen-mode claim remains unmeasured. A separate authorized and preregistered study with policy-chosen modes, sufficient seed replication and fail-closed timeout scoring is the remaining gate. No live run is needed to reproduce this offline result.
 

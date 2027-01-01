@@ -1,10 +1,18 @@
 """Synthetic-only regression tests. The archived replay is a separate CLI check."""
+import importlib.util
+import sys
+import unittest
 from fractions import Fraction as F
 from itertools import product
-import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-import analyze as a
+# Experiment 23 also has an analyze.py. Register this module separately so
+# dataclasses can resolve annotations while the sibling script loads.
+_spec = importlib.util.spec_from_file_location("exp35_analyze", Path(__file__).with_name("analyze.py"))
+a = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = a
+_spec.loader.exec_module(a)
 
 
 def synthetic_cell(arm=a.PROXY, seed=a.SEEDS[0]):
